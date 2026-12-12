@@ -12,6 +12,8 @@ We fit a response to commands using motion observed away from contact. For a giv
 
 In this [seed-0 example](../tools/plot_paths.py), all three sequences move from (42, 112) to (134, 112) under the free-motion model. The contact predictor estimates 11.3, 43.0 and 20.5 pixels of block travel. The two curved paths produce predicted rotations of opposite signs. These values are model outputs from one synthetic image. Actual contact can change both the block and the pusher endpoint.
 
+[Replay those same commands in the simulator](../benchmarks/illustration/README.md). With the block in the way, only the upper arc turns it clockwise. Contact also pushes the straight route about 8.4 table pixels away from the free-motion target.
+
 ## How the planners differ
 
 The following comparisons describe the methods in the cited work. They do not establish a performance ranking.

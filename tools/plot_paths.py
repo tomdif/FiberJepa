@@ -36,7 +36,7 @@ def shape(x: float, y: float, degrees: float, color: str, start: bool = False) -
 
 
 @torch.no_grad()
-def render(checkpoint: Path) -> str:
+def prediction(checkpoint: Path):
     if checkpoint_digest(checkpoint) != PRO_DIGESTS[0]:
         raise ValueError("The figure uses the frozen seed-0 checkpoint.")
     model = load(checkpoint, "cpu")
@@ -54,6 +54,11 @@ def render(checkpoint: Path) -> str:
     assert actions.abs().max() <= 1
     predictions = model.rollout(start.expand(3, -1), actions)
 
+    return start, actions, paths, predictions
+
+
+def render(checkpoint: Path) -> str:
+    start, _, paths, predictions = prediction(checkpoint)
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title desc">',
         '<title id="title">One endpoint, three predicted outcomes</title>',

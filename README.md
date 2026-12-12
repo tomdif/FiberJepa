@@ -6,9 +6,14 @@
 
 A robot can reach the same point by taking many paths. In a pushing task, one path misses the object, one slides it, and another spins it. Fiber-JEPA learns how a control moves the part of the scene the robot can influence directly. It uses that response to construct plans, then predicts what else will move along each path.
 
-![The learned contact model predicts three different final T poses for plans with a common endpoint under free motion.](docs/assets/paths.svg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/paths.svg">
+  <img src="docs/assets/fiber.gif" alt="Three paths reach the same point in free motion. With a T in the way, only the upper arc turns it clockwise, just as the model predicts.">
+</picture>
 
-*Model predictions from [a reproducible experiment](tools/plot_paths.py). All three command sequences start from the same synthetic image. They share a predicted pusher endpoint under free motion. The learned contact model predicts a different T pose for each path.*
+**Which path turns the T clockwise?** Only the upper arc. Fiber-JEPA predicted 31.4° clockwise. The simulator measured 31.2°. The other two routes turned the block the opposite way. All three share a predicted pusher endpoint in free motion.
+
+[Watch or pause the 17-second video](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-paths.mp4) · [Static diagram](docs/assets/paths.svg) · [Replay these three examples](benchmarks/illustration/README.md)
 
 ## How Fiber differs from other JEPAs
 
