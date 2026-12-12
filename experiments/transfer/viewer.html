@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Fiber-JEPA · Shape and camera transfer</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1c26;--fg:#edf6f6;--soft:#aec1cc;--line:#334d5c;--accent:#75e5c9;--block:#fac276;--agent:#8fbcff}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);margin:0;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1480px,96vw);margin:0 auto;padding:24px 18px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,2.7vw,42px);line-height:1.15;letter-spacing:-.04em}h2{font-size:20px;letter-spacing:-.03em}
+p{color:var(--soft)}.kicker{font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--accent);font-size:12px;padding-bottom:9px}
+header,.intro,.rail,.legend,.nav,.caption,.stats,footer,.foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.intro,.caption,.foot,footer,.stats{justify-content:space-between}
+header{align-items:end;margin-bottom:22px}header p{max-width:530px;font-size:15px}
+label{display:flex;flex-direction:column;gap:6px;color:var(--soft);font-size:13px;font-weight:500}
+button,input,select{color:var(--fg);background:#173242;border:1px solid #476372;padding:7px 11px;min-height:39px;border-radius:7px;cursor:pointer;font:inherit;font-size:15px}
+button:hover,select:hover{background:#264b5f}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #77e9cd;outline-offset:3px}
+button.primary{background:var(--accent);color:#132935;font-weight:700;min-width:98px}
+.filters{display:grid;grid-template-columns:1fr 1.1fr .74fr 1.5fr 1.1fr;gap:14px;align-items:end;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.nav{flex-wrap:nowrap;gap:6px}.nav select{flex:1;min-width:58px}.nav button{font-size:19px;line-height:1}
+.intro{padding:12px 0;font-size:14px}.legend i{display:inline-block;margin-right:6px;width:12px;height:12px;background:var(--block);border-radius:2px;vertical-align:-1px}.legend .goal{background:none;border:2px dashed var(--accent)}.legend .puck{background:var(--agent);border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+article{background:#112937;border:1px solid #284655;border-radius:12px;padding:14px;overflow:hidden}
+.caption{gap:6px}.caption span{font-size:13px;color:var(--soft)}
+canvas{width:100%;display:block;aspect-ratio:1/1;background:#102735;margin:12px auto;border-radius:6px}
+.state{font-size:14px;color:var(--fg);min-height:41px;border-top:1px solid var(--line);padding:8px 0 5px}
+.strip{display:grid;grid-template-columns:repeat(25,1fr);gap:2px;margin:0 0 8px}.strip i{height:9px;border-radius:2px;background:#325265}.strip .in{background:var(--accent)}.strip .active{outline:1.5px solid white;outline-offset:1px}
+.state.ok{color:var(--accent)}.state.late{color:#ffb8a5}
+.foot,.stats{font-size:13px;color:var(--soft);gap:5px}.stats{margin-top:9px;font-size:14px;color:var(--fg)}
+.rail{margin-top:16px;justify-content:center}.time{min-width:118px;text-align:center;font-weight:600}
+input[type=range]{accent-color:var(--accent);flex:1;min-width:100px;padding:0;height:22px}
+summary{cursor:pointer;color:var(--accent);font-weight:600}details{padding:13px 0;margin:14px 0 7px;border-top:1px solid var(--line)}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px;padding-top:14px;font-size:14px}
+b{color:var(--fg)}a{color:var(--accent)}footer{border-top:1px solid var(--line);padding:12px 0;color:var(--soft);font-size:13px}
+@media(max-width:1070px){.grid{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr 1fr}.rail{background:var(--bg);padding:12px 0}.filters label:nth-child(4){grid-column:span 2}}
+@media(max-width:640px){main{padding:18px 6px}.grid{gap:6px}.caption{display:block}article{padding:9px}h2{font-size:17px}.caption span,.foot,.state,.stats{font-size:12px}.state{min-height:48px}.details{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr;gap:10px}.filters label:nth-child(4){grid-column:span 1}.filters>div:last-child{grid-column:span 2}.nav select{width:100%}.rail{gap:7px}.rail input{order:-1;flex-basis:100%;min-height:26px}.rail .time{min-width:76px;font-size:13px}select{min-width:0;width:100%}.legend{gap:9px}.intro{font-size:13px}button,input,select{padding:6px 7px}button.primary{min-width:74px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="kicker">Fiber-JEPA &nbsp; / &nbsp; Trial explorer</div><h1>Four routes to the same goal</h1></div>
+<p>Compare the four planners on the same start. A success requires 10 consecutive commands within 20 table pixels and 20° of the target. The limit is 25 commands.</p>
+</header>
+<div class="filters">
+<label>Object outline<select id="body"><option>Original T</option><option selected>Mallet</option><option>Elbow</option><option>Step</option></select></label>
+<label>Camera<select id="camera"><option>Original view</option><option selected>A · 12° tilt</option><option>B · −25° tilt</option></select></label>
+<label>Training seed<select id="seed"><option>0</option><option>42</option><option>3072</option></select></label>
+<label>Show cases<select id="filter">
+<option value="all">All outcomes</option>
+<option value="split">Planners disagree</option>
+<option value="fiber">Fiber beats chord</option>
+<option value="chord">Chord beats Fiber</option>
+<option value="overSmooth">Fiber beats smooth</option>
+<option value="overStatic">Fiber beats static</option>
+<option value="smooth">Smooth beats Fiber</option>
+<option value="static">Static beats Fiber</option>
+<option value="none">None succeed</option>
+<option value="each">All succeed</option>
+</select></label>
+<div><label for="task">Task number</label><div class="nav"><button id="prev" aria-label="Previous task">‹</button><select id="task" aria-label="Task number"></select><button id="next" aria-label="Next task">›</button></div></div>
+</div>
+<div class="intro"><div class="legend"><span><i></i>Block</span><span><i class="goal"></i>Goal</span><span><i class="puck"></i>Pusher and trail</span></div>
+<p id="matches" aria-live="polite"></p>
+<button id="table" aria-pressed="false">Show overhead</button></div>
+<section class="grid" id="panes" aria-label="Side-by-side simulated trials"></section>
+<div class="rail">
+<button class="primary" id="play">Play</button>
+<button id="start" aria-label="Return to start">Reset</button>
+<input type="range" id="progress" min="0" max="25" step="1" value="0" aria-label="Command number">
+<div class="time" id="time">0 / 25</div>
+<select id="speed" aria-label="Playback rate" style="width:80px"><option value="0.25">¼×</option><option value="0.5" selected>½×</option><option value="1">1×</option><option value="2">2×</option></select>
+</div>
+<details>
+<summary>How to interpret these replays</summary>
+<div class="details">
+<p><b>What changes?</b> Fiber proposes contact paths. Chord flattens the first 12 of 14 commands while preserving the proposed endpoint under free motion. Smooth uses random low-frequency commands. Static converts Fiber's paths with a fixed gain. All four use the same learned scorer, RGB sensor and search budget.</p>
+<p><b>What do the counts mean?</b> Each panel shows success on the selected shape and view across three training seeds and 240 base tasks. “New shape + view” averages the six combinations where both the camera and outline are new. Filtering changes which cases you can browse. The aggregate figures always include all cases in their group.</p>
+<p><b>What does the drawing show?</b> These are measured simulator poses. The goal outline and trajectory trail are added for interpretation. The planner sees current and goal RGB images separately, with a pusher in each. Overhead mode changes this display only. It has no effect on the recorded actions.</p>
+<p><b>How is a hit marked?</b> A trial counts at the first completed hold. Stored trials continue through command 25. Positions in the drawing are rounded to 0.01 pixel and angles to 0.0001 radian. The first entry and hold come from the full precision logs. Each tick is one command. Green marks a step inside both tolerances. White outlines the selected step. The ticks use the unrounded values. A 1× replay shows ten commands per second.</p>
+</div>
+</details>
+<footer><span>Thomas DiFiore · Fiber-JEPA (2026) · Simulation only · 34,560 trials on 240 paired starts</span>
+<span><a href="https://github.com/tomdif/FiberJepa/tree/main/benchmarks/transfer">Protocol and data</a> &nbsp; · &nbsp; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></footer>
+<noscript>Enable JavaScript to play this offline file. The linked tables remain available without JavaScript.</noscript>
+</main>
+<script>
+"use strict";
+const data = __DATA__;
+const raw = Uint8Array.from(atob("__TRACKS__"), x=>x.charCodeAt(0));
+const tracks = new DataView(raw.buffer);
+const $ = id=>document.getElementById(id);
+const labels = ["Fiber","Chord","Smooth","Static"];
+let overhead=false,playing=false,step=0,last=0,frame=0,task=0;
+const cell=()=>$("body").selectedIndex*3+$("camera").selectedIndex;
+const slot=(n,m)=>(((cell()*3+$("seed").selectedIndex)*240+n)*4+m);
+const panels=labels.map((name,m)=>{
+  const el=document.createElement("article");
+  el.innerHTML='<div class="caption"><h2>'+name+'</h2><span></span></div><canvas width="760" height="760" role="img" aria-label="'+name+' trial"></canvas><div class="state"></div><div class="strip" role="img"></div><div class="foot"></div><div class="stats"></div>';
+  $("panes").append(el);
+  const strip=el.querySelector(".strip");
+  for(let i=0;i<25;i++)strip.appendChild(document.createElement("i"));
+  return {strip,c:el.querySelector("canvas").getContext("2d"),score:el.querySelector(".caption span"),state:el.querySelector(".state"),events:el.querySelector(".foot"),stats:el.querySelector(".stats")};
+});
+function sample(n,m,t){
+  if(!t)return data.cases[n][0];
+  const k=(slot(n,m)*25+t-1)*10;
+  const u=i=>tracks.getUint16(k+2*i,true);
+  return [u(0)/100-32,u(1)/100-32,u(2)/100-32,u(3)/100-32,u(4)/10000];
+}
+function render(m){
+  const pane=panels[m],ctx=pane.c;
+  ctx.setTransform(760/512,0,0,760/512,0,0);
+  ctx.clearRect(0,0,512,512);
+  pane.score.textContent=data.cells[cell()][m]+" / 720 held";
+  if(task<0){
+    pane.strip.hidden=true;pane.strip.style.display="none";pane.state.textContent="No matching case";
+    pane.state.className="state";pane.events.textContent="";pane.stats.textContent="";
+    return;
+  }
+  const bits=data.inside[slot(task,m)],good=i=>Boolean(bits&(1<<i));
+  let streak=0;
+  for(let i=step-1;i>=0&&good(i);i--)streak++;
+  pane.strip.hidden=false;pane.strip.style.display="";
+  for(let i=0;i<25;i++){
+    pane.strip.children[i].className=(good(i)?"in":"")+(i+1===step?" active":"");
+  }
+  pane.strip.setAttribute("aria-label",streak+" consecutive steps inside tolerance at step "+step);
+  const H=data.matrix[overhead?0:$("camera").selectedIndex];
+  const shape=data.bodies[$("body").selectedIndex];
+  const world=(x,y)=>{
+    const z=H[2][0]*x+H[2][1]*y+H[2][2];
+    return [(H[0][0]*x+H[0][1]*y+H[0][2])/z,(H[1][0]*x+H[1][1]*y+H[1][2])/z];
+  };
+  function path(pts,fill,stroke,line,dash=[],closed=true){
+    ctx.beginPath();ctx.lineJoin="round";ctx.lineCap="round";ctx.setLineDash(dash);
+    pts.forEach(([x,y],i)=>{const [a,b]=world(x,y);if(i)ctx.lineTo(a,b);else ctx.moveTo(a,b);});
+    if(closed)ctx.closePath();
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.stroke();}
+  }
+  function outline(p,goal){
+    const [a,b]=shape.boxes,w=a[2],h=a[3]*2,l=b[0]-b[2],r=b[0]+b[2],y=h+b[3]*2;
+    const pts=[[-w,0],[w,0],[w,h],[r,h],[r,y],[l,y],[l,h],[-w,h]];
+    const c=Math.cos(p[4]),s=Math.sin(p[4]);
+    const corners=pts.map(([a,b])=>{
+      const x=a-shape.com[0],y=b-shape.com[1];
+      return [p[2]+c*x-s*y,p[3]+s*x+c*y];
+    });
+    if(goal)path(corners,null,"#75e5c9",3.7,[7,6]);
+    else path(corners,"#fac276","#ffe6bd",2.2);
+  }
+  const now=sample(task,m,step),goal=data.cases[task][1];
+  path([[7,7],[504,7],[504,504],[7,504]],"#1c394a","#507383",2);
+  const trail=Array.from({length:step+1},(_,i)=>sample(task,m,i).slice(0,2));
+  path(trail,null,"#8fbcffb0",3,[],false);
+  const circle=Array.from({length:40},(_,i)=>[now[0]+15*Math.cos(i*Math.PI/20),now[1]+15*Math.sin(i*Math.PI/20)]);
+  path(circle,"#8fbcff","#c4ddff",2);
+  outline(now,false);outline(goal,true);
+  const d=Math.hypot(now[2]-goal[2],now[3]-goal[3]);
+  const theta=Math.acos(Math.cos(now[4]-goal[4]))*180/Math.PI;
+  const hit=data.holds[slot(task,m)],entry=data.entry[slot(task,m)];
+  const held=hit>0&&step>=hit;
+  pane.state.className="state"+(held?" ok":step===25?" late":"");
+  pane.state.textContent=held?"Held at command "+hit:step===25?"Hold incomplete":streak?streak+" of 10 in a row":entry>0&&step>=entry?"Left tolerance · entered at "+entry:"Outside tolerance";
+  pane.events.textContent="Error · "+d.toFixed(1)+" px   /   "+theta.toFixed(1)+"°";
+  pane.stats.textContent="New shape + view · "+data.joint[m].toFixed(1)+"%";
+}
+function redraw(){
+  panels.forEach((_,i)=>render(i));
+  $("progress").value=step;
+  $("time").textContent="Step "+step+" / 25";
+}
+function stop(){
+  if(frame)cancelAnimationFrame(frame);
+  playing=false;frame=0;$("play").textContent=step===25?"Replay":"Play";
+}
+function setTask(){
+  const box=$("task");
+  stop();task=box.selectedIndex<0?-1:Number(box.value);
+  $("prev").disabled=box.selectedIndex<=0;
+  $("next").disabled=box.selectedIndex<0||box.selectedIndex===box.options.length-1;
+  for(const id of ["play","start","progress"])$(id).disabled=task<0;
+  step=0;stop();redraw();
+}
+function choices(){
+  const el=$("task"),mode=$("filter").value;
+  const valid=[];
+  for(let j=0;j<240;j++){
+    const ok=labels.map((_,m)=>data.holds[slot(j,m)]>0);
+    const mask={all:true,none:!ok.some(Boolean),each:ok.every(Boolean),split:ok.some(Boolean)&&!ok.every(Boolean),fiber:ok[0]&&!ok[1],chord:ok[1]&&!ok[0],overSmooth:ok[0]&&!ok[2],overStatic:ok[0]&&!ok[3],smooth:ok[2]&&!ok[0],static:ok[3]&&!ok[0]};
+    if(mask[mode])valid.push(j);
+  }
+  el.replaceChildren(...valid.map(i=>new Option(String(i).padStart(3,"0"),i)));
+  if(valid.includes(task))el.value=task;
+  $("matches").textContent=valid.length?valid.length+" of 240 tasks in this selection":"No matching case. Choose another outcome or view.";
+  setTask();
+}
+function tick(time){
+  if(!playing)return;
+  if(time-last>=100/Number($("speed").value)){
+    const period=100/Number($("speed").value);
+    const elapsed=Math.floor((time-last)/period);
+    step=Math.min(25,step+elapsed);last+=elapsed*period;redraw();if(step>=25){stop();return;}
+  }
+  frame=requestAnimationFrame(tick);
+}
+$("play").onclick=()=>{
+  if(playing){stop();return;}
+  if(step===25)step=0;
+  playing=true;last=performance.now();$("play").textContent="Pause";redraw();frame=requestAnimationFrame(tick);
+};
+$("progress").oninput=e=>{step=Number(e.target.value);stop();redraw();};
+$("start").onclick=()=>{step=0;stop();redraw();};
+$("table").onclick=()=>{
+  overhead=!overhead;$("table").textContent=overhead?"Show camera view":"Show overhead";
+  $("table").setAttribute("aria-pressed",String(overhead));redraw();
+};
+for(const id of ["camera","body","seed","filter"])$(id).onchange=choices;
+$("task").onchange=setTask;
+$("next").onclick=()=>{$("task").selectedIndex++;setTask();};
+$("prev").onclick=()=>{$("task").selectedIndex--;setTask();};
+choices();
+</script>
+</body>
+</html>
