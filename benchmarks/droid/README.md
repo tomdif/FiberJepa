@@ -15,6 +15,10 @@ The primary test follows [H-JEPA](https://github.com/kevinghst/H-JEPA/blob/3cae9
 
 Use training seeds **1, 1000 and 10000** for the full and aligned models. Use one shared motion classifier trained with seed 400. The deterministic Fiber path has no planner seed. Report per-seed and per-clip results. Treat the fits as repeated measurements on each clip. Reference runs use the published model seeds and the authors' three planner seeds separately. Any discrepancies with the paper must remain visible.
 
+## Reference solver settings
+
+The primary reference follows [the authors' shell script](https://github.com/kevinghst/H-JEPA/blob/3cae9e340b2a9c8e00f2302ed1af8f9e9ab7f7c7/h_jepa/scripts/eval_droid.sh) and [its YAML defaults](https://github.com/kevinghst/H-JEPA/blob/3cae9e340b2a9c8e00f2302ed1af8f9e9ab7f7c7/h_jepa/config/eval/droid_l2.yaml). LeWM uses a learning rate of 0.01. HWM and H-JEPA each use 0.01 at the first level and 0.3 at the second. A [source comment](https://github.com/kevinghst/H-JEPA/blob/3cae9e340b2a9c8e00f2302ed1af8f9e9ab7f7c7/h_jepa/droid_eval.py#L10-L17) gives 0.01 at the second level for H-JEPA. We include this as a separate sensitivity check on the same clips and seeds. The default remains primary regardless of which performs better.
+
 ## Data separation
 
 Use the [H-JEPA DROID distribution](https://huggingface.co/datasets/jepa-world-models/h-jepa#droid) with the 16 evaluation episodes removed. The authors disclose that 62 of 64 monitoring paths also occur in their training CSV. We therefore create independent development and confirmation groups from the 74,896 unique training-list paths. The [cache builder](../../scripts/cache_droid.py) uses permutation seed 932835. The first 1,536 episodes are for development, the next 1,536 for confirmation and the remaining 71,824 for training. Both exterior cameras of a source episode stay together.

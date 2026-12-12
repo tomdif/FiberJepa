@@ -62,7 +62,9 @@ def reviewed():
     ]
 
 
-def run(env, model, seed, inspect=False, limit=None):
+def run(env, model, seed, inspect=False, limit=None, secondary=False):
+    if secondary and (env, model) != ("droid", "hjepa_l2"):
+        raise ValueError("The secondary solver rate is specific to DROID H-JEPA L2.")
     plan = "flat" if model == "lewm" else model.split("_")[-1]
     name = f"{env}_{model}"
     prefix = f"{env}/{name}/seed{seed}/"
@@ -86,7 +88,14 @@ def run(env, model, seed, inspect=False, limit=None):
             cfg.seed = planner_seed
             suffix = f"seed{seed}" + (f"/p{planner_seed}" if droid else "")
             root = "smoke" if limit else "reference"
-            dest = Path(f"results/hjepa/{root}/{env}/{model}/{suffix}")
+            output_name = model
+            if secondary:
+                # droid_eval.py's header lists a different top-level rate from
+                # the evaluation shell script and config. Preserve both cells.
+                assert cfg.solver.solvers.level2.optimizer_kwargs.lr == 0.3
+                cfg.solver.solvers.level2.optimizer_kwargs.lr = 0.01
+                output_name = f"{model}_lr001"
+            dest = Path(f"results/hjepa/{root}/{env}/{output_name}/{suffix}")
             dest.mkdir(parents=True, exist_ok=True)
             cfg.output.dir = str(dest.resolve())
             if not droid:
@@ -109,6 +118,13 @@ def run(env, model, seed, inspect=False, limit=None):
                 torch=str(torch.__version__),
                 limit=limit,
             )
+            if droid:
+                meta["solver_lr"] = (
+                    [float(cfg.solver.optimizer_kwargs.lr)]
+                    if plan == "flat"
+                    else [float(v.optimizer_kwargs.lr) for v in cfg.solver.solvers.values()]
+                )
+                meta["secondary"] = secondary
             rec = dest / "release.json"
             if rec.exists():
                 assert json.loads(rec.read_text()) == meta
@@ -126,7 +142,16 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, nargs="+")
     p.add_argument("--inspect", action="store_true")
     p.add_argument("--limit", type=int)
+    p.add_argument(
+        "--secondary-droid-hjepa",
+        action="store_true",
+        help="Additional H-JEPA L2 setting from the DROID source comment, stored separately",
+    )
     x = p.parse_args()
+    if x.secondary_droid_hjepa:
+        if x.env != "droid" or (x.model and x.model != ["hjepa_l2"]):
+            p.error("--secondary-droid-hjepa only applies to DROID hjepa_l2")
+        x.model = ["hjepa_l2"]
     seeds = x.seed or ([1, 1000, 10000] if x.env == "droid" else [42, 43, 44])
     models = x.model or (
         ["hjepa_l2", "hwm_l2", "lewm"]
@@ -135,4 +160,4 @@ if __name__ == "__main__":
     )
     for model in models:
         for seed in seeds:
-            run(x.env, model, seed, x.inspect, x.limit)
+            run(x.env, model, seed, x.inspect, x.limit, x.secondary_droid_hjepa)
