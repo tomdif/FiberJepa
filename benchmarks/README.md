@@ -15,6 +15,7 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 | [Native evaluation](standard/README.md) | Same four environments without previous dataset actions | Fiber 600 / 600, LeWM 163 / 200 on 200 common starts | [First hits](standard/native.csv) |
 | [Prospective PushT](standard/README.md) | 1,607 reserved source episodes | Covered 4,820 / 4,821, control 4,819 / 4,821 | [First hits](standard/prospective.csv) · [Failures](standard/prospective.json) |
 | [Endpoint constraints](standard/README.md) | Matched planner with fixed, slack or free endpoints | Fixed 5,821 / 6,000, calibrated free 5,826 / 6,000 on reserve | [Clustered estimates](standard/anchor.json) |
+| [DROID](droid/README.md) | Offline prediction of a 36-step robot demonstration from the endpoint images | Mean skill 0.5310 on 16 curated clips. Uniform confirmation −3.1570 full, 0.4855 gated. | [Clip scores](droid/windows.csv) · [Fits and controls](droid/summary.json) |
 | [H-JEPA tasks](hjepa/README.md) | Cube, PushT, Visual AntMaze and FourRoom in the authors' evaluator | Fiber 600 / 600 across 200 tasks, three fits | [First hits and digests](hjepa/native.csv) · [Checkpoint identities](hjepa/native.json) |
 | [OGBench manipulation](multi/README.md) | RGB, arm measurements and XYZ goals for 2, 3, 4 or 8 cubes | 750 / 750 for each smaller set, 749 / 750 for eight cubes | [Breakdown](multi/ogbench.json) |
 | [Image-only execution](multi/README.md#what-changes-with-just-the-images) | Current and goal RGB without live arm measurements or goal coordinates | 747 / 750 with two cubes, 746 / 750 with three | [RGB breakdown](multi/rgb.json) |
@@ -28,7 +29,6 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 - [PAARBench](paarbench/adapter-protocol.md) evaluates online adaptation. This is separate from the frozen controller above.
 - [CLEAR-LeWM](../scripts/clear_eval.py) uses task-specific success criteria and whole-episode exclusions before retraining. Keep its results separate from the standard panel.
 - [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The completed Fiber rows above do not imply a completed head-to-head comparison.
-- [DROID](droid/README.md) compares predicted paths with recorded demonstrations. No arm is commanded by this experiment.
 - [Cube controls](../scripts/cube_controls.sh) compare the learned representation and the inference correction.
 
 ## Verify the results

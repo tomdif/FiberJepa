@@ -1,5 +1,42 @@
 # DROID offline evaluation
 
+[Scores](summary.json) · [Every window](windows.csv) · [Pre-evaluation registry](lock.json) · [Weights](https://github.com/tomdif/FiberJepa/releases/download/research-v1/droid-models.zip) · [Actions and checks](https://github.com/tomdif/FiberJepa/releases/download/research-v1/droid-runs.zip)
+
+## Results
+
+On the 16 curated clips the three full fits have mean Fréchet skills **0.5586, 0.4953 and 0.5391**. Their average is **0.5310**. All 48 fit-by-clip scores are positive. Averaging fits per clip before comparing, the full prediction beats its straight-path control on 14 clips and loses on two. It beats the separately trained aligned control on nine and loses on seven. The sample is small, deliberately selected and public.
+
+The larger uniform group exposes an important failure. **The untrimmed full score is −3.1570.** Eight of 1,343 recordings have less than 5 mm of reference motion. The minimum nonzero displacement scale is just 8.37 micrometers. An error of a few centimeters divided by that scale can produce a large negative number. Every score remains in the table. The evidence-based gate chose to stay still on ten windows, improving the mean to 0.4855. Its decision uses the two images. A retrospective restriction to actual motion of at least 5 mm would give 0.4880 for the full model, but requires knowledge of the demonstrated path.
+
+| Sample | System | Mean skill | Median | Pooled skill | Mean distance, m | End XYZ L1, m | Positive / defined |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Curated | Full | 0.5310 | 0.5936 | 0.5350 | 0.1799 | 0.0972 | 48/48 |
+| | Straight | 0.3530 | 0.3588 | 0.3917 | 0.2354 | 0.0972 | 45/48 |
+| | Aligned | 0.5172 | 0.5662 | 0.5131 | 0.1884 | 0.1038 | 48/48 |
+| | Gated | 0.5310 | 0.5936 | 0.5350 | 0.1799 | 0.0972 | 48/48 |
+| Uniform confirmation | Full | −3.1570 | 0.5555 | 0.5526 | 0.1380 | 0.1038 | 3,773/4,029 |
+| | Straight | −1.9824 | 0.4661 | 0.4828 | 0.1596 | 0.1038 | 3,657/4,029 |
+| | Aligned | −8.9589 | 0.5461 | 0.5518 | 0.1383 | 0.1034 | 3,790/4,029 |
+| | Gated | 0.4855 | 0.5555 | 0.5531 | 0.1379 | 0.1036 | 3,771/4,029 |
+| Gripper-closing confirmation | Full | 0.4875 | 0.5397 | 0.5449 | 0.1344 | 0.0937 | 3,252/3,393 |
+| | Straight | 0.3906 | 0.4214 | 0.4455 | 0.1638 | 0.0937 | 3,090/3,393 |
+| | Aligned | 0.4908 | 0.5386 | 0.5450 | 0.1344 | 0.0943 | 3,248/3,393 |
+| | Gated | 0.4875 | 0.5397 | 0.5437 | 0.1348 | 0.0942 | 3,237/3,393 |
+
+The median uses the mean of the three scores on each clip. Pooled skill uses the ratio of sums defined below. Positive counts use individual fit-by-clip scores. The motion gate triggered on zero of 16 curated clips and eight of 1,131 gripper-closing confirmation windows. There were no undefined scores. Relative to 1,536 allocated confirmation episodes, 193 lacked a uniform window and 405 lacked an eligible gripper-closing window. All 1,131 episodes in the latter group contribute to the former. Do not add the group sizes. The corresponding development groups contain 1,319 and 1,122 episodes. Gate decisions there affected 15 and four windows respectively.
+
+### Recompute the measurements
+
+The compact check uses NumPy, the published model identities and clip records. The full check also reconstructs every straight and gated control, remeasures distances from XYZ increments, and checks agreement with the official per-clip metrics. No video download is required for either check.
+
+```bash
+python -m experiments.droid.analyze
+python tools/artifacts.py fetch droid-runs
+python -m experiments.droid.analyze --traces results/droid/panel
+```
+
+The [registration](https://github.com/tomdif/FiberJepa/commit/9364d7e) covers the seven checkpoint hashes, split membership, input manifests and evaluator. The following protocol was [recorded before scoring](https://github.com/tomdif/FiberJepa/commit/06706e3). The restriction by observed motion above is a diagnostic added afterward.
+
 ## Question
 
 Can two exterior-camera images predict the path a human demonstrator took between them? The endpoint alone is ambiguous. Different paths can reach the same position, and multiple grasps can be valid. This evaluation measures agreement with the recorded action sequence. It cannot tell us how often a real robot would complete the task.
