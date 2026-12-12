@@ -1,0 +1,28 @@
+# Benchmark index
+
+These are local research runs. A row is a particular evaluation contract. Repeated training seeds on one task are repeated measurements. Different observation rules, command limits and success tests make a pooled ranking misleading.
+
+| Experiment | Inputs and task | Result | Records |
+| --- | --- | --- | --- |
+| [Push-T Pro](pusht-pro/README.md) | RGB, replan every action, 10-step hold | 500 / 500 for each of three fits | [Registry](pusht-pro/lock.json) · [Test](pusht-pro/test) · [Models and traces](https://github.com/tomdif/FiberJepa/releases/tag/pusht-pro-v1) |
+| [Push-T Pro controls](pusht-pro/controls/README.md) | Five systems on 500 shared development tasks | 1,500 / 1,500 per arm. Contact paths saved 2.94 commands over smooth random paths. | [Intervals](pusht-pro/controls/summary.json) · [Receipts](pusht-pro/controls/dev) |
+| [Standard public draws](standard/README.md) | TwoRoom, Reacher, Cube and PushT. Up to five prior actions for Fiber and INTACT. | Fiber 3,600 / 3,600, INTACT 3,437 / 3,600. Familiar public tasks. | [First hits](standard/official.csv) · [Splits](standard/split.json) |
+| [Native evaluation](standard/README.md) | Same four environments without previous dataset actions | Fiber 600 / 600, LeWM 163 / 200 on 200 common starts | [First hits](standard/native.csv) |
+| [Prospective PushT](standard/README.md) | 1,607 reserved source episodes | Covered 4,820 / 4,821, control 4,819 / 4,821 | [First hits](standard/prospective.csv) · [Failures](standard/prospective.json) |
+| [Endpoint constraints](standard/README.md) | Matched planner with fixed, slack or free endpoints | Fixed 5,821 / 6,000, calibrated free 5,826 / 6,000 on reserve | [Clustered estimates](standard/anchor.json) |
+| [H-JEPA tasks](hjepa/README.md) | Cube, PushT, Visual AntMaze and FourRoom in the authors' evaluator | Fiber 600 / 600 across 200 tasks, three fits | [First hits and digests](hjepa/native.csv) · [Checkpoint identities](hjepa/native.json) |
+| [OGBench manipulation](multi/README.md) | RGB, arm measurements and XYZ goals for 2, 3, 4 or 8 cubes | 750 / 750 for each smaller set, 749 / 750 for eight cubes | [Breakdown](multi/ogbench.json) |
+| [Eight-cube controls](multi/README.md) | Same 250 independent resets and target coordinates | Four systems tied at 750 / 750. The affine controller used the fewest actions. | [Paired results](multi/paired.json) |
+| [Simulated fixture](multi/README.md) | Withdraw and settle within 10 mm under prescribed disturbances | Four cubes 500 / 500, eight cubes 200 / 200 | [Development and confirmation](multi/fixture.json) |
+| [Latency](latency/README.md) | One image pair to 25 actions | 50 timed examples after five warm-ups per model | [Raw timings](latency) |
+
+## Evaluation still in progress
+
+- [CLEAR-LeWM](../scripts/clear_eval.py) uses task-specific success criteria and whole-episode exclusions before retraining. Keep its results separate from the standard panel.
+- [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The completed Fiber rows above do not imply a completed head-to-head comparison.
+- [DROID](../scripts/test_droid.py) compares predicted paths with recorded demonstrations. No arm is commanded by this experiment.
+- [Cube controls](../scripts/cube_controls.sh) compare the learned representation and the inference correction.
+
+## Verify the results
+
+Use `make check` after [installation](../README.md#try-it-on-cpu) for unit tests and offline result checks. Consult the guide for each suite to distinguish raw records, recomputed summaries and independent replications. Download large files from [GitHub Releases](https://github.com/tomdif/FiberJepa/releases). The [third-party index](../THIRD_PARTY.md) identifies external data and reference implementations.

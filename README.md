@@ -2,7 +2,7 @@
 
 **Action-conditioned prediction and planning from visual feedback**
 
-[Method](docs/method.md) · [Model card](MODEL_CARD.md) · [Training](docs/push-t-pro.md) · [Evidence](benchmarks/pusht-pro/README.md) · [Related work and licenses](docs/related-work.md)
+[All benchmarks](benchmarks/README.md) · [Method](docs/method.md) · [Model card](MODEL_CARD.md) · [Training](docs/push-t-pro.md) · [Evidence](benchmarks/pusht-pro/README.md) · [Related work and licenses](docs/related-work.md)
 
 A robot can reach the same point by taking many paths. In a pushing task, one path misses the object, one slides it, and another spins it. Fiber-JEPA learns how a control moves the part of the scene the robot can influence directly. It uses that response to construct plans, then predicts what else will move along each path.
 
@@ -28,7 +28,7 @@ The demo's two paths separate by about 4.83 units at the midpoint. Both end with
 
 ## Run the trained model
 
-The [Push-T Pro release](https://github.com/tomdif/FiberJepa/releases/tag/pusht-pro-v1) includes three checkpoints and replay traces. Use GitHub CLI authenticated to this private repository.
+The [Push-T Pro release](https://github.com/tomdif/FiberJepa/releases/tag/pusht-pro-v1) includes three checkpoints and replay traces. Downloads work without a GitHub account.
 
 ```bash
 python tools/fetch_pro.py
@@ -71,6 +71,8 @@ A [local comparison](benchmarks/standard/README.md) covers TwoRoom, Reacher, Cub
 
 On a separate **1,607-episode PushT panel**, the final planner solved 4,820 of 4,821 attempts across three fits. A control without the direct embedding loss in the contact model solved 4,819. The one-success difference came from a single episode. Read the [paired results](benchmarks/standard/prospective.json), [reproduce the suite](docs/standard.md) or run `python tools/check_standard.py` to recompute all three panels offline.
 
+The [benchmark index](benchmarks/README.md) also covers the four H-JEPA environments, up to eight simultaneous cube placements, a simulated precision test and batch-one latency. On the matched eight-cube experiment, all four controllers solved every task. A fitted affine response used slightly fewer commands than the neural controller.
+
 ## Research code
 
 | Area | Entry points |
@@ -86,4 +88,6 @@ On a separate **1,607-episode PushT panel**, the final planner solved 4,820 of 4
 
 The work evaluates research systems in simulation and on offline data. The results do not establish physical robot reliability, universal superiority over other JEPAs, or the individual effect of the embedding loss. Inspect matched controls before attributing a difference to the model.
 
-This is a private research repository. See [NOTICE](NOTICE). Download third-party data, dependencies and reference models separately under their respective terms.
+The original code and Fiber-JEPA weights use the [MIT license](LICENSE). The original research report, figures and experiment results use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE](NOTICE) for scope and [third-party acknowledgments](THIRD_PARTY.md) for data and software sources.
+
+If you use Fiber-JEPA in research, please cite [Thomas DiFiore, Fiber-JEPA (2026)](CITATION.cff) and identify the checkpoint, benchmark and protocol. If you reproduce a result or find a failure, please [open an issue](https://github.com/tomdif/FiberJepa/issues) with the revision, environment, model digest and commands you ran.

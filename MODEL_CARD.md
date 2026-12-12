@@ -34,7 +34,7 @@ The upstream generator provides 400,000 transitions of goal-free simulated play.
 
 The [frozen registry](benchmarks/pusht-pro/lock.json) lists all three original checkpoint hashes. Each final model solved all 500 public test tasks. Median commands were 26, 25 and 26. The three models faced the same tasks. The [first development failure](benchmarks/pusht-pro/README.md#how-the-detector-changed) led to a detector revision before the test runs.
 
-These measurements evaluate the entire controller. Matching an unseen representation is one training signal. A control without that term is necessary to estimate its contribution. A solved panel does not establish a zero failure probability.
+These measurements evaluate the entire controller. Matching an unseen representation is one training signal. A [matched training control](benchmarks/pusht-pro/controls/README.md) also solved every development task with a similar mean cost. A solved panel does not establish a zero failure probability.
 
 ## Known limits
 
@@ -44,4 +44,4 @@ These measurements evaluate the entire controller. Matching an unseen representa
 - Public task files allow adaptive reuse. We preserve original records and recommend separate tasks for further development.
 - The controller wrapper uses the research policy's PyTorch seeding, thread and precision settings. Isolate the process if other code in the same process depends on those settings.
 
-The [rights notice](NOTICE) applies to original materials. External tools and data remain subject to their own terms.
+The original weights and source code use the [MIT license](LICENSE). See the [rights notice](NOTICE). External tools and data remain subject to their own terms.

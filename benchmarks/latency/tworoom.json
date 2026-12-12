@@ -1,0 +1,755 @@
+{
+ "task": "tworoom",
+ "device": "NVIDIA A100-SXM4-80GB",
+ "torch": "2.8.0+cu128",
+ "cuda": "12.8",
+ "precision": "highest",
+ "python": "3.12.3",
+ "threads": 2,
+ "batch": 1,
+ "offset": 25,
+ "horizon": 25,
+ "initial_history": false,
+ "warmup": 5,
+ "samples": 50,
+ "repeats": 1,
+ "models": {
+  "fiber": {
+   "model": "Room",
+   "mode": "fiber",
+   "proposals": 64,
+   "seed": 0,
+   "ckpt": "7c57de79dc6d3ae1caeb97a39ca9078b0677df93ab7075df53634729625991a6",
+   "parameters": 30428,
+   "device": "cpu"
+  },
+  "lewm": {
+   "model": "LeWM",
+   "ckpt": "566f223624ea4bfb39dbfe6ae731198dd6ea73b7b8919fed6b1ecafca810f7dd",
+   "seed": 42,
+   "n": 300,
+   "iters": 30,
+   "topk": 30,
+   "parameters": 18034478,
+   "device": "cuda"
+  }
+ },
+ "records": [
+  {
+   "row": 58908,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 6.381933999999999,
+     "actions_sha256": "d35673aea5263ad2e2908e2611a0fd1d2cce908e5f30a74ae5f612fc2088e742"
+    },
+    "lewm": {
+     "ms": 564.699886,
+     "actions_sha256": "cf1bbf464e1a10c2f3394e96cba7c7e5f34e267055843829159be377ff8c4499"
+    }
+   }
+  },
+  {
+   "row": 62735,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 564.009154,
+     "actions_sha256": "85f727173a5a4461ecaf7f76ba96725ea894f936b14308811ac38b20de4884c8"
+    },
+    "fiber": {
+     "ms": 6.351630999999999,
+     "actions_sha256": "56d9f6c30d8ad21a1d6d2e062e6304b0d5d25ae709c993886dc0de4ffc436cbd"
+    }
+   }
+  },
+  {
+   "row": 79449,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 6.483021,
+     "actions_sha256": "f9eb042eabfee466c04c11c25f70094f12f87c2af57a4a035a4e9c56058346a2"
+    },
+    "lewm": {
+     "ms": 558.145394,
+     "actions_sha256": "e1a3529d957bf5550a83e640d00b498ec59548800bf8808862563ad0c86aaa8a"
+    }
+   }
+  },
+  {
+   "row": 82490,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 556.764089,
+     "actions_sha256": "7ac8687a1c9255fb7166f97c439d8686bc63f465ca918f048417e88fc06068a8"
+    },
+    "fiber": {
+     "ms": 6.389914,
+     "actions_sha256": "2ef14b531e5b81ca94137916775610e845778a3637653f84beeb02bd70db8fc3"
+    }
+   }
+  },
+  {
+   "row": 85128,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 6.125296,
+     "actions_sha256": "1bf78cdedf808e3f0b2b397f3a9fe4ab1ad9ae01dc4ab7cfcd922fe07ea8c552"
+    },
+    "lewm": {
+     "ms": 555.8696259999999,
+     "actions_sha256": "34fd5c74d7efc6ebfacff12a840f0c57a848d53b7af16dc53eb2b82a7f13a950"
+    }
+   }
+  },
+  {
+   "row": 86996,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 556.475422,
+     "actions_sha256": "4e061c57fd239e370f931032cb7a06662904226d8f40335458e349069f62a939"
+    },
+    "fiber": {
+     "ms": 6.304701,
+     "actions_sha256": "f57a67d02c6abf77020415c50f7ead8ab91d891c576e869660493466767e31fa"
+    }
+   }
+  },
+  {
+   "row": 118110,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 6.0352879999999995,
+     "actions_sha256": "172ba7dbe4257d5a88a0682cd92683349083a58c73b2dc86730b2010a0c746ee"
+    },
+    "lewm": {
+     "ms": 560.334494,
+     "actions_sha256": "7f07cc7394b3f338368898ce7ca7d8add5b7a1bdbc2470806424eb72b9f5b2cb"
+    }
+   }
+  },
+  {
+   "row": 152360,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 566.110464,
+     "actions_sha256": "37bcfce397592bbaae92a4675bd8450449b5a0de604d61b6c244df488a08d4ab"
+    },
+    "fiber": {
+     "ms": 6.3472349999999995,
+     "actions_sha256": "f995a550b13a3d629e359cca9aacf381d3418b596c32dd05498db66e476e64dd"
+    }
+   }
+  },
+  {
+   "row": 168250,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 6.124721999999999,
+     "actions_sha256": "51d376236cfe4b9f8f29692dac53f99ef1ad64a6499b2a1925eb4bc16b612cf9"
+    },
+    "lewm": {
+     "ms": 556.477771,
+     "actions_sha256": "bf6e10a181f9deae954c85430bcc1027c2213828dce1f2385c7b6dac5d2aebe9"
+    }
+   }
+  },
+  {
+   "row": 185614,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 557.858808,
+     "actions_sha256": "d71cdcf460aad626803184ab99c2b2a2499e3ecb63918486f04bfee547adf4f2"
+    },
+    "fiber": {
+     "ms": 6.722722999999999,
+     "actions_sha256": "f3451e5c7c181140980cda5c1ffb382a6d587f8330474f57290d8c591e5df47e"
+    }
+   }
+  },
+  {
+   "row": 209429,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 6.1329009999999995,
+     "actions_sha256": "16e7737f823cb30f38b3d60939f5ec3c5f43eaa911c19b69ea65ed903cf17e46"
+    },
+    "lewm": {
+     "ms": 560.074171,
+     "actions_sha256": "c36ea856d0dd1ec4ed2fd9bf72345cf1e5f1f68d1d2002f4532fb16d0e4bd0f5"
+    }
+   }
+  },
+  {
+   "row": 254974,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 569.495468,
+     "actions_sha256": "bd2aa7e7f306befac1f781355cf081a0b0f47bf78c206f048bfae8f78c71efc9"
+    },
+    "fiber": {
+     "ms": 4.725315999999999,
+     "actions_sha256": "b9fac92be92d1c13985d77e73636c8b2941e2c5dbd2e1775877c6e83891dc317"
+    }
+   }
+  },
+  {
+   "row": 326766,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.3053799999999995,
+     "actions_sha256": "cd3cf13b67c141dc0b38bbd272b072d6a2ec704674faf2a88b6d754d2b66b955"
+    },
+    "lewm": {
+     "ms": 559.7767699999999,
+     "actions_sha256": "028cc6680e1a3bd3f5c67aa8a5223d44b78945d3ea566f51c901d6eb5d187dce"
+    }
+   }
+  },
+  {
+   "row": 341698,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 559.2480449999999,
+     "actions_sha256": "98126c29b571a30346769635a9c74a43ede50d49dd7f64b0d3bd81125eb20eee"
+    },
+    "fiber": {
+     "ms": 4.7114069999999995,
+     "actions_sha256": "e5aa0d8682fc143d69f71eb801cde1f78837a478dd29ebc2b95b5c284a878a02"
+    }
+   }
+  },
+  {
+   "row": 370733,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.3241,
+     "actions_sha256": "59424325fb5d5f88e094365715a2a383732db402f5dcafce1ce112edc64ea5d5"
+    },
+    "lewm": {
+     "ms": 557.917704,
+     "actions_sha256": "cc15090e54fa075dc06dea1d26472f0b97befbe0c76c3dfecdbd666e190776a5"
+    }
+   }
+  },
+  {
+   "row": 398925,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 558.237401,
+     "actions_sha256": "ab420722788e617e07dcc6090dad80672e42d89109e44814b7293c3315f91427"
+    },
+    "fiber": {
+     "ms": 7.1166979999999995,
+     "actions_sha256": "dcd5b02bf7a9720878eca5fa9658b2d29714ec359dff349a36a907d20a71424b"
+    }
+   }
+  },
+  {
+   "row": 404332,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.524418,
+     "actions_sha256": "6d8c0d2b157f1674879fbf2ca0cd8dcf13201c780d8d3bf57044ea978421cc88"
+    },
+    "lewm": {
+     "ms": 560.5693679999999,
+     "actions_sha256": "4a48ba38cf8dfe5c83a8baf206d364852e9c48887809499dc0ba6f14e6840fba"
+    }
+   }
+  },
+  {
+   "row": 408561,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 556.2012159999999,
+     "actions_sha256": "4bff7acf1e1c01a46f0bc68e77598eff422518fd75241ebd29130fff0d024da4"
+    },
+    "fiber": {
+     "ms": 4.722746,
+     "actions_sha256": "4a5f951f35ba7218768f1297d087f628b787a0a9f63de237915b8622a370bf76"
+    }
+   }
+  },
+  {
+   "row": 410644,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.294738,
+     "actions_sha256": "e657cebf08fea12887c0c5bf296a4846255cd7f914644dfe80b16b65e56be593"
+    },
+    "lewm": {
+     "ms": 555.265396,
+     "actions_sha256": "6b4af9fefdca7b6ff4ce83568400b46fe391f9d503aebc7f5ac7dc1856a64bd0"
+    }
+   }
+  },
+  {
+   "row": 414983,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 559.266227,
+     "actions_sha256": "e4f354f5dfecee3b2887dc26035cde0a99cfda10690df803a536fc2aab5deb9f"
+    },
+    "fiber": {
+     "ms": 4.763039,
+     "actions_sha256": "78244c38d968c2f6628ec2525f9d7492f55c604aaf568345da298c11ccb4925b"
+    }
+   }
+  },
+  {
+   "row": 415063,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.331568,
+     "actions_sha256": "839f4c3cfad026cec87f09dddf6f8780a79b742b72feec49a84ee75d51e746c5"
+    },
+    "lewm": {
+     "ms": 556.4942189999999,
+     "actions_sha256": "019d1797f2d1008cc0b41e58ab64158dfbfa13f4e4d9a45d7b5df3c680d911a1"
+    }
+   }
+  },
+  {
+   "row": 460975,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 554.1858139999999,
+     "actions_sha256": "9a01b941a1d89de2ac628aad1a45ea53720ed538eef9e046654fe731038b74b7"
+    },
+    "fiber": {
+     "ms": 4.77072,
+     "actions_sha256": "04cfc9a93d80ae4c4d3ebba708c5df4b765e47a9e9c8335e0126649a52c043e2"
+    }
+   }
+  },
+  {
+   "row": 472784,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.292458,
+     "actions_sha256": "5a156361edcc1d0c130392d78f06013eb928c2812fa5a2bb3f4772b8cf752eb9"
+    },
+    "lewm": {
+     "ms": 554.023824,
+     "actions_sha256": "4f1b2d4c75a349826de311581f8a7dab4a5ceccdcca6911fdc7f711e82bffa1e"
+    }
+   }
+  },
+  {
+   "row": 484945,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 556.538063,
+     "actions_sha256": "85935031694fe41a2e3a748e8aec66f58b0e2b16a55ed0bccc7402fd21b16822"
+    },
+    "fiber": {
+     "ms": 7.656352999999999,
+     "actions_sha256": "ed56f879aea80fce543b32e054342c50c57c122e13d14edb4e8b03d767f41547"
+    }
+   }
+  },
+  {
+   "row": 502341,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.444005,
+     "actions_sha256": "4013bb0be3fbb8df40b22fae05dda9e924b45fb7db6ad9cbae810b8302f42ce1"
+    },
+    "lewm": {
+     "ms": 552.8408,
+     "actions_sha256": "b93853baf828c9bae17eff7f4f1141459cfbdb15ca85a82b27bc2d9de2074f74"
+    }
+   }
+  },
+  {
+   "row": 510811,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 555.963675,
+     "actions_sha256": "2ce239390fb3a2d48f150ed74af442ee528c304279143d844d36e8904ec6faa3"
+    },
+    "fiber": {
+     "ms": 4.797124999999999,
+     "actions_sha256": "7b678fdbe0562336c144de2e98ae106cc8b61cb11e9e5984c369f869ed940695"
+    }
+   }
+  },
+  {
+   "row": 581719,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.338238,
+     "actions_sha256": "1133ab839c00454959e74d994584883a1f3cd7ba8a69e559fe7222552b420b11"
+    },
+    "lewm": {
+     "ms": 553.992217,
+     "actions_sha256": "ce2653ccbfe35d5214b0c4d949720745338aa2964746e13123de5c03d0fcc036"
+    }
+   }
+  },
+  {
+   "row": 593044,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 553.30403,
+     "actions_sha256": "2ef47774f21aa5423910db16545438eaadf23c33a25d8519ce1abb48ab4fde83"
+    },
+    "fiber": {
+     "ms": 4.743389,
+     "actions_sha256": "5f0f934285ab7d45da019ac729ac2615a47644f2412eafcafde0e672897e5caa"
+    }
+   }
+  },
+  {
+   "row": 602861,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.298399,
+     "actions_sha256": "a0d3a8f39192ac71e9ee2a1485f6c356a4e32481246604375b02b36b11f2b2f1"
+    },
+    "lewm": {
+     "ms": 555.9889069999999,
+     "actions_sha256": "087ae20d0d8bd5485afaf63f34594b19f793bf9e2f72eb1682fb8cbfc1d3820b"
+    }
+   }
+  },
+  {
+   "row": 624527,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 557.831567,
+     "actions_sha256": "1ceadf3c403df511640f143daf5f759d823d12277e5203180a3575a3d110bd04"
+    },
+    "fiber": {
+     "ms": 4.7283729999999995,
+     "actions_sha256": "172d8f125b11be8ef741c59b41496fb1e5a32fd76c1c28f50fd7e86f69b2dd85"
+    }
+   }
+  },
+  {
+   "row": 642470,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.332716,
+     "actions_sha256": "2f2b7970b5b3a58ee4072762886f6f9651078f40adc57df97b5f4947ef910450"
+    },
+    "lewm": {
+     "ms": 556.045337,
+     "actions_sha256": "aa5bc43fe266bc6418a00293870e2649ecaaa6d4c4cded8a3154cd200c3d431e"
+    }
+   }
+  },
+  {
+   "row": 645436,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 553.741911,
+     "actions_sha256": "3b80009badbb7bf20b89bf171817bf5f55229418afe43bfa8a46291dd9f1e8c5"
+    },
+    "fiber": {
+     "ms": 4.741273,
+     "actions_sha256": "76127656c1404959342a30d04b2d1d3db5c0e549aa5af075af8ecc693f3407f2"
+    }
+   }
+  },
+  {
+   "row": 660989,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.319687,
+     "actions_sha256": "ce9edfc75e7e9423f370e062573d3bbb35f38f67e207e424024758d657bfb405"
+    },
+    "lewm": {
+     "ms": 556.32732,
+     "actions_sha256": "650c937195641e0407c63700772def283bb31661e0afd70c31fda07add566bbe"
+    }
+   }
+  },
+  {
+   "row": 677771,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 556.3897479999999,
+     "actions_sha256": "e146d8378186653bb7e862d034023ae36a4d9355260e83423153bbc6518061b8"
+    },
+    "fiber": {
+     "ms": 7.680040999999999,
+     "actions_sha256": "154eb161f99dd407ccfb6e28fef346706d0ca494177c3606efcf89f5d1761ca4"
+    }
+   }
+  },
+  {
+   "row": 698450,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.4094109999999995,
+     "actions_sha256": "cfe9277189c0ff8dffe10af2bbbb61b57d893e7d73561d99c30206d09b5c5185"
+    },
+    "lewm": {
+     "ms": 555.618012,
+     "actions_sha256": "df96ac406336ff15081a58e46ebc75ed51672eb3962af1b5790c3d934fb7b22d"
+    }
+   }
+  },
+  {
+   "row": 701226,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 554.236982,
+     "actions_sha256": "dea75c14680f87283aac2549d1590f754b4aa6a4f0ece1076823401c95cfa5a5"
+    },
+    "fiber": {
+     "ms": 4.7285829999999995,
+     "actions_sha256": "4a92253a3631c968616a37aef15cdf3c053c6a935a18d2e000d0f60a0d985b80"
+    }
+   }
+  },
+  {
+   "row": 712913,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.284638999999999,
+     "actions_sha256": "74ad049fe77f1feb582212a26cfdf81ffb93332a70e5301e5aacf4dcbe8e7508"
+    },
+    "lewm": {
+     "ms": 555.770701,
+     "actions_sha256": "f5d6ae2a136e1669cfbe92c02976b8450ba3d61e49abe85d55348c830293aa15"
+    }
+   }
+  },
+  {
+   "row": 717070,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 556.7230539999999,
+     "actions_sha256": "00f34d47674d4ec8ec48c6e3878fc3ee056df8e7565811e3f1745bcb0c3646a0"
+    },
+    "fiber": {
+     "ms": 4.76607,
+     "actions_sha256": "c41a59093c604175d6a5b696aeff370a94518bbc7d87d2d3bcf37e1768968cb5"
+    }
+   }
+  },
+  {
+   "row": 719912,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.3278989999999995,
+     "actions_sha256": "1e30671b10332dc7db60f917466cdef1ab8ba8b47af3f8e1487a10c24f197ff1"
+    },
+    "lewm": {
+     "ms": 555.786566,
+     "actions_sha256": "436fb15e97d3161bbe0860efedaa638d95ea645932ee125d1b9bad7b88c92746"
+    }
+   }
+  },
+  {
+   "row": 724096,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 554.8905169999999,
+     "actions_sha256": "462bff701aa8fe8693a4035af4c73bb8f9c60fbb62fa1560f85463534682abc8"
+    },
+    "fiber": {
+     "ms": 4.776241,
+     "actions_sha256": "d875de1c00f4b78a99ce9d5132715bf7b0013a6d89c08181fba231cb5f7d759c"
+    }
+   }
+  },
+  {
+   "row": 757921,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.378407999999999,
+     "actions_sha256": "2f36f449d5da8a757b76c704c63a233c4ba264a90de53403c281b7aea861154f"
+    },
+    "lewm": {
+     "ms": 557.676302,
+     "actions_sha256": "1b2076049b5f815bd1988b9ae9f53cc2c4182eb386d06cf6976362cdc5dc4a11"
+    }
+   }
+  },
+  {
+   "row": 762396,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 557.802455,
+     "actions_sha256": "092cabdd42fecd611622095d1ba0fa5cca6740ad3a94652276146b7d416b5be9"
+    },
+    "fiber": {
+     "ms": 4.987724,
+     "actions_sha256": "29084945c0c72646eb4c4605f6c574c8c16e246db3e07ecb686a2407449be995"
+    }
+   }
+  },
+  {
+   "row": 773558,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 9.677017,
+     "actions_sha256": "21cf2d43abf4f04979368dfb21443e30a08eb9f084c6b1a76b80378666a43b77"
+    },
+    "lewm": {
+     "ms": 556.520958,
+     "actions_sha256": "8a3013214bd9bd790acb93ed7bf4399b142faa3a08f8ca1f094583f5aa1194b4"
+    }
+   }
+  },
+  {
+   "row": 790687,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 555.181793,
+     "actions_sha256": "07ec47c5f471f3d6a53a73ab16ec989051b7444c218338245fb03e7b78338bae"
+    },
+    "fiber": {
+     "ms": 4.76335,
+     "actions_sha256": "a0a5c4fb62d2564e9fea72b72040ec0d9fe159b1261f56def512d6c015d02e8b"
+    }
+   }
+  },
+  {
+   "row": 790941,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.284859,
+     "actions_sha256": "fc7540d5bda69d10b2798ecb41b385dc4ef14ccbff8526ec9ac398945245fe94"
+    },
+    "lewm": {
+     "ms": 553.1503799999999,
+     "actions_sha256": "d492561040dbe826a2e1fbe99afe28dc2b633e0549de48c52f6ae2a2740313a7"
+    }
+   }
+  },
+  {
+   "row": 817965,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 555.571062,
+     "actions_sha256": "e993ded0dad6afed299457876447b56ddac650a8988e8ec9a4cf394c896212b2"
+    },
+    "fiber": {
+     "ms": 4.805009,
+     "actions_sha256": "ea103e395e2d0965a90aafa3d358317a647b334d0a8fb325a7b40ecab5d3baf1"
+    }
+   }
+  },
+  {
+   "row": 822836,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.30624,
+     "actions_sha256": "35fcb8546e31f677db4dac63555a907601fbf6429a67289298d5e4a8d2fffe8d"
+    },
+    "lewm": {
+     "ms": 557.4647269999999,
+     "actions_sha256": "83501e84e0c95bcfe96f9c74382978cdb152eb7fdf9cbc5fbca32aff88ef70e5"
+    }
+   }
+  },
+  {
+   "row": 853582,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 555.613258,
+     "actions_sha256": "c43368c523d120aa7bb5ef3a63a74c048a03e4882feefbd0ec6e267ad300c730"
+    },
+    "fiber": {
+     "ms": 4.781880999999999,
+     "actions_sha256": "620ad1eaaf9e138f0ceca31fc4b21b50185c63a2e4b009e98ec2a14c48ac50fb"
+    }
+   }
+  },
+  {
+   "row": 893923,
+   "repetition": 0,
+   "calls": {
+    "fiber": {
+     "ms": 4.35366,
+     "actions_sha256": "98babc2c6fc44262d21f0f090b6313dfe420ef7e2dd480dfc515e35657d88644"
+    },
+    "lewm": {
+     "ms": 554.9370339999999,
+     "actions_sha256": "3a38ffaf062cf2eaf0987b4734a35deab6c1de7a064b0554c13292f520d576e0"
+    }
+   }
+  },
+  {
+   "row": 898343,
+   "repetition": 0,
+   "calls": {
+    "lewm": {
+     "ms": 554.81671,
+     "actions_sha256": "74916c4df9c1fa625118dd7710e2341cb7617f8ed2d3dd4d7a92ae3fb1c591d4"
+    },
+    "fiber": {
+     "ms": 4.741906999999999,
+     "actions_sha256": "02ecd16898564ec970a595eaed8c5fce9ce00ffadf3d5bd876cae4745be8c113"
+    }
+   }
+  }
+ ],
+ "summary": {
+  "fiber": {
+   "median_ms": 4.742647999999999,
+   "p95_ms": 7.413508249999998,
+   "mean_ms": 5.21468902,
+   "min_ms": 4.284638999999999,
+   "max_ms": 9.677017
+  },
+  "lewm": {
+   "median_ms": 556.432585,
+   "p95_ms": 564.3890566,
+   "mean_ms": 557.1644963399999,
+   "min_ms": 552.8408,
+   "max_ms": 569.495468
+  }
+ }
+}

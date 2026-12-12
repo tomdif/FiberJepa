@@ -1,15 +1,14 @@
-"""Fetch frozen first-party model files from the private GitHub release.
+"""Download frozen Push-T Pro weights and optionally the replay bundle.
 
-Requires an authenticated GitHub CLI. Existing artifacts are checked in place
-and are never replaced. Only the named files in the registry can be installed.
+No login is required. Existing files are verified and kept intact.
 """
 
 from __future__ import annotations
 
 import argparse
 import shutil
-import subprocess
 import tempfile
+import urllib.request
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -24,26 +23,14 @@ TRACE_BUNDLE = "pusht-pro-traces.zip"
 
 
 def download(name: str, output: Path) -> Path:
-    if not shutil.which("gh"):
-        raise RuntimeError(
-            "Install GitHub CLI and use gh auth login to access the private release."
-        )
-    subprocess.run(
-        [
-            "gh",
-            "release",
-            "download",
-            TAG,
-            "--repo",
-            REPOSITORY,
-            "--pattern",
-            name,
-            "--dir",
-            str(output),
-        ],
-        check=True,
-    )
-    return output / name
+    allowed = {f"pro_{s}.pt" for s in SEEDS} | {TRACE_BUNDLE}
+    if name not in allowed:
+        raise ValueError("Unknown release file")
+    url = f"https://github.com/{REPOSITORY}/releases/download/{TAG}/{name}"
+    dest = output / name
+    with urllib.request.urlopen(url, timeout=120) as source, dest.open("xb") as target:
+        shutil.copyfileobj(source, target)
+    return dest
 
 
 def install(src: Path, dest: Path, digest: str) -> None:

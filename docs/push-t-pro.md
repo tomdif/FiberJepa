@@ -6,7 +6,7 @@ Run commands from the repository root. Use distinct checkouts for archived repla
 
 ## 1. Use the released checkpoints
 
-Install the package using the [quick start](../README.md#try-it-on-cpu). Authenticate GitHub CLI to an account with access to this private repository. The download helper verifies every model against the SHA-256 registry before installation. It refuses to replace a conflicting local file.
+Install the package using the [quick start](../README.md#try-it-on-cpu). No GitHub account is required. The download helper verifies every model against the SHA-256 registry before installation. It refuses to replace a conflicting local file.
 
 ```bash
 python tools/fetch_pro.py
@@ -53,7 +53,7 @@ The setup script checks out [jepa-dojo at a fixed revision](https://github.com/h
 
 ## 3. Replay archived actions
 
-In the replay checkout, download the [private release](https://github.com/tomdif/FiberJepa/releases/tag/pusht-pro-v1) and its action traces.
+In the replay checkout, download the [model release](https://github.com/tomdif/FiberJepa/releases/tag/pusht-pro-v1) and its action traces.
 
 ```bash
 python tools/fetch_pro.py --with-traces
