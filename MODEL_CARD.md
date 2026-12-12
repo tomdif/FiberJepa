@@ -36,6 +36,14 @@ The [frozen registry](benchmarks/pusht-pro/lock.json) lists all three original c
 
 These measurements evaluate the entire controller. Matching an unseen representation is one training signal. A [matched training control](benchmarks/pusht-pro/controls/README.md) also solved every development task with a similar mean cost. A solved panel does not establish a zero failure probability.
 
+## Contour checkpoints
+
+The [Contour study](benchmarks/contour/README.md) covers a family of asymmetric two-rectangle objects and fixed oblique views. The new [FrameJEPA](fiber/contour/model.py) has **80,741 parameters**, including a 32-dimensional representation. Estimated shape, camera mapping, response calibration and planner state sit outside this count. Input and output tensors use the same shapes as Pro. Use `python examples/contour.py` after installing the contour extra and fetching `contour-models`.
+
+The twelve checkpoints cover three seeds for each of four training conditions. `radial` uses the original T play, `fixed` uses short pursuit episodes with a T, and `contour` and `unmatched` use the same pursuit episodes with varied shapes. Only `unmatched` disables future embedding agreement. Each condition fits 380,000 training transitions and reserves 20,000. Validation errors do not select the checkpoint. Use `models/contour_0.pt` for the first full fit.
+
+All 2,400 fresh tasks in the custom transfer test were run with each fit. Contour solved 5,416 of 7,200 attempts in the 25-command test. The controller assumes a visible square board, known palette, rigid joined rectangles, familiar dynamics and a static viewpoint. Its deadline and visual assumptions are specific to this experiment.
+
 ## Known limits
 
 - The detector assumes the colors, scale and outline of the benchmark. A missing mask is not a reliable abstention signal.

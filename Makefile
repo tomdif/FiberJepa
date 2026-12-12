@@ -29,6 +29,7 @@ evidence:
 	$(PYTHON) -m experiments.clear.analyze
 	$(PYTHON) -m experiments.cube.analyze
 	$(PYTHON) -m experiments.contour.pilots.audit
+	$(PYTHON) -m experiments.contour.analyze
 	$(PYTHON) tools/check_inventory.py
 	$(PYTHON) tools/check_docs.py
 

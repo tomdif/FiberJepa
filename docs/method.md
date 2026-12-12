@@ -103,6 +103,7 @@ The [figure generator](../tools/plot_paths.py) projects three hand-chosen candid
 
 | Task | Representation and control strategy |
 | --- | --- |
+| [Contour](../fiber/contour/controller.py) | Correct the perspective from the board edges, infer two rectangles from the goal and measure contacts in a frame from the pusher to the object. Charge for entering after the last possible start of a hold. |
 | [Standard PushT](../fiber/posterior.py) | Use motion proposals, independent contact prediction and coverage of ambiguous pusher goals. Standard scoring includes the pusher. |
 | [Reacher](../fiber/reach.py) | Estimate joint positions from images, predict where the arm will coast and correct the landing. |
 | [TwoRoom](../fiber/room.py) | Predict visual motion and rank routes. The longer [grid variant](../fiber/grid.py) models local wall interactions. |

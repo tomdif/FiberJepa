@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>The first puzzle · Fiber-JEPA</title>
+<style>
+* {box-sizing:border-box}
+:root{--ink:#172e3d;--muted:#506775;--key:#016954;--line:#ccd7db;--orange:#a45121}
+body{font:16px/1.46 system-ui,sans-serif;background:#f1f5f6;color:var(--ink);font-variant-numeric:tabular-nums;margin:0}
+main{max-width:1110px;margin:0 auto;padding:30px 32px}
+header,footer,.intro,.controls,.head,.grade,.facts{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{color:var(--muted);font-size:13px}
+header strong,.num{color:var(--key);letter-spacing:.1em;font-size:12px}
+.intro{margin:17px 0 22px;align-items:end}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,4vw,48px);letter-spacing:-.049em;line-height:1.06;max-width:485px}
+.intro p{max-width:500px;color:var(--muted)}
+.boards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+article{border:1px solid var(--line);border-radius:14px;background:white;min-width:0;padding:15px}
+.head{border-bottom:1px solid #ebeff1;padding-bottom:12px;gap:5px}
+h2{font-size:18px;letter-spacing:-.023em}
+article small {font-size:13px;color:var(--muted)}
+img{width:100%;height:auto;display:block;margin:3px auto;max-width:303px}
+.grade{font-size:14px;color:var(--muted);border-top:1px solid #ebeff1;padding-top:10px;gap:2px}
+.score{font-size:17px;font-weight:700}
+.yes{color:var(--key)}.no{color:var(--orange)}
+.facts{gap:4px;margin-top:8px;color:var(--muted);font-size:13px}
+.facts b{color:var(--ink);font-weight:620}
+.bar{margin-top:9px;display:flex;gap:3px}
+.bar i{border-radius:2px;flex:1;height:9px;background:#e3eaed}
+.bar .in{background:#0e8870}
+.bar .miss{background:#a3b5bc}
+.bar i:nth-child(16){outline:1px solid #cf722b;outline-offset:1px}
+.controls{margin-top:16px;gap:10px}
+button,select{font:600 14px/1.4 system-ui,sans-serif;color:var(--ink);background:white;border-radius:8px;border:1px solid var(--line);cursor:pointer;padding:8px 13px}
+button:hover,select:hover{border-color:var(--key)}
+#play{background:var(--key);color:white;border-color:var(--key);min-width:90px}
+#step{flex:1;min-width:160px;accent-color:var(--key);cursor:pointer}
+#tick{font-size:14px;width:90px;text-align:center}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-block:1px solid var(--line);margin:21px 0 14px;padding:17px 0}
+.summary p{font-size:15px;color:var(--muted)}
+.summary b{color:var(--ink)}
+.guide{margin-top:12px;color:var(--muted);font-size:14px}
+.swatch{display:inline-block;width:9px;height:9px;background:#0e8870;margin-right:5px;border-radius:2px}
+.swatch.gold{background:transparent;outline:1.5px solid #cf722b;outline-offset:1px;margin-left:12px}
+@media(max-width:920px){main{padding:20px 16px}article{padding:10px}.boards{gap:9px}.intro p,h1{max-width:100%}.facts{font-size:12px}.bar{gap:2px}.head{align-items:flex-start;flex-direction:column}h2{font-size:16px}.grade .score{font-size:14px}}
+@media(max-width:650px){main{padding:17px 12px}.intro p{font-size:14px}.intro{margin:12px 0}.boards{grid-template-columns:1fr 1fr}.head{gap:0;padding-bottom:5px}.grade,.facts{font-size:12px}.score{font-size:14px}.bar{gap:1.5px}.bar i{height:7px}.summary{grid-template-columns:1fr;gap:12px}.summary p,.guide{font-size:13px}#goal{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0 12px}#goal img{grid-column:1;grid-row:1/4;width:100%;max-width:160px}#goal .head{border:none}#goal .grade{font-size:13px;border:none;padding-top:0}#goal .facts{margin-top:0}.head small{font-size:11px}.controls{gap:7px;margin-top:12px}#step{min-width:140px}#play{min-width:66px}.controls button,.controls select{font-size:13px;padding:7px 10px}#tick{width:94px;white-space:nowrap;font-size:13px}header,footer{font-size:12px;gap:5px}.swatch.gold{margin-left:6px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>FIBER-JEPA &nbsp; / &nbsp; FIELD NOTES</strong><span>Simulation &nbsp;·&nbsp; Pair 01 &nbsp;·&nbsp; Start 01 &nbsp;·&nbsp; Fit 0</span></header>
+<div class="intro">
+<h1>Same puzzle.<br>Two ways to push.</h1>
+<p>Move the gray piece to the position and angle in the goal image. The blue circle can only push. It gets 25 moves, including ten in a row with the piece in range.</p>
+</div>
+<div class="boards">
+<article id="contour">
+<div class="head"><h2>Fiber Contour</h2><small>New controller</small></div>
+<img width="224" height="224" alt="Current frame from Fiber Contour">
+<div class="grade"><b class="score"></b><span class="duration"></span></div>
+<div class="bar" aria-hidden="true"></div><div class="facts"></div>
+</article>
+<article id="goal">
+<div class="head"><h2>Goal image</h2><small>Shared target</small></div>
+<img width="224" height="224" alt="Shared goal showing the target location and angle">
+<div class="grade"><b>Within 20 units and 20°</b></div>
+<div class="facts">The pusher can finish anywhere. The table is 512 units wide.</div>
+</article>
+<article id="legacy">
+<div class="head"><h2>Earlier Fiber</h2><small>Aligned camera</small></div>
+<img width="224" height="224" alt="Current frame from the earlier controller">
+<div class="grade"><b class="score"></b><span class="duration"></span></div>
+<div class="bar" aria-hidden="true"></div><div class="facts"></div>
+</article>
+</div>
+<div class="controls">
+<button id="play">Play</button>
+<input type="range" id="step" aria-label="Move" min="0" max="25" value="0" step="1">
+<output id="tick">Move 0 / 25</output>
+<button id="start">Reset</button>
+<button id="deadline">Move 16</button>
+<button id="finish">Finish</button>
+<select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option></select>
+</div>
+<p class="guide"><i class="swatch"></i>One move in range <i class="swatch gold"></i>Last chance to start a ten-move hold</p>
+<div class="summary">
+<p><b>Watch move 16.</b> Contour first gets in range at move 14. Its tenth consecutive good move comes at 23. The earlier controller first arrives at move 22. It has just four observations left, including that one.</p>
+<p><b>Why pictures matter.</b> Both controllers see a tilted table. Each estimates the board from its edges. Contour also measures the outline and predicts how a push will move and turn this piece.</p>
+</div>
+<footer><span>First task in the registered sample · RGB inputs at 224 × 224 · 10 commands per simulated second</span><span>Thomas DiFiore · 2026 · CC BY 4.0</span></footer>
+</main>
+<script id="data" type="application/json">__EXAMPLE__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("data").textContent);
+const arms=["contour","legacy"];
+let t=0,playing=false,timer;
+$("goal").querySelector("img").src=data.goal;
+for(const id of arms)$(id).querySelector(".bar").innerHTML="<i></i>".repeat(25);
+function paint(){
+  $("step").value=t;$("tick").textContent="Move "+t+" / 25";
+  $("play").textContent=playing?"Pause":t===25?"Replay":"Play";
+  for(const id of arms){
+    const p=data[id],card=$(id),score=card.querySelector(".score");
+    card.querySelector("img").src=p.frames[t];
+    let streak=0;
+    for(let i=t;i>0&&p.ok[i];i--)streak++;
+    const done=p.hold>0&&t>=p.hold;
+    score.textContent=done?"Held at "+p.hold:t===25?"Too late":p.ok[t]?"In range":"Outside";
+    score.className="score "+(done||p.ok[t]&&t<25?"yes":t===25?"no":"");
+    card.querySelector(".duration").textContent=Math.min(streak,10)+" / 10";
+    card.querySelector(".facts").innerHTML="<span>Center <b>"+p.distance[t].toFixed(1)+"</b></span><span>Angle <b>"+p.angle[t].toFixed(1)+"°</b></span>";
+    Array.from(card.querySelector(".bar").children).forEach((el,i)=>el.className=i>=t?"":p.ok[i+1]?"in":"miss");
+  }
+}
+function stop(){playing=false;clearTimeout(timer)}
+function step(){if(t===25)stop();paint();if(playing)timer=setTimeout(()=>{t++;step()},100/Number($("speed").value))}
+function go(move){stop();t=move;paint()}
+$("play").onclick=()=>{if(playing){stop();paint()}else{if(t===25)t=0;playing=true;step()}};
+$("start").onclick=()=>go(0);$("deadline").onclick=()=>go(16);$("finish").onclick=()=>go(25);
+$("step").oninput=()=>go(Number($("step").value));
+paint();
+</script>
+</body>
+</html>

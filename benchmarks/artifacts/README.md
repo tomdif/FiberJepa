@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-25 ZIP archives contain **6,473 files** including **110 PyTorch checkpoints**. Downloading all of them takes 1,091.2 MB. The installed files occupy 2.07 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+26 ZIP archives contain **11,873 files** including **110 PyTorch checkpoints**. Downloading all of them takes 1,220.5 MB. The installed files occupy 2.20 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -36,6 +36,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [contour-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/contour-models.zip) | 3.7 | 12 | Twelve contact-frame checkpoints, including the T-only and representation-loss controls | [SHA-256](contour-models.json) |
 | [contour-pilots](https://github.com/tomdif/FiberJepa/releases/download/research-v1/contour-pilots.zip) | 78.1 | 1,576 | Development only, 76 exploratory settings with 54,880 recorded attempts, three swept models and their play data | [SHA-256](contour-pilots.json) |
 | [contour-play](https://github.com/tomdif/FiberJepa/releases/download/research-v1/contour-play.zip) | 22.7 | 402 | 40,000 synthetic episodes, measured outlines, RGB-derived states and actions for training and validation | [SHA-256](contour-play.json) |
+| [contour-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/contour-runs.zip) | 129.3 | 5,400 | 108,000 replayed attempts across 11 fresh and 4 repeated conditions including measured shapes and action traces | [SHA-256](contour-runs.json) |
 | [cube-commands](https://github.com/tomdif/FiberJepa/releases/download/research-v1/cube-commands.zip) | 15.9 | 72 | Cube control study, 19,800 regenerated plans, deviations from demonstrated actions and action hashes | [SHA-256](cube-commands.json) |
 | [cube-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/cube-controls.zip) | 59.5 | 6 | Aligned and inverse-only Cube retraining controls | [SHA-256](cube-controls.json) |
 | [cube-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/cube-runs.zip) | 1.4 | 102 | Single Cube trials including all three control fits | [SHA-256](cube-runs.json) |

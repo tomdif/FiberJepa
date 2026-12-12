@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Fiber-JEPA · Contour replays</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1720;--paper:#102431;--ink:#edf5f8;--dim:#a9bdca;--line:#2d4655;--mint:#72dfcb;--gold:#fabc73;--blue:#96baff;--red:#ffa699}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1280px;margin:auto;padding:26px clamp(14px,3vw,42px) 42px}
+p,h1,h2,h3{margin:0}
+h1{font-size:clamp(26px,3vw,40px);line-height:1.13;letter-spacing:-.046em;font-weight:700}
+h2{font-size:19px;letter-spacing:-.02em}
+p,small,label,footer{color:var(--dim)}
+small,label{font-size:13px} b,strong{color:var(--ink)}
+header{display:flex;align-items:end;justify-content:space-between;column-gap:36px;row-gap:10px;flex-wrap:wrap;padding:0 0 21px}
+header p{max-width:505px}
+.brand{letter-spacing:.17em;font-weight:700;font-size:12px;margin-bottom:9px;color:var(--mint)}
+.controls,.pair,.bottom{display:grid;gap:16px}
+.controls{grid-template-columns:1.3fr .7fr 1.12fr 1.36fr 1.06fr;border-top:1px solid var(--line);padding-top:16px;align-items:end}
+label{display:grid;gap:5px;min-width:0}
+button,select,input{accent-color:var(--mint);border-radius:6px;font:inherit;color:var(--ink);cursor:pointer;min-width:0}
+button,select{min-height:38px;background:#183448;padding:7px 10px;border:1px solid #3b596b;font-size:14px}
+select{max-width:100%;text-overflow:ellipsis}
+button:hover,select:hover{background:#23465e}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.nav,.line,.legend,.top,.aside,.mode,.timeline,.sectiontitle,.swatch{display:flex;gap:10px;align-items:center}
+.nav{gap:4px}.nav button{font-size:18px;line-height:1;padding:6px 12px}.nav select{flex:1}
+.mode,.sectiontitle,.top,.line,footer{justify-content:space-between}
+.mode{margin:14px 0;flex-wrap:wrap;font-size:13px}
+.mode p{max-width:660px}
+.legend,.swatch{flex-wrap:wrap;color:var(--dim);font-size:13px}.legend{gap:16px}.swatch{gap:6px}
+.dot,.box,.ring{display:inline-block;width:12px;height:12px}
+.dot{border-radius:50%;background:var(--blue)}
+.box{border-radius:2px;background:var(--gold)}.ring{border:2px dashed var(--mint);border-radius:2px}
+.opts{display:flex;gap:14px;flex-wrap:wrap}.opts label{display:flex;gap:5px;align-items:center}
+.opts input{height:16px;width:16px;margin:0}
+.pair{grid-template-columns:1fr 1fr}
+article{border:1px solid var(--line);border-radius:13px;background:var(--paper);overflow:hidden}
+.top{padding:13px 18px 0;gap:16px}.top label{flex:1}
+.top select{font-size:18px;font-weight:660;letter-spacing:-.02em;border:none;background:transparent;padding:4px 28px 4px 0;min-height:35px;width:100%}
+option{background:#173244}
+.result{text-align:right;flex-shrink:0}.result b{display:block;font-size:21px}.result small{display:block}
+.good{color:var(--mint)}.bad{color:var(--red)}
+.explain{min-height:42px;font-size:13px;padding:3px 18px 0}
+.board{width:100%;max-width:min(390px,49vh);margin:4px auto 8px;display:block;aspect-ratio:1}
+.stats{display:grid;grid-template-columns:1fr 1fr 1.1fr auto;gap:16px;padding:6px 19px 16px}
+.stats span{display:block;font-weight:600;font-size:16px}
+.steps{display:flex;gap:3px;padding:0 19px 14px}
+.steps i{height:7px;background:#294456;flex:1;border-radius:2px}
+.steps i.in{background:var(--mint)}.steps i.off{background:#557287}
+.steps i.now{outline:2px solid var(--ink);outline-offset:1px}.steps i:nth-child(16){margin-right:4px}
+.timeline{gap:13px;padding:16px 0}
+.primary{color:#102732;background:var(--mint);font-weight:700;min-width:86px;border-color:transparent}
+.primary:hover{background:#a4f5e2}
+.progress{flex:1;min-width:100px;position:relative;display:grid;align-items:center}
+.progress input{position:relative;z-index:1;display:block;width:100%;margin:0;height:32px;background:transparent}
+.deadline{position:absolute;top:-6px;left:64%;width:2px;height:43px;background:var(--gold);opacity:.95;pointer-events:none}
+.timeline output{min-width:98px;text-align:center;font-weight:600}
+.timeline select{padding:6px}
+.note{display:flex;align-items:start;justify-content:space-between;gap:16px;margin-bottom:21px}
+.note p{font-size:13px}.note p:last-child{text-align:right}
+.callout{color:var(--gold);font-weight:650}
+.library{border-block:1px solid var(--line);padding:20px 0;margin:6px 0 20px}
+.sectiontitle{align-items:baseline;flex-wrap:wrap}
+.sectiontitle p{font-size:13px}
+#gallery{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;margin-top:14px}
+#gallery button{display:grid;place-items:center;padding:3px 4px;border-color:transparent;background:#142b39;gap:2px;position:relative}
+#gallery button:hover{background:#244355}#gallery button[aria-pressed=true]{border-color:var(--mint);background:#214552}
+#gallery canvas{width:100%;max-width:58px;aspect-ratio:1.32}
+#gallery small{font-size:11px}#gallery .bar{height:3px;background:#385467;width:100%;display:block}#gallery .bar i{display:block;height:100%;background:var(--mint)}
+#gallery .bar:last-child i{background:var(--blue)}
+.bottom{grid-template-columns:1fr 1fr;gap:28px}.bottom h2{margin-bottom:7px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 0}
+th{font-weight:500;color:var(--dim)}td:first-child,th:first-child{text-align:left}
+.bottom p{margin-bottom:9px;font-size:14px}
+footer{margin-top:24px;font-size:12px;display:flex;flex-wrap:wrap;gap:8px}
+[hidden]{display:none!important}
+@media(max-width:940px){.controls{grid-template-columns:1.15fr .7fr 1fr 1.3fr}.controls label:last-child{grid-column:1/-1}.nav select{max-width:none}.top{gap:8px}.top select{font-size:16px}.stats{gap:6px}.stats span{font-size:14px}.result b{font-size:17px}#gallery{grid-template-columns:repeat(10,minmax(0,1fr))}.explain{min-height:63px}.bottom{grid-template-columns:1fr}}
+@media(max-width:680px){main{padding-top:17px}.controls{grid-template-columns:1fr 1fr;gap:10px}.controls label:last-child{grid-column:1/-1}.pair{grid-template-columns:1fr;gap:12px}.explain{min-height:0}.board{max-width:310px}.top select{font-size:18px}.timeline{flex-wrap:wrap;gap:8px}.progress{order:-1;flex-basis:100%;margin-bottom:6px}.timeline select{margin-left:auto}.timeline output{min-width:70px}.deadline{height:36px;top:-2px}.note{display:block}.note p:last-child{margin-top:7px;text-align:left}.mode{margin:12px 0}.legend{gap:10px}#gallery{grid-template-columns:repeat(6,minmax(0,1fr))}.primary{min-width:78px}.timeline button{padding:5px 9px}.stats{gap:10px}.top{padding-top:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="brand">FIBER-JEPA &nbsp; / &nbsp; CONTOUR</div><h1>Can it get there by step 16?</h1></div>
+<p>Each controller gets 25 commands. The object must stay within 20 table units and 20° of its goal for ten steps in a row. A late arrival can look right and still miss.</p>
+</header>
+<section class="controls" aria-label="Choose a recorded attempt">
+<label>Evaluation sample<select id="panel"><option value="fresh">New pairs</option><option value="prior">Earlier pairs</option></select></label>
+<label>Fit seed<select id="seed"></select></label>
+<label>Shape and view<select id="group"></select></label>
+<label>Compare outcomes<select id="filter">
+<option value="all">All starts</option><option value="a">Only A succeeds</option><option value="b">Only B succeeds</option><option value="both">Both succeed</option>
+<option value="none">Both miss</option><option value="late">A arrives late</option><option value="lost">A loses the hold</option>
+</select></label>
+<label>Start<span class="nav"><button id="prev" aria-label="Previous matching start">‹</button><select id="task" aria-label="Start number"></select><button id="next" aria-label="Next matching start">›</button></span></label>
+</section>
+<div class="mode">
+<div class="legend"><span class="swatch"><i class="box"></i>Object</span><span class="swatch"><i class="ring"></i>Goal pose</span><span class="swatch"><i class="dot"></i>Pusher</span></div>
+<div class="opts"><label><input type="checkbox" id="camera">Camera view</label><label><input type="checkbox" id="trail" checked>Motion trails</label></div>
+</div>
+<div class="pair" id="boards"></div>
+<div class="timeline">
+<button class="primary" id="play">Play</button><button id="reset">Reset</button>
+<div class="progress"><div class="deadline"></div><input aria-label="Command" type="range" id="step" min="0" max="25" value="0" step="1"></div>
+<output id="at" for="step" aria-live="off">Step 0 / 25</output>
+<select id="speed" aria-label="Replay speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+</div>
+<div class="note"><p><span class="callout">Gold mark</span> &nbsp;Last chance to begin a full hold. Each green segment shows one in-range step.</p><p id="info"></p></div>
+<div class="library">
+<div class="sectiontitle"><h2>Explore all 60 pairs</h2><p>Success over 40 starts and three fits per pair. <b style="color:var(--mint)">A above</b> · <b style="color:var(--blue)">B below</b></p></div>
+<div id="gallery"></div>
+</div>
+<div class="bottom">
+<section><h2 id="overall">All new pairs</h2><table><thead><tr><th>Controller</th><th>Holds</th><th>Success</th></tr></thead><tbody id="totals"></tbody></table></section>
+<section><h2>Reading the replay</h2><p id="split"></p><p id="wins"></p>
+<p>All systems estimate the board from its visible edges. They score the same number of candidate trajectories per command. Choose Static, Chord or Smooth against Contour to change the proposal while holding the learned predictor and scoring function fixed.</p>
+<p>The diagrams reconstruct stored simulator poses. The controllers saw RGB images. The evaluator used the true pose before display rounding to assign every green segment. A hold counts once completed, even if later commands move the object again.</p>
+<p>The measured unit of comparison is a shape and camera pair. The two samples stay separate. See the paper for the paired intervals and all controls.</p></section>
+</div>
+<footer><span>Thomas DiFiore · Fiber-JEPA · 2026</span><span>Offline replay · 108,000 recorded attempts · CC BY 4.0</span></footer>
+</main>
+<script type="application/json" id="data">__INPUT__</script>
+<script type="application/octet-stream" id="binary">__FRAMES__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const cfg=JSON.parse($("data").textContent);
+function decodeFrames(element){
+  const raw=atob(element.textContent),bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  return new DataView(bytes.buffer);
+}
+const frameData=decodeFrames($("binary"));
+$("binary").remove();$("data").remove();
+const labels={
+  legacy:["Legacy","The original controller after image alignment. It assumes the object is a T."],
+  geometry:["Geometry","Original predictor and search with a shape estimate and rotation tracking."],
+  pace:["Pace","Original predictor with shape tracking and the new deadline-aware search."],
+  frame:["Frame","Moving contact frame and deadline-aware search trained on the original T play."],
+  fixed:["Fixed","Same contact frame trained on pursuit trajectories with a fixed T."],
+  contour:["Contour","Moving contact frame trained on varied shapes, with deadline-aware search."],
+  static:["Static","Contour with a steady response converting the approach path into actions."],
+  slow:["Slow","Contour with the original timing, search noise and scoring function."],
+  unmatched:["Unmatched","Contour retrained without the explicit future embedding match."],
+  chord:["Chord","Contour with the proposed command prefix straightened."],
+  smooth:["Smooth","Contour with smooth random proposals in place of contact paths."]
+};
+const letters=["A","B"], deadline=cfg.steps-cfg.needed+1;
+let data,caseId=0,step=0,playing=false,timer=null,filteredIds=[];
+const fmt=n=>n.toLocaleString("en-US");
+const pct=x=>(x*100).toFixed(2)+"%";
+function choices(el,list,idx=0){
+  el.replaceChildren(...list.map(([v,t])=>new Option(t,String(v))));
+  el.selectedIndex=idx;
+}
+const q=(v,n=2)=>String(v+1).padStart(n,"0");
+for(const id of letters){
+  $("boards").insertAdjacentHTML("beforeend",
+    `<article><div class="top"><label>Controller ${id}<select id="${id}" aria-label="Controller ${id}"></select></label>
+    <div class="result"><small>Final grade</small><b id="result${id}"></b></div></div>
+    <p class="explain" id="desc${id}"></p>
+    <canvas id="canvas${id}" width="760" height="760" class="board" role="img" aria-label="Recorded motion for controller ${id}"></canvas>
+    <div class="stats"><div><small>Position error</small><span id="dist${id}"></span></div>
+    <div><small>Angle</small><span id="angle${id}"></span></div>
+    <div><small>In range</small><span id="hold${id}"></span></div>
+    <div><small>First entry</small><span id="entry${id}"></span></div></div>
+    <div class="steps" aria-hidden="true" id="marks${id}">${"<i></i>".repeat(cfg.steps)}</div></article>`);
+}
+function trial(j,k,m){return (j*cfg.seeds.length+k)*data.arms.length+m}
+function slot(j,id){return trial(j,$("seed").selectedIndex,$(id).selectedIndex)}
+function sample(j,idx,t){
+  if(!t)return data.cases[j][0];
+  const base=((data.offset+idx)*cfg.steps+t-1)*10;
+  return [0,1,2,3,4].map(i=>{const v=frameData.getUint16(base+2*i,true);return i===4?v/10000:v/100-32;});
+}
+function rects(b,x,y,a){
+  const c=Math.cos(a),s=Math.sin(a);
+  return b.boxes.map(([u,v,h,w])=>[[-h,-w],[h,-w],[h,w],[-h,w]].map(([du,dv])=>{
+    const l=u+du-b.com[0],m=v+dv-b.com[1];return [x+c*l-s*m,y+s*l+c*m];
+  }));
+}
+function board(id){
+  const idx=slot(caseId,id),end=data.hold[idx],e=data.entry[idx],mask=data.inside[idx];
+  const canvas=$("canvas"+id),g=canvas.getContext("2d");
+  g.setTransform(canvas.width/550,0,0,canvas.height/550,19*canvas.width/550,19*canvas.height/550);
+  g.clearRect(-19,-19,550,550);g.lineJoin="round";g.lineCap="round";
+  const b=data.boards[Math.floor(caseId/cfg.count)];
+  const [agentX,agentY,x,y,theta]=sample(caseId,idx,step);
+  const [,,tx,ty,ta]=data.cases[caseId][1];
+  const xy=([a,c])=>{
+    if(!$("camera").checked)return [a,c];
+    const M=b.matrix,v=M.map(r=>r[0]*a+r[1]*c+r[2]);
+    return [v[0]/v[2],v[1]/v[2]];
+  };
+  function path(p,stroke,width,fill=null,close=false,dotted=[]){
+    g.beginPath();p.map(xy).forEach(([a,c],i)=>i?g.lineTo(a,c):g.moveTo(a,c));
+    if(close)g.closePath();
+    if(fill){g.fillStyle=fill;g.fill()}
+    if(stroke){g.lineWidth=width;g.strokeStyle=stroke;g.setLineDash(dotted);g.stroke();g.setLineDash([])}
+  }
+  function dot(a,c,r,fill,stroke,width=2){
+    path(Array.from({length:40},(_,i)=>[a+r*Math.cos(i*Math.PI/20),c+r*Math.sin(i*Math.PI/20)]),stroke,width,fill,true);
+  }
+  path([[5,5],[506,5],[506,506],[5,506]],"#658492",4,"#0b1923",true);
+  for(let i=1;i<8;i++){
+    path([[64*i,8],[64*i,504]],"#19313f",1.3);
+    path([[8,64*i],[504,64*i]],"#19313f",1.3);
+  }
+  if($("trail").checked && step>0){
+    const frames=Array.from({length:step+1},(_,i)=>sample(caseId,idx,i));
+    path(frames.map(a=>a.slice(0,2)),"#8db8ffb5",4.2);
+    path(frames.map(a=>a.slice(2,4)),"#f8bd75a8",3.6,null,false,[6,6]);
+    dot(...frames[0].slice(0,2),6,"#85aef0",null);
+  }
+  for(const p of rects(b,x,y,theta))path(p,"#ffcd8b",2,"#eeac60",true);
+  for(const p of rects(b,tx,ty,ta))path(p,"#72dfcb",3.6,"#72dfcb1c",true,[8,5]);
+  dot(tx,ty,20,null,"#72dfcb85",1.7);
+  dot(tx,ty,4.5,"#72dfcb",null);
+  dot(x,y,4.5,"#523a26",null);
+  dot(agentX,agentY,15,"#94b8ff","#d2e2ff",2.2);
+  let count=0;
+  for(let i=step;i>0 && mask&(1<<(i-1));i--)count++;
+  $("dist"+id).textContent=Math.hypot(tx-x,ty-y).toFixed(1);
+  $("angle"+id).textContent=(Math.abs(Math.atan2(Math.sin(ta-theta),Math.cos(ta-theta)))*180/Math.PI).toFixed(1)+"°";
+  $("hold"+id).textContent=Math.min(count,10)+" / 10";
+  $("entry"+id).textContent=e>0?"Step "+e:"Never";
+  $("hold"+id).className=count>=10?"good":"";
+  $("result"+id).textContent=end>0?"Held at "+end:e<0?"No entry":e>deadline?"Too late":"Hold lost";
+  $("result"+id).className=end>0?"good":"bad";
+  Array.from($("marks"+id).children).forEach((el,i)=>{
+    el.className=((mask&(1<<i))?"in":i<step?"off":"")+(i+1===step?" now":"");
+  });
+}
+function paint(){
+  $("at").textContent="Step "+step+" / "+cfg.steps;
+  $("step").value=step;$("play").textContent=playing?"Pause":step===cfg.steps?"Replay":"Play";
+  letters.forEach(board);
+}
+function stop(){clearTimeout(timer);playing=false}
+function go(){
+  if(!playing)return;
+  if(step===cfg.steps){stop();paint();return}
+  timer=setTimeout(()=>{step++;paint();go()},100/Number($("speed").value));
+}
+function choose(j,reset=true){
+  stop();caseId=Number(j);
+  $("task").value=caseId;
+  if(reset)step=0;
+  const b=data.boards[Math.floor(caseId/cfg.count)];
+  $("info").textContent="Pair "+q(Math.floor(caseId/cfg.count))+" · start "+q(caseId%cfg.count)+" · roll "+b.roll+"° · tilt "+b.tilt+"°";
+  paint();
+}
+function matches(j){
+  const a=slot(j,"A"),b=slot(j,"B"),x=data.hold[a]>0,y=data.hold[b]>0;
+  return {all:true,a:x&&!y,b:y&&!x,both:x&&y,none:!x&&!y,late:data.entry[a]>deadline,
+    lost:data.entry[a]>0&&data.entry[a]<=deadline&&!x}[$("filter").value];
+}
+function list(keep=false){
+  const g=$("group").selectedIndex,all=Array.from({length:cfg.count},(_,i)=>g*cfg.count+i);
+  const previous=caseId;
+  filteredIds=all.filter(matches);
+  if(!filteredIds.length){
+    $("filter").value="all";filteredIds=all;
+    $("notice").textContent="No such starts for this pair and fit. Showing all 40.";
+  }else $("notice").textContent="";
+  choices($("task"),filteredIds.map(j=>[j,"Start "+q(j%cfg.count)]));
+  choose(keep&&filteredIds.includes(previous)?previous:filteredIds[0],!keep);
+  $("prev").disabled=$("next").disabled=filteredIds.length<2;
+  Array.from($("gallery").children).forEach((btn,i)=>btn.setAttribute("aria-pressed",String(g===i)));
+}
+function thumbnail(canvas,b){
+  const ctx=canvas.getContext("2d"),polys=rects(b,0,0,0);
+  const scale=Math.min(92/Math.max(...polys.flat().map(p=>Math.abs(p[0]))),67/Math.max(...polys.flat().map(p=>Math.abs(p[1]))));
+  ctx.setTransform(scale,0,0,scale,100,76);
+  ctx.fillStyle="#e5b478";
+  for(const poly of polys){
+    ctx.beginPath();poly.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();
+  }
+}
+function comparison(){
+  const [a,b]=letters.map(id=>$(id).selectedIndex);
+  let wa=0,wb=0,ties=0;
+  letters.forEach(id=>$("desc"+id).textContent=labels[$(id).value][1]);
+  $("gallery").replaceChildren();
+  for(let g=0;g<cfg.groups;g++){
+    let ya=0,yb=0;
+    for(let j=g*cfg.count;j<(g+1)*cfg.count;j++)for(let k=0;k<cfg.seeds.length;k++){
+      const x=Number(data.hold[trial(j,k,a)]>0),y=Number(data.hold[trial(j,k,b)]>0);
+      ya+=x;yb+=y;
+      if(x>y)wa++;else if(y>x)wb++;else ties++;
+    }
+    const button=document.createElement("button"),n=cfg.count*cfg.seeds.length;
+    button.title="Pair "+q(g)+" · A "+ya+" / "+n+" · B "+yb+" / "+n;
+    button.setAttribute("aria-label",button.title);
+    button.innerHTML='<canvas width="200" height="152"></canvas><small>'+q(g)+'</small>'+
+      '<span class="bar"><i style="width:'+100*ya/n+'%"></i></span><span class="bar"><i style="width:'+100*yb/n+'%"></i></span>';
+    thumbnail(button.firstChild,data.boards[g]);
+    button.onclick=()=>{$("group").selectedIndex=g;list()};
+    $("gallery").append(button);
+  }
+  $("wins").textContent="Across all pairs and fits, A alone succeeds on "+fmt(wa)+" attempts. B alone succeeds on "+fmt(wb)+". The two agree on "+fmt(ties)+".";
+}
+function panel(){
+  const earlier=$("panel").value==="prior";
+  data=cfg.panels[$("panel").value];
+  $("overall").textContent=earlier?"All earlier pairs":"All new pairs";
+  $("split").textContent=earlier?"These starts appeared in the published transfer study. This rerun is descriptive.":"These new starts were registered before scoring. Each rate covers 2,400 starts and three fitted models.";
+  letters.forEach((id,i)=>{
+    const value=$(id).value;
+    const arm=data.arms.includes(value)?value:i===0?"contour":"legacy";
+    choices($(id),data.arms.map(m=>[m,labels[m][0]]),data.arms.indexOf(arm));
+  });
+  if($("B").value===$("A").value)$("B").selectedIndex=($("A").selectedIndex+1)%data.arms.length;
+  const total=cfg.groups*cfg.count*cfg.seeds.length;
+  $("totals").replaceChildren();
+  data.arms.map((name,i)=>{
+    let w=0;
+    for(let j=i;j<data.hold.length;j+=data.arms.length)w+=Number(data.hold[j]>0);
+    return [name,w]
+  }).sort((a,b)=>b[1]-a[1]).forEach(([k,w])=>{
+    const tr=document.createElement("tr");
+    for(const t of [labels[k][0],fmt(w)+" / "+fmt(total),pct(w/total)]){
+      const td=document.createElement("td");td.textContent=t;tr.append(td);
+    }
+    $("totals").append(tr);
+  });
+  comparison();list();
+}
+const message=document.createElement("small");message.id="notice";message.setAttribute("aria-live","polite");
+document.querySelector(".mode").after(message);
+choices($("group"),Array.from({length:cfg.groups},(_,i)=>[i,"Pair "+q(i)]));
+choices($("seed"),cfg.seeds.map(s=>[s,s]));
+$("panel").onchange=panel;
+$("group").onchange=()=>list();
+$("seed").onchange=()=>list(true);
+$("filter").onchange=()=>list();
+$("task").onchange=()=>choose($("task").value);
+letters.forEach(id=>$(id).onchange=()=>{comparison();list(true)});
+$("prev").onclick=()=>choose(filteredIds[(filteredIds.indexOf(caseId)+filteredIds.length-1)%filteredIds.length]);
+$("next").onclick=()=>choose(filteredIds[(filteredIds.indexOf(caseId)+1)%filteredIds.length]);
+$("step").oninput=()=>{stop();step=Number($("step").value);paint()};
+$("reset").onclick=()=>{stop();step=0;paint()};
+$("play").onclick=()=>{
+  if(playing)stop();else{if(step===cfg.steps)step=0;playing=true;go()}
+  paint();
+};
+$("camera").onchange=$("trail").onchange=paint;
+panel();
+</script>
+</body>
+</html>

@@ -91,6 +91,14 @@ With just **25 commands** including the hold, Fiber solved **52.22%** on the ori
 
 **Did the advantage replicate?** On [60 new shape and camera pairs](benchmarks/replication/README.md) the raw-image advantage over smooth paths disappeared. Estimating the board coordinates from its visible edges changed the picture. Fiber rose from **1.19% to 20.19%** and improved on every pair. With identical image alignment for all planners, Fiber beat smooth paths by 5.50 percentage points and straightened paths by 8.10. The difference from the simpler path conversion remained inconclusive.
 
+### Can it finish in time?
+
+On a further **60 new shape and camera pairs**, the earlier aligned planner solved **19.46%** and **Fiber-JEPA Contour solved 75.22%** of the same 7,200 attempts. Contour estimates the object's outline, predicts contact in a moving frame and aims for a usable push early. The last possible start of a ten-frame hold is command 16. Using the old training trajectories with the new controller gave **57.67%**. Switching to short pursuit episodes with varied shapes and a new command calibration added 17.56 percentage points.
+
+The strongest evidence is for the complete controller. Curved contact paths beat smooth and straightened paths, but simpler command conversion gave a comparable result. Removing the future embedding agreement loss yielded 75.97%. Neither of those two differences was conclusive.
+
+[See the two input images and all 12 comparisons](benchmarks/contour/README.md) · [Watch the first puzzle from the cameras](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-first-puzzle.html) · [Inspect all 108,000 trials offline](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-contour.html)
+
 ## Standard visual control
 
 A [local comparison](benchmarks/standard/README.md) covers TwoRoom, Reacher, Cube and standard PushT. With no action history at the start, three Fiber fits solved all 200 starts each in the native evaluator. The released LeWorldModel checkpoints solved 163 of the same 200. These are familiar public tasks with different training and search procedures.
@@ -107,6 +115,7 @@ The [benchmark index](benchmarks/README.md) also covers the four H-JEPA environm
 | --- | --- |
 | Response fitting and action projection | [Operators](fiber/anchor.py) · [CPU example](examples/paths.py) |
 | Push-T Pro | [Perception](fiber/pro/optics.py) · [Dynamics](fiber/pro/model.py) · [Search](fiber/pro/search.py) · [Training](scripts/train_pro.py) |
+| Shape and camera transfer | [Outline fit](fiber/contour/outline.py) · [Contact frame](fiber/contour/model.py) · [Deadline](fiber/contour/search.py) · [Controller](fiber/contour/controller.py) |
 | Standard PushT | [Path proposal](fiber/pathflow.py) · [Contact](fiber/contact.py) · [Hidden endpoints](fiber/posterior.py) |
 | TwoRoom, Reacher and Cube | [Grid planning](fiber/grid.py) · [Reacher](fiber/reach.py) · [Neural control](fiber/neural.py) |
 | Multi-object manipulation | [Visual tracking](fiber/multi/memory.py) · [Controllers](fiber/multi/responses.py) · [Evaluation](fiber/multi/bench.py) · [Reproduction](docs/manipulation.md) |
