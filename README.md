@@ -1,0 +1,65 @@
+# Fiber-JEPA
+
+**Action-conditioned prediction and planning from visual feedback**
+
+A robot can reach the same point by taking many paths. In a pushing task, one path misses the object, one slides it, and another spins it. Fiber-JEPA learns how a control moves the part of the scene the robot can influence directly. It uses that response to construct plans, then predicts what else will move along each path.
+
+![The learned contact model predicts three different final T poses for plans with a common endpoint under free motion.](docs/assets/paths.svg)
+
+*Model predictions from [a reproducible experiment](tools/plot_paths.py). All three command sequences start from the same synthetic image. They share a predicted pusher endpoint under free motion. The learned contact model predicts a different T pose for each path. The figure shows forecasts from the learned model.*
+
+## Try it on CPU
+
+Use Python 3.11 or 3.12. This example fits a delayed response to 2,048 simulated transitions and constructs two plans. It needs no GPU, checkpoint, simulator or dataset.
+
+```bash
+git clone https://github.com/tomdif/FiberJepa.git
+cd FiberJepa
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[dev]'
+fiber-jepa demo
+python tools/check_pro.py
+```
+
+The demo's two paths separate by about 4.83 units at the midpoint. Both end within 0.00001 units of the target. The second command verifies the published results and frozen source files using the Python standard library.
+
+## What the models do
+
+- **Fit a response.** Estimate how recent commands move a controllable feature, such as the pusher center. The response can include delayed motion.
+- **Construct candidate actions.** In the simplest case, a *fiber* is the family of action sequences with the same endpoint under that response. The [projection operator](fiber/anchor.py) keeps a path on the fiber. In Push-T Pro the planner also inverts entire approach paths and then refines candidates.
+- **Predict interactions.** A [shared encoder and action-conditioned predictor](fiber/pro/model.py) learn future embeddings alongside explicit motion targets. Hand-designed visual features, task geometry and search contribute to the result.
+- **Execute and observe.** The [Push-T Pro controller](fiber/pro/policy.py) executes one action and replans from the next RGB observation. Other tasks use their own control intervals.
+
+This repository contains task-specific systems. Their sensing, supervision and planners differ. A single set of weights does not solve all the tasks.
+
+## Push-T Pro
+
+The [official grader](https://github.com/halcdev/jepa-dojo/tree/24f06e93ef572a6c72ff5e7ee66b9609aec57e1b/jepa_dojo/pusht_pro) checks that the block stays within 20 simulator pixels and 20 degrees of its goal for 10 consecutive steps. Each episode allows 300 commands. The policy receives only current and goal RGB images from the benchmark.
+
+| Training seed | Public test tasks solved | Median commands | Slowest success | Score |
+| --- | ---: | ---: | ---: | --- |
+| 0 · primary | 500 / 500 | 26 | 65 | [Grader output](benchmarks/pusht-pro/test/test0.jsonl) |
+| 42 | 500 / 500 | 25 | 68 | [Grader output](benchmarks/pusht-pro/test/test42.jsonl) |
+| 3072 | 500 / 500 | 26 | 70 | [Grader output](benchmarks/pusht-pro/test/test3072.jsonl) |
+
+**500 distinct test tasks** were repeated across three trained models. The primary run's grader-reported 95% Wilson interval is 99.2–100%. The test set is public. The team recorded [code, data and checkpoint hashes](benchmarks/pusht-pro/lock.json) before evaluating it. The grader reported no privileged access or nonfinite commands. Action replays reproduced the scores and difficulty groups.
+
+The first development run solved [499 of 500](benchmarks/pusht-pro/dev/dev0.jsonl). A single distant pixel corrupted the estimated orientation. We changed the detector on development data and retained the original result. The [evidence guide](benchmarks/pusht-pro/README.md) explains the separation between development and test.
+
+## Research code
+
+| Area | Entry points |
+| --- | --- |
+| Response fitting and action projection | [Operators](fiber/anchor.py) · [CPU example](examples/paths.py) |
+| Push-T Pro | [Perception](fiber/pro/optics.py) · [Dynamics](fiber/pro/model.py) · [Search](fiber/pro/search.py) · [Training](scripts/train_pro.py) |
+| Standard PushT | [Path proposal](fiber/pathflow.py) · [Contact](fiber/contact.py) · [Hidden endpoints](fiber/posterior.py) |
+| TwoRoom, Reacher and Cube | [Grid planning](fiber/grid.py) · [Reacher](fiber/reach.py) · [Neural control](fiber/neural.py) |
+| Multi-object manipulation | [Visual tracking](fiber/multi/memory.py) · [Controllers](fiber/multi/responses.py) · [Evaluation](fiber/multi/bench.py) |
+| Other evaluation protocols | [H-JEPA](scripts/native_h.py) · [CLEAR](scripts/clear_eval.py) · [DROID](scripts/test_droid.py) |
+
+## Scope and rights
+
+The work evaluates research systems in simulation and on offline data. The results do not establish physical robot reliability, universal superiority over other JEPAs, or the individual effect of the embedding loss. Inspect matched controls before attributing a difference to the model.
+
+This is a private research repository. See [NOTICE](NOTICE). Download third-party data, dependencies and reference models separately under their respective terms.

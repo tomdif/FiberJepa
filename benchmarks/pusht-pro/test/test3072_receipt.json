@@ -1,0 +1,54 @@
+{
+  "agent": {
+    "match": true,
+    "path": "models/pro_3072.pt",
+    "sha": "ab7debb26420e608dd41ebf35d73689bd33a07056f5c6d2c478fcbabd6deb0cf",
+    "step": 19999
+  },
+  "command": [
+    "python",
+    "-u",
+    "-m",
+    "jepa_dojo.pusht_pro.grade",
+    "--policy",
+    "fiber.pro.policy",
+    "--policy-arg",
+    "path=models/pro_3072.pt,trace=results/pro/test/test3072_sensors.npz,trim=42,n=192,h=14,iters=2,chunk=40,rng=98257,scale=30,jitter=0.205,stuck=17,escape=8",
+    "--split",
+    "test",
+    "--tasks",
+    "500",
+    "--trained-on",
+    "380k Push-T Pro play transitions, RGB renderings and actions",
+    "--note",
+    "Image silhouette cues, learned free response, contact predictor and search",
+    "--out",
+    "results/pro/test/test3072.jsonl"
+  ],
+  "grade": {
+    "__init__.py": "498bc367d3a32e163fa74601d6d4f26f3474ed8fcedbfe869ebb99a878bdd0af",
+    "expert.py": "4e8294d3a82e7e44e11b0107806ca58d38b06d5f759df47a3a1c2a5f6ceba296",
+    "grade.py": "c3ef0d2566c4091fb158efbdfd624a86f84a66a0f6846499307d294f69815814",
+    "method_process.py": "1a6c8f6d2ec743f52d7b80d0a427d447d7aa1d1a3ff3712273478bb298d75cde",
+    "play.py": "b6aba4c4c8d2bfcdb59b9071e9c8f04f5445cb52b03adee37417fa01b40c05f2",
+    "reference.py": "919ca4576f1ae3bd7213dac9e1010ba85dcd728f79dc7b26a01e3c7528af5780",
+    "render.py": "4b098443a0bd1aa0dd57dd56cfd75de33d8d082a13a493824db3ddd5914af808",
+    "render_fast.py": "23efb816e90d1ef9f57ab49fc6cefc43b0f3a86e896b043cf8dc0951c9582e61",
+    "sim.py": "e64015d41323d95ec809cc235a28af64355309f4b4cdffce00a168ccbf49a90a",
+    "speed.py": "4df204035e1c37023aeff49bfd8c1ce9090c2f8a092ea4bcc0669d9ecd08dc51",
+    "tasks.py": "0fbb869c2ca4c77df1cda14da4d0572ed20150fa0c41a6447ae2ab51a2bb0061",
+    "warp_sim.py": "0291a42d9771e41ca866af571631380a82bcee0786ba6872e12faee7357f9efb"
+  },
+  "lock": "783ccd05985ae9122e822503fa54351814b3b56df3e59b0589006776e05083a9",
+  "policy": {
+    "fiber/anchor.py": "6979d0e3f645910af4a0646ed7b7f559beb0fdc560c6a25d35bccbedfa70dff4",
+    "fiber/pro/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fiber/pro/model.py": "0ab871f3ddeb05564479692931d6acf9cad21e14f7f94efb4ff8a07ac1e0f526",
+    "fiber/pro/optics.py": "11afb357033991c88268fb8d2a7b404262d92b6b3d017db74a54ee51d9c56d1b",
+    "fiber/pro/policy.py": "bb8ee8fa5fcfd82de18b8bdf2085e653084e4253a5808be0e925007edbbb7c6b",
+    "fiber/pro/search.py": "da058fce37c991f88444e10ff98f0077b8dbd4578cebfa557f2b62bc8b31ad9b",
+    "scripts/pro_cache.py": "213ee659cc2b61887c983baddd5d41541c536a942b1f59b3c8ccc64cac91dbb0",
+    "scripts/pro_panel.py": "7d82e7c7a5fecf7b5d4fbf1ffea4432ea53f1ea8b55e44d2a0c19a8903253617",
+    "scripts/train_pro.py": "325bf4e51b9e4f9e009ce3d108998f653a50fc12dc958b66093753ab07064987"
+  }
+}

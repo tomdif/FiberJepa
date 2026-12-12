@@ -1,0 +1,45 @@
+"""Command line for the CPU demo and local model inference."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="fiber-jepa", description=__doc__)
+    commands = parser.add_subparsers(dest="task", required=True)
+    demo = commands.add_parser("demo", help="fit a response and construct two paths on CPU")
+    demo.add_argument("--seed", type=int, default=17)
+    plan = commands.add_parser("plan", help="choose the first command for two Push-T Pro images")
+    plan.add_argument("--checkpoint", required=True, type=Path)
+    plan.add_argument("--goal", required=True, type=Path)
+    plan.add_argument("--current", required=True, type=Path)
+    plan.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    args = parser.parse_args()
+    if args.task == "demo":
+        from .demo import experiment
+
+        result = experiment(args.seed)
+    else:
+        import numpy as np
+
+        try:
+            from PIL import Image
+        except ImportError:
+            parser.error("Image input needs Pillow. Install the images extra.")
+        from .inference import PushTProController
+
+        def read(path: Path) -> np.ndarray:
+            with Image.open(path) as image:
+                return np.array(image.convert("RGB"))
+
+        agent = PushTProController(args.checkpoint, device=args.device)
+        agent.reset(read(args.goal))
+        result = {"action": agent.act(read(args.current)).tolist()}
+    print(json.dumps(result, allow_nan=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
