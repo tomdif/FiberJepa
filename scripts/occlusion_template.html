@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiber-JEPA | Two missed stacks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182834;background:#f5f6f4;font:16px/1.5 system-ui,sans-serif}main{width:min(100% - 36px,960px);margin:auto;padding:42px 0 64px}h1,h2,h3,p,figure{margin:0}header{display:flex;align-items:center;gap:12px;justify-content:space-between;color:#4e6169;font-size:13px;border-bottom:1px solid #ccd7d8;padding-bottom:18px}header strong{color:#075e53;text-transform:uppercase;letter-spacing:.1em}h1{font-size:clamp(32px,5.5vw,58px);line-height:1.07;letter-spacing:-.05em;margin:30px 0 18px}p{max-width:78ch}h2{font-size:24px;letter-spacing:-.03em;margin:32px 0 10px}h3{font-size:16px}.lead{font-size:18px;color:#435860}button{font:inherit;cursor:pointer;outline-offset:5px;background:white;border:1px solid #c1cece;border-radius:8px;padding:9px 18px;font-size:15px;font-weight:600;color:#344952}button[aria-pressed=true],#play{background:#0b6159;color:white;border-color:#0b6159}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:26px 0 16px}.bar small{margin-left:auto;color:#486167;font-variant-numeric:tabular-nums}.cards,.three,.two{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}.cards{background:#fff;padding:20px;border-radius:14px;border:1px solid #e1e5e3}.cards b{display:block;font-size:clamp(24px,3.5vw,33px);font-variant-numeric:tabular-nums;letter-spacing:-.04em}.cards span,.muted,figcaption{color:#576970;font-size:14px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.two figure,.three figure{min-width:0}.photo{position:relative;overflow:hidden;border-radius:12px;background:#1c2534}img{width:100%;display:block;aspect-ratio:1;object-fit:cover}.three img{aspect-ratio:1.6;object-position:50% 100%}.three,.two{margin-top:16px}figcaption{padding:9px 2px 0}figcaption b{display:block;color:#182834;font-size:15px}.dot{position:absolute;border:2px solid #5affcb;box-shadow:0 0 0 1px #09161e;border-radius:50%;width:10%;aspect-ratio:1;transform:translate(-50%,-50%)}.bad{border-color:#ff885e}.green,.red{font-weight:650}.green{color:#016557}.red{color:#ad3614}.replay{padding:18px;background:white;border:1px solid #e1e5e3;border-radius:16px;margin-top:16px}.replay .two{margin-top:0}.two img{border-radius:10px}.row{display:flex;align-items:center;gap:14px;margin-top:18px}input{min-width:40px;flex:1;accent-color:#0b6159}.mono{font:13px ui-monospace,monospace}#clock{font-variant-numeric:tabular-nums;font-size:14px}.note{padding:18px 20px;border-left:4px solid #117868;background:#e7f1ee;margin:22px 0}details{margin-top:20px;border-top:1px solid #ccd7d8;padding-top:16px;color:#435860}summary{cursor:pointer;font-weight:650}#hashes{overflow-wrap:anywhere;line-height:1.6}#hashes div{margin:8px 0}.method{margin:12px 0}.foot{color:#546871;font-size:13px;margin-top:18px}@media(max-width:650px){main{width:min(100% - 24px,960px);padding-top:24px}.three{grid-template-columns:1fr}.cards{gap:9px;padding:10px}.cards b{font-size:21px}.cards span,figcaption{font-size:12px}.replay{padding:10px}.row{gap:8px}.two{gap:8px}.bar small{margin:0;flex-basis:100%}button{padding:9px 11px}}
+</style>
+<main>
+<header><strong>Fiber-JEPA</strong><span>OGBench &nbsp;/&nbsp; Cube-Octuple &nbsp;/&nbsp; Development</span></header>
+<h1>Where did the eighth cube go?</h1>
+<p class="lead">Seven cubes were in place. The robot built a stack in front of the gray cube, lost sight of it and reached for a gray patch near the robot base. Remembering the last reliable pose rescued both attempts.</p>
+<div class="bar"><button id="c0" aria-pressed="true">First miss</button><button id="c1" aria-pressed="false">Second miss</button><small id="id"></small></div>
+<div class="cards"><div><span>Without memory</span><b class="red">Timed out</b><span>1,500 actions</span></div><div><span>With memory</span><b class="green" id="steps"></b><span>actions to solve</span></div><div><span>Action budget left</span><b id="saved"></b><span>of 1,500 actions</span></div></div>
+<h2>What the camera saw</h2>
+<p id="story"></p>
+<div class="three">
+<figure><div class="photo"><img id="before" alt="Final clear view of the gray cube"><i id="p0" class="dot"></i></div><figcaption><b id="b0"></b><span id="t0"></span></figcaption></figure>
+<figure><div class="photo"><img id="after" alt="A stack blocks the camera"><i id="p1" class="dot"></i></div><figcaption><b id="b1"></b><span id="t1"></span></figcaption></figure>
+<figure><div class="photo"><img id="fork" alt="True location compared with the erroneous visual estimate"><i id="p2" class="dot"></i><i id="p3" class="dot bad"></i></div><figcaption><b id="b2"></b><span id="t2"></span></figcaption></figure>
+</div>
+<p class="foot">Green circles show the projected center of the actual cube, measured during offline replay. Orange marks the estimated pickup point. Counts refer to gray-colored pixels within 11 pixels of the projected center in a 224 × 224 image.</p>
+<h2>Replay the decision</h2>
+<p>Both branches start with the same simulated scene. Drag the slider or play the recorded camera frames to see the next moves.</p>
+<div class="replay">
+<div class="two">
+<figure><img id="old" alt="Controller using the latest frame"><figcaption><b class="red">Current frame only</b><span id="oldtxt"></span></figcaption></figure>
+<figure><img id="new" alt="Controller using a remembered pose"><figcaption><b class="green">Last reliable pose</b><span id="newtxt"></span></figcaption></figure>
+</div>
+<div class="row"><button id="play">Play</button><input id="scrub" aria-label="Replay step" type="range" min="0" max="0" value="0"><span id="clock"></span></div>
+<p class="foot">The replay samples every fifth action. Each branch holds its last sampled frame after it stops. Completion times come from the simulator’s native success flag.</p>
+</div>
+<div class="note"><h3>The change</h3><p id="fix"></p></div>
+<h2>How strong is the evidence?</h2>
+<p>The first run solved 23 of 25 development starts. These two failures were selected for diagnosis. The comparison replays the original commands until the unreliable pick, then starts both controllers at the same decision. In both cases enabling memory was sufficient to finish. The test does not estimate the improvement on unseen starts.</p>
+<details><summary>Reproduction checks and matching hashes</summary>
+<p class="method">The two replays share the same random goal-settling controls and camera images up to the decision. Later images come from each live simulation. These paired checks are separate from the standard benchmark. No current cube coordinates enter the controller. The model uses an RGB view, robot proprioception and target positions. Offline play states supervised the camera model.</p>
+<p>Both branches matched on all six SHA-256 digests below.</p><div id="hashes" class="mono"></div>
+</details>
+<p class="foot">Generated from local MuJoCo rollouts. The images, timelines and diagnostics are embedded in this file. No network connection is required.</p>
+</main>
+<script>
+const cases=@@DATA@@;
+const el=id=>document.getElementById(id)
+let d, timer
+const num=x=>x.toLocaleString('en-US')
+const txt=(id,s)=>el(id).textContent=s
+function ring(k,v){
+ const r=el('p'+k)
+ r.style.left=(v[0]+.5)/224*100+'%'
+ r.style.top=(v[1]+.5-84)/140*100+'%'
+}
+function stop(){clearInterval(timer);timer=null;txt('play','Play')}
+function show(){
+ const s=Number(el('scrub').value)
+ const i=Math.floor(s/5)
+ el('old').src=d.frames.base[Math.min(d.frames.base.length-1,i)]
+ el('new').src=d.frames.memory[Math.min(d.frames.memory.length-1,i)]
+ txt('clock',num(d.prefix+s)+' / 1,500')
+ txt('oldtxt',s>=d.rest?'Timed out with seven cubes in place.':'Reaching near the base of the robot.')
+ txt('newtxt',s>=d.wait?'Solved at action '+num(d.hit)+'.':'Reaching behind the stack.')
+}
+function load(i){
+ stop()
+ d=cases[i]
+ el('c0').setAttribute('aria-pressed',i===0)
+ el('c1').setAttribute('aria-pressed',i===1)
+ txt('id','Stack task 5  ·  reset '+d.seed)
+ txt('steps',num(d.hit))
+ txt('saved',num(1500-d.hit))
+ txt('story','Placing the '+d.color+' cube brought its center within '+d.centerGap.toFixed(1)+' image pixels of the gray cube’s center. The reader flagged the gray cube as missing with a score of '+d.prob.toFixed(1)+'% at the attempted pickup.')
+ el('before').src=d.prior;el('after').src=d.occluded;el('fork').src=d.sensor
+ ring(0,d.posBefore);ring(1,d.posAfter);ring(2,d.posPivot);ring(3,d.prediction)
+ txt('b0','Last clear scan · '+num(d.last));txt('b1','Obstructed · '+num(d.lost));txt('b2','Pickup decision · '+num(d.prefix))
+ txt('t0',d.pxBefore+' gray pixels. Position error '+d.errorBefore.toFixed(2)+' mm.')
+ txt('t1',d.pxAfter+' gray pixel'+(d.pxAfter===1?'':'s')+' remain'+(d.pxAfter===1?'s.':'.'))
+ txt('t2','The pickup estimate was '+(d.errorAfter/10).toFixed(1)+' cm away.')
+ txt('fix','The controller now stores each cube’s position and rotation. When a reading is unreliable it can reuse that pose. A release invalidates the old pickup position. This adds no learned parameters. In this replay it finished within '+d.wait+' more actions and recorded '+d.miss+' missed grasps after the decision.')
+ const keys=['Original controls','Simulator state','Camera','Arm','Target positions','Goal image']
+ el('hashes').innerHTML=Object.values(d.digests).map((v,i)=>'<div>'+keys[i]+'<br>'+v+'</div>').join('')
+ el('scrub').max=d.rest;el('scrub').value=0;show()
+}
+el('play').onclick=()=>{
+ if(timer){stop();return}
+ if(+el('scrub').value>=d.rest)el('scrub').value=0
+ txt('play','Pause')
+ timer=setInterval(()=>{let s=Math.min(d.rest,+el('scrub').value+5);el('scrub').value=s;show();if(s>=d.rest)stop()},110)
+}
+el('scrub').oninput=()=>{stop();show()}
+el('c0').onclick=()=>load(0)
+el('c1').onclick=()=>load(1)
+load(0)
+</script>
+</html>

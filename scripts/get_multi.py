@@ -1,0 +1,40 @@
+"""Fetch only public play trajectories, including a subset of the 100M extension."""
+from pathlib import Path
+import argparse,hashlib,subprocess,json
+
+BASE='https://rail.eecs.berkeley.edu/datasets/ogbench/'
+FOLDER=Path('data/multi')
+CONFIG=Path('research/JEPA4R/configs/env/cube/official_sources.json')
+
+def fetch(count,split,part=0):
+    if count==8:
+        name=f"cube-octuple-play-v0-{part:03}"+('-val' if split=='val' else '')+'.npz'
+        spec={'url':BASE+'cube-octuple-play-100m-v0/'+name,'name':name}
+    else:
+        spec=json.loads(CONFIG.read_text())[str(count)]['files'][split]
+    p=FOLDER/spec['name']
+    tmp=p.with_suffix('.partial')
+    if not p.exists():
+        subprocess.run(['curl','-fsSL','--connect-timeout','15','--retry','8','--retry-all-errors','-C','-',
+                        '-o',str(tmp),spec['url']],check=True)
+        if 'bytes' in spec and tmp.stat().st_size!=spec['bytes']:
+            raise IOError('unexpected file length')
+        tmp.replace(p)
+    import zipfile
+    with zipfile.ZipFile(p) as f:
+        if not {'qpos.npy','qvel.npy','observations.npy'}.issubset(f.namelist()):
+            raise IOError('archive lacks required arrays')
+    with p.open('rb') as f:
+        print(hashlib.file_digest(f,'sha256').hexdigest(),p,p.stat().st_size,flush=True)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--count',nargs='+',type=int,default=[2,3,4,8])
+    parser.add_argument('--part',type=int,default=0)
+    opt=parser.parse_args()
+    FOLDER.mkdir(parents=True,exist_ok=True)
+    for n in opt.count:
+        for split in ('val','train'):
+            fetch(n,split,opt.part)
+

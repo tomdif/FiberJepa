@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiber-JEPA | PushT failure review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#192f3e;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1016px;margin:auto;padding:34px 25px 68px}
+header{display:flex;align-items:center;justify-content:space-between;font-size:14px;letter-spacing:.04em;border-bottom:1px solid #bcc8ca;padding-bottom:13px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.07;letter-spacing:-.04em;margin:28px 0 14px}h2{font-size:24px;letter-spacing:-.025em;margin:28px 0 10px}p{margin:8px 0 15px}
+.deck{font-size:18px;max-width:850px;color:#39515e}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box,.replay{background:white;padding:18px;border:1px solid #dee6e5;border-radius:14px}.box{padding:12px 18px}.box strong{display:block;font-size:28px;font-weight:650;letter-spacing:-.02em}
+small,.small{font-size:14px;line-height:1.45;color:#49616d}.red{color:#ad3d29}.green{color:#006959}
+select,button,input{font:inherit;accent-color:#006959}button,select{padding:8px 11px;border:1px solid #b7c7c7;border-radius:9px;color:inherit;background:white;cursor:pointer}
+button:hover{background:#eff5f3}button.primary{background:#004b47;border-color:#004b47;color:white;min-width:77px}
+label{display:block;font-size:13px;font-weight:650;margin-bottom:3px}select{width:100%}.row{display:flex;gap:10px;align-items:center}
+input{flex:1;min-width:40px}.figure{margin:0;background:white}img{display:block;width:100%;height:auto;aspect-ratio:1;border:1px solid #d6dfdc;border-radius:9px;background:#eee}
+.fig{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:36px}.metrics{font-variant-numeric:tabular-nums;font-size:14px}
+.row small{min-width:53px;text-align:right}#intro{min-height:46px;margin-bottom:16px}.replay{padding:16px 20px}.controls{margin:15px 0 8px}
+hr{border:0;border-bottom:1px solid #d5dedd;margin:14px 0}.chip{font-size:13px;font-weight:660}.note{border-left:3px solid #18756d;padding:2px 0 2px 14px;margin:16px 0 10px}
+.plot{margin:8px 0 0;width:100%;aspect-ratio:800/146}svg{width:100%;height:auto}summary{cursor:pointer;font-weight:600}code{overflow-wrap:anywhere;font-size:12px}
+#details{margin-top:10px}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #419a9a;outline-offset:3px}
+@media(max-width:660px){main{padding:22px 14px 40px}.replay{padding:10px}.three{gap:5px}.box{padding:8px}.box strong{font-size:22px}.box small,.metrics,.chip{font-size:11px}.fig{display:block;min-height:50px}.fig b,.fig span{display:block}.fig b{font-size:14px}.pair{display:block}.pair>div{margin-bottom:10px}.controls{flex-wrap:wrap}.row button{font-size:13px;padding:7px}.row small{min-width:40px}}
+</style>
+<main>
+<header><b>FIBER-JEPA</b><span>PushT &nbsp; / &nbsp; Failure review</span></header>
+<h1>Why did the push miss?</h1>
+<p class="deck">Eleven failed attempts across two planners came from five scenes. In one scene the pusher’s center was off camera and the detector discarded its visible edge. In the others, the pusher reached its mark but the block moved differently than predicted.</p>
+<div class="three">
+<div class="box"><small>Original Fiber</small><strong>894 / 900</strong><small>6 misses on 4 scenes</small></div>
+<div class="box"><small>Free search</small><strong>895 / 900</strong><small>5 misses on 3 scenes</small></div>
+<div class="box"><small>Revised Fiber</small><strong class="green">899 / 900</strong><small>1 miss on 1 scene</small></div>
+</div>
+<h2>Compare the actual runs</h2>
+<p class="small">Each attempt uses a goal image 25 actions ahead. The planner can try twice. Match the gray T and blue pusher to the right-hand image. The green T is a background marker from the simulator.</p>
+<section class="replay">
+<div class="pair">
+<div><label for="planner">Original search</label><select id="planner"><option value="fiber">Fiber · 6 misses</option><option value="unprojected">Free search · 5 misses</option></select></div>
+<div><label for="trial">Failed attempt</label><select id="trial"></select></div>
+</div>
+<p id="intro" class="small note"></p>
+<div class="three">
+<div class="figure"><div class="fig"><b id="original">Original</b><span class="chip red">Miss</span></div><img id="old" alt="Earlier policy"><div class="metrics" id="mold"></div></div>
+<div class="figure"><div class="fig"><b>Revised Fiber</b><span class="chip" id="status"></span></div><img id="new" alt="Revised policy"><div class="metrics" id="mnew"></div></div>
+<div class="figure"><div class="fig"><b>Goal image</b><span class="chip" id="visibility"></span></div><img id="goal" alt="Goal used by both policies"><div class="metrics">Position &lt; 20<br>Angle &lt; 20°</div></div>
+</div>
+<div class="row controls"><button class="primary" id="play">Play</button><input id="scrub" type="range" aria-label="Simulator action" min="0" max="50" value="0"><small id="counter"></small><button id="best">Closest</button><button id="finish">End</button></div>
+<div id="chart" class="plot"></div>
+<div class="small"><b class="red">Original</b> &nbsp; <b class="green">Revised</b> &nbsp; Above the dashed line, at least one limit is exceeded. Each path stops at its own final action.</div>
+<hr>
+<div id="finding"></div>
+<details><summary>How to read these numbers</summary><div class="small" id="details"></div></details>
+</section>
+<h2>What changed?</h2>
+<p>The old detector discarded a crescent of 29 blue pixels. A new check at the image border recovers the target center to within 0.4 camera pixels. The last remaining failure came from contact. By step 25 the new planner put the pusher within 2.5 simulator units, yet the T was 61.6° off. When no pixels are visible, the new planner can also search several plausible locations. It also proposes more varied paths, with a larger search budget. These changes were introduced together. This comparison measures the whole revision.</p>
+<p>On the visible cases, the earlier planner could get the pusher within four simulator units and still lose because the block ended up too far away. Two of the original Fiber attempts came close on the first plan, then moved farther away on the second.</p>
+<h2>What this proves</h2>
+<p>The revised system recovered five of the original six Fiber misses when replayed on the familiar panel. On a separate 1,000-start sample, it succeeded on 2,998 of 3,000 attempts across three trained models. Each result allows five preceding controls and up to 50 actions. This page shows selected failures in simulation.</p>
+<p class="small">The simulator combines the two position errors by taking the square root of the sum of their squares. All four coordinates are measured in the 512-unit environment. The camera is 224 pixels wide. The action traces and terminal tests were checked against the saved records. Only the offline scorer sees reference state. All frames are embedded locally.</p>
+</main>
+<script>
+const runs=@@DATA@@;
+const by=id=>document.getElementById(id),set=(id,t)=>by(id).textContent=t;
+const stories={
+1676973:['Clipped target','The pusher center lies beyond the left border. The old detector filtered out the sliver of blue and guessed a spot about 38 camera pixels too low. The full position allowance is only 8.75 camera pixels.'],
+1811894:['Late contact','The block barely needed to move. The pusher passed close to the target, then a late contact displaced the T.'],
+1933334:['Second push','The hand almost matched the goal by step 25. The T was still a little too far away. The next push sent it farther from the goal.'],
+1038305:['Rotation','Contact left the block out of position. Compare its angle with the goal and watch the correction after step 25.'],
+910892:['Hard turn','The first plan put the pusher in place but missed the required rotation by about 101°. The second got much closer.']};
+let run,timer,list;
+function stop(){clearInterval(timer);timer=null;set('play','Play')}
+function ratio(r){return Math.max(r[2],r[3])/20}
+function graph(s){
+ const x=i=>33+15*i,y=v=>124-Math.min(4,v)*28;
+ let out='<svg viewBox="0 0 800 146" role="img" aria-label="Distance from both tolerance limits by action">';
+ out+='<rect x="33" y="96" width="750" height="28" fill="#edf7ee"/>';
+ for(let k of [0,1,2,3,4])out+='<line x1="33" x2="783" y1="'+y(k)+'" y2="'+y(k)+'" stroke="'+(k===1?'#315964':'#e2e9e7')+'" stroke-dasharray="'+(k===1?'6 4':'0')+'"/><text x="3" y="'+(y(k)+4)+'" fill="#415664" font-size="13">'+k+(k===4?'+':'×')+'</text>';
+ for(let k of [0,10,20,25,30,40,50])out+='<text x="'+x(k)+'" y="142" text-anchor="middle" font-size="13" fill="#415664">'+k+'</text>';
+ for(let [name,col] of [['old','#b14430'],['new','#006959']]){
+ const q=run[name].error,points=q.map((r,i)=>x(i)+','+y(ratio(r))).join(' '),at=Math.min(s,q.length-1);
+ out+='<polyline points="'+points+'" stroke="'+col+'" fill="none" stroke-linejoin="round" stroke-width="2.2"/><circle cx="'+x(at)+'" cy="'+y(ratio(q[at]))+'" r="4" fill="'+col+'"/>';
+ }
+ out+='<line x1="'+x(s)+'" x2="'+x(s)+'" y1="8" y2="124" stroke="#163547"/>';
+ by('chart').innerHTML=out+'</svg>'
+}
+function display(){
+ const s=Number(by('scrub').value);
+ for(let name of ['old','new']){
+ let q=run[name],k=Math.min(q.error.length-1,s),e=q.error[k];by(name).src=q.frames[k];
+ by('m'+name).innerHTML='Position '+e[2].toFixed(1)+'<br>Angle '+e[3].toFixed(1)+'°';
+ }
+ set('counter',s+' / 50');graph(s)
+}
+function choose(){
+ stop();run=list[Number(by('trial').value)];let k=run.old.best,at=run.old.error[k],second=run.old.error[25],b=run.new.hit;
+ set('intro',stories[run.row][1]);set('visibility',run.row===1676973?'Center clipped':'Pusher visible');
+ by('goal').src=run.goal;set('original',run.mode==='fiber'?'Original Fiber':'Free search');
+ set('status',b?'Solved at '+b:'Miss');by('status').className='chip '+(b?'green':'red');
+ by('finding').innerHTML='<strong>The original came closest at step '+k+'.</strong> Its position error was '+at[2].toFixed(1)+' and its angle error was '+at[3].toFixed(1)+'°. At step 25, the pusher and block were '+second[0].toFixed(1)+' and '+second[1].toFixed(1)+' units from their respective targets. '+(b?'The revised plan met both limits at step '+b+'.':'The revision still missed this run. Both of the other trained models solved this scene on step 49.');
+ by('details').innerHTML='The plot shows the larger of the position and angle errors as a multiple of the allowed limit, capped at 4×. The closest step minimizes this multiple. A solved replay holds its final frame. Episode '+run.episode+', start '+run.start+', trained seed '+run.seed+'.<p>Original action SHA-256<br><code>'+run.old.digest+'</code></p><p>Revised action SHA-256<br><code>'+run.new.digest+'</code></p>';
+ by('scrub').value=25;display()
+}
+function group(){list=runs.filter(x=>x.mode===by('planner').value);by('trial').replaceChildren(...list.map((d,k)=>new Option(stories[d.row][0]+' · seed '+d.seed,k)));choose()}
+by('play').onclick=()=>{if(timer){stop();return}if(+by('scrub').value===50||+by('scrub').value===25){by('scrub').value=0;display()}set('play','Pause');timer=setInterval(()=>{by('scrub').stepUp();display();if(+by('scrub').value===50)stop()},155)};
+by('planner').onchange=group;by('trial').onchange=choose;by('scrub').oninput=()=>{stop();display()};
+by('best').onclick=()=>{stop();by('scrub').value=run.old.best;display()};by('finish').onclick=()=>{stop();by('scrub').value=50;display()};group();
+</script></html>

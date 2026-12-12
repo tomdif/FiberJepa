@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiber-JEPA · When the camera misses a detail</title>
+<style>
+:root{--ink:#122d37;--dim:#49636b;--line:#d9e2e3;--sand:#f3f5f0;--teal:#007563;--orange:#ab402f}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--sand);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1160px;margin:auto;padding:38px clamp(14px,5vw,58px) 68px}
+nav,header,.row,.controls,.titles{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav{font-size:12px;text-transform:uppercase;font-weight:650;letter-spacing:.12em;border-bottom:1px solid #c2d2d2;padding-bottom:14px}
+nav strong{color:var(--teal)} h1,h2,p{margin:0}h1{font:500 clamp(30px,4.5vw,53px)/1.06 Georgia,serif;letter-spacing:-.042em;margin:27px 0 14px}
+h2{font-size:clamp(21px,3.3vw,28px);letter-spacing:-.035em;line-height:1.2}
+p{max-width:83ch;color:var(--dim)}.intro{font-size:18px;margin-bottom:25px}
+article{padding:clamp(15px,2.5vw,30px);background:white;border:1px solid var(--line);border-radius:20px;margin:18px 0}
+.flag{font:650 11px/1.4 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+article>p{margin-top:11px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:19px}
+.tile{min-width:0}h3{font-size:15px;line-height:1.2;margin:0 0 8px;letter-spacing:-.015em}.media{border-radius:11px;overflow:hidden;border:1px solid var(--line);background:#eef2f5;aspect-ratio:1;position:relative}
+canvas,img{display:block;width:100%;height:100%;object-fit:contain}.badge{font-size:11px;letter-spacing:.02em;background:#e4f2eb;color:#166857;padding:3px 7px;border-radius:6px;font-weight:640}
+.badge.bad{color:#973427;background:#fff0ec}.metric{font-weight:600;font-size:14px;line-height:1.5;margin-top:7px;min-height:42px;font-variant-numeric:tabular-nums}
+.mute{font-size:13px;color:var(--dim);font-weight:400}.controls{margin:15px 0 0;gap:12px;flex-wrap:nowrap}
+button,select{border:1px solid #bdcdce;background:white;padding:10px 14px;border-radius:8px;font:600 13px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);cursor:pointer}
+button.primary{color:white;background:var(--ink);min-width:91px;border-color:var(--ink)}button:hover,select:hover{box-shadow:0 1px 4px #122d3720}
+input[type=range]{min-width:45px;flex:1;accent-color:var(--teal)}output{font:500 13px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.notes{padding-top:15px;border-top:1px solid var(--line);margin-top:19px;display:grid;grid-template-columns:1fr 1fr;gap:25px;font-size:14px}
+.notes b{display:block;margin-bottom:4px;color:var(--ink)}.notes strong{color:var(--ink)}.more{margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.more label{font-size:13px}.legend{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dim)}
+.legend i{border:2px dashed var(--orange);width:12px;height:12px;border-radius:50%;display:block}
+footer{color:var(--dim);font-size:13px;line-height:1.6;padding:6px 0 0}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.2em}
+@media(max-width:680px){main{padding-top:18px}.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile:first-child{grid-column:1/-1;display:grid;grid-template-columns:124px 1fr;column-gap:12px;align-items:start}.tile:first-child .media{grid-row:1/3;grid-column:1}.tile:first-child h3{grid-column:2;margin:12px 0 0}.tile:first-child .metric{grid-column:2;margin:0}.notes{grid-template-columns:1fr;gap:12px}.controls{gap:6px}.controls button{padding:9px;font-size:12px;min-width:60px}output{font-size:11px}button.jump{display:none}.metric{font-size:12px}.mute{font-size:12px}nav{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head>
+<body><main>
+<nav><strong>Fiber-JEPA &nbsp; / &nbsp; failure analysis</strong><span>Private research &nbsp; · &nbsp; 12 Dec 2026</span></nav>
+<h1>What the camera left out</h1>
+<p class="intro">Two pushers near the edge of the table caused very different mistakes. Scrub through the recorded actions to see what the model could see and what the judge measured.</p>
+<article>
+<div class="flag">01 &nbsp; / &nbsp; Standard PushT &nbsp; · &nbsp; fresh episode 5048</div>
+<header><h2>The T is in place. The pusher is still missing.</h2><span class="badge bad">1 miss in 4,821 attempts</span></header>
+<p>The target image contains no blue pixels. The judge also checks the blue pusher’s position, even when its target is outside the image. The shaded border and dashed target below come from replay data. The model never saw them.</p>
+<div class="more">
+<label><input type="checkbox" id="show" checked> Reveal the hidden area</label>
+<span class="legend"><i></i> Graded pusher target</span>
+<select id="rep" aria-label="Comparison run"><option value="1">Compare with seed 42</option><option value="2">Compare with seed 3072</option></select>
+</div>
+<div class="tiles">
+<div class="tile"><h3>Goal image</h3><div class="media"><canvas width="640" height="640" id="sg" role="img" aria-label="Goal image with optional off-camera pusher marker"></canvas></div><div class="metric">Target is 19.4 px below the frame<div class="mute">The gray T is the object to match.</div></div></div>
+<div class="tile"><h3>Seed 0 &nbsp; · &nbsp; missed</h3><div class="media"><canvas width="640" height="640" id="sa" role="img" aria-label="Failed replay"></canvas></div><div id="am" class="metric"></div></div>
+<div class="tile"><h3 id="su">Seed 42 &nbsp; · &nbsp; solved</h3><div class="media"><canvas width="640" height="640" id="sb" role="img" aria-label="Successful replay"></canvas></div><div id="bm" class="metric"></div></div>
+</div>
+<div class="controls"><button id="splay" class="primary">Play</button><input id="sbar" type="range" min="0" max="50" value="25" aria-label="Standard PushT step"><output id="scount">25 / 50</output><button class="jump" id="s25">Step 25</button><button class="jump" id="send">Finish</button></div>
+<div class="notes"><p><b>How a correct push could fail</b>By step 25, seed 0 had placed the T within 0.8 simulator pixels and 1.7° of its goal. It explored the left edge for too long and finished 192 pixels from the required pusher position. Seeds 42 and 3072 found it at steps 50 and 49.</p><p><b>What the score means</b>The combined distance across pusher and T must be under 20 simulator pixels. The T must also be within 20°. Three models faced the same 1,607 episodes. All three succeeded on 1,606 of them. The unobserved pusher position remains ambiguous.</p></div>
+</article>
+<article>
+<div class="flag">02 &nbsp; / &nbsp; Push-T Pro &nbsp; · &nbsp; development task 283</div>
+<header><h2>One stray pixel turned the goal around.</h2><span class="badge">Solved after 28 steps</span></header>
+<p>A pixel at the bottom edge blended the blue pusher with the gray border. Its color passed the T filter. Because the orientation estimate gives distant pixels much more weight, that one point changed the model’s reading of the T by nearly half a turn.</p>
+<div class="tiles">
+<div class="tile"><h3>Goal image</h3><div class="media"><canvas width="672" height="672" id="pg" role="img" aria-label="The stray pixel beside the pusher, marked on the original goal and shown magnified"></canvas></div><div class="metric">True orientation 219.74°<div class="mute">The inset highlights the stray pixel.</div></div></div>
+<div class="tile"><h3>Original &nbsp; · &nbsp; missed</h3><div class="media"><img id="pa" alt="Original Push-T Pro development replay"></div><div id="pam" class="metric"></div></div>
+<div class="tile"><h3>Revised &nbsp; · &nbsp; solved</h3><div class="media"><img id="pb" alt="Corrected Push-T Pro development replay"></div><div id="pbm" class="metric"></div></div>
+</div>
+<div class="controls"><button class="primary" id="pplay">Play</button><input id="pbar" type="range" min="0" max="60" value="28" aria-label="Push-T Pro step"><output id="pcount">28 / 60</output><button class="jump" id="p28">Step 28</button><button class="jump" id="pend">Finish</button></div>
+<div class="notes"><p><b>Why it stopped</b>The first detector read the target as 46.94°. It stopped with the T 160.67° from the true goal. The revised detector estimates the center first and rejects pixels beyond the T’s possible extent. It read 219.62° and finished 2.82° from the target.</p><p><b>What changed in the score</b>Seed 0 went from 499/500 to 500/500 on development. The official Pro grader checks only the T, but it requires ten consecutive steps in tolerance. The replay shows the first 60 of 300 possible steps. This example guided development and is excluded from test evidence.</p></div>
+</article>
+<footer>Each frame is from a replay of stored commands. Camera images measure 224 × 224 pixels. Distances in the readouts use the simulator’s 512 × 512 scale. Camera overlays are for diagnosis only. Pro observations were reconstructed using the official renderer. The two revisions can draw different plans when their parallel batches change.<br><a href="pusht_misses.html">View the original eleven PushT misses</a> &nbsp; · &nbsp; <a href="https://github.com/halcdev/jepa-dojo/blob/24f06e93ef572a6c72ff5e7ee66b9609aec57e1b/jepa_dojo/pusht_pro/README.md">Push-T Pro scoring rules</a></footer>
+</main>
+<script id="frames" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('frames').textContent);
+const el=id=>document.getElementById(id);
+function pic(url){const s=new Image();s.src=url;return s}
+const pack=D.standard.views.map(v=>({...v,pics:v.frames.map(pic)}));
+const sg=pic(D.standard.goal),pg=pic(D.pro.goal);
+function circle(c,p,r,color,fill=false){
+ c.beginPath();c.arc(p[0],p[1],r,0,Math.PI*2);c.lineWidth=3;c.strokeStyle=color;c.fillStyle=color;fill?c.fill():c.stroke()
+}
+function table(id,v,j,goal=false){
+ const ctx=el(id).getContext('2d'), t=Math.min(j,v.paths.length-1), img=goal?sg:v.pics[t];
+ if(!img.complete||!img.naturalWidth){img.onload=standard;return}
+ const show=el('show').checked;
+ ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#ecf1f2';ctx.fillRect(0,0,640,640);
+ if(!show){ctx.drawImage(img,0,0,640,640);return}
+ ctx.translate(120,56);ctx.drawImage(img,0,0,512,512);
+ ctx.setLineDash([]);ctx.lineWidth=1;ctx.strokeStyle='#8da2ad';ctx.strokeRect(0,0,512,512);
+ ctx.fillStyle='#657d88';ctx.font='500 20px system-ui';ctx.fillText('OUTSIDE CAMERA',5,-18);
+ if(!goal){
+  ctx.strokeStyle='#345eae88';ctx.lineWidth=4;ctx.beginPath();v.paths.slice(0,t+1).forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();
+  const [x,y]=v.paths[t];if(x<0||y<0||x>512||y>512)circle(ctx,[x,y],15,'#4873df',true);
+ }
+ ctx.setLineDash([9,6]);circle(ctx,v.goal,20,'#ad3927');ctx.setLineDash([]);circle(ctx,v.goal,3,'#ad3927',true);
+}
+function standard(){
+ const a=pack[0],b=pack[Number(el('rep').value)],j=Number(el('sbar').value);
+ el('scount').textContent=j+' / 50'; el('su').textContent='Seed '+b.seed+'  ·  solved';
+ table('sg',a,j,true);table('sa',a,j);table('sb',b,j);
+ for(const [v,key] of [[a,'am'],[b,'bm']]){
+  const m=v.metric[Math.min(j,v.metric.length-1)];
+  el(key).innerHTML=j===0?'Starting pose':'T error '+m[1].toFixed(1)+' px · '+m[3].toFixed(1)+'°<div class="mute">Pusher error '+m[0].toFixed(1)+' px</div>'
+ }
+}
+function goalPro(){
+ if(!pg.complete||!pg.naturalWidth){pg.onload=goalPro;return}
+ const c=el('pg').getContext('2d');c.setTransform(3,0,0,3,0,0);c.drawImage(pg,0,0);
+ c.strokeStyle='#ad3927';c.lineWidth=1;c.beginPath();c.arc(30.5,220.5,3,0,Math.PI*2);c.stroke();
+ c.beginPath();c.moveTo(33,219);c.lineTo(130,174);c.stroke();
+ c.imageSmoothingEnabled=false;c.drawImage(pg,23,214,15,10,130,148,84,56);
+ c.strokeRect(130,148,84,56);c.strokeRect(130+7*5.6,148+6*5.6,5.6,5.6)
+}
+function pro(){
+ const j=Number(el('pbar').value);el('pcount').textContent=j+' / 60';
+ D.pro.views.forEach((v,i)=>{
+  const key=i?'pb':'pa',t=v.at<0?j:Math.min(v.at,j);const m=v.metric[t];el(key).src=v.frames[t];
+  el(key+'m').innerHTML='T error '+m[0].toFixed(1)+' px · '+m[1].toFixed(1)+'°<div class="mute">Read target as '+(i?'219.62°':'46.94°')+'</div>'
+ })
+}
+function wire(root,jump,draw){
+ const bar=el(root+'bar'),button=el(root+'play');let playing,initial=true;
+ function stop(){clearInterval(playing);playing=null;button.textContent='Play'}
+ function at(t){stop();initial=false;bar.value=t;draw()}
+ button.onclick=()=>{if(playing){stop();return}if(Number(bar.value)>=Number(bar.max)||initial){bar.value=0;draw()}
+  initial=false;button.textContent='Pause';playing=setInterval(()=>{bar.stepUp();draw();if(+bar.value>=+bar.max)stop()},115)
+ };
+ bar.oninput=()=>{initial=false;stop();draw()};el(root+jump).onclick=()=>at(jump);el(root+'end').onclick=()=>at(bar.max);draw()
+}
+el('show').onchange=standard;el('rep').onchange=standard;
+wire('s',25,standard);wire('p',28,pro);goalPro()
+</script></body></html>
