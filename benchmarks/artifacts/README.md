@@ -27,10 +27,14 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-12 ZIP archives contain **1,222 files** including **61 PyTorch checkpoints**. Downloading all of them takes 608.2 MB. The installed files occupy 1.54 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+16 ZIP archives contain **1,452 files** including **88 PyTorch checkpoints**. Downloading all of them takes 725.6 MB. The installed files occupy 1.68 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
+| [clear-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/clear-models.zip) | 51.5 | 46 | Restricted retraining, episode lists and model digests for transfer experiments | [SHA-256](clear-models.json) |
+| [clear-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/clear-runs.zip) | 5.1 | 76 | CLEAR-LeWM strict and moderate task outcomes, control streams and protocol audits | [SHA-256](clear-runs.json) |
+| [cube-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/cube-controls.zip) | 59.5 | 6 | Aligned and inverse-only Cube retraining controls | [SHA-256](cube-controls.json) |
+| [cube-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/cube-runs.zip) | 1.4 | 102 | Single Cube trials including all three control fits | [SHA-256](cube-runs.json) |
 | [development-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/development-models.zip) | 64.4 | 7 | Exploratory fits including an intermediate Cube pilot, excluded from primary comparisons | [SHA-256](development-models.json) |
 | [fixture-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/fixture-runs.zip) | 50.3 | 37 | Simulated precision tests, perturbations, development and confirmation | [SHA-256](fixture-runs.json) |
 | [long-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/long-models.zip) | 23.8 | 7 | Visual AntMaze and corrected FourRoom policies | [SHA-256](long-models.json) |
