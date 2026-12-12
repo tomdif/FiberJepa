@@ -8,6 +8,7 @@ from pathlib import Path
 
 BASE = "https://rail.eecs.berkeley.edu/datasets/ogbench/"
 FOLDER = Path("data/multi")
+SHA = json.loads(Path("configs/multi-data.json").read_text())
 CONFIG = Path("research/JEPA4R/configs/env/cube/official_sources.json")
 
 
@@ -18,6 +19,8 @@ def fetch(count, split, part=0):
     else:
         spec = json.loads(CONFIG.read_text())[str(count)]["files"][split]
     p = FOLDER / spec["name"]
+    if p.name != spec["name"] or not spec["url"].startswith(BASE):
+        raise ValueError("Unexpected OGBench source")
     tmp = p.with_suffix(".partial")
     if not p.exists():
         subprocess.run(
@@ -39,14 +42,19 @@ def fetch(count, split, part=0):
         )
         if "bytes" in spec and tmp.stat().st_size != spec["bytes"]:
             raise IOError("unexpected file length")
-        tmp.replace(p)
+    candidate = p if p.exists() else tmp
+    with candidate.open("rb") as f:
+        digest = hashlib.file_digest(f, "sha256").hexdigest()
+    if spec["name"] in SHA and digest != SHA[spec["name"]]:
+        raise IOError(f"Checksum mismatch for {spec['name']}")
     import zipfile
 
-    with zipfile.ZipFile(p) as f:
+    with zipfile.ZipFile(candidate) as f:
         if not {"qpos.npy", "qvel.npy", "observations.npy"}.issubset(f.namelist()):
             raise IOError("archive lacks required arrays")
-    with p.open("rb") as f:
-        print(hashlib.file_digest(f, "sha256").hexdigest(), p, p.stat().st_size, flush=True)
+    if candidate == tmp:
+        tmp.replace(p)
+    print(digest, p, p.stat().st_size, flush=True)
 
 
 if __name__ == "__main__":

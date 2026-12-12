@@ -94,7 +94,7 @@ The [benchmark index](benchmarks/README.md) also covers the four H-JEPA environm
 | Push-T Pro | [Perception](fiber/pro/optics.py) · [Dynamics](fiber/pro/model.py) · [Search](fiber/pro/search.py) · [Training](scripts/train_pro.py) |
 | Standard PushT | [Path proposal](fiber/pathflow.py) · [Contact](fiber/contact.py) · [Hidden endpoints](fiber/posterior.py) |
 | TwoRoom, Reacher and Cube | [Grid planning](fiber/grid.py) · [Reacher](fiber/reach.py) · [Neural control](fiber/neural.py) |
-| Multi-object manipulation | [Visual tracking](fiber/multi/memory.py) · [Controllers](fiber/multi/responses.py) · [Evaluation](fiber/multi/bench.py) |
+| Multi-object manipulation | [Visual tracking](fiber/multi/memory.py) · [Controllers](fiber/multi/responses.py) · [Evaluation](fiber/multi/bench.py) · [Reproduction](docs/manipulation.md) |
 | Other evaluation protocols | [H-JEPA](scripts/native_h.py) · [CLEAR](scripts/clear_eval.py) · [DROID](scripts/test_droid.py) |
 
 ## Scope and rights

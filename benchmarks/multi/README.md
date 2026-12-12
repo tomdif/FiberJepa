@@ -1,5 +1,7 @@
 # Multi-object manipulation
 
+[Reproduce the tables, run simulations and train from play](../../docs/manipulation.md) · [Download the trial data](../artifacts/README.md)
+
 This series uses OGBench tasks with a 224 × 224 RGB view, a 19-dimensional arm reading and the XYZ coordinates of each target. It uses supervised state information from offline play to train perception and motion models. At inference the current cube positions must be estimated from the images. A task-specific planner orders moves, chooses grips and checks the result.
 
 ## Native simultaneous success
