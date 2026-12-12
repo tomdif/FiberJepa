@@ -1,5 +1,7 @@
 # Benchmark index
 
+[Download weights and trial records](artifacts/README.md) · [How Fiber differs](../docs/differences.md) · [License and credit](../NOTICE)
+
 These are local research runs. A row is a particular evaluation contract. Repeated training seeds on one task are repeated measurements. Different observation rules, command limits and success tests make a pooled ranking misleading.
 
 | Experiment | Inputs and task | Result | Records |
@@ -12,6 +14,7 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 | [Endpoint constraints](standard/README.md) | Matched planner with fixed, slack or free endpoints | Fixed 5,821 / 6,000, calibrated free 5,826 / 6,000 on reserve | [Clustered estimates](standard/anchor.json) |
 | [H-JEPA tasks](hjepa/README.md) | Cube, PushT, Visual AntMaze and FourRoom in the authors' evaluator | Fiber 600 / 600 across 200 tasks, three fits | [First hits and digests](hjepa/native.csv) · [Checkpoint identities](hjepa/native.json) |
 | [OGBench manipulation](multi/README.md) | RGB, arm measurements and XYZ goals for 2, 3, 4 or 8 cubes | 750 / 750 for each smaller set, 749 / 750 for eight cubes | [Breakdown](multi/ogbench.json) |
+| [Image-only execution](multi/README.md#what-changes-with-just-the-images) | Current and goal RGB without live arm measurements or goal coordinates | 747 / 750 with two cubes, 746 / 750 with three | [RGB breakdown](multi/rgb.json) |
 | [Eight-cube controls](multi/README.md) | Same 250 independent resets and target coordinates | Four systems tied at 750 / 750. The affine controller used the fewest actions. | [Paired results](multi/paired.json) |
 | [Simulated fixture](multi/README.md) | Withdraw and settle within 10 mm under prescribed disturbances | Four cubes 500 / 500, eight cubes 200 / 200 | [Development and confirmation](multi/fixture.json) |
 | [Latency](latency/README.md) | One image pair to 25 actions | 50 timed examples after five warm-ups per model | [Raw timings](latency) |

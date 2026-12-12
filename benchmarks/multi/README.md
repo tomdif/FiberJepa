@@ -15,6 +15,24 @@ Each size has five tasks with 50 resets per task, repeated across seeds 0, 42 an
 
 A timeout costs the full budget. The two eight-cube failures occurred under different fits. Native success is the first simultaneous hit. A trajectory may hit that condition before withdrawing the gripper. Neither native success nor a low command count implies a production-ready grasp.
 
+## What changes with just the images?
+
+We removed the current arm readings and numeric goal coordinates for the two- and three-cube panels. The [visual observer](../../fiber/multi/blind.py) estimates the arm from the current RGB image and the target positions from the goal image. It learned the arm estimate from labeled states during offline play. This study tests what the system needs during execution. It still uses supervised training and a known camera configuration.
+
+| Cubes | Training seed 0 | 42 | 3072 | Total | Mean commands |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | 249 / 250 | 250 / 250 | 248 / 250 | 747 / 750 | 193.08 |
+| 3 | 249 / 250 | 250 / 250 | 247 / 250 | 746 / 750 | 288.94 |
+
+The [RGB breakdown](rgb.json) includes deadlines and task averages. All three two-cube timeouts recurred with three cubes at the same training and reset seeds. The fourth occurred only with three cubes. None of those seven timeouts registered a missed grasp. That observation alone does not identify the cause. The [trial archive](../artifacts/multi-runs.json) includes their action sequences.
+
+| Training seed | Reset seed | Task | Reset index | Timed out with |
+| ---: | ---: | ---: | ---: | --- |
+| 0 | 970400032 | 4 | 32 | Two and three cubes |
+| 3072 | 970100030 | 1 | 30 | Two and three cubes |
+| 3072 | 970400028 | 4 | 28 | Two and three cubes |
+| 3072 | 970300046 | 3 | 46 | Three cubes |
+
 ## Stronger controls on fresh eight-cube starts
 
 The [matched comparison](paired.json) uses a new set of 250 starts. Initial state hashes and target coordinate hashes agree across systems and seeds. The [checker](../../scripts/check_paired.py) verifies these pairs, model identities, actions and call counts. For intervals we resample the 50 resets within each of the five tasks and keep all fits from a reset together.

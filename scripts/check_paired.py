@@ -12,14 +12,14 @@ def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
-def read(method, seed, split):
+def read(method, seed, split, source_root=Path(".")):
     source = Path(f"results/paired/{split}/{method}_{seed}.json")
     d = json.loads(source.read_text())
     p = d["policy"]
     assert (d["method"], d["seed"], d["split"], d["budget"]) == (method, seed, split, 1500)
-    assert d["evaluator"] == sha("scripts/compare_cubes.py")
+    assert d["evaluator"] == sha(source_root / "scripts/compare_cubes.py")
     assert len(d["sources"]) == 10 and all(
-        sha(f"fiber/multi/{k}.py") == v for k, v in d["sources"].items()
+        sha(source_root / f"fiber/multi/{k}.py") == v for k, v in d["sources"].items()
     )
     assert p["comparison"] == method and p["count"] == 8 and p["seed"] == seed
     assert p["arm"] and p["goal_xyz"] and p["strategy"] == "evidence"
@@ -50,13 +50,13 @@ def read(method, seed, split):
     return rows, sha(source)
 
 
-def check(split="check", methods=("fiber", "affine", "linear", "state")):
+def check(split="check", methods=("fiber", "affine", "linear", "state"), source_root=Path(".")):
     seeds = [0, 42, 3072] if split == "check" else [0]
     common = None
     record = {}
     values = {}
     for method in methods:
-        run = [read(method, s, split) for s in seeds]
+        run = [read(method, s, split, source_root) for s in seeds]
         groups = [rows for rows, _ in run]
         for rows in groups:
             coupled = [q[:3] for q in rows]
@@ -119,9 +119,15 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--split", choices=["check", "dev"], default="check")
     p.add_argument("--methods", nargs="+", default=["fiber", "affine", "linear", "state"])
+    p.add_argument(
+        "--source-root",
+        type=Path,
+        default=Path("."),
+        help="Original evaluator checkout for the source hash checks (research-snapshot-v1 for the released runs)",
+    )
     p.add_argument("--out")
     o = p.parse_args()
-    d = check(o.split, o.methods)
+    d = check(o.split, o.methods, o.source_root)
     if o.out:
         Path(o.out).write_text(json.dumps(d, allow_nan=False, indent=2) + "\n")
     for method, row in d["models"].items():

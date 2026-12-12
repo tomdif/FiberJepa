@@ -2,7 +2,7 @@
 
 **Many paths can reach the same point. What will each path move along the way?**
 
-[What sets Fiber apart](docs/differences.md) · [All benchmarks](benchmarks/README.md) · [Method](docs/method.md) · [Model card](MODEL_CARD.md) · [Training](docs/push-t-pro.md) · [Evidence](benchmarks/pusht-pro/README.md) · [Related work and licenses](docs/related-work.md)
+[What sets Fiber apart](docs/differences.md) · [All benchmarks](benchmarks/README.md) · [Weights and trial data](benchmarks/artifacts/README.md) · [Method](docs/method.md) · [Model card](MODEL_CARD.md) · [Training](docs/push-t-pro.md) · [Evidence](benchmarks/pusht-pro/README.md) · [Related work and licenses](docs/related-work.md)
 
 A robot can reach the same point by taking many paths. In a pushing task, one path misses the object, one slides it, and another spins it. Fiber-JEPA learns how a control moves the part of the scene the robot can influence directly. It uses that response to construct plans, then predicts what else will move along each path.
 
@@ -43,6 +43,13 @@ make check
 ```
 
 The model returns a two-dimensional simulator command from a goal image and a current observation. See the [model card](MODEL_CARD.md) and the [training and replay guide](docs/push-t-pro.md). Each trained network has **112,869 parameters**. Search and visual preprocessing add computation.
+
+The [research catalog](benchmarks/artifacts/README.md) lists additional models, per-episode results, timings and controls. Choose a single bundle or download all the archives with checksum verification.
+
+```bash
+python tools/artifacts.py list
+python tools/artifacts.py fetch standard-models multi-models
+```
 
 ## What the models do
 

@@ -1,0 +1,57 @@
+# Checkpoints and trial records
+
+Use the [research release](https://github.com/tomdif/FiberJepa/releases/tag/research-v1) for the standard, long-horizon and manipulation studies. The [Push-T Pro release](https://github.com/tomdif/FiberJepa/releases/tag/pusht-pro-v1) has the three primary Push-T Pro checkpoints and traces. Both are public. You can inspect a manifest before downloading any large file.
+
+## Download and verify
+
+Start in a clean checkout with Python 3.11 or later. The two downloaders use only the standard library. The research installer checks the archive and each payload against the hashes in this repository. It reuses matching files and refuses to replace a conflicting file.
+
+```bash
+python tools/artifacts.py list
+python tools/artifacts.py fetch standard-models multi-models
+python tools/artifacts.py verify standard-models multi-models
+```
+
+For the full collection including exploratory and superseded experiments, use a clean directory. The last two commands verify the primary Pro traces and the separate development controls.
+
+```bash
+python tools/artifacts.py fetch --all
+python tools/artifacts.py verify --all
+python tools/fetch_pro.py --with-traces
+python tools/check_pro.py --weights --traces results/pro
+python tools/check_ablations.py --traces results/pro
+```
+
+To keep your own experimental outputs separate, use `python tools/artifacts.py fetch --root archive standard-runs` or specify `--from-dir` with a directory of downloaded ZIPs. Run evaluation scripts in a different checkout to avoid mixing published trials with new ones. A fresh run can differ across devices and simulator versions.
+
+## Research release contents
+
+<!-- inventory -->
+11 ZIP archives contain **934 files** including **61 PyTorch checkpoints**. Downloading all of them takes 568.5 MB. The installed files occupy 1.50 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+
+| Download | MB | Files | Contents | Digests |
+| --- | ---: | ---: | --- | --- |
+| [development-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/development-models.zip) | 64.4 | 7 | Exploratory fits including an intermediate Cube pilot, excluded from primary comparisons | [SHA-256](development-models.json) |
+| [fixture-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/fixture-runs.zip) | 50.3 | 37 | Simulated precision tests, perturbations, development and confirmation | [SHA-256](fixture-runs.json) |
+| [long-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/long-models.zip) | 23.8 | 7 | Visual AntMaze and corrected FourRoom policies | [SHA-256](long-models.json) |
+| [long-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/long-runs.zip) | 3.3 | 42 | Fiber on H-JEPA tasks, auxiliary comparisons and episode audits | [SHA-256](long-runs.json) |
+| [multi-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multi-models.zip) | 31.8 | 17 | Multi-cube sensing, arm and grip models, state-only controls and calibration | [SHA-256](multi-models.json) |
+| [multi-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multi-runs.zip) | 144.2 | 76 | OGBench two, three, four and eight cubes, RGB controls and development runs | [SHA-256](multi-runs.json) |
+| [paired-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paired-runs.zip) | 113.5 | 16 | Matched eight-cube runs, including action arrays, call times, goal and initial hashes | [SHA-256](paired-runs.json) |
+| [pro-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/pro-controls.zip) | 33.7 | 51 | Development-only Push-T Pro training controls and all proposal traces | [SHA-256](pro-controls.json) |
+| [standard-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/standard-models.zip) | 53.7 | 29 | Four standard environments, contact controls and fitted priors | [SHA-256](standard-models.json) |
+| [standard-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/standard-runs.zip) | 49.7 | 645 | Local, native and prospective results, planner controls, diagnostic panels and timing records | [SHA-256](standard-runs.json) |
+| [superseded](https://github.com/tomdif/FiberJepa/releases/download/research-v1/superseded.zip) | 0.1 | 7 | Excluded FourRoom fits with training overlap, retained only for provenance | [SHA-256](superseded.json) |
+<!-- end inventory -->
+
+Each manifest specifies the filename, size and SHA-256 digest for the ZIP and for every installed file. When available, checkpoint entries also include the seed, training step and configuration fields. Each ZIP includes attribution and a `SHA256SUMS` list. The installer only extracts payload files into `models/` and `results/`.
+
+## Choose the right records
+
+- **Push-T Pro.** Use [the main release](https://github.com/tomdif/FiberJepa/releases/tag/pusht-pro-v1) for test performance. The `pro-controls` archive contains development runs. See the [protocol and replay instructions](../../docs/push-t-pro.md).
+- **Standard control.** The [standard guide](../../docs/standard.md) distinguishes the official draws, native resets and reserved episodes. The `standard-models` archive includes the training control and priors. Single Cube shares its main model with the longer tasks.
+- **Long-horizon control.** The [H-JEPA guide](../hjepa/README.md) identifies each model and the observations it uses. Get both `standard-models` and `long-models` for all four tasks. The original FourRoom fit included overlapping training episodes. Its separately archived `superseded` files are excluded from every headline result.
+- **Manipulation.** See [the task definitions](../multi/README.md) for the difference between native simultaneous success, the paired comparison and the precision fixture. Multiple fits on a reset are correlated. Some files are exploratory and do not enter a main table.
+- **Reproducibility.** A matching digest establishes file identity. The [benchmark index](../README.md) links to the actual task definitions, result checkers and known limits. The archives exclude external checkpoints, source datasets and simulator installations. Follow [third-party setup and credit](../../THIRD_PARTY.md) for these dependencies.
+
+The original code, model weights and fitted parameters are distributed under [MIT](../../LICENSE). Original experiment results use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [notice](../../NOTICE) for scope and attribution.
