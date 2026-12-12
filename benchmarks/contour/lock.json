@@ -1,0 +1,368 @@
+{
+  "utc": "2026-12-12T22:36:19.554928+00:00",
+  "parent": "fecc65f9a74732dc6f9a59f631f6f24b0616099e7d0211d1f34dc30392389095",
+  "draw": 135019684,
+  "development": [
+    [
+      45038793,
+      16
+    ],
+    [
+      572923,
+      28
+    ],
+    [
+      33460029,
+      24
+    ]
+  ],
+  "fits": [
+    0,
+    42,
+    3072
+  ],
+  "steps": 25,
+  "tasks_per_panel": 2400,
+  "panels": {
+    "fresh": [
+      "legacy",
+      "contour",
+      "frame",
+      "static",
+      "geometry",
+      "pace",
+      "fixed",
+      "slow",
+      "unmatched",
+      "chord",
+      "smooth"
+    ],
+    "prior": [
+      "legacy",
+      "contour",
+      "frame",
+      "static"
+    ]
+  },
+  "attempts": {
+    "fresh": 79200,
+    "prior": 28800
+  },
+  "arms": {
+    "legacy": [
+      "pro",
+      "fiber",
+      false
+    ],
+    "contour": [
+      "contour",
+      "fiber",
+      true
+    ],
+    "frame": [
+      "radial",
+      "fiber",
+      true
+    ],
+    "static": [
+      "contour",
+      "static",
+      true
+    ],
+    "geometry": [
+      "pro",
+      "fiber",
+      false
+    ],
+    "pace": [
+      "pro",
+      "fiber",
+      true
+    ],
+    "fixed": [
+      "fixed",
+      "fiber",
+      true
+    ],
+    "slow": [
+      "contour",
+      "fiber",
+      false
+    ],
+    "unmatched": [
+      "unmatched",
+      "fiber",
+      true
+    ],
+    "chord": [
+      "contour",
+      "chord",
+      true
+    ],
+    "smooth": [
+      "contour",
+      "smooth",
+      true
+    ]
+  },
+  "resamples": 50000,
+  "bootstrap": 81423706,
+  "contrasts": [
+    [
+      "contour",
+      "legacy"
+    ],
+    [
+      "frame",
+      "legacy"
+    ],
+    [
+      "geometry",
+      "legacy"
+    ],
+    [
+      "pace",
+      "geometry"
+    ],
+    [
+      "frame",
+      "pace"
+    ],
+    [
+      "contour",
+      "frame"
+    ],
+    [
+      "contour",
+      "fixed"
+    ],
+    [
+      "contour",
+      "slow"
+    ],
+    [
+      "contour",
+      "unmatched"
+    ],
+    [
+      "contour",
+      "static"
+    ],
+    [
+      "contour",
+      "chord"
+    ],
+    [
+      "contour",
+      "smooth"
+    ]
+  ],
+  "files": {
+    "fiber/contour/__init__.py": "91755ea84740dbc16dc72871570723b0dc71adc21f7a0fb84ade596e3c49135c",
+    "fiber/contour/board.py": "23c05107135147d83b6fc27930bc5da296045747ace1445a453f07b9f8a65d32",
+    "fiber/contour/controller.py": "7a5c5dddddaf4ff585d33c60b20c7411cbac96c55f32eb77272440efb8a28e67",
+    "fiber/contour/model.py": "cb9469f37d926d3ac8872f9abbb852b7626b0ba230a5f19a7f9a5b97f6a1c323",
+    "fiber/contour/outline.py": "33885a50d6af052d0d2bf20aa633aef443e295c455b769a0c4b96124097c792d",
+    "fiber/contour/pose.py": "800a0400d69fcab5058a5a0441680534965ec978fad5798eeb1986731b0d40fe",
+    "fiber/contour/search.py": "cca00b7877d319b870b1925ce4f0bc3d89217ab855c268d456095679349fe342",
+    "experiments/contour/__init__.py": "aaac8f5b1ec01cccc7f7de354d97a4275f2012682bfbdbb276afd2b0219096a6",
+    "experiments/contour/design.py": "e8201aafddc9aefc86ffeeb7983a084c5cbaeed5c79614e998388c4bd9ad9b43",
+    "experiments/contour/play.py": "3a52c20617963d5208260b6826847717d1a6d665276cd7fe2c0e56a7e95f866f",
+    "experiments/contour/train.py": "6ff1d262f5a386c6d9881f27fa97210102d275c7ef1daae95f299ab5cbed006b",
+    "experiments/contour/run.py": "da192b3e4476847ed02b8cfad9d50dc1c2f08c16e3a8fd28d78c830ac595c50f",
+    "experiments/contour/statistics.py": "2b8df1e1a66eda2ada4bc96e6295637eee55e99e56aca5b6ebb6286cb8c88ab9",
+    "experiments/contour/preflight.py": "37d90020a9fba73dfdba8356593506bb5d5c798981b4d0dc396ce564a7ee56e7",
+    "requirements/contour.txt": "1d8dd6039e04cc68a44a98700afbd559757fb3b078a8e12126a6112069402a7a",
+    "requirements/pro.txt": "e8729e4f3446ce61e06a7ac802e94e18fa84ff4ba88c22369591b1ca5787b80b",
+    "benchmarks/contour/protocol.md": "2de3ff2e54862642ab3cb264949b793626f93d5bd97dd1e38b40a7bb288f195d",
+    "benchmarks/contour/settings.json": "47859da98f4f1736afd59494dc0dafcbf56c2c246390275cef6aedd05d9c0ea2",
+    "benchmarks/contour/cases.csv": "0c2ee58dd11b15ded28a2f1f19e4d7a799220eceb50f9811676c5052d826de40"
+  },
+  "training": {
+    "varied": "d983a952dd6f575089d2566b51e68935d02608521ac9461661dc1ec63e66a63e",
+    "fixed": "64e0aa0812683b21b5885c72cdfe5c1fe1f192b3523aee115e30970f3bcebb18",
+    "": "8d3a37dad7a5"
+  },
+  "models": {
+    "models/fixed_0.pt": {
+      "sha256": "26b87f62247494fe45fea23d9e442f0379850375eca11d16aedf574898f2e87e",
+      "seed": 0,
+      "steps": 20000,
+      "step": 19999,
+      "size": 1536,
+      "lr": 0.0018,
+      "config": {
+        "width": 160,
+        "latent": 32
+      },
+      "match": true,
+      "mixed": "fixed",
+      "data": "64e0aa0812683b21b5885c72cdfe5c1fe1f192b3523aee115e30970f3bcebb18"
+    },
+    "models/fixed_42.pt": {
+      "sha256": "834b256eb5632c9819ea9917fe20f205f6d4e9b2813b3baf19e366bea98caaf8",
+      "seed": 42,
+      "steps": 20000,
+      "step": 19999,
+      "size": 1536,
+      "lr": 0.0018,
+      "config": {
+        "width": 160,
+        "latent": 32
+      },
+      "match": true,
+      "mixed": "fixed",
+      "data": "64e0aa0812683b21b5885c72cdfe5c1fe1f192b3523aee115e30970f3bcebb18"
+    },
+    "models/fixed_3072.pt": {
+      "sha256": "2482e1554a15e88d123d3997ae59a6a1c668ebef1ddd0928bdd78a2cfb4dc201",
+      "seed": 3072,
+      "steps": 20000,
+      "step": 19999,
+      "size": 1536,
+      "lr": 0.0018,
+      "config": {
+        "width": 160,
+        "latent": 32
+      },
+      "match": true,
+      "mixed": "fixed",
+      "data": "64e0aa0812683b21b5885c72cdfe5c1fe1f192b3523aee115e30970f3bcebb18"
+    },
+    "models/unmatched_0.pt": {
+      "sha256": "428758f32397a962b1f18282e59b375b6f5ddd38f87c9bb36dd6ec20dd21c7e1",
+      "seed": 0,
+      "steps": 20000,
+      "step": 19999,
+      "size": 1536,
+      "lr": 0.0018,
+      "config": {
+        "width": 160,
+        "latent": 32
+      },
+      "match": false,
+      "mixed": "varied",
+      "data": "d983a952dd6f575089d2566b51e68935d02608521ac9461661dc1ec63e66a63e"
+    },
+    "models/unmatched_42.pt": {
+      "sha256": "0adc8ba75007bbc43584386119fde77e8205832fcd917590ca0557df645780d8",
+      "seed": 42,
+      "steps": 20000,
+      "step": 19999,
+      "size": 1536,
+      "lr": 0.0018,
+      "config": {
+        "width": 160,
+        "latent": 32
+      },
+      "match": false,
+      "mixed": "varied",
+      "data": "d983a952dd6f575089d2566b51e68935d02608521ac9461661dc1ec63e66a63e"
+    },
+    "models/unmatched_3072.pt": {
+      "sha256": "9ef85d890f181d5316b8ece0d762dd72f0e83d8156a855273c1f7be8dc7b084e",
+      "seed": 3072,
+      "steps": 20000,
+      "step": 19999,
+      "size": 1536,
+      "lr": 0.0018,
+      "config": {
+        "width": 160,
+        "latent": 32
+      },
+      "match": false,
+      "mixed": "varied",
+      "data": "d983a952dd6f575089d2566b51e68935d02608521ac9461661dc1ec63e66a63e"
+    },
+    "models/contour_0.pt": {
+      "sha256": "a3add0f2c0b533466139a89f6adbaaccc77ce32d0b5f53aff164349f812078fd",
+      "seed": 0,
+      "steps": 20000,
+      "step": 19999,
+      "size": 1536,
+      "lr": 0.0018,
+      "config": {
+        "width": 160,
+        "latent": 32
+      },
+      "match": true,
+      "mixed": "varied",
+      "data": "d983a952dd6f575089d2566b51e68935d02608521ac9461661dc1ec63e66a63e"
+    },
+    "models/contour_42.pt": {
+      "sha256": "20e720e77dbceed7d4eb8ce8255b295f2d1b1dc0fb26dcae7827fb8b73f6deea",
+      "seed": 42,
+      "steps": 20000,
+      "step": 19999,
+      "size": 1536,
+      "lr": 0.0018,
+      "config": {
+        "width": 160,
+        "latent": 32
+      },
+      "match": true,
+      "mixed": "varied",
+      "data": "d983a952dd6f575089d2566b51e68935d02608521ac9461661dc1ec63e66a63e"
+    },
+    "models/contour_3072.pt": {
+      "sha256": "4bf630519945f2200ddf3155db79c7d1226375ed5adab19361c9afb30035cf5b",
+      "seed": 3072,
+      "steps": 20000,
+      "step": 19999,
+      "size": 1536,
+      "lr": 0.0018,
+      "config": {
+        "width": 160,
+        "latent": 32
+      },
+      "match": true,
+      "mixed": "varied",
+      "data": "d983a952dd6f575089d2566b51e68935d02608521ac9461661dc1ec63e66a63e"
+    },
+    "models/radial_0.pt": {
+      "sha256": "553f2ee1a9eab6ff3fc7126321fd046f74ef9c9ef46454d82647935aadd2798e",
+      "seed": 0,
+      "steps": 20000,
+      "step": 19999,
+      "size": 1536,
+      "lr": 0.0018,
+      "config": {
+        "width": 160,
+        "latent": 32
+      },
+      "match": true,
+      "mixed": "",
+      "data": "8d3a37dad7a5"
+    },
+    "models/radial_42.pt": {
+      "sha256": "f0ce0761029f553fbb4cf63083a91d6c6812825e5dba19a26bd780f876235d20",
+      "seed": 42,
+      "steps": 20000,
+      "step": 19999,
+      "size": 1536,
+      "lr": 0.0018,
+      "config": {
+        "width": 160,
+        "latent": 32
+      },
+      "match": true,
+      "mixed": "",
+      "data": "8d3a37dad7a5"
+    },
+    "models/radial_3072.pt": {
+      "sha256": "8767195daf3524e1b7d795b8603aaabcbd189dd2dd970980edd04d1ef2c99bbc",
+      "seed": 3072,
+      "steps": 20000,
+      "step": 19999,
+      "size": 1536,
+      "lr": 0.0018,
+      "config": {
+        "width": 160,
+        "latent": 32
+      },
+      "match": true,
+      "mixed": "",
+      "data": "8d3a37dad7a5"
+    }
+  }
+}
