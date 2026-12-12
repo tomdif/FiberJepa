@@ -141,7 +141,28 @@ def evaluate_native(task, agent, seed=0, device="cuda", n=50, ev=42, d=25, budge
         )
         meta = dict(model="LeWM", seed=ev, ckpt=HASHES[task])
     else:
-        if agent == "bridge":
+        if agent == "covered":
+            assert task == "pusht" and d == 25
+            from fiber.posterior import PosteriorPush
+
+            p = PosteriorPush(
+                f"models/push_{seed}.pt",
+                f"models/contact_{seed}.pt",
+                flow=f"models/path_{seed}.pt",
+                hidden=None,
+                weight=0.0,
+                n=256,
+                iters=12,
+                schedule=[25],
+                commit=25,
+                sweep=True,
+                risk=1.0,
+                rate=1.0,
+                direct=True,
+                device=device,
+                rank=64,
+            )
+        elif agent == "bridge":
             assert task == "pusht" and d == 25
             from fiber.population import PopulationPolicy
 
@@ -216,7 +237,7 @@ def evaluate_native(task, agent, seed=0, device="cuda", n=50, ev=42, d=25, budge
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("tasks", nargs="+", choices=FILE_NAMES)
-    p.add_argument("--agent", choices=["fiber", "lewm", "bridge"], default="lewm")
+    p.add_argument("--agent", choices=["fiber", "lewm", "bridge", "covered"], default="lewm")
     p.add_argument("--seeds", type=int, nargs="+", default=[0])
     p.add_argument("--n", type=int, default=50)
     p.add_argument("--device", default="cuda")

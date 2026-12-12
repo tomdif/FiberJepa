@@ -13,8 +13,16 @@ from fiber.push_panels import prospective
 
 
 def sample():
-    with np.load("data/pusht_state.npz") as d:
-        ep = Episodes(d["ep_len"], 550000, "pusht")
+    index = Path("data/pusht_state.npz")
+    if index.is_file():
+        with np.load(index) as archive:
+            lengths = archive["ep_len"]
+    else:
+        import h5py
+
+        with h5py.File("data/pusht_expert_train.h5", "r") as archive:
+            lengths = archive["ep_len"][:]
+    ep = Episodes(lengths, 550000, "pusht")
     rows = prospective(ep)
     assert len(rows) == len(np.unique(ep.ep[rows])) == 1607
     return [(int(r), int(ep.ep[r]), int(ep.st[r])) for r in rows]

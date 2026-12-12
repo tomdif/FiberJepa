@@ -61,6 +61,12 @@ The [official grader](https://github.com/halcdev/jepa-dojo/tree/24f06e93ef572a6c
 
 The first development run solved [499 of 500](benchmarks/pusht-pro/dev/dev0.jsonl). A single distant pixel corrupted the estimated orientation. We changed the detector on development data and retained the original result. The [evidence guide](benchmarks/pusht-pro/README.md) explains the separation between development and test.
 
+## Standard visual control
+
+A [local comparison](benchmarks/standard/README.md) covers TwoRoom, Reacher, Cube and standard PushT. With no action history at the start, three Fiber fits solved all 200 starts each in the native evaluator. The released LeWorldModel checkpoints solved 163 of the same 200. These are familiar public tasks with different training and search procedures.
+
+On a separate **1,607-episode PushT panel**, the final planner solved 4,820 of 4,821 attempts across three fits. A control without the direct embedding loss in the contact model solved 4,819. The one-success difference came from a single episode. Read the [paired results](benchmarks/standard/prospective.json), [reproduce the suite](docs/standard.md) or run `python tools/check_standard.py` to recompute all three panels offline.
+
 ## Research code
 
 | Area | Entry points |

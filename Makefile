@@ -20,6 +20,8 @@ demo:
 
 evidence:
 	$(PYTHON) tools/check_pro.py
+	$(PYTHON) tools/check_standard.py
+	$(PYTHON) tools/check_docs.py
 
 release-check: check
 	$(PYTHON) tools/check_pro.py --weights

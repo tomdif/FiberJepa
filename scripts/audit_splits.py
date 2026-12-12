@@ -61,7 +61,7 @@ def assignment():
             overlapping_draws=len(np.intersect1d(ids, lewm)),
             split_episodes={k: len(v) for k, v in members.items()},
         )
-        if task == "tworoom":
+        if task == "tworoom" and Path("data/tworoom.grid.npz").is_file():
             with np.load("data/tworoom.grid.npz") as cache:
                 tr = cache["episodes"]
             long = np.unique(

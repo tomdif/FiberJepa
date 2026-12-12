@@ -23,6 +23,7 @@ def run(
     temperature,
     efficiency,
     radius,
+    coverage=False,
     **kwargs,
 ):
     schedules = {25: [25], 10: [25, 15, 10, 20, 10]}
@@ -30,12 +31,12 @@ def run(
         assert limit is None and seeds == [0, 42, 3072] and commit == 25
     for seed in seeds:
         cls = VerifiedPush
-        if hidden:
+        if hidden or coverage:
             from fiber.posterior import PosteriorPush
 
             kwargs.update(
-                hidden=hidden.format(seed=seed),
-                weight=weight,
+                hidden=hidden.format(seed=seed) if hidden else None,
+                weight=0.0 if coverage else weight,
                 temperature=temperature,
                 efficiency=efficiency,
                 radius=radius,
@@ -77,7 +78,13 @@ if __name__ == "__main__":
     p.add_argument("--seeds", nargs="+", type=int, default=[0])
     p.add_argument("--tag", required=True)
     p.add_argument("--contact", default="models/contact_{seed}.pt")
-    p.add_argument("--hidden")
+    modes = p.add_mutually_exclusive_group()
+    modes.add_argument("--hidden", help="Optional learned missing-pusher density checkpoint")
+    modes.add_argument(
+        "--coverage",
+        action="store_true",
+        help="Use only the empirical border prior (sets density weight to zero)",
+    )
     p.add_argument("--weight", type=float, default=0.8)
     p.add_argument("--temperature", type=float, default=1.0)
     p.add_argument("--efficiency", type=float, default=1.0)
