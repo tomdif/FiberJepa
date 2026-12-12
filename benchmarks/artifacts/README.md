@@ -27,12 +27,13 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-23 ZIP archives contain **6,389 files** including **98 PyTorch checkpoints**. Downloading all of them takes 1,071.6 MB. The installed files occupy 2.05 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+24 ZIP archives contain **6,401 files** including **110 PyTorch checkpoints**. Downloading all of them takes 1,075.4 MB. The installed files occupy 2.06 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
 | [clear-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/clear-models.zip) | 51.5 | 46 | Restricted retraining, episode lists and model digests for transfer experiments | [SHA-256](clear-models.json) |
 | [clear-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/clear-runs.zip) | 5.1 | 76 | CLEAR-LeWM strict and moderate task outcomes, control streams and protocol audits | [SHA-256](clear-runs.json) |
+| [contour-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/contour-models.zip) | 3.7 | 12 | Twelve contact-frame checkpoints, including the T-only and representation-loss controls | [SHA-256](contour-models.json) |
 | [contour-pilots](https://github.com/tomdif/FiberJepa/releases/download/research-v1/contour-pilots.zip) | 78.1 | 1,576 | Development only, 76 exploratory settings with 54,880 recorded attempts, three swept models and their play data | [SHA-256](contour-pilots.json) |
 | [contour-play](https://github.com/tomdif/FiberJepa/releases/download/research-v1/contour-play.zip) | 22.7 | 402 | 40,000 synthetic episodes, measured outlines, RGB-derived states and actions for training and validation | [SHA-256](contour-play.json) |
 | [cube-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/cube-controls.zip) | 59.5 | 6 | Aligned and inverse-only Cube retraining controls | [SHA-256](cube-controls.json) |
