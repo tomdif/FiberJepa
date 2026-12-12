@@ -22,6 +22,7 @@ evidence:
 	$(PYTHON) tools/check_pro.py
 	$(PYTHON) tools/check_ablations.py
 	$(PYTHON) tools/check_standard.py
+	$(PYTHON) -m experiments.transfer.analyze
 	$(PYTHON) tools/check_inventory.py
 	$(PYTHON) tools/check_docs.py
 

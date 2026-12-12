@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-11 ZIP archives contain **934 files** including **61 PyTorch checkpoints**. Downloading all of them takes 568.5 MB. The installed files occupy 1.50 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+12 ZIP archives contain **1,222 files** including **61 PyTorch checkpoints**. Downloading all of them takes 608.2 MB. The installed files occupy 1.54 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -42,6 +42,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [standard-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/standard-models.zip) | 53.7 | 29 | Four standard environments, contact controls and fitted priors | [SHA-256](standard-models.json) |
 | [standard-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/standard-runs.zip) | 49.7 | 645 | Local, native and prospective results, planner controls, diagnostic panels and timing records | [SHA-256](standard-runs.json) |
 | [superseded](https://github.com/tomdif/FiberJepa/releases/download/research-v1/superseded.zip) | 0.1 | 7 | Excluded FourRoom fits with training overlap, retained only for provenance | [SHA-256](superseded.json) |
+| [transfer-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/transfer-runs.zip) | 39.7 | 288 | Shape and camera transfer, 34,560 replayed trials with all actions, poses, measurements and receipts | [SHA-256](transfer-runs.json) |
 <!-- end inventory -->
 
 Each manifest specifies the filename, size and SHA-256 digest for the ZIP and for every installed file. When available, checkpoint entries also include the seed, training step and configuration fields. Each ZIP includes attribution and a `SHA256SUMS` list. The installer only extracts payload files into `models/` and `results/`.

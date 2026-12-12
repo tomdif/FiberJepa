@@ -8,6 +8,7 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 | --- | --- | --- | --- |
 | [Push-T Pro](pusht-pro/README.md) | RGB, replan every action, 10-step hold | 500 / 500 for each of three fits | [Registry](pusht-pro/lock.json) · [Test](pusht-pro/test) · [Models and traces](https://github.com/tomdif/FiberJepa/releases/tag/pusht-pro-v1) |
 | [Push-T Pro controls](pusht-pro/controls/README.md) | Five systems on 500 shared development tasks | 1,500 / 1,500 per arm. Contact paths saved 2.94 commands over smooth random paths. | [Intervals](pusht-pro/controls/summary.json) · [Receipts](pusht-pro/controls/dev) |
+| [Shape and camera transfer](transfer/README.md) | Four matched planners, 25 commands including the hold | New shapes and views together. Fiber 125 / 4,320, Smooth 86, Chord 58, Static 110. | [Paired analysis](transfer/summary.json) · [Replays](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-transfer.html) |
 | [Standard public draws](standard/README.md) | TwoRoom, Reacher, Cube and PushT. Up to five prior actions for Fiber and INTACT. | Fiber 3,600 / 3,600, INTACT 3,437 / 3,600. Familiar public tasks. | [First hits](standard/official.csv) · [Splits](standard/split.json) |
 | [Native evaluation](standard/README.md) | Same four environments without previous dataset actions | Fiber 600 / 600, LeWM 163 / 200 on 200 common starts | [First hits](standard/native.csv) |
 | [Prospective PushT](standard/README.md) | 1,607 reserved source episodes | Covered 4,820 / 4,821, control 4,819 / 4,821 | [First hits](standard/prospective.csv) · [Failures](standard/prospective.json) |
@@ -21,7 +22,6 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 
 ## Evaluation still in progress
 
-- [Shape and camera transfer](transfer/README.md) compares four planners on matched tasks with 25 commands including a 10-command hold.
 - [Transfer replication](replication/README.md) compares the same planners with and without RGB table alignment on another 60 shape and camera pairs.
 - [CLEAR-LeWM](../scripts/clear_eval.py) uses task-specific success criteria and whole-episode exclusions before retraining. Keep its results separate from the standard panel.
 - [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The completed Fiber rows above do not imply a completed head-to-head comparison.
