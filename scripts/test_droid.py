@@ -17,6 +17,7 @@ from torch.nn import functional as F
 
 from fiber.droid import load
 from fiber.evaluate import save_result, sha
+from fiber.trajectory import groups, metrics
 from scripts.train_droid import files
 
 HJ = Path("research/H-JEPA/h_jepa").resolve()
@@ -72,40 +73,6 @@ def clip_set(split):
     return result
 
 
-def metrics(a, b):
-    """Vectorize the authors' discrete Frechet DP over examples only."""
-
-    def paths(q):
-        return np.pad(np.cumsum(q[..., :3].astype(float), axis=1), ((0, 0), (1, 0), (0, 0)))
-
-    x, y = paths(a), paths(b)
-    cost = np.linalg.norm(x[:, :, None, :] - y[:, None, :, :], axis=-1)
-    n = x.shape[1]
-    assert a.shape == b.shape and n == 37
-    dp = np.empty_like(cost)
-    dp[:, 0] = np.maximum.accumulate(cost[:, 0], axis=1)
-    dp[:, :, 0] = np.maximum.accumulate(cost[:, :, 0], axis=1)
-    for i in range(1, n):
-        for j in range(1, n):
-            dp[:, i, j] = np.maximum(
-                cost[:, i, j],
-                np.minimum(np.minimum(dp[:, i - 1, j - 1], dp[:, i - 1, j]), dp[:, i, j - 1]),
-            )
-    val = dp[:, -1, -1]
-    floor = np.linalg.norm(y, axis=-1).max(1)
-    skill = np.where(floor > 1e-9, (floor - val) / np.maximum(floor, 1e-9), np.nan)
-    err = np.abs(a.sum(1) - b.sum(1))
-    return dict(
-        skill=skill,
-        frechet=val,
-        floor=floor,
-        end_l1=err[:, :3].sum(1),
-        end_rot_l1=err[:, 3:6].sum(1),
-        end_grip_l1=err[:, 6],
-        l1_action=np.abs(a - b).sum((1, 2)),
-    )
-
-
 def reference(a, b, idx, split):
     sys.path.insert(0, str(HJ))
     from traj_metrics import frechet_skill_over_floor
@@ -129,24 +96,6 @@ def reference(a, b, idx, split):
             assert np.isclose(m["skill"][j], row["frechet/skill"], atol=1.0e-10, equal_nan=True)
             rows.append(dict(clip=j, **row))
         return rows
-
-
-def groups(stats, idx):
-    results = {}
-    for k, name in [(0, "uniform"), (1, "grasp"), (4, "curated")]:
-        keep = idx[:, 2] == k
-        if not keep.any():
-            continue
-        result = {w: float(np.nanmean(v[keep])) for w, v in stats.items()}
-        result.update(
-            n=int(keep.sum()),
-            n_defined=int(np.isfinite(stats["skill"][keep]).sum()),
-            median=float(np.nanmedian(stats["skill"][keep])),
-            normalized=float(1.0 - stats["frechet"][keep].sum() / stats["floor"][keep].sum()),
-            positive=int((stats["skill"][keep] > 0).sum()),
-        )
-        results[name] = result
-    return results
 
 
 @torch.inference_mode()
