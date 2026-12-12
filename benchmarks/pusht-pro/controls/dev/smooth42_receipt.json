@@ -1,0 +1,31 @@
+{
+  "agent": {
+    "match": true,
+    "path": "models/pro_42.pt",
+    "sha": "8794c3d75f681f54a2ee1c0a0b681a625e519d9b9f53f244432daf72ed587fc2",
+    "step": 19999
+  },
+  "command": [
+    "python",
+    "-u",
+    "-m",
+    "jepa_dojo.pusht_pro.grade",
+    "--policy",
+    "experiments.pro_policy",
+    "--policy-arg",
+    "smooth,path=models/pro_42.pt,trace=results/pro/dev/smooth42_sensors.npz,trim=42,n=192,h=14,iters=2,chunk=40,rng=98257,scale=30,jitter=0.205,stuck=17,escape=8",
+    "--split",
+    "dev",
+    "--tasks",
+    "500",
+    "--trained-on",
+    "380k Push-T Pro play transitions, RGB renderings and actions",
+    "--note",
+    "Initial action proposals from the smooth control",
+    "--out",
+    "results/pro/dev/smooth42.jsonl"
+  ],
+  "lock": "783ccd05985ae9122e822503fa54351814b3b56df3e59b0589006776e05083a9",
+  "search": "2dcd5eb14d0afae36cf66df9adf2ad8e6b713829903508935c4ea9fad4caaa06",
+  "study": "3e53df94534012b3a6e4418cebf9732aad68d971f717b979ed94064bec264e3e"
+}

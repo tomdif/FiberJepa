@@ -121,5 +121,6 @@ if __name__ == "__main__":
     p.add_argument("root")
     p.add_argument("--split", choices=["dev", "test"], default="dev")
     p.add_argument("--partial", action="store_true")
+    p.add_argument("--proposal", action="store_true", help="Replay a development proposal control")
     torch.set_num_threads(2)
     audit(**vars(p.parse_args()))

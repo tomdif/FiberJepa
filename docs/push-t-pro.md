@@ -114,3 +114,14 @@ python scripts/pro_panel.py test
 The new lock goes in `reports/pro_lock.json`. It must remain distinct from the [historical lock](../benchmarks/pusht-pro/lock.json). The script refuses a second run into an existing result path and checks the source files, grader, data and weights against the new lock. Preserve the first output, including any failed run. Follow the [benchmark rules](https://github.com/halcdev/jepa-dojo/blob/24f06e93ef572a6c72ff5e7ee66b9609aec57e1b/jepa_dojo/pusht_pro/README.md#rules).
 
 Different CUDA versions, kernels, numerical settings, active task counts and batch sizes can change the random candidates selected. A fresh training run also embeds timing information in its checkpoint. Expect new hashes. The recorded hashes identify specific artifacts and protect against silent substitution.
+
+## 7. Compare action proposals on development tasks
+
+The [development study](../benchmarks/pusht-pro/controls/README.md) uses the final fits from section 4 and a registry from section 6. Only the freeze step is required to run this study. You can leave the public test untouched. The runner refuses to overwrite earlier files.
+
+```bash
+python scripts/pro_study.py --methods uniform smooth static
+python tools/check_ablations.py
+```
+
+The first command runs and replays nine evaluations on the development split. The second command checks the historical results under `benchmarks/`. For a fresh experiment, use the hit arrays under `results/pro/dev/` with the `outcomes` and `paired` functions in the [analysis script](../tools/check_ablations.py). Each array must follow the same task order.

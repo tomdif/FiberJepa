@@ -1,0 +1,221 @@
+{
+  "tasks": 500,
+  "seeds": [
+    0,
+    42,
+    3072
+  ],
+  "bootstrap_seed": 41317,
+  "resamples": 20000,
+  "unit": "development task",
+  "arms": {
+    "trim": {
+      "successes_by_seed": [
+        500,
+        500,
+        500
+      ],
+      "solved": 1500,
+      "within_25": 780,
+      "within_30": 1245,
+      "within_50": 1496,
+      "mean_commands": 26.260667
+    },
+    "static": {
+      "successes_by_seed": [
+        500,
+        500,
+        500
+      ],
+      "solved": 1500,
+      "within_25": 762,
+      "within_30": 1239,
+      "within_50": 1497,
+      "mean_commands": 26.312,
+      "full_advantage": {
+        "solved": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "within_25": {
+          "estimate": 1.2,
+          "ci95": [
+            -0.8,
+            3.2
+          ]
+        },
+        "within_30": {
+          "estimate": 0.4,
+          "ci95": [
+            -1.466667,
+            2.266667
+          ]
+        },
+        "within_50": {
+          "estimate": -0.066667,
+          "ci95": [
+            -0.466667,
+            0.333333
+          ]
+        },
+        "commands": {
+          "estimate": 0.051333,
+          "ci95": [
+            -0.171333,
+            0.275333
+          ]
+        }
+      }
+    },
+    "uniform": {
+      "successes_by_seed": [
+        500,
+        500,
+        500
+      ],
+      "solved": 1500,
+      "within_25": 427,
+      "within_30": 1030,
+      "within_50": 1464,
+      "mean_commands": 29.656667,
+      "full_advantage": {
+        "solved": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "within_25": {
+          "estimate": 23.533333,
+          "ci95": [
+            20.6,
+            26.533333
+          ]
+        },
+        "within_30": {
+          "estimate": 14.333333,
+          "ci95": [
+            11.6,
+            17.133333
+          ]
+        },
+        "within_50": {
+          "estimate": 2.133333,
+          "ci95": [
+            1.2,
+            3.135
+          ]
+        },
+        "commands": {
+          "estimate": 3.396,
+          "ci95": [
+            2.943983,
+            3.884667
+          ]
+        }
+      }
+    },
+    "smooth": {
+      "successes_by_seed": [
+        500,
+        500,
+        500
+      ],
+      "solved": 1500,
+      "within_25": 488,
+      "within_30": 1079,
+      "within_50": 1460,
+      "mean_commands": 29.199333,
+      "full_advantage": {
+        "solved": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "within_25": {
+          "estimate": 19.466667,
+          "ci95": [
+            16.466667,
+            22.533333
+          ]
+        },
+        "within_30": {
+          "estimate": 11.066667,
+          "ci95": [
+            8.266667,
+            13.933333
+          ]
+        },
+        "within_50": {
+          "estimate": 2.4,
+          "ci95": [
+            1.533333,
+            3.333333
+          ]
+        },
+        "commands": {
+          "estimate": 2.938667,
+          "ci95": [
+            2.40665,
+            3.526017
+          ]
+        }
+      }
+    },
+    "ctrl": {
+      "successes_by_seed": [
+        500,
+        500,
+        500
+      ],
+      "solved": 1500,
+      "within_25": 764,
+      "within_30": 1255,
+      "within_50": 1497,
+      "mean_commands": 26.201333,
+      "full_advantage": {
+        "solved": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "within_25": {
+          "estimate": 1.066667,
+          "ci95": [
+            -0.8,
+            2.933333
+          ]
+        },
+        "within_30": {
+          "estimate": -0.666667,
+          "ci95": [
+            -2.2,
+            0.866667
+          ]
+        },
+        "within_50": {
+          "estimate": -0.066667,
+          "ci95": [
+            -0.333333,
+            0.2
+          ]
+        },
+        "commands": {
+          "estimate": -0.059333,
+          "ci95": [
+            -0.252667,
+            0.132017
+          ]
+        }
+      }
+    }
+  }
+}

@@ -61,6 +61,10 @@ The [official grader](https://github.com/halcdev/jepa-dojo/tree/24f06e93ef572a6c
 
 The first development run solved [499 of 500](benchmarks/pusht-pro/dev/dev0.jsonl). A single distant pixel corrupted the estimated orientation. We changed the detector on development data and retained the original result. The [evidence guide](benchmarks/pusht-pro/README.md) explains the separation between development and test.
 
+### Which part helped?
+
+On the **development** set, contact paths saved an average of 2.94 commands over smooth random proposals. Using a static gain for the same paths came within 0.05 commands of the full controller. Removing direct embedding agreement during training also left success at 100%. The [matched controls](benchmarks/pusht-pro/controls/README.md) separate the choice of path, the response model and the training objective.
+
 ## Standard visual control
 
 A [local comparison](benchmarks/standard/README.md) covers TwoRoom, Reacher, Cube and standard PushT. With no action history at the start, three Fiber fits solved all 200 starts each in the native evaluator. The released LeWorldModel checkpoints solved 163 of the same 200. These are familiar public tasks with different training and search procedures.

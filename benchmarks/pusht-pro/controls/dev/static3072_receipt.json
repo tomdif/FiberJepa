@@ -1,0 +1,31 @@
+{
+  "agent": {
+    "match": true,
+    "path": "models/pro_3072.pt",
+    "sha": "ab7debb26420e608dd41ebf35d73689bd33a07056f5c6d2c478fcbabd6deb0cf",
+    "step": 19999
+  },
+  "command": [
+    "python",
+    "-u",
+    "-m",
+    "jepa_dojo.pusht_pro.grade",
+    "--policy",
+    "experiments.pro_policy",
+    "--policy-arg",
+    "static,path=models/pro_3072.pt,trace=results/pro/dev/static3072_sensors.npz,trim=42,n=192,h=14,iters=2,chunk=40,rng=98257,scale=30,jitter=0.205,stuck=17,escape=8",
+    "--split",
+    "dev",
+    "--tasks",
+    "500",
+    "--trained-on",
+    "380k Push-T Pro play transitions, RGB renderings and actions",
+    "--note",
+    "Initial action proposals from the static control",
+    "--out",
+    "results/pro/dev/static3072.jsonl"
+  ],
+  "lock": "783ccd05985ae9122e822503fa54351814b3b56df3e59b0589006776e05083a9",
+  "search": "2dcd5eb14d0afae36cf66df9adf2ad8e6b713829903508935c4ea9fad4caaa06",
+  "study": "3e53df94534012b3a6e4418cebf9732aad68d971f717b979ed94064bec264e3e"
+}

@@ -31,14 +31,16 @@ def read(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def audit_run(folder: Path, label: str, *, traces: Path | None = None) -> dict[str, Any]:
+def audit_run(
+    folder: Path, label: str, *, traces: Path | None = None, policy: str = "fiber.pro.policy"
+) -> dict[str, Any]:
     split = folder.name
     audit = read(folder / f"{label}_audit.json")
     result_file = folder / f"{label}.jsonl"
     check_file(result_file, audit["result_sha"])
     score = read(result_file)
     require(score == audit["score"] and audit["redone"] is True, f"{label} replay mismatch")
-    require(score["policy"] == "fiber.pro.policy", f"{label} unexpected policy")
+    require(score["policy"] == policy, f"{label} unexpected policy")
     require(score["split"] == split and score["task_set"] == TASK_SETS[split], f"{label} task set")
     require(score["tasks"] == 500 and score["time_limit"] == 300, f"{label} protocol changed")
     require(score["sim"] == "warp-active" and not score["stopped_early"], f"{label} grader")
