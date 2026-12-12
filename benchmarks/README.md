@@ -14,6 +14,7 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 | [Standard public draws](standard/README.md) | TwoRoom, Reacher, Cube and PushT. Up to five prior actions for Fiber and INTACT. | Fiber 3,600 / 3,600, INTACT 3,437 / 3,600. Familiar public tasks. | [First hits](standard/official.csv) · [Splits](standard/split.json) |
 | [Native evaluation](standard/README.md) | Same four environments without previous dataset actions | Fiber 600 / 600, LeWM 163 / 200 on 200 common starts | [First hits](standard/native.csv) |
 | [Prospective PushT](standard/README.md) | 1,607 reserved source episodes | Covered 4,820 / 4,821, control 4,819 / 4,821 | [First hits](standard/prospective.csv) · [Failures](standard/prospective.json) |
+| [CLEAR-LeWM](clear/README.md) | Four tasks, episode-restricted retraining and 50 commands | Strict PushT 900 / 900, Cube 789, Reacher 900, TwoRoom 894 | [First hits](clear/trials.csv) · [Published comparisons](clear/summary.json) · [Audits](clear/provenance.json) |
 | [Endpoint constraints](standard/README.md) | Matched planner with fixed, slack or free endpoints | Fixed 5,821 / 6,000, calibrated free 5,826 / 6,000 on reserve | [Clustered estimates](standard/anchor.json) |
 | [DROID](droid/README.md) | Offline prediction of a 36-step robot demonstration from the endpoint images | Mean skill 0.5310 on 16 curated clips. Uniform confirmation −3.1570 full, 0.4855 gated. | [Clip scores](droid/windows.csv) · [Fits and controls](droid/summary.json) |
 | [H-JEPA tasks](hjepa/README.md) | Cube, PushT, Visual AntMaze and FourRoom in the authors' evaluator | Fiber 600 / 600 across 200 tasks, three fits | [First hits and digests](hjepa/native.csv) · [Checkpoint identities](hjepa/native.json) |
@@ -27,7 +28,6 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 
 - [BEHAVIOR-1K](behavior/README.md) tests a single household task. Recorded-action forecasts and live task success are different measurements.
 - [PAARBench](paarbench/adapter-protocol.md) evaluates online adaptation. This is separate from the frozen controller above.
-- [CLEAR-LeWM](../scripts/clear_eval.py) uses task-specific success criteria and whole-episode exclusions before retraining. Keep its results separate from the standard panel.
 - [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The completed Fiber rows above do not imply a completed head-to-head comparison.
 - [Cube controls](../scripts/cube_controls.sh) compare the learned representation and the inference correction.
 
