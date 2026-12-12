@@ -27,6 +27,7 @@ evidence:
 	$(PYTHON) -m experiments.paarbench.analyze_frozen
 	$(PYTHON) -m experiments.droid.analyze
 	$(PYTHON) -m experiments.clear.analyze
+	$(PYTHON) -m experiments.cube.analyze
 	$(PYTHON) -m experiments.contour.pilots.audit
 	$(PYTHON) tools/check_inventory.py
 	$(PYTHON) tools/check_docs.py

@@ -12,6 +12,7 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 | [Transfer replication](replication/README.md) | 60 new shape and camera pairs, 25 commands, four planners and two views of each start | Fiber 86 / 7,200 raw and 1,454 / 7,200 aligned. No clear advantage over the simpler conversion. | [All seven contrasts](replication/summary.json) · [Every attempt](replication/trials.csv) · [Figure](../docs/assets/replication.svg) |
 | [PAARBench controller](paarbench/README.md) | PushObj and held-out PushObj Shift, joint pose and pusher target by 100 | Shift 338 / 1,350 (25.04%), regular 991 / 1,800 (55.06%) | [First hits](paarbench/frozen-first.csv) · [Upstream records](paarbench/upstream.csv) |
 | [Standard public draws](standard/README.md) | TwoRoom, Reacher, Cube and PushT. Up to five prior actions for Fiber and INTACT. | Fiber 3,600 / 3,600, INTACT 3,437 / 3,600. Familiar public tasks. | [First hits](standard/official.csv) · [Splits](standard/split.json) |
+| [Single-cube controls](cube/README.md) | 1,000 reserved starts, three fits and four ways to train or correct a 25-command plan | Fiber, Unprojected and Aligned 3,000 / 3,000 each. Inverse 2,999. | [Paired action errors](cube/summary.json) · [Trials](cube/trials.csv) |
 | [Native evaluation](standard/README.md) | Same four environments without previous dataset actions | Fiber 600 / 600, LeWM 163 / 200 on 200 common starts | [First hits](standard/native.csv) |
 | [Prospective PushT](standard/README.md) | 1,607 reserved source episodes | Covered 4,820 / 4,821, control 4,819 / 4,821 | [First hits](standard/prospective.csv) · [Failures](standard/prospective.json) |
 | [CLEAR-LeWM](clear/README.md) | Four tasks, episode-restricted retraining and 50 commands | Strict PushT 900 / 900, Cube 789, Reacher 900, TwoRoom 894 | [First hits](clear/trials.csv) · [Published comparisons](clear/summary.json) · [Audits](clear/provenance.json) |
@@ -29,7 +30,6 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 - [BEHAVIOR-1K](behavior/README.md) tests a single household task. Recorded-action forecasts and live task success are different measurements.
 - [PAARBench](paarbench/adapter-protocol.md) evaluates online adaptation. This is separate from the frozen controller above.
 - [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The completed Fiber rows above do not imply a completed head-to-head comparison.
-- [Cube controls](../scripts/cube_controls.sh) compare the learned representation and the inference correction.
 
 ## Verify the results
 

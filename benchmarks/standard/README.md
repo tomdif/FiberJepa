@@ -18,6 +18,8 @@ These are **local reproductions** on a familiar public panel. The name `official
 
 The INTACT column uses direct prediction with public single-task E1 weights. The paper reports other configurations and training seeds. Its guarded variants are separate methods. Compare these entries only with runs using the same protocol.
 
+[Cube training controls](../cube/README.md) compare the same predictor before and after terminal corrections with two retrained variants. On 1,000 reserved source episodes the differences in command accuracy were easier to measure than the differences in task success.
+
 ## Native evaluator without initial history
 
 [Stable WorldModel's evaluator](../../scripts/native.py) scored the same 50 sampled starts per task for both systems. Both start from a current image, a goal image and **no previous commands**. On the second call the models can use commands they executed. These are local runs on 200 starts, repeated over three Fiber fits and one LeWM checkpoint per task.
