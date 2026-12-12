@@ -14,7 +14,7 @@ A robot can reach the same point by taking many paths. In a pushing task, one pa
 
 [LeWorldModel](https://arxiv.org/abs/2603.19312) learns to predict future visual features and scores candidate actions by their distance to a goal. [H-JEPA](https://arxiv.org/abs/2610.06805) connects predictions at different time scales. **Fiber changes how the planner constructs candidate actions.** It first estimates how commands move a directly controlled feature, such as the center of a pusher. Many paths share a predicted endpoint under that estimate. We call that family a *fiber*. The interaction model predicts how each path changes the object.
 
-The example above holds the predicted endpoint fixed. Push-T Pro leaves the pusher endpoint free, so the controller instead converts whole approach paths into commands. On its development tasks those paths saved 2.94 commands on average over smooth random proposals. A simpler conversion performed almost identically. [Compare eight related methods and inspect the controls](docs/differences.md).
+The example above holds the predicted endpoint fixed. Push-T Pro leaves the pusher endpoint free, so the controller instead converts whole approach paths into commands. On its development tasks those paths saved 2.94 commands on average over smooth random proposals. A simpler conversion performed almost identically. [Compare nine related methods and inspect the controls](docs/differences.md).
 
 ## Try it on CPU
 

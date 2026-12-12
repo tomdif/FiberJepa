@@ -57,7 +57,9 @@ def reviewed():
         for mod, attrs in MODULES.items()
         for key in attrs.split()
     ]
-    return names + [type(np.dtype(kind)) for kind in ("f8", "f4", "f2", "i8", "i4", "u1", "bool")]
+    return names + [
+        type(np.dtype(kind)) for kind in ("f8", "f4", "f2", "i8", "i4", "u1", "bool", "U", "S")
+    ]
 
 
 def run(env, model, seed, inspect=False, limit=None):

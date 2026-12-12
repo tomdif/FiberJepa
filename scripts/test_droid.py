@@ -1,6 +1,6 @@
 """Evaluate frozen robot planners against independently logged paths.
 
-See PROTOCOL.md for split boundaries. No trajectory or gripper information
+See benchmarks/droid/README.md for split boundaries. No trajectory or gripper information
 is passed into the plan function when computing an evaluation.
 """
 

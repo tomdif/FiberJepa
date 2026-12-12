@@ -20,7 +20,7 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 
 - [CLEAR-LeWM](../scripts/clear_eval.py) uses task-specific success criteria and whole-episode exclusions before retraining. Keep its results separate from the standard panel.
 - [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The completed Fiber rows above do not imply a completed head-to-head comparison.
-- [DROID](../scripts/test_droid.py) compares predicted paths with recorded demonstrations. No arm is commanded by this experiment.
+- [DROID](droid/README.md) compares predicted paths with recorded demonstrations. No arm is commanded by this experiment.
 - [Cube controls](../scripts/cube_controls.sh) compare the learned representation and the inference correction.
 
 ## Verify the results
