@@ -97,6 +97,8 @@ A [local comparison](benchmarks/standard/README.md) covers TwoRoom, Reacher, Cub
 
 On a separate **1,607-episode PushT panel**, the final planner solved 4,820 of 4,821 attempts across three fits. A control without the direct embedding loss in the contact model solved 4,819. The one-success difference came from a single episode. Read the [paired results](benchmarks/standard/prospective.json), [reproduce the suite](docs/standard.md) or run `python tools/check_standard.py` to recompute all three panels offline.
 
+On [PAARBench PushObj Shift](benchmarks/paarbench/README.md), the unchanged standard PushT controller solved 25.04% of the trials on three new shapes. The published Frozen baseline reached 30.00% with a different protocol for sensing and replanning.
+
 The [benchmark index](benchmarks/README.md) also covers the four H-JEPA environments, up to eight simultaneous cube placements, a simulated precision test and batch-one latency. On the matched eight-cube experiment, all four controllers solved every task. A fitted affine response used slightly fewer commands than the neural controller.
 
 ## Research code

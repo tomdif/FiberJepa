@@ -24,6 +24,7 @@ evidence:
 	$(PYTHON) tools/check_standard.py
 	$(PYTHON) -m experiments.transfer.analyze
 	$(PYTHON) -m experiments.replication.analyze
+	$(PYTHON) -m experiments.paarbench.analyze_frozen
 	$(PYTHON) tools/check_inventory.py
 	$(PYTHON) tools/check_docs.py
 

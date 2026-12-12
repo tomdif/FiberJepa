@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-18 ZIP archives contain **4,334 files** including **88 PyTorch checkpoints**. Downloading all of them takes 795.8 MB. The installed files occupy 1.75 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+21 ZIP archives contain **4,411 files** including **95 PyTorch checkpoints**. Downloading all of them takes 970.8 MB. The installed files occupy 1.95 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -36,11 +36,14 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [cube-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/cube-controls.zip) | 59.5 | 6 | Aligned and inverse-only Cube retraining controls | [SHA-256](cube-controls.json) |
 | [cube-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/cube-runs.zip) | 1.4 | 102 | Single Cube trials including all three control fits | [SHA-256](cube-runs.json) |
 | [development-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/development-models.zip) | 64.4 | 7 | Exploratory fits including an intermediate Cube pilot, excluded from primary comparisons | [SHA-256](development-models.json) |
+| [droid-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/droid-models.zip) | 112.4 | 7 | Recorded robot path prediction and controls | [SHA-256](droid-models.json) |
+| [droid-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/droid-runs.zip) | 53.9 | 7 | DROID action forecasts, comparison paths, metrics and disjoint split registry | [SHA-256](droid-runs.json) |
 | [fixture-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/fixture-runs.zip) | 50.3 | 37 | Simulated precision tests, perturbations, development and confirmation | [SHA-256](fixture-runs.json) |
 | [long-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/long-models.zip) | 23.8 | 7 | Visual AntMaze and corrected FourRoom policies | [SHA-256](long-models.json) |
 | [long-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/long-runs.zip) | 3.3 | 42 | Fiber on H-JEPA tasks, auxiliary comparisons and episode audits | [SHA-256](long-runs.json) |
 | [multi-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multi-models.zip) | 31.8 | 17 | Multi-cube sensing, arm and grip models, state-only controls and calibration | [SHA-256](multi-models.json) |
 | [multi-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multi-runs.zip) | 144.2 | 76 | OGBench two, three, four and eight cubes, RGB controls and development runs | [SHA-256](multi-runs.json) |
+| [paar-frozen](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-frozen.zip) | 8.7 | 63 | PAARBench PushObj and PushObj Shift, 3,150 replayed controller trials, commands and errors | [SHA-256](paar-frozen.json) |
 | [paired-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paired-runs.zip) | 113.5 | 16 | Matched eight-cube runs, including action arrays, call times, goal and initial hashes | [SHA-256](paired-runs.json) |
 | [pro-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/pro-controls.zip) | 33.7 | 51 | Development-only Push-T Pro training controls and all proposal traces | [SHA-256](pro-controls.json) |
 | [radio-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/radio-models.zip) | 0.1 | 2 | R1Pro arm prediction, fitted link geometry and two residual networks trained on public demonstrations | [SHA-256](radio-models.json) |
