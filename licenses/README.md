@@ -11,3 +11,5 @@ The following files preserve the license terms from the pinned upstream projects
 - [Short_Hops_WM](Short_Hops_WM.txt) · [Upstream source](https://github.com/TalOved1/Short_Hops_WM/blob/8c2828b537a734b54480a3cd5f89f7bea8126c38/LICENSE)
 - [CLEAR-LeWM](CLEAR-LeWM.txt) · [Upstream source](https://github.com/DavidSunok/CLEAR-LeWM/blob/18275b66b26899ea451ecdfacf4710a7c3062e5c/LICENSE)
 - [jepa-dojo](jepa-dojo.txt) · [Upstream source](https://github.com/halcdev/jepa-dojo/blob/24f06e93ef572a6c72ff5e7ee66b9609aec57e1b/LICENSE)
+- [BEHAVIOR-1K](BEHAVIOR-1K.txt) · [Upstream source](https://github.com/StanfordVL/BEHAVIOR-1K/blob/a8247a8cc1633fe1ca0cc66aa07243d46c64f155/LICENSE)
+- [PAARBench](PAARBench.txt) · [Upstream source](https://github.com/ThomasWalker1/PAARBench/blob/0695d8e0649575ecc025a802a4ba0c9de0da4824/LICENSE)

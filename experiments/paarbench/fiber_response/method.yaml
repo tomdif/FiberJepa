@@ -1,0 +1,17 @@
+name: fiber_response
+display_name: "Fiber-JEPA · response-conditioned adaptation"
+description: >
+  Fit a planar command response to observations within each episode. Decompose
+  each action chunk into a predicted endpoint component and the remaining
+  path. Regress the frozen model's embedding error on those components and
+  correct its predictions during planning.
+adapter: adapter:FiberResponse
+settings: [pushobj, pushobj_shift, pusht]
+params:
+  ridge: 1.0
+tunable:
+  objective: success
+  axes:
+    ridge:
+      initial: [0.1, 1.0, 10.0]
+      scale: log
