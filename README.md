@@ -6,7 +6,7 @@ A robot can reach the same point by taking many paths. In a pushing task, one pa
 
 ![The learned contact model predicts three different final T poses for plans with a common endpoint under free motion.](docs/assets/paths.svg)
 
-*Model predictions from [a reproducible experiment](tools/plot_paths.py). All three command sequences start from the same synthetic image. They share a predicted pusher endpoint under free motion. The learned contact model predicts a different T pose for each path. The figure shows forecasts from the learned model.*
+*Model predictions from [a reproducible experiment](tools/plot_paths.py). All three command sequences start from the same synthetic image. They share a predicted pusher endpoint under free motion. The learned contact model predicts a different T pose for each path.*
 
 ## Try it on CPU
 
@@ -22,7 +22,19 @@ fiber-jepa demo
 python tools/check_pro.py
 ```
 
-The demo's two paths separate by about 4.83 units at the midpoint. Both end within 0.00001 units of the target. The second command verifies the published results and frozen source files using the Python standard library.
+The demo's two paths separate by about 4.83 units at the midpoint. Both end within 0.00001 units of the target. The offline checker verifies the published results and frozen source files using the Python standard library.
+
+## Run the trained model
+
+The [Push-T Pro release](https://github.com/tomdif/FiberJepa/releases/tag/pusht-pro-v1) includes three checkpoints and replay traces. Use GitHub CLI authenticated to this private repository.
+
+```bash
+python tools/fetch_pro.py
+python examples/pusht_pro.py
+make check
+```
+
+The model returns a two-dimensional simulator command from a goal image and a current observation. See the [model card](MODEL_CARD.md) and the [training and replay guide](docs/push-t-pro.md). Each trained network has **112,869 parameters**. Search and visual preprocessing add computation.
 
 ## What the models do
 

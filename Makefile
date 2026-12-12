@@ -1,0 +1,27 @@
+PYTHON ?= python
+
+.PHONY: help check lint test demo evidence release-check
+help:
+	@echo "make check          Run offline checks and unit tests"
+	@echo "make demo           Fit two paths on CPU"
+	@echo "make release-check  Include checkpoint tests and build the package"
+
+check: lint evidence test
+
+lint:
+	$(PYTHON) -m ruff check .
+	$(PYTHON) -m ruff format --check .
+
+test:
+	$(PYTHON) -m pytest -q
+
+demo:
+	$(PYTHON) -m fiberjepa demo
+
+evidence:
+	$(PYTHON) tools/check_pro.py
+
+release-check: check
+	$(PYTHON) tools/check_pro.py --weights
+	$(PYTHON) examples/pusht_pro.py
+	$(PYTHON) -m build
