@@ -22,6 +22,8 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 
 ## Evaluation still in progress
 
+- [BEHAVIOR-1K](behavior/README.md) tests a single household task. Recorded-action forecasts and live task success are different measurements.
+- [PAARBench](paarbench/adapter-protocol.md) evaluates online adaptation. We separately test [the released PushT model](paarbench/frozen-protocol.md).
 - [Transfer replication](replication/README.md) compares the same planners with and without RGB table alignment on another 60 shape and camera pairs.
 - [CLEAR-LeWM](../scripts/clear_eval.py) uses task-specific success criteria and whole-episode exclusions before retraining. Keep its results separate from the standard panel.
 - [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The completed Fiber rows above do not imply a completed head-to-head comparison.
