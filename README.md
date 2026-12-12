@@ -89,6 +89,8 @@ With just **25 commands** including the hold, Fiber solved **52.22%** on the ori
 
 [Read the registered study and failure analysis](benchmarks/transfer/README.md) · [Explore all 34,560 trials offline](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-transfer.html)
 
+**Did the advantage replicate?** On [60 new shape and camera pairs](benchmarks/replication/README.md) the raw-image advantage over smooth paths disappeared. Estimating the board coordinates from its visible edges changed the picture. Fiber rose from **1.19% to 20.19%** and improved on every pair. With identical image alignment for all planners, Fiber beat smooth paths by 5.50 percentage points and straightened paths by 8.10. The difference from the simpler path conversion remained inconclusive.
+
 ## Standard visual control
 
 A [local comparison](benchmarks/standard/README.md) covers TwoRoom, Reacher, Cube and standard PushT. With no action history at the start, three Fiber fits solved all 200 starts each in the native evaluator. The released LeWorldModel checkpoints solved 163 of the same 200. These are familiar public tasks with different training and search procedures.
