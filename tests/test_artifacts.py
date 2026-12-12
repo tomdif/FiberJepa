@@ -67,6 +67,9 @@ def test_failed_member_does_not_publish_earlier_members(tmp_path):
     [
         "/invalid",
         "data/one.pt",
+        "data/contour/fixed/../play.json",
+        "data/contour/fixed/group201.npz",
+        "data/contour/varied/play.py",
         "models/../x",
         "models/./x",
         "models/.git/config",

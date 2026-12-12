@@ -48,7 +48,14 @@ def check_manifest(name: str, record: dict) -> None:
     size = 0
     for key, item in record["files"].items():
         parts = PurePosixPath(key).parts
-        require(len(parts) >= 2 and parts[0] in VALID_TOP, f"Invalid destination: {key}")
+        play = re.fullmatch(
+            r"data/contour/(?:fixed|varied|continuous)/(?:play\.json|group[01][0-9]{2}\.npz)",
+            key,
+        )
+        require(
+            (len(parts) >= 2 and parts[0] in VALID_TOP) or play is not None,
+            f"Invalid destination: {key}",
+        )
         require(
             all(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", part) for part in parts)
             and "/".join(parts) == key,
@@ -148,7 +155,7 @@ def main():
         "--all", action="store_true", help="All listed archives, including exploratory trials"
     )
     p.add_argument(
-        "--root", type=Path, default=ROOT, help="Directory to receive models/ and results/"
+        "--root", type=Path, default=ROOT, help="Destination for models, results and synthetic play"
     )
     p.add_argument(
         "--from-dir", type=Path, help="Use predownloaded ZIPs without accessing the network"
