@@ -1,14 +1,20 @@
 # Fiber-JEPA
 
-**Action-conditioned prediction and planning from visual feedback**
+**Many paths can reach the same point. What will each path move along the way?**
 
-[All benchmarks](benchmarks/README.md) · [Method](docs/method.md) · [Model card](MODEL_CARD.md) · [Training](docs/push-t-pro.md) · [Evidence](benchmarks/pusht-pro/README.md) · [Related work and licenses](docs/related-work.md)
+[What sets Fiber apart](docs/differences.md) · [All benchmarks](benchmarks/README.md) · [Method](docs/method.md) · [Model card](MODEL_CARD.md) · [Training](docs/push-t-pro.md) · [Evidence](benchmarks/pusht-pro/README.md) · [Related work and licenses](docs/related-work.md)
 
 A robot can reach the same point by taking many paths. In a pushing task, one path misses the object, one slides it, and another spins it. Fiber-JEPA learns how a control moves the part of the scene the robot can influence directly. It uses that response to construct plans, then predicts what else will move along each path.
 
 ![The learned contact model predicts three different final T poses for plans with a common endpoint under free motion.](docs/assets/paths.svg)
 
 *Model predictions from [a reproducible experiment](tools/plot_paths.py). All three command sequences start from the same synthetic image. They share a predicted pusher endpoint under free motion. The learned contact model predicts a different T pose for each path.*
+
+## How Fiber differs from other JEPAs
+
+[LeWorldModel](https://arxiv.org/abs/2603.19312) learns to predict future visual features and scores candidate actions by their distance to a goal. [H-JEPA](https://arxiv.org/abs/2610.06805) connects predictions at different time scales. **Fiber changes how the planner constructs candidate actions.** It first estimates how commands move a directly controlled feature, such as the center of a pusher. Many paths share a predicted endpoint under that estimate. We call that family a *fiber*. The interaction model predicts how each path changes the object.
+
+The example above holds the predicted endpoint fixed. Push-T Pro leaves the pusher endpoint free, so the controller instead converts whole approach paths into commands. On its development tasks those paths saved 2.94 commands on average over smooth random proposals. A simpler conversion performed almost identically. [Compare eight related methods and inspect the controls](docs/differences.md).
 
 ## Try it on CPU
 
