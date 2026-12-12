@@ -12,7 +12,9 @@ from jepa_dojo.pusht_pro import tasks as T
 from fiber.evaluate import sha
 
 
-def audit(root, split, device="cuda", partial=False):
+def audit(root, split, device="cuda", partial=False, proposal=False):
+    if proposal and split != "dev":
+        raise ValueError("Proposal studies use only development data.")
     src = Path("results/pro") / split / root
     trace = src.with_name(root + "_sensors.npz")
     out = src.with_name(root + "_audit.json")
@@ -38,7 +40,9 @@ def audit(root, split, device="cuda", partial=False):
             and record["split"] == split
             and record["task_set"] == sig == grade.DIGESTS[split]
         )
-        assert record["time_limit"] == 300 and record["policy"] == "fiber.pro.policy"
+        assert record["time_limit"] == 300 and record["policy"] == (
+            "experiments.pro_policy" if proposal else "fiber.pro.policy"
+        )
     sim = grade.make_sim(n, device, "warp")
     pos = tasks["start_pusher"].to(device)
     vel = torch.zeros_like(pos)
