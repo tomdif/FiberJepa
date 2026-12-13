@@ -1,0 +1,6242 @@
+{
+  "references/ant/hjepa_l3/seed42.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 1800,
+          "horizons": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "iterations": 85759,
+          "recorded_seconds": 4479.781429529,
+          "samples_per_call": [
+            100
+          ],
+          "samples_times_iterations": 8575900
+        },
+        "2": {
+          "calls": 1550,
+          "horizons": [
+            2
+          ],
+          "iterations": 50489,
+          "recorded_seconds": 3534.096728563,
+          "samples_per_call": [
+            100
+          ],
+          "samples_times_iterations": 5048900
+        },
+        "3": {
+          "calls": 1400,
+          "horizons": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "iterations": 50359,
+          "recorded_seconds": 6328.267627716,
+          "samples_per_call": [
+            400
+          ],
+          "samples_times_iterations": 20143600
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "qpos": {
+                "value": "qpos"
+              },
+              "qvel": {
+                "value": "qvel"
+              }
+            },
+            "method": "set_state"
+          },
+          {
+            "args": {
+              "goal_xy": {
+                "value": "goal_xy"
+              }
+            },
+            "method": "set_navigation_goal"
+          }
+        ],
+        "dataset_name": "visual_antmaze_medium_stitch_val",
+        "eval_budget": 350,
+        "goal_offset_steps": 25,
+        "goal_state_mode": "xy_neutral",
+        "img_size": 64,
+        "num_eval": 50,
+        "start_state_mode": "xy_neutral"
+      },
+      "hierarchical_plan_config": {
+        "level1": {
+          "action_block": 5,
+          "action_cost_weight": 0.0,
+          "cost_last_n": 2,
+          "horizon": 4,
+          "pre_decay_horizon": 2
+        },
+        "level2": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 2,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1,
+          "pre_decay_horizon": 2
+        },
+        "level3": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 5,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1
+        },
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "hierarchical_solver.HierarchicalSolver",
+        "solvers": {
+          "level1": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 100,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.06
+            },
+            "seed": 42,
+            "var_scale": 1.0
+          },
+          "level2": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 100,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 42,
+            "var_scale": 1.0
+          },
+          "level3": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 400,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 42,
+            "var_scale": 1.0
+          }
+        }
+      },
+      "world": {
+        "camera_name": "back",
+        "dataset_type": "stitch",
+        "env_name": "swm/OGBAntMaze-v0",
+        "frame_skip": 1,
+        "height": 64,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "maze_type": "medium",
+        "num_envs": 50,
+        "ob_type": "pixels",
+        "terminate_at_goal": true,
+        "width": 64
+      }
+    },
+    "first": [
+      321,
+      291,
+      266,
+      0,
+      303,
+      274,
+      0,
+      321,
+      0,
+      297,
+      0,
+      0,
+      283,
+      317,
+      249,
+      0,
+      239,
+      0,
+      302,
+      284,
+      0,
+      215,
+      0,
+      0,
+      309,
+      225,
+      187,
+      252,
+      217,
+      0,
+      236,
+      221,
+      0,
+      174,
+      287,
+      302,
+      288,
+      334,
+      262,
+      201,
+      343,
+      323,
+      231,
+      312,
+      0,
+      273,
+      279,
+      307,
+      0,
+      0
+    ],
+    "lengths": [
+      68,
+      116,
+      80,
+      89,
+      104,
+      78,
+      113,
+      75,
+      70,
+      62,
+      70,
+      82,
+      62,
+      62,
+      71,
+      97,
+      73,
+      74,
+      97,
+      73,
+      65,
+      78,
+      101,
+      68,
+      65,
+      84,
+      77,
+      78,
+      70,
+      114,
+      92,
+      74,
+      99,
+      69,
+      85,
+      98,
+      68,
+      68,
+      116,
+      84,
+      91,
+      69,
+      73,
+      75,
+      94,
+      97,
+      79,
+      71,
+      77,
+      88
+    ],
+    "panel": "ant/expert_grid_d3_n50.pt",
+    "release": {
+      "checkpoint": "c55d9835d6c774da4363c45f8c390c8abed5a496282dd5b9815615e417f69f99",
+      "env": "ant",
+      "limit": null,
+      "model": "hjepa_l3",
+      "normalizer": "1e86ce0a72836c69455a73f614765b7c186bebeca0904be60a9db12ed889fb44",
+      "parameters": 34758834,
+      "planner_seed": 42,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 42,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "5ff8d562db8b34cbd0dc6bd0da24949c5b497e509e898dd74d4891b0882c6e0f",
+    "task_sha256": "72325de082844e0fb85459ae970c2197dd9030edb1bab3891be9a18d465f4362"
+  },
+  "references/ant/hjepa_l3/seed43.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 1800,
+          "horizons": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "iterations": 87049,
+          "recorded_seconds": 4713.794031382,
+          "samples_per_call": [
+            100
+          ],
+          "samples_times_iterations": 8704900
+        },
+        "2": {
+          "calls": 1550,
+          "horizons": [
+            2
+          ],
+          "iterations": 50071,
+          "recorded_seconds": 3654.001540899,
+          "samples_per_call": [
+            100
+          ],
+          "samples_times_iterations": 5007100
+        },
+        "3": {
+          "calls": 1400,
+          "horizons": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "iterations": 50441,
+          "recorded_seconds": 6687.075475454,
+          "samples_per_call": [
+            400
+          ],
+          "samples_times_iterations": 20176400
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "qpos": {
+                "value": "qpos"
+              },
+              "qvel": {
+                "value": "qvel"
+              }
+            },
+            "method": "set_state"
+          },
+          {
+            "args": {
+              "goal_xy": {
+                "value": "goal_xy"
+              }
+            },
+            "method": "set_navigation_goal"
+          }
+        ],
+        "dataset_name": "visual_antmaze_medium_stitch_val",
+        "eval_budget": 350,
+        "goal_offset_steps": 25,
+        "goal_state_mode": "xy_neutral",
+        "img_size": 64,
+        "num_eval": 50,
+        "start_state_mode": "xy_neutral"
+      },
+      "hierarchical_plan_config": {
+        "level1": {
+          "action_block": 5,
+          "action_cost_weight": 0.0,
+          "cost_last_n": 2,
+          "horizon": 4,
+          "pre_decay_horizon": 2
+        },
+        "level2": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 2,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1,
+          "pre_decay_horizon": 2
+        },
+        "level3": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 5,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1
+        },
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "hierarchical_solver.HierarchicalSolver",
+        "solvers": {
+          "level1": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 100,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.06
+            },
+            "seed": 43,
+            "var_scale": 1.0
+          },
+          "level2": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 100,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 43,
+            "var_scale": 1.0
+          },
+          "level3": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 400,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 43,
+            "var_scale": 1.0
+          }
+        }
+      },
+      "world": {
+        "camera_name": "back",
+        "dataset_type": "stitch",
+        "env_name": "swm/OGBAntMaze-v0",
+        "frame_skip": 1,
+        "height": 64,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "maze_type": "medium",
+        "num_envs": 50,
+        "ob_type": "pixels",
+        "terminate_at_goal": true,
+        "width": 64
+      }
+    },
+    "first": [
+      318,
+      0,
+      0,
+      0,
+      274,
+      0,
+      294,
+      0,
+      0,
+      293,
+      281,
+      199,
+      297,
+      333,
+      184,
+      0,
+      269,
+      0,
+      314,
+      310,
+      325,
+      230,
+      0,
+      0,
+      0,
+      181,
+      218,
+      180,
+      275,
+      173,
+      319,
+      150,
+      0,
+      332,
+      326,
+      291,
+      241,
+      0,
+      249,
+      0,
+      0,
+      308,
+      315,
+      278,
+      231,
+      339,
+      279,
+      301,
+      202,
+      0
+    ],
+    "lengths": [
+      68,
+      116,
+      80,
+      89,
+      104,
+      78,
+      113,
+      75,
+      70,
+      62,
+      70,
+      82,
+      62,
+      62,
+      71,
+      97,
+      73,
+      74,
+      97,
+      73,
+      65,
+      78,
+      101,
+      68,
+      65,
+      84,
+      77,
+      78,
+      70,
+      114,
+      92,
+      74,
+      99,
+      69,
+      85,
+      98,
+      68,
+      68,
+      116,
+      84,
+      91,
+      69,
+      73,
+      75,
+      94,
+      97,
+      79,
+      71,
+      77,
+      88
+    ],
+    "panel": "ant/expert_grid_d3_n50.pt",
+    "release": {
+      "checkpoint": "425d5e06f919c001bbe1ffa13d5e1039bde68f2b0340851342fcc5e44671352b",
+      "env": "ant",
+      "limit": null,
+      "model": "hjepa_l3",
+      "normalizer": "1e86ce0a72836c69455a73f614765b7c186bebeca0904be60a9db12ed889fb44",
+      "parameters": 34758834,
+      "planner_seed": 43,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 43,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "92974834e14cc29643be91252943b694f78e2a629c0052afc24a565e3e0fb2f0",
+    "task_sha256": "72325de082844e0fb85459ae970c2197dd9030edb1bab3891be9a18d465f4362"
+  },
+  "references/ant/hjepa_l3/seed44.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 1800,
+          "horizons": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "iterations": 88390,
+          "recorded_seconds": 5536.182368994,
+          "samples_per_call": [
+            100
+          ],
+          "samples_times_iterations": 8839000
+        },
+        "2": {
+          "calls": 1550,
+          "horizons": [
+            2
+          ],
+          "iterations": 50754,
+          "recorded_seconds": 4297.835325003,
+          "samples_per_call": [
+            100
+          ],
+          "samples_times_iterations": 5075400
+        },
+        "3": {
+          "calls": 1400,
+          "horizons": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "iterations": 49035,
+          "recorded_seconds": 7474.641767979,
+          "samples_per_call": [
+            400
+          ],
+          "samples_times_iterations": 19614000
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "qpos": {
+                "value": "qpos"
+              },
+              "qvel": {
+                "value": "qvel"
+              }
+            },
+            "method": "set_state"
+          },
+          {
+            "args": {
+              "goal_xy": {
+                "value": "goal_xy"
+              }
+            },
+            "method": "set_navigation_goal"
+          }
+        ],
+        "dataset_name": "visual_antmaze_medium_stitch_val",
+        "eval_budget": 350,
+        "goal_offset_steps": 25,
+        "goal_state_mode": "xy_neutral",
+        "img_size": 64,
+        "num_eval": 50,
+        "start_state_mode": "xy_neutral"
+      },
+      "hierarchical_plan_config": {
+        "level1": {
+          "action_block": 5,
+          "action_cost_weight": 0.0,
+          "cost_last_n": 2,
+          "horizon": 4,
+          "pre_decay_horizon": 2
+        },
+        "level2": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 2,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1,
+          "pre_decay_horizon": 2
+        },
+        "level3": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 5,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1
+        },
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "hierarchical_solver.HierarchicalSolver",
+        "solvers": {
+          "level1": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 100,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.06
+            },
+            "seed": 44,
+            "var_scale": 1.0
+          },
+          "level2": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 100,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 44,
+            "var_scale": 1.0
+          },
+          "level3": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 400,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 44,
+            "var_scale": 1.0
+          }
+        }
+      },
+      "world": {
+        "camera_name": "back",
+        "dataset_type": "stitch",
+        "env_name": "swm/OGBAntMaze-v0",
+        "frame_skip": 1,
+        "height": 64,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "maze_type": "medium",
+        "num_envs": 50,
+        "ob_type": "pixels",
+        "terminate_at_goal": true,
+        "width": 64
+      }
+    },
+    "first": [
+      294,
+      292,
+      0,
+      269,
+      304,
+      344,
+      328,
+      298,
+      307,
+      294,
+      254,
+      224,
+      0,
+      282,
+      289,
+      0,
+      0,
+      328,
+      322,
+      0,
+      316,
+      175,
+      0,
+      0,
+      0,
+      326,
+      253,
+      0,
+      269,
+      212,
+      325,
+      241,
+      0,
+      228,
+      248,
+      228,
+      173,
+      323,
+      0,
+      0,
+      287,
+      316,
+      0,
+      269,
+      221,
+      246,
+      350,
+      291,
+      0,
+      0
+    ],
+    "lengths": [
+      68,
+      116,
+      80,
+      89,
+      104,
+      78,
+      113,
+      75,
+      70,
+      62,
+      70,
+      82,
+      62,
+      62,
+      71,
+      97,
+      73,
+      74,
+      97,
+      73,
+      65,
+      78,
+      101,
+      68,
+      65,
+      84,
+      77,
+      78,
+      70,
+      114,
+      92,
+      74,
+      99,
+      69,
+      85,
+      98,
+      68,
+      68,
+      116,
+      84,
+      91,
+      69,
+      73,
+      75,
+      94,
+      97,
+      79,
+      71,
+      77,
+      88
+    ],
+    "panel": "ant/expert_grid_d3_n50.pt",
+    "release": {
+      "checkpoint": "40e53bf9e8dc6101abf5c606d61597e412c261a82671da86b559fb4a84ce5637",
+      "env": "ant",
+      "limit": null,
+      "model": "hjepa_l3",
+      "normalizer": "1e86ce0a72836c69455a73f614765b7c186bebeca0904be60a9db12ed889fb44",
+      "parameters": 34758834,
+      "planner_seed": 44,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 44,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "a129d2a88a66f429c5748a631be794cdfa55db23f81118f6f044123e25f1ca90",
+    "task_sha256": "72325de082844e0fb85459ae970c2197dd9030edb1bab3891be9a18d465f4362"
+  },
+  "references/ant/lewm/seed42.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 1850,
+          "horizons": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "iterations": 120294,
+          "recorded_seconds": 24071.772324085,
+          "samples_per_call": [
+            100
+          ],
+          "samples_times_iterations": 12029400
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "qpos": {
+                "value": "qpos"
+              },
+              "qvel": {
+                "value": "qvel"
+              }
+            },
+            "method": "set_state"
+          },
+          {
+            "args": {
+              "goal_xy": {
+                "value": "goal_xy"
+              }
+            },
+            "method": "set_navigation_goal"
+          }
+        ],
+        "dataset_name": "visual_antmaze_medium_stitch_val",
+        "eval_budget": 350,
+        "goal_offset_steps": 25,
+        "goal_state_mode": "xy_neutral",
+        "img_size": 64,
+        "num_eval": 50,
+        "start_state_mode": "xy_neutral"
+      },
+      "plan_config": {
+        "action_block": 5,
+        "cost_last_n": 2,
+        "horizon": 23,
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "stable_worldmodel.solver.GradientSolver",
+        "action_noise": 0,
+        "batch_size": 1,
+        "device": "cuda",
+        "model": "???",
+        "n_steps": 90,
+        "num_samples": 100,
+        "optimizer_cls": {
+          "_target_": "hydra.utils.get_class",
+          "path": "torch.optim.AdamW"
+        },
+        "optimizer_kwargs": {
+          "lr": 0.3
+        },
+        "seed": 42,
+        "var_scale": 1.0
+      },
+      "world": {
+        "camera_name": "back",
+        "dataset_type": "stitch",
+        "env_name": "swm/OGBAntMaze-v0",
+        "frame_skip": 1,
+        "height": 64,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "maze_type": "medium",
+        "num_envs": 50,
+        "ob_type": "pixels",
+        "terminate_at_goal": true,
+        "width": 64
+      }
+    },
+    "first": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      343,
+      0,
+      0,
+      257,
+      0,
+      0,
+      0,
+      211,
+      0,
+      0,
+      0,
+      0,
+      162,
+      256,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      164,
+      0,
+      0,
+      0,
+      195,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      128,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lengths": [
+      68,
+      116,
+      80,
+      89,
+      104,
+      78,
+      113,
+      75,
+      70,
+      62,
+      70,
+      82,
+      62,
+      62,
+      71,
+      97,
+      73,
+      74,
+      97,
+      73,
+      65,
+      78,
+      101,
+      68,
+      65,
+      84,
+      77,
+      78,
+      70,
+      114,
+      92,
+      74,
+      99,
+      69,
+      85,
+      98,
+      68,
+      68,
+      116,
+      84,
+      91,
+      69,
+      73,
+      75,
+      94,
+      97,
+      79,
+      71,
+      77,
+      88
+    ],
+    "panel": "ant/expert_grid_d3_n50.pt",
+    "release": {
+      "checkpoint": "488400edfb13ac718fb400115a756d057472b06ccf7185d653271d844cee5ca9",
+      "env": "ant",
+      "limit": null,
+      "model": "lewm",
+      "normalizer": "1e86ce0a72836c69455a73f614765b7c186bebeca0904be60a9db12ed889fb44",
+      "parameters": 12349210,
+      "planner_seed": 42,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 42,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "ab936fe1c2e11f7bd10e28b90075d0abec0bf99fbba6ce24d761c658b2afdcd9",
+    "task_sha256": "72325de082844e0fb85459ae970c2197dd9030edb1bab3891be9a18d465f4362"
+  },
+  "references/ant/lewm/seed43.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 1850,
+          "horizons": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "iterations": 115447,
+          "recorded_seconds": 16990.239976168,
+          "samples_per_call": [
+            100
+          ],
+          "samples_times_iterations": 11544700
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "qpos": {
+                "value": "qpos"
+              },
+              "qvel": {
+                "value": "qvel"
+              }
+            },
+            "method": "set_state"
+          },
+          {
+            "args": {
+              "goal_xy": {
+                "value": "goal_xy"
+              }
+            },
+            "method": "set_navigation_goal"
+          }
+        ],
+        "dataset_name": "visual_antmaze_medium_stitch_val",
+        "eval_budget": 350,
+        "goal_offset_steps": 25,
+        "goal_state_mode": "xy_neutral",
+        "img_size": 64,
+        "num_eval": 50,
+        "start_state_mode": "xy_neutral"
+      },
+      "plan_config": {
+        "action_block": 5,
+        "cost_last_n": 2,
+        "horizon": 23,
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "stable_worldmodel.solver.GradientSolver",
+        "action_noise": 0,
+        "batch_size": 1,
+        "device": "cuda",
+        "model": "???",
+        "n_steps": 90,
+        "num_samples": 100,
+        "optimizer_cls": {
+          "_target_": "hydra.utils.get_class",
+          "path": "torch.optim.AdamW"
+        },
+        "optimizer_kwargs": {
+          "lr": 0.3
+        },
+        "seed": 43,
+        "var_scale": 1.0
+      },
+      "world": {
+        "camera_name": "back",
+        "dataset_type": "stitch",
+        "env_name": "swm/OGBAntMaze-v0",
+        "frame_skip": 1,
+        "height": 64,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "maze_type": "medium",
+        "num_envs": 50,
+        "ob_type": "pixels",
+        "terminate_at_goal": true,
+        "width": 64
+      }
+    },
+    "first": [
+      269,
+      178,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      193,
+      0,
+      0,
+      0,
+      190,
+      0,
+      0,
+      0,
+      184,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      217,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      240,
+      0,
+      129,
+      0,
+      239,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lengths": [
+      68,
+      116,
+      80,
+      89,
+      104,
+      78,
+      113,
+      75,
+      70,
+      62,
+      70,
+      82,
+      62,
+      62,
+      71,
+      97,
+      73,
+      74,
+      97,
+      73,
+      65,
+      78,
+      101,
+      68,
+      65,
+      84,
+      77,
+      78,
+      70,
+      114,
+      92,
+      74,
+      99,
+      69,
+      85,
+      98,
+      68,
+      68,
+      116,
+      84,
+      91,
+      69,
+      73,
+      75,
+      94,
+      97,
+      79,
+      71,
+      77,
+      88
+    ],
+    "panel": "ant/expert_grid_d3_n50.pt",
+    "release": {
+      "checkpoint": "6ebdbe9a6b6f93307a0828069ae38cf5873eee119ae49e1fee219c1def8f26bc",
+      "env": "ant",
+      "limit": null,
+      "model": "lewm",
+      "normalizer": "1e86ce0a72836c69455a73f614765b7c186bebeca0904be60a9db12ed889fb44",
+      "parameters": 12349210,
+      "planner_seed": 43,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 43,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "b862cb4449a83d557a0585b83e2a3dc9618e5ba283f117420cf7131ecd3817b0",
+    "task_sha256": "72325de082844e0fb85459ae970c2197dd9030edb1bab3891be9a18d465f4362"
+  },
+  "references/ant/lewm/seed44.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 1850,
+          "horizons": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "iterations": 122023,
+          "recorded_seconds": 24260.44215703,
+          "samples_per_call": [
+            100
+          ],
+          "samples_times_iterations": 12202300
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "qpos": {
+                "value": "qpos"
+              },
+              "qvel": {
+                "value": "qvel"
+              }
+            },
+            "method": "set_state"
+          },
+          {
+            "args": {
+              "goal_xy": {
+                "value": "goal_xy"
+              }
+            },
+            "method": "set_navigation_goal"
+          }
+        ],
+        "dataset_name": "visual_antmaze_medium_stitch_val",
+        "eval_budget": 350,
+        "goal_offset_steps": 25,
+        "goal_state_mode": "xy_neutral",
+        "img_size": 64,
+        "num_eval": 50,
+        "start_state_mode": "xy_neutral"
+      },
+      "plan_config": {
+        "action_block": 5,
+        "cost_last_n": 2,
+        "horizon": 23,
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "stable_worldmodel.solver.GradientSolver",
+        "action_noise": 0,
+        "batch_size": 1,
+        "device": "cuda",
+        "model": "???",
+        "n_steps": 90,
+        "num_samples": 100,
+        "optimizer_cls": {
+          "_target_": "hydra.utils.get_class",
+          "path": "torch.optim.AdamW"
+        },
+        "optimizer_kwargs": {
+          "lr": 0.3
+        },
+        "seed": 44,
+        "var_scale": 1.0
+      },
+      "world": {
+        "camera_name": "back",
+        "dataset_type": "stitch",
+        "env_name": "swm/OGBAntMaze-v0",
+        "frame_skip": 1,
+        "height": 64,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "maze_type": "medium",
+        "num_envs": 50,
+        "ob_type": "pixels",
+        "terminate_at_goal": true,
+        "width": 64
+      }
+    },
+    "first": [
+      0,
+      242,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      251,
+      279,
+      0,
+      0,
+      0,
+      213,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      189,
+      0,
+      0,
+      0,
+      0,
+      0,
+      209,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      176,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      216,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lengths": [
+      68,
+      116,
+      80,
+      89,
+      104,
+      78,
+      113,
+      75,
+      70,
+      62,
+      70,
+      82,
+      62,
+      62,
+      71,
+      97,
+      73,
+      74,
+      97,
+      73,
+      65,
+      78,
+      101,
+      68,
+      65,
+      84,
+      77,
+      78,
+      70,
+      114,
+      92,
+      74,
+      99,
+      69,
+      85,
+      98,
+      68,
+      68,
+      116,
+      84,
+      91,
+      69,
+      73,
+      75,
+      94,
+      97,
+      79,
+      71,
+      77,
+      88
+    ],
+    "panel": "ant/expert_grid_d3_n50.pt",
+    "release": {
+      "checkpoint": "324aef1b10ac2f5a3a61517e829659570bc1c746b4d8c58d96ea28f5eaaa20c7",
+      "env": "ant",
+      "limit": null,
+      "model": "lewm",
+      "normalizer": "1e86ce0a72836c69455a73f614765b7c186bebeca0904be60a9db12ed889fb44",
+      "parameters": 12349210,
+      "planner_seed": 44,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 44,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "ac0cbd331e1f84f8e0519b966f9b831cc943efebc91005b5953464a5b23f4dc4",
+    "task_sha256": "72325de082844e0fb85459ae970c2197dd9030edb1bab3891be9a18d465f4362"
+  },
+  "references/cube/hjepa_l4/seed42.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 200,
+          "horizons": [
+            1,
+            2
+          ],
+          "iterations": 9760,
+          "recorded_seconds": 733.895129919,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 1952000
+        },
+        "2": {
+          "calls": 50,
+          "horizons": [
+            2
+          ],
+          "iterations": 1682,
+          "recorded_seconds": 202.208739519,
+          "samples_per_call": [
+            50
+          ],
+          "samples_times_iterations": 84100
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "qpos": {
+                "value": "qpos"
+              },
+              "qvel": {
+                "value": "qvel"
+              }
+            },
+            "method": "set_state"
+          },
+          {
+            "args": {
+              "cube_id": {
+                "in_dataset": false,
+                "value": 0
+              },
+              "target_pos": {
+                "value": "goal_privileged_block_0_pos"
+              },
+              "target_quat": {
+                "value": "goal_privileged_block_0_quat"
+              }
+            },
+            "method": "set_target_pos"
+          }
+        ],
+        "dataset_name": "cube_single_expert_val",
+        "eval_budget": 30,
+        "goal_offset_steps": 20,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "hierarchical_plan_config": {
+        "level1": {
+          "action_block": 5,
+          "action_cost_weight": 0.2,
+          "cost_last_n": 2,
+          "horizon": 2,
+          "pre_decay_horizon": 2
+        },
+        "level2": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 2
+        },
+        "level3": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 1
+        },
+        "level4": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 1
+        },
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "hierarchical_solver.HierarchicalSolver",
+        "solvers": {
+          "level1": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 200,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 42,
+            "var_scale": 1.0
+          },
+          "level2": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0.01,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 50,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.075
+            },
+            "seed": 42,
+            "var_scale": 1.0
+          },
+          "level3": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0.01,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 800,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.075
+            },
+            "seed": 42,
+            "var_scale": 1.0
+          },
+          "level4": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0.01,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 800,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.075
+            },
+            "seed": 42,
+            "var_scale": 1.0
+          }
+        }
+      },
+      "world": {
+        "env_name": "swm/OGBCube-v0",
+        "env_type": "single",
+        "frame_skip": 1,
+        "height": 224,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "multiview": false,
+        "num_envs": 50,
+        "ob_type": "states",
+        "terminate_at_goal": true,
+        "visualize_info": false,
+        "width": 224
+      }
+    },
+    "first": [
+      15,
+      0,
+      0,
+      0,
+      12,
+      0,
+      15,
+      0,
+      0,
+      0,
+      15,
+      0,
+      13,
+      0,
+      13,
+      0,
+      15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      15,
+      15,
+      12,
+      13,
+      0,
+      0,
+      0,
+      15,
+      15,
+      13,
+      13,
+      15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      15,
+      14,
+      12,
+      15,
+      20,
+      0,
+      0,
+      14,
+      14,
+      13
+    ],
+    "lengths": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "panel": "ogbench/goal_offset_20_pickup_val.pt",
+    "release": {
+      "checkpoint": "ead72218af093abe49e7aaf2f83c95cfecb32e7602ca406b8ab34fde40f46e0d",
+      "env": "cube",
+      "limit": null,
+      "model": "hjepa_l4",
+      "normalizer": "e6ed646404fb521756f59c3538e51a39279f5ee425deca77f2e220c345fcdf22",
+      "parameters": 47092200,
+      "planner_seed": 42,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 42,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "ac05630cb1dc1c2d20636159bae44fef48a19ebc7c2d7716942b878610167868",
+    "task_sha256": "8880d7d72f0d044dcc3df0deab162f2488ff603a4cb01d472c5272d80a01a5e7"
+  },
+  "references/cube/hjepa_l4/seed43.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 200,
+          "horizons": [
+            1,
+            2
+          ],
+          "iterations": 9916,
+          "recorded_seconds": 794.594418526,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 1983200
+        },
+        "2": {
+          "calls": 50,
+          "horizons": [
+            2
+          ],
+          "iterations": 1693,
+          "recorded_seconds": 217.794910192,
+          "samples_per_call": [
+            50
+          ],
+          "samples_times_iterations": 84650
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "qpos": {
+                "value": "qpos"
+              },
+              "qvel": {
+                "value": "qvel"
+              }
+            },
+            "method": "set_state"
+          },
+          {
+            "args": {
+              "cube_id": {
+                "in_dataset": false,
+                "value": 0
+              },
+              "target_pos": {
+                "value": "goal_privileged_block_0_pos"
+              },
+              "target_quat": {
+                "value": "goal_privileged_block_0_quat"
+              }
+            },
+            "method": "set_target_pos"
+          }
+        ],
+        "dataset_name": "cube_single_expert_val",
+        "eval_budget": 30,
+        "goal_offset_steps": 20,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "hierarchical_plan_config": {
+        "level1": {
+          "action_block": 5,
+          "action_cost_weight": 0.2,
+          "cost_last_n": 2,
+          "horizon": 2,
+          "pre_decay_horizon": 2
+        },
+        "level2": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 2
+        },
+        "level3": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 1
+        },
+        "level4": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 1
+        },
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "hierarchical_solver.HierarchicalSolver",
+        "solvers": {
+          "level1": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 200,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 43,
+            "var_scale": 1.0
+          },
+          "level2": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0.01,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 50,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.075
+            },
+            "seed": 43,
+            "var_scale": 1.0
+          },
+          "level3": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0.01,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 800,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.075
+            },
+            "seed": 43,
+            "var_scale": 1.0
+          },
+          "level4": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0.01,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 800,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.075
+            },
+            "seed": 43,
+            "var_scale": 1.0
+          }
+        }
+      },
+      "world": {
+        "env_name": "swm/OGBCube-v0",
+        "env_type": "single",
+        "frame_skip": 1,
+        "height": 224,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "multiview": false,
+        "num_envs": 50,
+        "ob_type": "states",
+        "terminate_at_goal": true,
+        "visualize_info": false,
+        "width": 224
+      }
+    },
+    "first": [
+      13,
+      15,
+      15,
+      15,
+      0,
+      14,
+      0,
+      0,
+      14,
+      15,
+      15,
+      15,
+      0,
+      0,
+      0,
+      14,
+      17,
+      0,
+      14,
+      15,
+      0,
+      15,
+      0,
+      15,
+      13,
+      0,
+      0,
+      13,
+      14,
+      0,
+      20,
+      0,
+      15,
+      0,
+      15,
+      0,
+      12,
+      15,
+      14,
+      14,
+      0,
+      0,
+      0,
+      14,
+      15,
+      13,
+      14,
+      15,
+      13,
+      15
+    ],
+    "lengths": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "panel": "ogbench/goal_offset_20_pickup_val.pt",
+    "release": {
+      "checkpoint": "27ce3a6733029798205fd2bfc45dab4eb870a3848294c7c211f184988c745240",
+      "env": "cube",
+      "limit": null,
+      "model": "hjepa_l4",
+      "normalizer": "e6ed646404fb521756f59c3538e51a39279f5ee425deca77f2e220c345fcdf22",
+      "parameters": 47092200,
+      "planner_seed": 43,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 43,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "6c7adf824c81d672e1addb69d32c28b176d625641ccc5192f72f29f0e2190ab3",
+    "task_sha256": "8880d7d72f0d044dcc3df0deab162f2488ff603a4cb01d472c5272d80a01a5e7"
+  },
+  "references/cube/hjepa_l4/seed44.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 200,
+          "horizons": [
+            1,
+            2
+          ],
+          "iterations": 8752,
+          "recorded_seconds": 864.879985094,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 1750400
+        },
+        "2": {
+          "calls": 50,
+          "horizons": [
+            2
+          ],
+          "iterations": 1713,
+          "recorded_seconds": 244.802262068,
+          "samples_per_call": [
+            50
+          ],
+          "samples_times_iterations": 85650
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "qpos": {
+                "value": "qpos"
+              },
+              "qvel": {
+                "value": "qvel"
+              }
+            },
+            "method": "set_state"
+          },
+          {
+            "args": {
+              "cube_id": {
+                "in_dataset": false,
+                "value": 0
+              },
+              "target_pos": {
+                "value": "goal_privileged_block_0_pos"
+              },
+              "target_quat": {
+                "value": "goal_privileged_block_0_quat"
+              }
+            },
+            "method": "set_target_pos"
+          }
+        ],
+        "dataset_name": "cube_single_expert_val",
+        "eval_budget": 30,
+        "goal_offset_steps": 20,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "hierarchical_plan_config": {
+        "level1": {
+          "action_block": 5,
+          "action_cost_weight": 0.2,
+          "cost_last_n": 2,
+          "horizon": 2,
+          "pre_decay_horizon": 2
+        },
+        "level2": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 2
+        },
+        "level3": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 1
+        },
+        "level4": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 1
+        },
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "hierarchical_solver.HierarchicalSolver",
+        "solvers": {
+          "level1": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 200,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 44,
+            "var_scale": 1.0
+          },
+          "level2": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0.01,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 50,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.075
+            },
+            "seed": 44,
+            "var_scale": 1.0
+          },
+          "level3": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0.01,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 800,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.075
+            },
+            "seed": 44,
+            "var_scale": 1.0
+          },
+          "level4": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0.01,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 800,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.075
+            },
+            "seed": 44,
+            "var_scale": 1.0
+          }
+        }
+      },
+      "world": {
+        "env_name": "swm/OGBCube-v0",
+        "env_type": "single",
+        "frame_skip": 1,
+        "height": 224,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "multiview": false,
+        "num_envs": 50,
+        "ob_type": "states",
+        "terminate_at_goal": true,
+        "visualize_info": false,
+        "width": 224
+      }
+    },
+    "first": [
+      15,
+      0,
+      0,
+      13,
+      0,
+      0,
+      13,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14,
+      0,
+      12,
+      15,
+      0,
+      0,
+      0,
+      15,
+      0,
+      14,
+      0,
+      15,
+      0,
+      15,
+      14,
+      0,
+      14,
+      0,
+      14,
+      0,
+      0,
+      14,
+      14,
+      15,
+      15,
+      14,
+      15,
+      0,
+      0,
+      15,
+      13,
+      14,
+      13,
+      13,
+      0,
+      14,
+      0,
+      14
+    ],
+    "lengths": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "panel": "ogbench/goal_offset_20_pickup_val.pt",
+    "release": {
+      "checkpoint": "4fef56db7c3182010163ba495aa91f3d900822cba10440cc4cfaa7658cc8b0c0",
+      "env": "cube",
+      "limit": null,
+      "model": "hjepa_l4",
+      "normalizer": "e6ed646404fb521756f59c3538e51a39279f5ee425deca77f2e220c345fcdf22",
+      "parameters": 47092200,
+      "planner_seed": 44,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 44,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "6cb7a371e32745f3041baaa1eb2bb8515110243f968b5b1dd52cab58275f0bd8",
+    "task_sha256": "8880d7d72f0d044dcc3df0deab162f2488ff603a4cb01d472c5272d80a01a5e7"
+  },
+  "references/cube/lewm/seed42.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 200,
+          "horizons": [
+            1,
+            3,
+            4
+          ],
+          "iterations": 12085,
+          "recorded_seconds": 1014.566151381,
+          "samples_per_call": [
+            800
+          ],
+          "samples_times_iterations": 9668000
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "qpos": {
+                "value": "qpos"
+              },
+              "qvel": {
+                "value": "qvel"
+              }
+            },
+            "method": "set_state"
+          },
+          {
+            "args": {
+              "cube_id": {
+                "in_dataset": false,
+                "value": 0
+              },
+              "target_pos": {
+                "value": "goal_privileged_block_0_pos"
+              },
+              "target_quat": {
+                "value": "goal_privileged_block_0_quat"
+              }
+            },
+            "method": "set_target_pos"
+          }
+        ],
+        "dataset_name": "cube_single_expert_val",
+        "eval_budget": 30,
+        "goal_offset_steps": 20,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "plan_config": {
+        "action_block": 5,
+        "cost_last_n": 2,
+        "horizon": 4,
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "stable_worldmodel.solver.GradientSolver",
+        "action_noise": 0,
+        "batch_size": 1,
+        "device": "cuda",
+        "model": "???",
+        "n_steps": 90,
+        "num_samples": 800,
+        "optimizer_cls": {
+          "_target_": "hydra.utils.get_class",
+          "path": "torch.optim.AdamW"
+        },
+        "optimizer_kwargs": {
+          "lr": 0.05
+        },
+        "seed": 42,
+        "var_scale": 1.0
+      },
+      "world": {
+        "env_name": "swm/OGBCube-v0",
+        "env_type": "single",
+        "frame_skip": 1,
+        "height": 224,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "multiview": false,
+        "num_envs": 50,
+        "ob_type": "states",
+        "terminate_at_goal": true,
+        "visualize_info": false,
+        "width": 224
+      }
+    },
+    "first": [
+      0,
+      0,
+      0,
+      19,
+      0,
+      0,
+      11,
+      0,
+      20,
+      0,
+      0,
+      0,
+      19,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13,
+      0,
+      0,
+      0,
+      20,
+      12,
+      0,
+      0,
+      18,
+      0,
+      0,
+      18,
+      0,
+      15,
+      0,
+      0,
+      0,
+      10,
+      0,
+      16,
+      11,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lengths": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "panel": "ogbench/goal_offset_20_pickup_val.pt",
+    "release": {
+      "checkpoint": "a81aae524d4c3b0088718199a273b28899ed73a6c121212a3e7068d0715414f5",
+      "env": "cube",
+      "limit": null,
+      "model": "lewm",
+      "normalizer": "e6ed646404fb521756f59c3538e51a39279f5ee425deca77f2e220c345fcdf22",
+      "parameters": 11288196,
+      "planner_seed": 42,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 42,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "d8532508be21e6549b679d987fba0a2413a901da4b5834b4da78ae3c8f341e07",
+    "task_sha256": "8880d7d72f0d044dcc3df0deab162f2488ff603a4cb01d472c5272d80a01a5e7"
+  },
+  "references/cube/lewm/seed43.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 200,
+          "horizons": [
+            1,
+            3,
+            4
+          ],
+          "iterations": 11429,
+          "recorded_seconds": 962.479618311,
+          "samples_per_call": [
+            800
+          ],
+          "samples_times_iterations": 9143200
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "qpos": {
+                "value": "qpos"
+              },
+              "qvel": {
+                "value": "qvel"
+              }
+            },
+            "method": "set_state"
+          },
+          {
+            "args": {
+              "cube_id": {
+                "in_dataset": false,
+                "value": 0
+              },
+              "target_pos": {
+                "value": "goal_privileged_block_0_pos"
+              },
+              "target_quat": {
+                "value": "goal_privileged_block_0_quat"
+              }
+            },
+            "method": "set_target_pos"
+          }
+        ],
+        "dataset_name": "cube_single_expert_val",
+        "eval_budget": 30,
+        "goal_offset_steps": 20,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "plan_config": {
+        "action_block": 5,
+        "cost_last_n": 2,
+        "horizon": 4,
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "stable_worldmodel.solver.GradientSolver",
+        "action_noise": 0,
+        "batch_size": 1,
+        "device": "cuda",
+        "model": "???",
+        "n_steps": 90,
+        "num_samples": 800,
+        "optimizer_cls": {
+          "_target_": "hydra.utils.get_class",
+          "path": "torch.optim.AdamW"
+        },
+        "optimizer_kwargs": {
+          "lr": 0.05
+        },
+        "seed": 43,
+        "var_scale": 1.0
+      },
+      "world": {
+        "env_name": "swm/OGBCube-v0",
+        "env_type": "single",
+        "frame_skip": 1,
+        "height": 224,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "multiview": false,
+        "num_envs": 50,
+        "ob_type": "states",
+        "terminate_at_goal": true,
+        "visualize_info": false,
+        "width": 224
+      }
+    },
+    "first": [
+      9,
+      0,
+      0,
+      13,
+      0,
+      0,
+      9,
+      20,
+      0,
+      0,
+      0,
+      0,
+      19,
+      0,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      17,
+      0,
+      17,
+      0,
+      0,
+      0,
+      11,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0,
+      0,
+      20,
+      23,
+      0,
+      0,
+      19,
+      0,
+      0,
+      0,
+      0,
+      19,
+      0,
+      0
+    ],
+    "lengths": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "panel": "ogbench/goal_offset_20_pickup_val.pt",
+    "release": {
+      "checkpoint": "00a771550449d7e582cde8b298b9bb781d899021c3cdb82fb81041016e3ff1d3",
+      "env": "cube",
+      "limit": null,
+      "model": "lewm",
+      "normalizer": "e6ed646404fb521756f59c3538e51a39279f5ee425deca77f2e220c345fcdf22",
+      "parameters": 11288196,
+      "planner_seed": 43,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 43,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "c934434086853860615827edc709ea5e54b580934bf1cc1781713fdab1122ce9",
+    "task_sha256": "8880d7d72f0d044dcc3df0deab162f2488ff603a4cb01d472c5272d80a01a5e7"
+  },
+  "references/cube/lewm/seed44.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 200,
+          "horizons": [
+            1,
+            3,
+            4
+          ],
+          "iterations": 12176,
+          "recorded_seconds": 861.718954802,
+          "samples_per_call": [
+            800
+          ],
+          "samples_times_iterations": 9740800
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "qpos": {
+                "value": "qpos"
+              },
+              "qvel": {
+                "value": "qvel"
+              }
+            },
+            "method": "set_state"
+          },
+          {
+            "args": {
+              "cube_id": {
+                "in_dataset": false,
+                "value": 0
+              },
+              "target_pos": {
+                "value": "goal_privileged_block_0_pos"
+              },
+              "target_quat": {
+                "value": "goal_privileged_block_0_quat"
+              }
+            },
+            "method": "set_target_pos"
+          }
+        ],
+        "dataset_name": "cube_single_expert_val",
+        "eval_budget": 30,
+        "goal_offset_steps": 20,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "plan_config": {
+        "action_block": 5,
+        "cost_last_n": 2,
+        "horizon": 4,
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "stable_worldmodel.solver.GradientSolver",
+        "action_noise": 0,
+        "batch_size": 1,
+        "device": "cuda",
+        "model": "???",
+        "n_steps": 90,
+        "num_samples": 800,
+        "optimizer_cls": {
+          "_target_": "hydra.utils.get_class",
+          "path": "torch.optim.AdamW"
+        },
+        "optimizer_kwargs": {
+          "lr": 0.05
+        },
+        "seed": 44,
+        "var_scale": 1.0
+      },
+      "world": {
+        "env_name": "swm/OGBCube-v0",
+        "env_type": "single",
+        "frame_skip": 1,
+        "height": 224,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "multiview": false,
+        "num_envs": 50,
+        "ob_type": "states",
+        "terminate_at_goal": true,
+        "visualize_info": false,
+        "width": 224
+      }
+    },
+    "first": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      11,
+      19,
+      0,
+      0,
+      0,
+      0,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      18,
+      0,
+      0,
+      0,
+      18,
+      12,
+      20,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      11,
+      0,
+      0,
+      0,
+      0,
+      0,
+      11,
+      0,
+      0,
+      0,
+      17,
+      0,
+      0,
+      0
+    ],
+    "lengths": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "panel": "ogbench/goal_offset_20_pickup_val.pt",
+    "release": {
+      "checkpoint": "d9cde317648342cc4f2f2a18cdc01c5f0a86355b59121a8c2ea3a494dfa8b619",
+      "env": "cube",
+      "limit": null,
+      "model": "lewm",
+      "normalizer": "e6ed646404fb521756f59c3538e51a39279f5ee425deca77f2e220c345fcdf22",
+      "parameters": 11288196,
+      "planner_seed": 44,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 44,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "cfe6800079d2b054a029b4945818e02eb4776b50199bf258d6ef25ab84f2c280",
+    "task_sha256": "8880d7d72f0d044dcc3df0deab162f2488ff603a4cb01d472c5272d80a01a5e7"
+  },
+  "references/fourroom/hjepa_l3/seed42.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 1100,
+          "horizons": [
+            1,
+            2
+          ],
+          "iterations": 34112,
+          "recorded_seconds": 3035.727418184,
+          "samples_per_call": [
+            50
+          ],
+          "samples_times_iterations": 1705600
+        },
+        "2": {
+          "calls": 950,
+          "horizons": [
+            2
+          ],
+          "iterations": 29899,
+          "recorded_seconds": 2712.439914703,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 5979800
+        },
+        "3": {
+          "calls": 850,
+          "horizons": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "iterations": 28011,
+          "recorded_seconds": 3533.796133757,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 5602200
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "state": {
+                "value": "state"
+              }
+            },
+            "method": "_set_state"
+          },
+          {
+            "args": {
+              "goal_state": {
+                "value": "goal_state"
+              }
+            },
+            "method": "_set_goal_state"
+          },
+          {
+            "args": {
+              "distractor_xy": {
+                "value": "distractor_xy"
+              }
+            },
+            "method": "_set_distractor_positions"
+          }
+        ],
+        "dataset_name": "fourroom_tp35_d1_val",
+        "eval_budget": 210,
+        "goal_offset_steps": 60,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "hierarchical_plan_config": {
+        "level1": {
+          "action_block": 5,
+          "action_cost_weight": 0.0,
+          "cost_last_n": 2,
+          "horizon": 2,
+          "pre_decay_horizon": 2
+        },
+        "level2": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 2,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1,
+          "pre_decay_horizon": 2
+        },
+        "level3": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 6,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1
+        },
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "hierarchical_solver.HierarchicalSolver",
+        "solvers": {
+          "level1": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 50,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.08
+            },
+            "seed": 42,
+            "var_scale": 1.0
+          },
+          "level2": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 200,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 42,
+            "var_scale": 1.0
+          },
+          "level3": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 200,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 42,
+            "var_scale": 1.0
+          }
+        }
+      },
+      "world": {
+        "agent_radius": 3.5,
+        "agent_speed": 2.5,
+        "close_door_prob": 0.5,
+        "distractor_action_noise": 0.0,
+        "distractor_explore": {
+          "initial_turn_rate_std": 0.0,
+          "speed_noise_std": 0.0,
+          "switch_mode": "periodic",
+          "switch_tau": null,
+          "target_heading_gain": 0.0,
+          "teleport_mode": "poisson",
+          "teleport_tau": 35,
+          "turn_autocorr": 0.0,
+          "turn_noise_std": 0.0
+        },
+        "distractor_policy": "explore",
+        "distractor_speed": 2.5,
+        "door_positions": {
+          "bottom": 168,
+          "left": 56,
+          "right": 168,
+          "top": 56
+        },
+        "door_size": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "env_name": "swm/FourRoomDistractors-v0",
+        "frame_skip": 1,
+        "history_size": 1,
+        "max_distractors": 5,
+        "max_episode_steps": "???",
+        "min_distractors": 0,
+        "num_envs": 50,
+        "target_min_steps": null,
+        "wall_thickness": 10
+      }
+    },
+    "first": [
+      185,
+      151,
+      189,
+      188,
+      168,
+      177,
+      175,
+      161,
+      174,
+      176,
+      124,
+      189,
+      192,
+      190,
+      164,
+      177,
+      0,
+      175,
+      164,
+      188,
+      191,
+      182,
+      0,
+      0,
+      0,
+      193,
+      186,
+      173,
+      187,
+      0,
+      155,
+      193,
+      185,
+      186,
+      184,
+      178,
+      177,
+      191,
+      0,
+      173,
+      181,
+      179,
+      181,
+      163,
+      154,
+      183,
+      157,
+      170,
+      184,
+      180
+    ],
+    "lengths": [
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "panel": "fourroom/fourroom_tp35_cross2_goal75_n50_d1.pt",
+    "release": {
+      "checkpoint": "d40d9f06279c4840e92330923dee437e7742df86bffb985285abf78f2f315163",
+      "env": "fourroom",
+      "limit": null,
+      "model": "hjepa_l3",
+      "normalizer": "2bea02d68a9126303779a1bd9896191556b221d4723d2f0525ae9414e3fab9bf",
+      "parameters": 21664134,
+      "planner_seed": 42,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 42,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "43d627f3447d5643fe940585aab9fd92c5ab88e790ded7e42c74e41df055410c",
+    "task_sha256": "c2942918f7f6484de3b58f26023a8a49349da8d4bc82bb293e7347699c5f52ba"
+  },
+  "references/fourroom/hjepa_l3/seed43.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 1100,
+          "horizons": [
+            1,
+            2
+          ],
+          "iterations": 34562,
+          "recorded_seconds": 2422.610553503,
+          "samples_per_call": [
+            50
+          ],
+          "samples_times_iterations": 1728100
+        },
+        "2": {
+          "calls": 950,
+          "horizons": [
+            2
+          ],
+          "iterations": 29939,
+          "recorded_seconds": 2163.299910784,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 5987800
+        },
+        "3": {
+          "calls": 850,
+          "horizons": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "iterations": 28146,
+          "recorded_seconds": 2854.492864609,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 5629200
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "state": {
+                "value": "state"
+              }
+            },
+            "method": "_set_state"
+          },
+          {
+            "args": {
+              "goal_state": {
+                "value": "goal_state"
+              }
+            },
+            "method": "_set_goal_state"
+          },
+          {
+            "args": {
+              "distractor_xy": {
+                "value": "distractor_xy"
+              }
+            },
+            "method": "_set_distractor_positions"
+          }
+        ],
+        "dataset_name": "fourroom_tp35_d1_val",
+        "eval_budget": 210,
+        "goal_offset_steps": 60,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "hierarchical_plan_config": {
+        "level1": {
+          "action_block": 5,
+          "action_cost_weight": 0.0,
+          "cost_last_n": 2,
+          "horizon": 2,
+          "pre_decay_horizon": 2
+        },
+        "level2": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 2,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1,
+          "pre_decay_horizon": 2
+        },
+        "level3": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 6,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1
+        },
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "hierarchical_solver.HierarchicalSolver",
+        "solvers": {
+          "level1": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 50,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.08
+            },
+            "seed": 43,
+            "var_scale": 1.0
+          },
+          "level2": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 200,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 43,
+            "var_scale": 1.0
+          },
+          "level3": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 200,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 43,
+            "var_scale": 1.0
+          }
+        }
+      },
+      "world": {
+        "agent_radius": 3.5,
+        "agent_speed": 2.5,
+        "close_door_prob": 0.5,
+        "distractor_action_noise": 0.0,
+        "distractor_explore": {
+          "initial_turn_rate_std": 0.0,
+          "speed_noise_std": 0.0,
+          "switch_mode": "periodic",
+          "switch_tau": null,
+          "target_heading_gain": 0.0,
+          "teleport_mode": "poisson",
+          "teleport_tau": 35,
+          "turn_autocorr": 0.0,
+          "turn_noise_std": 0.0
+        },
+        "distractor_policy": "explore",
+        "distractor_speed": 2.5,
+        "door_positions": {
+          "bottom": 168,
+          "left": 56,
+          "right": 168,
+          "top": 56
+        },
+        "door_size": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "env_name": "swm/FourRoomDistractors-v0",
+        "frame_skip": 1,
+        "history_size": 1,
+        "max_distractors": 5,
+        "max_episode_steps": "???",
+        "min_distractors": 0,
+        "num_envs": 50,
+        "target_min_steps": null,
+        "wall_thickness": 10
+      }
+    },
+    "first": [
+      190,
+      191,
+      191,
+      166,
+      184,
+      187,
+      192,
+      194,
+      154,
+      158,
+      167,
+      190,
+      169,
+      176,
+      181,
+      174,
+      185,
+      163,
+      118,
+      191,
+      192,
+      182,
+      169,
+      191,
+      0,
+      191,
+      192,
+      153,
+      178,
+      0,
+      187,
+      185,
+      180,
+      175,
+      194,
+      194,
+      192,
+      187,
+      191,
+      184,
+      182,
+      172,
+      188,
+      175,
+      179,
+      177,
+      143,
+      136,
+      180,
+      165
+    ],
+    "lengths": [
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "panel": "fourroom/fourroom_tp35_cross2_goal75_n50_d1.pt",
+    "release": {
+      "checkpoint": "0b99116e132f7f738c47be055875dc2dd7040d10f5fc78ffa93c6ff3c6af89c0",
+      "env": "fourroom",
+      "limit": null,
+      "model": "hjepa_l3",
+      "normalizer": "2bea02d68a9126303779a1bd9896191556b221d4723d2f0525ae9414e3fab9bf",
+      "parameters": 21664134,
+      "planner_seed": 43,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 43,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "56aa9dbdb3dc6bde7b6419a5362c8f71fab37884d19442c458131c70f3690f65",
+    "task_sha256": "c2942918f7f6484de3b58f26023a8a49349da8d4bc82bb293e7347699c5f52ba"
+  },
+  "references/fourroom/hjepa_l3/seed44.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 1100,
+          "horizons": [
+            1,
+            2
+          ],
+          "iterations": 34471,
+          "recorded_seconds": 2670.81912756,
+          "samples_per_call": [
+            50
+          ],
+          "samples_times_iterations": 1723550
+        },
+        "2": {
+          "calls": 950,
+          "horizons": [
+            2
+          ],
+          "iterations": 30068,
+          "recorded_seconds": 2389.879965782,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 6013600
+        },
+        "3": {
+          "calls": 850,
+          "horizons": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "iterations": 27816,
+          "recorded_seconds": 3090.122723579,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 5563200
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "state": {
+                "value": "state"
+              }
+            },
+            "method": "_set_state"
+          },
+          {
+            "args": {
+              "goal_state": {
+                "value": "goal_state"
+              }
+            },
+            "method": "_set_goal_state"
+          },
+          {
+            "args": {
+              "distractor_xy": {
+                "value": "distractor_xy"
+              }
+            },
+            "method": "_set_distractor_positions"
+          }
+        ],
+        "dataset_name": "fourroom_tp35_d1_val",
+        "eval_budget": 210,
+        "goal_offset_steps": 60,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "hierarchical_plan_config": {
+        "level1": {
+          "action_block": 5,
+          "action_cost_weight": 0.0,
+          "cost_last_n": 2,
+          "horizon": 2,
+          "pre_decay_horizon": 2
+        },
+        "level2": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 2,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1,
+          "pre_decay_horizon": 2
+        },
+        "level3": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 6,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1
+        },
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "hierarchical_solver.HierarchicalSolver",
+        "solvers": {
+          "level1": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 50,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.08
+            },
+            "seed": 44,
+            "var_scale": 1.0
+          },
+          "level2": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 200,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 44,
+            "var_scale": 1.0
+          },
+          "level3": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 200,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 44,
+            "var_scale": 1.0
+          }
+        }
+      },
+      "world": {
+        "agent_radius": 3.5,
+        "agent_speed": 2.5,
+        "close_door_prob": 0.5,
+        "distractor_action_noise": 0.0,
+        "distractor_explore": {
+          "initial_turn_rate_std": 0.0,
+          "speed_noise_std": 0.0,
+          "switch_mode": "periodic",
+          "switch_tau": null,
+          "target_heading_gain": 0.0,
+          "teleport_mode": "poisson",
+          "teleport_tau": 35,
+          "turn_autocorr": 0.0,
+          "turn_noise_std": 0.0
+        },
+        "distractor_policy": "explore",
+        "distractor_speed": 2.5,
+        "door_positions": {
+          "bottom": 168,
+          "left": 56,
+          "right": 168,
+          "top": 56
+        },
+        "door_size": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "env_name": "swm/FourRoomDistractors-v0",
+        "frame_skip": 1,
+        "history_size": 1,
+        "max_distractors": 5,
+        "max_episode_steps": "???",
+        "min_distractors": 0,
+        "num_envs": 50,
+        "target_min_steps": null,
+        "wall_thickness": 10
+      }
+    },
+    "first": [
+      166,
+      0,
+      183,
+      130,
+      191,
+      190,
+      149,
+      164,
+      0,
+      193,
+      183,
+      163,
+      183,
+      192,
+      153,
+      141,
+      188,
+      151,
+      168,
+      188,
+      163,
+      156,
+      172,
+      193,
+      144,
+      177,
+      186,
+      201,
+      142,
+      177,
+      191,
+      125,
+      182,
+      193,
+      178,
+      191,
+      192,
+      155,
+      193,
+      158,
+      182,
+      180,
+      172,
+      192,
+      153,
+      192,
+      166,
+      191,
+      180,
+      177
+    ],
+    "lengths": [
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "panel": "fourroom/fourroom_tp35_cross2_goal75_n50_d1.pt",
+    "release": {
+      "checkpoint": "022432d85ddc12faf1328747a1e7d3cfd399757040c4b4d6788f418dfa28e794",
+      "env": "fourroom",
+      "limit": null,
+      "model": "hjepa_l3",
+      "normalizer": "2bea02d68a9126303779a1bd9896191556b221d4723d2f0525ae9414e3fab9bf",
+      "parameters": 21664134,
+      "planner_seed": 44,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 44,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "2e557c64727666d530e8d3792924c437273ee7bdfcaf4dbfac6e8b9dd5977dd9",
+    "task_sha256": "c2942918f7f6484de3b58f26023a8a49349da8d4bc82bb293e7347699c5f52ba"
+  },
+  "references/fourroom/lewm/seed42.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 1100,
+          "horizons": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "iterations": 53660,
+          "recorded_seconds": 5169.740665674,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 10732000
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "state": {
+                "value": "state"
+              }
+            },
+            "method": "_set_state"
+          },
+          {
+            "args": {
+              "goal_state": {
+                "value": "goal_state"
+              }
+            },
+            "method": "_set_goal_state"
+          },
+          {
+            "args": {
+              "distractor_xy": {
+                "value": "distractor_xy"
+              }
+            },
+            "method": "_set_distractor_positions"
+          }
+        ],
+        "dataset_name": "fourroom_tp35_d1_val",
+        "eval_budget": 210,
+        "goal_offset_steps": 60,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "plan_config": {
+        "action_block": 5,
+        "cost_last_n": 2,
+        "horizon": 23,
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "stable_worldmodel.solver.GradientSolver",
+        "action_noise": 0,
+        "batch_size": 1,
+        "device": "cuda",
+        "model": "???",
+        "n_steps": 90,
+        "num_samples": 200,
+        "optimizer_cls": {
+          "_target_": "hydra.utils.get_class",
+          "path": "torch.optim.AdamW"
+        },
+        "optimizer_kwargs": {
+          "lr": 0.1
+        },
+        "seed": 42,
+        "var_scale": 1.0
+      },
+      "world": {
+        "agent_radius": 3.5,
+        "agent_speed": 2.5,
+        "close_door_prob": 0.5,
+        "distractor_action_noise": 0.0,
+        "distractor_explore": {
+          "initial_turn_rate_std": 0.0,
+          "speed_noise_std": 0.0,
+          "switch_mode": "periodic",
+          "switch_tau": null,
+          "target_heading_gain": 0.0,
+          "teleport_mode": "poisson",
+          "teleport_tau": 35,
+          "turn_autocorr": 0.0,
+          "turn_noise_std": 0.0
+        },
+        "distractor_policy": "explore",
+        "distractor_speed": 2.5,
+        "door_positions": {
+          "bottom": 168,
+          "left": 56,
+          "right": 168,
+          "top": 56
+        },
+        "door_size": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "env_name": "swm/FourRoomDistractors-v0",
+        "frame_skip": 1,
+        "history_size": 1,
+        "max_distractors": 5,
+        "max_episode_steps": "???",
+        "min_distractors": 0,
+        "num_envs": 50,
+        "target_min_steps": null,
+        "wall_thickness": 10
+      }
+    },
+    "first": [
+      155,
+      174,
+      0,
+      0,
+      0,
+      0,
+      0,
+      173,
+      0,
+      0,
+      0,
+      179,
+      0,
+      0,
+      180,
+      0,
+      0,
+      0,
+      0,
+      180,
+      0,
+      154,
+      170,
+      172,
+      0,
+      183,
+      179,
+      0,
+      0,
+      177,
+      177,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      161,
+      158,
+      188,
+      152,
+      0,
+      0,
+      0,
+      144,
+      0,
+      0,
+      153,
+      0,
+      0
+    ],
+    "lengths": [
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "panel": "fourroom/fourroom_tp35_cross2_goal75_n50_d1.pt",
+    "release": {
+      "checkpoint": "60f9a03f3d451cd17b3b50929459a9e852d0846462968370e785adf0cb0786fe",
+      "env": "fourroom",
+      "limit": null,
+      "model": "lewm",
+      "normalizer": "2bea02d68a9126303779a1bd9896191556b221d4723d2f0525ae9414e3fab9bf",
+      "parameters": 14714170,
+      "planner_seed": 42,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 42,
+      "torch": "2.7.1+cu128"
+    },
+    "sha256": "d80f76273ccce23347206cad198c0584e5dd73f4d2dd3c5d2a2e1fc543af999a",
+    "task_sha256": "c2942918f7f6484de3b58f26023a8a49349da8d4bc82bb293e7347699c5f52ba"
+  },
+  "references/fourroom/lewm/seed43.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 1100,
+          "horizons": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "iterations": 46493,
+          "recorded_seconds": 4222.317817211,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 9298600
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "state": {
+                "value": "state"
+              }
+            },
+            "method": "_set_state"
+          },
+          {
+            "args": {
+              "goal_state": {
+                "value": "goal_state"
+              }
+            },
+            "method": "_set_goal_state"
+          },
+          {
+            "args": {
+              "distractor_xy": {
+                "value": "distractor_xy"
+              }
+            },
+            "method": "_set_distractor_positions"
+          }
+        ],
+        "dataset_name": "fourroom_tp35_d1_val",
+        "eval_budget": 210,
+        "goal_offset_steps": 60,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "plan_config": {
+        "action_block": 5,
+        "cost_last_n": 2,
+        "horizon": 23,
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "stable_worldmodel.solver.GradientSolver",
+        "action_noise": 0,
+        "batch_size": 1,
+        "device": "cuda",
+        "model": "???",
+        "n_steps": 90,
+        "num_samples": 200,
+        "optimizer_cls": {
+          "_target_": "hydra.utils.get_class",
+          "path": "torch.optim.AdamW"
+        },
+        "optimizer_kwargs": {
+          "lr": 0.1
+        },
+        "seed": 43,
+        "var_scale": 1.0
+      },
+      "world": {
+        "agent_radius": 3.5,
+        "agent_speed": 2.5,
+        "close_door_prob": 0.5,
+        "distractor_action_noise": 0.0,
+        "distractor_explore": {
+          "initial_turn_rate_std": 0.0,
+          "speed_noise_std": 0.0,
+          "switch_mode": "periodic",
+          "switch_tau": null,
+          "target_heading_gain": 0.0,
+          "teleport_mode": "poisson",
+          "teleport_tau": 35,
+          "turn_autocorr": 0.0,
+          "turn_noise_std": 0.0
+        },
+        "distractor_policy": "explore",
+        "distractor_speed": 2.5,
+        "door_positions": {
+          "bottom": 168,
+          "left": 56,
+          "right": 168,
+          "top": 56
+        },
+        "door_size": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "env_name": "swm/FourRoomDistractors-v0",
+        "frame_skip": 1,
+        "history_size": 1,
+        "max_distractors": 5,
+        "max_episode_steps": "???",
+        "min_distractors": 0,
+        "num_envs": 50,
+        "target_min_steps": null,
+        "wall_thickness": 10
+      }
+    },
+    "first": [
+      0,
+      0,
+      160,
+      179,
+      0,
+      162,
+      176,
+      178,
+      0,
+      172,
+      181,
+      0,
+      180,
+      164,
+      0,
+      156,
+      0,
+      176,
+      0,
+      0,
+      0,
+      0,
+      158,
+      177,
+      0,
+      0,
+      172,
+      0,
+      175,
+      169,
+      161,
+      0,
+      159,
+      0,
+      0,
+      0,
+      0,
+      187,
+      164,
+      143,
+      161,
+      166,
+      188,
+      150,
+      0,
+      149,
+      0,
+      170,
+      0,
+      148
+    ],
+    "lengths": [
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "panel": "fourroom/fourroom_tp35_cross2_goal75_n50_d1.pt",
+    "release": {
+      "checkpoint": "c9df25ff9047bd834d48d7489d44732d906c8ab74da375915fc78f2d700b105d",
+      "env": "fourroom",
+      "limit": null,
+      "model": "lewm",
+      "normalizer": "2bea02d68a9126303779a1bd9896191556b221d4723d2f0525ae9414e3fab9bf",
+      "parameters": 14714170,
+      "planner_seed": 43,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 43,
+      "torch": "2.7.1+cu128"
+    },
+    "sha256": "e591d6f3edf0087254dba43402f1129f95c03af890110242da138d9af84a344b",
+    "task_sha256": "c2942918f7f6484de3b58f26023a8a49349da8d4bc82bb293e7347699c5f52ba"
+  },
+  "references/fourroom/lewm/seed44.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 1100,
+          "horizons": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "iterations": 49859,
+          "recorded_seconds": 5258.431908369,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 9971800
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "state": {
+                "value": "state"
+              }
+            },
+            "method": "_set_state"
+          },
+          {
+            "args": {
+              "goal_state": {
+                "value": "goal_state"
+              }
+            },
+            "method": "_set_goal_state"
+          },
+          {
+            "args": {
+              "distractor_xy": {
+                "value": "distractor_xy"
+              }
+            },
+            "method": "_set_distractor_positions"
+          }
+        ],
+        "dataset_name": "fourroom_tp35_d1_val",
+        "eval_budget": 210,
+        "goal_offset_steps": 60,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "plan_config": {
+        "action_block": 5,
+        "cost_last_n": 2,
+        "horizon": 23,
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "stable_worldmodel.solver.GradientSolver",
+        "action_noise": 0,
+        "batch_size": 1,
+        "device": "cuda",
+        "model": "???",
+        "n_steps": 90,
+        "num_samples": 200,
+        "optimizer_cls": {
+          "_target_": "hydra.utils.get_class",
+          "path": "torch.optim.AdamW"
+        },
+        "optimizer_kwargs": {
+          "lr": 0.1
+        },
+        "seed": 44,
+        "var_scale": 1.0
+      },
+      "world": {
+        "agent_radius": 3.5,
+        "agent_speed": 2.5,
+        "close_door_prob": 0.5,
+        "distractor_action_noise": 0.0,
+        "distractor_explore": {
+          "initial_turn_rate_std": 0.0,
+          "speed_noise_std": 0.0,
+          "switch_mode": "periodic",
+          "switch_tau": null,
+          "target_heading_gain": 0.0,
+          "teleport_mode": "poisson",
+          "teleport_tau": 35,
+          "turn_autocorr": 0.0,
+          "turn_noise_std": 0.0
+        },
+        "distractor_policy": "explore",
+        "distractor_speed": 2.5,
+        "door_positions": {
+          "bottom": 168,
+          "left": 56,
+          "right": 168,
+          "top": 56
+        },
+        "door_size": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "env_name": "swm/FourRoomDistractors-v0",
+        "frame_skip": 1,
+        "history_size": 1,
+        "max_distractors": 5,
+        "max_episode_steps": "???",
+        "min_distractors": 0,
+        "num_envs": 50,
+        "target_min_steps": null,
+        "wall_thickness": 10
+      }
+    },
+    "first": [
+      0,
+      0,
+      191,
+      0,
+      0,
+      165,
+      0,
+      0,
+      0,
+      168,
+      163,
+      0,
+      162,
+      0,
+      0,
+      0,
+      0,
+      151,
+      0,
+      0,
+      186,
+      0,
+      0,
+      151,
+      0,
+      164,
+      0,
+      0,
+      0,
+      165,
+      176,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      171,
+      171,
+      0,
+      0,
+      168,
+      0,
+      163,
+      0,
+      160,
+      0,
+      142,
+      0,
+      0
+    ],
+    "lengths": [
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "panel": "fourroom/fourroom_tp35_cross2_goal75_n50_d1.pt",
+    "release": {
+      "checkpoint": "b075e7a4f61834b20e07038ec75e7ff9e4d81ecad009c79e6383461473e7212e",
+      "env": "fourroom",
+      "limit": null,
+      "model": "lewm",
+      "normalizer": "2bea02d68a9126303779a1bd9896191556b221d4723d2f0525ae9414e3fab9bf",
+      "parameters": 14714170,
+      "planner_seed": 44,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 44,
+      "torch": "2.7.1+cu128"
+    },
+    "sha256": "6da8aba9adbd8b1287aca97a11066062ce0645f4f01b88a3d16f3fb3daf97e64",
+    "task_sha256": "c2942918f7f6484de3b58f26023a8a49349da8d4bc82bb293e7347699c5f52ba"
+  },
+  "references/pusht/hjepa_l2/seed42.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 500,
+          "horizons": [
+            1,
+            2
+          ],
+          "iterations": 19584,
+          "recorded_seconds": 1477.807051659,
+          "samples_per_call": [
+            50
+          ],
+          "samples_times_iterations": 979200
+        },
+        "2": {
+          "calls": 350,
+          "horizons": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "iterations": 12938,
+          "recorded_seconds": 6338.78594923,
+          "samples_per_call": [
+            400
+          ],
+          "samples_times_iterations": 5175200
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "state": {
+                "value": "state"
+              }
+            },
+            "method": "_set_state"
+          },
+          {
+            "args": {
+              "goal_state": {
+                "value": "goal_state"
+              }
+            },
+            "method": "_set_goal_state"
+          }
+        ],
+        "dataset_name": "pusht_expert_train",
+        "eval_budget": 90,
+        "goal_offset_steps": 75,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "hierarchical_plan_config": {
+        "level1": {
+          "action_block": 5,
+          "action_cost_weight": 0.2,
+          "cost_last_n": 2,
+          "horizon": 2,
+          "pre_decay_horizon": 2,
+          "predictor_context": "train"
+        },
+        "level2": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 8,
+          "predictor_context": "train"
+        },
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "hierarchical_solver.HierarchicalSolver",
+        "solvers": {
+          "level1": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 50,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 42,
+            "var_scale": 1.0
+          },
+          "level2": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0.01,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 400,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.075
+            },
+            "seed": 42,
+            "var_scale": 1.0
+          }
+        }
+      },
+      "world": {
+        "env_name": "swm/PushT-v1",
+        "frame_skip": 1,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "num_envs": 50
+      }
+    },
+    "first": [
+      0,
+      78,
+      0,
+      74,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      74,
+      0,
+      0,
+      0,
+      0,
+      75,
+      0,
+      73,
+      0,
+      0,
+      74,
+      75,
+      0,
+      75,
+      0,
+      74,
+      75,
+      0,
+      0,
+      75,
+      0,
+      0,
+      0,
+      77,
+      75,
+      81,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      73,
+      0,
+      75,
+      0,
+      0,
+      84,
+      72,
+      74
+    ],
+    "lengths": [
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75
+    ],
+    "panel": "pusht/goal_offset_75_val.pt",
+    "release": {
+      "checkpoint": "3fea307b2f86ab5f4097fdd06ecf3c52bbb41355b689cf792606ab70e711bc36",
+      "env": "pusht",
+      "limit": null,
+      "model": "hjepa_l2",
+      "normalizer": "8ecc381e8e04650e213eef7007e3ff4a799e95818552fc424bc2dcb11c0d796b",
+      "parameters": 23222714,
+      "planner_seed": 42,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 42,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "f4841f4f9ff635338bf459002afd20838c20710c23918990fd324b8f121b7e3a",
+    "task_sha256": "588e8db4a6be13e41f00b83332906ac91bc6fda8e3e211a06c8a31431b0d0742"
+  },
+  "references/pusht/hjepa_l2/seed43.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 500,
+          "horizons": [
+            1,
+            2
+          ],
+          "iterations": 18561,
+          "recorded_seconds": 1064.330800295,
+          "samples_per_call": [
+            50
+          ],
+          "samples_times_iterations": 928050
+        },
+        "2": {
+          "calls": 350,
+          "horizons": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "iterations": 13212,
+          "recorded_seconds": 4680.328104973,
+          "samples_per_call": [
+            400
+          ],
+          "samples_times_iterations": 5284800
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "state": {
+                "value": "state"
+              }
+            },
+            "method": "_set_state"
+          },
+          {
+            "args": {
+              "goal_state": {
+                "value": "goal_state"
+              }
+            },
+            "method": "_set_goal_state"
+          }
+        ],
+        "dataset_name": "pusht_expert_train",
+        "eval_budget": 90,
+        "goal_offset_steps": 75,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "hierarchical_plan_config": {
+        "level1": {
+          "action_block": 5,
+          "action_cost_weight": 0.2,
+          "cost_last_n": 2,
+          "horizon": 2,
+          "pre_decay_horizon": 2,
+          "predictor_context": "train"
+        },
+        "level2": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 8,
+          "predictor_context": "train"
+        },
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "hierarchical_solver.HierarchicalSolver",
+        "solvers": {
+          "level1": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 50,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 43,
+            "var_scale": 1.0
+          },
+          "level2": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0.01,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 400,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.075
+            },
+            "seed": 43,
+            "var_scale": 1.0
+          }
+        }
+      },
+      "world": {
+        "env_name": "swm/PushT-v1",
+        "frame_skip": 1,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "num_envs": 50
+      }
+    },
+    "first": [
+      75,
+      0,
+      0,
+      0,
+      0,
+      0,
+      75,
+      75,
+      74,
+      73,
+      75,
+      0,
+      0,
+      90,
+      74,
+      0,
+      0,
+      0,
+      0,
+      0,
+      74,
+      0,
+      75,
+      0,
+      0,
+      75,
+      83,
+      0,
+      74,
+      0,
+      0,
+      81,
+      80,
+      79,
+      51,
+      74,
+      74,
+      73,
+      0,
+      0,
+      0,
+      73,
+      74,
+      0,
+      66,
+      0,
+      74,
+      74,
+      73,
+      0
+    ],
+    "lengths": [
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75
+    ],
+    "panel": "pusht/goal_offset_75_val.pt",
+    "release": {
+      "checkpoint": "1bc73b6f14377c4053f132ceafca25eb5b52009274b9351230ac82a3d4120199",
+      "env": "pusht",
+      "limit": null,
+      "model": "hjepa_l2",
+      "normalizer": "8ecc381e8e04650e213eef7007e3ff4a799e95818552fc424bc2dcb11c0d796b",
+      "parameters": 23222714,
+      "planner_seed": 43,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 43,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "a52a8ec1fb40aa6f1338ed5d82551da431fdb02884e72a4eaf5f10b5cab353e7",
+    "task_sha256": "588e8db4a6be13e41f00b83332906ac91bc6fda8e3e211a06c8a31431b0d0742"
+  },
+  "references/pusht/hjepa_l2/seed44.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 500,
+          "horizons": [
+            1,
+            2
+          ],
+          "iterations": 18734,
+          "recorded_seconds": 923.923960924,
+          "samples_per_call": [
+            50
+          ],
+          "samples_times_iterations": 936700
+        },
+        "2": {
+          "calls": 350,
+          "horizons": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "iterations": 12907,
+          "recorded_seconds": 3987.194451094,
+          "samples_per_call": [
+            400
+          ],
+          "samples_times_iterations": 5162800
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "state": {
+                "value": "state"
+              }
+            },
+            "method": "_set_state"
+          },
+          {
+            "args": {
+              "goal_state": {
+                "value": "goal_state"
+              }
+            },
+            "method": "_set_goal_state"
+          }
+        ],
+        "dataset_name": "pusht_expert_train",
+        "eval_budget": 90,
+        "goal_offset_steps": 75,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "hierarchical_plan_config": {
+        "level1": {
+          "action_block": 5,
+          "action_cost_weight": 0.2,
+          "cost_last_n": 2,
+          "horizon": 2,
+          "pre_decay_horizon": 2,
+          "predictor_context": "train"
+        },
+        "level2": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 8,
+          "predictor_context": "train"
+        },
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "hierarchical_solver.HierarchicalSolver",
+        "solvers": {
+          "level1": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 50,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 44,
+            "var_scale": 1.0
+          },
+          "level2": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0.01,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 400,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.075
+            },
+            "seed": 44,
+            "var_scale": 1.0
+          }
+        }
+      },
+      "world": {
+        "env_name": "swm/PushT-v1",
+        "frame_skip": 1,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "num_envs": 50
+      }
+    },
+    "first": [
+      0,
+      0,
+      0,
+      75,
+      0,
+      79,
+      0,
+      0,
+      0,
+      75,
+      75,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      73,
+      0,
+      64,
+      0,
+      0,
+      0,
+      0,
+      75,
+      30,
+      67,
+      0,
+      73,
+      74,
+      0,
+      0,
+      0,
+      0,
+      73,
+      81,
+      75,
+      74,
+      0,
+      78,
+      0,
+      0,
+      70,
+      0,
+      75,
+      0,
+      75,
+      0,
+      75,
+      74
+    ],
+    "lengths": [
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75
+    ],
+    "panel": "pusht/goal_offset_75_val.pt",
+    "release": {
+      "checkpoint": "f8a40c4c7fdb3ba1b2fbae386139ccd1f51ba6d962501b7ea60fa2658dea291e",
+      "env": "pusht",
+      "limit": null,
+      "model": "hjepa_l2",
+      "normalizer": "8ecc381e8e04650e213eef7007e3ff4a799e95818552fc424bc2dcb11c0d796b",
+      "parameters": 23222714,
+      "planner_seed": 44,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 44,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "1bb760bc60a4f7bf84a5ee5579ec96dc02380a6618560e51dbc902e2a48358b8",
+    "task_sha256": "588e8db4a6be13e41f00b83332906ac91bc6fda8e3e211a06c8a31431b0d0742"
+  },
+  "references/pusht/lewm/seed42.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 500,
+          "horizons": [
+            1,
+            3,
+            5,
+            7,
+            8,
+            10,
+            12,
+            14,
+            15
+          ],
+          "iterations": 29083,
+          "recorded_seconds": 11436.446866035,
+          "samples_per_call": [
+            800
+          ],
+          "samples_times_iterations": 23266400
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "state": {
+                "value": "state"
+              }
+            },
+            "method": "_set_state"
+          },
+          {
+            "args": {
+              "goal_state": {
+                "value": "goal_state"
+              }
+            },
+            "method": "_set_goal_state"
+          }
+        ],
+        "dataset_name": "pusht_expert_train",
+        "eval_budget": 90,
+        "goal_offset_steps": 75,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "plan_config": {
+        "action_block": 5,
+        "cost_last_n": 2,
+        "horizon": 15,
+        "predictor_context": "train",
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "stable_worldmodel.solver.GradientSolver",
+        "action_noise": 0,
+        "batch_size": 1,
+        "device": "cuda",
+        "model": "???",
+        "n_steps": 90,
+        "num_samples": 800,
+        "optimizer_cls": {
+          "_target_": "hydra.utils.get_class",
+          "path": "torch.optim.AdamW"
+        },
+        "optimizer_kwargs": {
+          "lr": 0.05
+        },
+        "seed": 42,
+        "var_scale": 1.0
+      },
+      "world": {
+        "env_name": "swm/PushT-v1",
+        "frame_skip": 1,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "num_envs": 50
+      }
+    },
+    "first": [
+      0,
+      0,
+      0,
+      78,
+      75,
+      80,
+      0,
+      0,
+      80,
+      0,
+      0,
+      0,
+      0,
+      0,
+      78,
+      80,
+      0,
+      0,
+      0,
+      0,
+      0,
+      81,
+      0,
+      0,
+      79,
+      0,
+      79,
+      0,
+      81,
+      72,
+      0,
+      0,
+      79,
+      90,
+      0,
+      80,
+      0,
+      78,
+      0,
+      0,
+      79,
+      79,
+      68,
+      74,
+      72,
+      0,
+      0,
+      79,
+      86,
+      0
+    ],
+    "lengths": [
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75
+    ],
+    "panel": "pusht/goal_offset_75_val.pt",
+    "release": {
+      "checkpoint": "64d02fa85277325d8cef6099a27fed68b1ab5dd7201e74498d8306b09234b6b2",
+      "env": "pusht",
+      "limit": null,
+      "model": "lewm",
+      "normalizer": "8ecc381e8e04650e213eef7007e3ff4a799e95818552fc424bc2dcb11c0d796b",
+      "parameters": 11288046,
+      "planner_seed": 42,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 42,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "ea17cfced9c5bd2e79e009d92af3e0bb536524975f5bbceb90ccd21d483cfa76",
+    "task_sha256": "588e8db4a6be13e41f00b83332906ac91bc6fda8e3e211a06c8a31431b0d0742"
+  },
+  "references/pusht/lewm/seed43.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 500,
+          "horizons": [
+            1,
+            3,
+            5,
+            7,
+            8,
+            10,
+            12,
+            14,
+            15
+          ],
+          "iterations": 28854,
+          "recorded_seconds": 14729.749503851,
+          "samples_per_call": [
+            800
+          ],
+          "samples_times_iterations": 23083200
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "state": {
+                "value": "state"
+              }
+            },
+            "method": "_set_state"
+          },
+          {
+            "args": {
+              "goal_state": {
+                "value": "goal_state"
+              }
+            },
+            "method": "_set_goal_state"
+          }
+        ],
+        "dataset_name": "pusht_expert_train",
+        "eval_budget": 90,
+        "goal_offset_steps": 75,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "plan_config": {
+        "action_block": 5,
+        "cost_last_n": 2,
+        "horizon": 15,
+        "predictor_context": "train",
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "stable_worldmodel.solver.GradientSolver",
+        "action_noise": 0,
+        "batch_size": 1,
+        "device": "cuda",
+        "model": "???",
+        "n_steps": 90,
+        "num_samples": 800,
+        "optimizer_cls": {
+          "_target_": "hydra.utils.get_class",
+          "path": "torch.optim.AdamW"
+        },
+        "optimizer_kwargs": {
+          "lr": 0.05
+        },
+        "seed": 43,
+        "var_scale": 1.0
+      },
+      "world": {
+        "env_name": "swm/PushT-v1",
+        "frame_skip": 1,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "num_envs": 50
+      }
+    },
+    "first": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      77,
+      78,
+      0,
+      0,
+      0,
+      79,
+      0,
+      0,
+      79,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      79,
+      78,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      67,
+      0,
+      0,
+      80,
+      76,
+      48,
+      79,
+      80,
+      62,
+      0,
+      77,
+      0,
+      79,
+      79,
+      0,
+      0,
+      0,
+      0,
+      0,
+      77,
+      73
+    ],
+    "lengths": [
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75
+    ],
+    "panel": "pusht/goal_offset_75_val.pt",
+    "release": {
+      "checkpoint": "225b2fceea333963a65ce9c6e785260f35efb89e1e3bee94d72ca2af54ded37a",
+      "env": "pusht",
+      "limit": null,
+      "model": "lewm",
+      "normalizer": "8ecc381e8e04650e213eef7007e3ff4a799e95818552fc424bc2dcb11c0d796b",
+      "parameters": 11288046,
+      "planner_seed": 43,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 43,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "fc28ecbbf71dd5d28c4e73eddd0b4544ec733a9a6b9198ee5b0c8b9d23ea73cd",
+    "task_sha256": "588e8db4a6be13e41f00b83332906ac91bc6fda8e3e211a06c8a31431b0d0742"
+  },
+  "references/pusht/lewm/seed44.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 500,
+          "horizons": [
+            1,
+            3,
+            5,
+            7,
+            8,
+            10,
+            12,
+            14,
+            15
+          ],
+          "iterations": 29660,
+          "recorded_seconds": 15523.773525715,
+          "samples_per_call": [
+            800
+          ],
+          "samples_times_iterations": 23728000
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "state": {
+                "value": "state"
+              }
+            },
+            "method": "_set_state"
+          },
+          {
+            "args": {
+              "goal_state": {
+                "value": "goal_state"
+              }
+            },
+            "method": "_set_goal_state"
+          }
+        ],
+        "dataset_name": "pusht_expert_train",
+        "eval_budget": 90,
+        "goal_offset_steps": 75,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "plan_config": {
+        "action_block": 5,
+        "cost_last_n": 2,
+        "horizon": 15,
+        "predictor_context": "train",
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "stable_worldmodel.solver.GradientSolver",
+        "action_noise": 0,
+        "batch_size": 1,
+        "device": "cuda",
+        "model": "???",
+        "n_steps": 90,
+        "num_samples": 800,
+        "optimizer_cls": {
+          "_target_": "hydra.utils.get_class",
+          "path": "torch.optim.AdamW"
+        },
+        "optimizer_kwargs": {
+          "lr": 0.05
+        },
+        "seed": 44,
+        "var_scale": 1.0
+      },
+      "world": {
+        "env_name": "swm/PushT-v1",
+        "frame_skip": 1,
+        "history_size": 1,
+        "max_episode_steps": "???",
+        "num_envs": 50
+      }
+    },
+    "first": [
+      0,
+      0,
+      0,
+      0,
+      82,
+      77,
+      0,
+      0,
+      0,
+      0,
+      79,
+      0,
+      0,
+      79,
+      0,
+      0,
+      0,
+      0,
+      0,
+      90,
+      0,
+      81,
+      80,
+      0,
+      0,
+      0,
+      81,
+      0,
+      0,
+      69,
+      0,
+      0,
+      0,
+      70,
+      75,
+      79,
+      78,
+      80,
+      73,
+      83,
+      0,
+      79,
+      77,
+      79,
+      79,
+      0,
+      0,
+      0,
+      84,
+      0
+    ],
+    "lengths": [
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75,
+      75
+    ],
+    "panel": "pusht/goal_offset_75_val.pt",
+    "release": {
+      "checkpoint": "bbad098f49a71f6b8bba61b9509e2d542d4fac67892b51b7d1bd2af3e683fbed",
+      "env": "pusht",
+      "limit": null,
+      "model": "lewm",
+      "normalizer": "8ecc381e8e04650e213eef7007e3ff4a799e95818552fc424bc2dcb11c0d796b",
+      "parameters": 11288046,
+      "planner_seed": 44,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 44,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "1f60b5e4644a57f7a03334b5537052806c2fcdcf7bf63cf1c42fcddf8897e552",
+    "task_sha256": "588e8db4a6be13e41f00b83332906ac91bc6fda8e3e211a06c8a31431b0d0742"
+  }
+}

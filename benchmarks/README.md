@@ -38,7 +38,7 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 | [CLEAR-LeWM](clear/README.md) | Four tasks, episode-restricted retraining and 50 commands | Strict PushT 900 / 900, Cube 789, Reacher 900, TwoRoom 894 | [First hits](clear/trials.csv) · [Published comparisons](clear/summary.json) · [Audits](clear/provenance.json) |
 | [Endpoint constraints](standard/README.md) | Matched planner with fixed, slack or free endpoints | Fixed 5,821 / 6,000, calibrated free 5,826 / 6,000 on reserve | [Clustered estimates](standard/anchor.json) |
 | [DROID](droid/README.md) | Offline prediction of a 36-step robot demonstration from the endpoint images | Mean skill 0.5310 on 16 curated clips. Uniform confirmation −3.1570 full, 0.4855 gated. | [Clip scores](droid/windows.csv) · [Fits and controls](droid/summary.json) |
-| [H-JEPA tasks](hjepa/README.md) | Cube, PushT, Visual AntMaze and FourRoom in the authors' evaluator | Fiber 600 / 600 across 200 tasks, three fits | [First hits and digests](hjepa/native.csv) · [Checkpoint identities](hjepa/native.json) |
+| [H-JEPA tasks](hjepa/README.md) | Cube, PushT, Visual AntMaze and FourRoom in the authors' evaluator | Fiber 600 / 600, H-JEPA 392 / 600, LeWM 188 / 600 on 200 tasks with three fits each | [Matched first hits](hjepa/reference-first.csv) · [Checkpoints](hjepa/reference-runs.json) |
 | [OGBench manipulation](multi/README.md) | RGB, arm measurements and XYZ goals for 2, 3, 4 or 8 cubes | 750 / 750 for each smaller set, 749 / 750 for eight cubes | [Breakdown](multi/ogbench.json) |
 | [Image-only execution](multi/README.md#what-changes-with-just-the-images) | Current and goal RGB without live arm measurements or goal coordinates | 747 / 750 with two cubes, 746 / 750 with three | [RGB breakdown](multi/rgb.json) |
 | [Eight-cube controls](multi/README.md) | Same 250 independent resets and target coordinates | Four systems tied at 750 / 750. The affine controller used the fewest actions. | [Paired results](multi/paired.json) |
@@ -59,7 +59,7 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 - [Tempo transfer](tempo/protocol.md) covers 240 fresh outline and camera pairs, 40 starts each and three fixed fits.
 - [Handover](tempo/corners/handover/protocol.md) compares recovery rules for goals near corners. See the [monitoring note](tempo/corners/handover/monitoring.md) and the earlier [3,440-trial replay check](tempo/recheck.md).
 - [Learning contact dynamics](slip/transfer/protocol.md) compares 18 matched fits on 5,120 further starts and 256 new grip coefficients.
-- [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The [DROID comparison](droid/references.md) covers all 16 clips, three released checkpoint families and a separate learning rate check. The four simulator comparisons are tracked separately.
+- [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The [DROID comparison](droid/references.md) covers all 16 clips, three released checkpoint families and a separate learning rate check. The [four simulator comparisons](hjepa/README.md) report success by command count.
 
 ## Verify the results
 
