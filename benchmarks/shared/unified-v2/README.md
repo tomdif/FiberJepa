@@ -24,6 +24,51 @@ The planner also has programmed components. It includes visible free-space routi
 
 The two training changes affect disjoint tensors from the same parent. [Assembly](../../../experiments/shared/v2_fit.py) checks every retained tensor, every changed block, seed, parent file and training record. The 80,096 training updates per fit include the 18,000 proposal steps and the local continuation. This accounting describes the trainable components in one chosen model. The research effort also includes other fits, precomputed training features and search over alternatives.
 
+## Run from two RGB images
+
+[Download all three fits](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-v2-models.zip) · [Archive hashes](../../artifacts/unified-v2-models.json) · [Training records](fits.json) · [Controller](../../../fiber/unified_v2.py) · [Example](../../../examples/unified.py)
+
+The [practice comparison](../adaptation/README.md) chose `discount`. Every file includes this setting, the local predictor trained with intermediate images and the duration-aware path proposals. Run the following from the repository root. The two examples use the same file and two included RGB images.
+
+```bash
+python -m pip install -e ".[unified]"
+python tools/artifacts.py fetch unified-v2-models
+python examples/unified.py --v2
+python examples/unified.py --v2 --interval 10
+```
+
+Use one loaded policy and start a new session for each independent goal. The session holds the registration map, planning history and motor response estimate. For input use RGB arrays with dtype `uint8` and shape `(224, 224, 3)`. Specify the number of actuators in the simulated environment.
+
+```python
+from fiber.unified_v2 import Session, controller
+
+model = controller("models/unified-v2/unified_v2_0.pt", interval=5)
+episode = Session(model, goal_rgb, actuators=2)
+commands = episode.advance(current_rgb)
+assert commands.shape == (5, 2)
+```
+
+Apply the whole block in the simulator before supplying the next observation to `episode.advance`. Discard the session after a reset. The command scale presumes the simulator's action convention. Physical hardware needs separate safety and control validation.
+
+| Fit | File | SHA-256 |
+| ---: | --- | --- |
+| 0 | `unified_v2_0.pt` | `27c7e22a6b5bf2028c35b626f5327f78ec0a6dfb1e4f8751337041c982456cae` |
+| 42 | `unified_v2_42.pt` | `326b8c42fe8061b70bbbaa668762d38dba58eb65efd08c9cd9ed110153939822` |
+| 3072 | `unified_v2_3072.pt` | `2b8677c7ee260f44b9e6b3d3f8519542f5dce118f9d85e6a4c2ef818ad3de827` |
+
+## Checking the mechanism
+
+For an example with no moving objects, two different ways of reaching the same location might be equally good. Place an object along the way and a push from its side can turn it, while a push through the middle can slide it. The controller scores both possibilities before acting. It can still choose incorrectly when a contact forecast or the estimated motion is wrong.
+
+We [instrumented every scoring call](../../../experiments/shared/v2_check.py) for 90 commands on practice images. A discrepancy counts when the sum along an axis differs from the reference path by more than 0.0001 in command units. The clipping control enforces individual motor limits only. These are diagnostics of the operation, with no task grades.
+
+| Commands per image | Forecasts in each run | Discrepancies with projection | Discrepancies with clipping only |
+| ---: | ---: | ---: | ---: |
+| 5 | 11,538 | 0 | 7,954 |
+| 10 | 5,769 | 0 | 2,734 |
+
+[Measured totals](projection.json) include checks that the camera correction passes the native stream through unchanged and changes the requests for a tilted view. The test of whether enforcing the command sum actually improves success is [separately specified](../outlines/protocol.md).
+
 ## What needs to be tested
 
 * [New outlines and changed views](../outlines/protocol.md) isolate training, path construction, projection, scoring and registration. Four additional domains check for regressions.

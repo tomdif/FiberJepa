@@ -76,6 +76,10 @@ evidence:
 	$(PYTHON) -m experiments.shared.outline_pilot verify
 	$(PYTHON) -m experiments.shared.silhouette_probe verify
 	$(PYTHON) -m experiments.shared.reversal_cases verify
+	$(PYTHON) -m experiments.shared.adapt_report
+	$(PYTHON) -m experiments.shared.v2_fit verify
+	$(PYTHON) -m experiments.shared.v2_lock outlines verify
+	$(PYTHON) -m experiments.shared.v2_lock reversal verify
 	$(PYTHON) -m experiments.shared.candidate_report
 	$(PYTHON) -m experiments.shared.rare check
 	$(PYTHON) -m experiments.shared.turn_report

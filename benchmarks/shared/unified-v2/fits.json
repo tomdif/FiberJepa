@@ -1,0 +1,97 @@
+{
+  "weights": {
+    "models/unified-v2/unified_v2_0.pt": {
+      "spec": {
+        "version": 2,
+        "seed": 0,
+        "contact": "restart_extra",
+        "proposal": "finish",
+        "duration": {
+          "index_start": 0,
+          "stride": 2,
+          "minimum": 10,
+          "samples": 32
+        },
+        "estimator": "discount",
+        "parents": {
+          "models/hindsight/hindsight_0.pt": "753bda12507f5700f83f20d64ff220e5341963f5aed8040640dc3c5f548d0321",
+          "models/rollout/restart_extra_0.pt": "c1dd07f8585fd22dce938fe0b9b03422eeae0d2768251b770fe62e96720e329a",
+          "models/continuation/finish_0.pt": "ebb48f79aafd4f69c5f3f01619cd5e226e71ab9d43bc1478a402a8e0028919b6"
+        }
+      },
+      "ckpt": "27c7e22a6b5bf2028c35b626f5327f78ec0a6dfb1e4f8751337041c982456cae"
+    },
+    "models/unified-v2/unified_v2_42.pt": {
+      "spec": {
+        "version": 2,
+        "seed": 42,
+        "contact": "restart_extra",
+        "proposal": "finish",
+        "duration": {
+          "index_start": 0,
+          "stride": 2,
+          "minimum": 10,
+          "samples": 32
+        },
+        "estimator": "discount",
+        "parents": {
+          "models/hindsight/hindsight_42.pt": "7ed30a2c90da4d84859aa69bf2951c473f7bd87d16f85b410c5c22f4a03c0546",
+          "models/rollout/restart_extra_42.pt": "6a971329a23137fa0df8898d1aa63908e7d92e74d2935456b62d268391efe660",
+          "models/continuation/finish_42.pt": "5b41a126af38a6c4e174713c259d148841259e6d6d060c5825a8fe33741d9b4d"
+        }
+      },
+      "ckpt": "326b8c42fe8061b70bbbaa668762d38dba58eb65efd08c9cd9ed110153939822"
+    },
+    "models/unified-v2/unified_v2_3072.pt": {
+      "spec": {
+        "version": 2,
+        "seed": 3072,
+        "contact": "restart_extra",
+        "proposal": "finish",
+        "duration": {
+          "index_start": 0,
+          "stride": 2,
+          "minimum": 10,
+          "samples": 32
+        },
+        "estimator": "discount",
+        "parents": {
+          "models/hindsight/hindsight_3072.pt": "7d7520c52a2c5911d0e3b980b422b02b63030693e58197a86bf14e6dcb6662e0",
+          "models/rollout/restart_extra_3072.pt": "1bd66005516f39740966ecb7d632357da14047aa74842f277520d455b5cb2aab",
+          "models/continuation/finish_3072.pt": "1ff1d17db9f9b347e454bff0748fb7ee786099e7ba3f0b60e2920e420bc52878"
+        }
+      },
+      "ckpt": "2b8677c7ee260f44b9e6b3d3f8519542f5dce118f9d85e6a4c2ef818ad3de827"
+    }
+  },
+  "practice": {
+    "benchmarks/shared/rollout/practice.csv": "abbb07821641e9a851d1a6576bef8fae13c6ffde6c998719c47733d676f497f8",
+    "benchmarks/shared/rollout/practice.json": "3466404c172ac782baa9ab67b615928cc9cdacedb875533a88ec5acff758a13d",
+    "benchmarks/shared/continuation/practice.csv": "dfbf63a433c09a25c1e55c14818c9a662f8f1a24a8e59786c02a313ed42f9b0d",
+    "benchmarks/shared/continuation/practice.json": "c71a7eb50308146d8df85720acf8dbf8d335619efdac0efa0cb81eaa3f0ae3a2",
+    "benchmarks/shared/adaptation/practice.csv": "bc17023f6a2102f23e9c3937230365581cd0863d9e8abf2422dfb6377cdd39b2",
+    "benchmarks/shared/adaptation/practice.json": "e96ad8f2e9751cad50ad1e1f77858a733540ad69000727056e0be0269173e5d0"
+  },
+  "code": {
+    "fiber/registration.py": "6a0de930237f4e397983983eed360536ffa68e660bb0b6f853b9ec05005f67ba",
+    "fiber/unified_v2.py": "09960d4606f5b3a9562e28996365a54272c8c8d3348b5ee9da219216031ad3d6",
+    "fiber/combined.py": "ec84c38cdaafd163f265b74e84dc7ab9ba5e100dfc3a4a06f564a8d87a4d85b3",
+    "fiber/combined_graph.py": "969ac1f7d16c9c8556cd1c587aeaf95087fcb0884d52bcca16df2e10e5ccc7c3",
+    "fiber/response.py": "bac3be1c5f65d0f28929b336fe61944cf56909d494931dd675fb7a7bc108212a",
+    "fiber/adaptation.py": "e8131dbe7721dafd885a88fe08a88f8aa7fb12ae3a3c7e791e20e65f372e7ed7",
+    "fiber/rollout.py": "df8740168bfb79c9ca0812301df69d6fe16efc1084240d01ec5016a965f85e38",
+    "fiber/duration.py": "c7ba1d737d7b7243be9cc524c6860358e43e81b3419aaf2b4c072658cb3422fd",
+    "fiber/swept.py": "3dbcfab3eae51dc6fada56e90996e0850c44483ec5df84bc54757b64ae9dfa62",
+    "fiber/placement.py": "3995ae5faa04bc794facde9ad14cc84618fa5235d0dee327f63aa0739c884212",
+    "fiber/uncertainty.py": "4a43c5991f649df877da6bdcc9e74f90d9636ef9785dd4b9d6b97d5e67264099",
+    "fiber/interval.py": "5498e1f59ff8493b95713170a522617ca71b2b42f74a0baa77a1341ee08ba3a6",
+    "fiber/retry.py": "b022dd3708f3b504bd7766c5e4a7c00c2eb505e00c43d08a916ad6f56b318cb9",
+    "fiber/spans.py": "75f1576d823267783d87b09e275f60f787f2d9e99cfa1cc1515dad8e5bc6d80e",
+    "fiber/contour/board.py": "23c05107135147d83b6fc27930bc5da296045747ace1445a453f07b9f8a65d32",
+    "experiments/shared/v2_fit.py": "a2efaceb17f0d91971f71646c84943d350a5cca1896e72b55febfe235934aa64",
+    "experiments/shared/rollout_bench.py": "a6249222f02e02394ea6c03399e88e674767c3a162c9e13e6bfbe8994f35b497",
+    "experiments/shared/continuation_bench.py": "f5ba3c326a1ced01affdfc1caa9981ecbd7b9f92ad9c39d6e9a6576c17b89870",
+    "experiments/shared/adapt_report.py": "56d4e922346e79b46215864b387b832d93feabb957c9888ce751ff2ee6676947",
+    "experiments/shared/search_practice.py": "71264c637a095e48007ac097750235c48476b97035903c747f7ac26f6217be2e"
+  }
+}

@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-157 ZIP archives contain **96,698 files** including **317 PyTorch checkpoints**. Downloading all of them takes 9,578.2 MB. The installed files occupy 13.33 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+159 ZIP archives contain **96,989 files** including **320 PyTorch checkpoints**. Downloading all of them takes 9,661.5 MB. The installed files occupy 13.50 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -161,6 +161,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [transfer-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/transfer-runs.zip) | 39.7 | 288 | Shape and camera transfer, 34,560 replayed trials with all actions, poses, measurements and receipts | [SHA-256](transfer-runs.json) |
 | [turns-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/turns-practice.zip) | 15.5 | 56 | Source-disjoint PushObj practice trials with image hashes, full commands and checkpoint errors for the rectangle study | [SHA-256](turns-practice.json) |
 | [turns-reserve](https://github.com/tomdif/FiberJepa/releases/download/research-v1/turns-reserve.zip) | 101.4 | 405 | Source-disjoint PushObj reserve trials with image hashes, full commands and checkpoint errors for the rectangle study | [SHA-256](turns-reserve.json) |
+| [unified-adaptation](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-adaptation.zip) | 42.7 | 288 | 36,864 practice episodes at two camera rates with six online estimators and four response maps, including gradual drift, physical replay receipts and effective control hashes | [SHA-256](unified-adaptation.json) |
 | [unified-bounded](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-bounded.zip) | 0.8 | 42 | Closed-loop checks of optional approximate inference. Seven public panels, three fits, per-file search counts, full actions and replay receipts | [SHA-256](unified-bounded.json) |
 | [unified-change](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-change.zip) | 204.9 | 288 | All 147,456 fresh attempts across four actuator settings, twelve controls and three fits with commands, effective input hashes and replay receipts | [SHA-256](unified-change.json) |
 | [unified-clock](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-clock.zip) | 4.3 | 144 | Three familiar H-JEPA panels at five commands, ten commands and the measured reference schedule. All 3,600 Fiber trials and simulator replay receipts | [SHA-256](unified-clock.json) |
@@ -188,6 +189,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [unified-sparse](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-sparse.zip) | 18.4 | 84 | Ten-command observation test on additional PushT and FourRoom episodes and the public three-task suite, with regular and stale controls. All 21,180 attempts and replay receipts | [SHA-256](unified-sparse.json) |
 | [unified-turn](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-turn.zip) | 59.3 | 90 | Full action histories and physical replay checks for all 46,080 attempts on 1,024 feasible pushes, including INTACT E5 at three intervals | [SHA-256](unified-turn.json) |
 | [unified-uncertainty](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-uncertainty.zip) | 26.2 | 288 | Twelve ways to allocate the final search round on the practice tasks. All 27,648 action logs and replay receipts | [SHA-256](unified-uncertainty.json) |
+| [unified-v2-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-v2-models.zip) | 40.7 | 3 | Fiber-JEPA Unified v2. Each of the three complete 3,588,993-parameter fits includes the joint contact and proposal weights, visual calibration and shared deployment settings | [SHA-256](unified-v2-models.json) |
 <!-- end inventory -->
 
 Each manifest specifies the filename, size and SHA-256 digest for the ZIP and for every installed file. When available, checkpoint entries also include the seed, training step and configuration fields. Each ZIP includes attribution and a `SHA256SUMS` list. The installer extracts payload files into `models/` and `results/`. Synthetic play archives also install the numeric groups and manifests in `data/contour/`.
