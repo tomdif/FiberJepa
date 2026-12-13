@@ -12,6 +12,8 @@ A [follow-up on late recovery](grace/README.md) kept 1,833 strict finishes and r
 
 A [check of image quality](fractional/README.md) cut mean orientation error from 0.614° to 0.169° over 3,000 frames. On 2,080 starts this change gained 13 finishes by move 25 and lost 16.
 
+[Correcting rotation about the fingertip](swivel/README.md) improved motion predictions on recorded pushes. On 2,080 development starts that correction recovered 11 earlier misses and lost 22 previous successes.
+
 The [corner study](corners/README.md) asks how to slide a wedged object far enough to get a fingertip underneath it. On fresh L-shaped pieces against two walls, immediate Sweep finished 97.36% by move 80 compared with 82.45% for Ratchet. It finished just 1.20% by move 25. [Replay all 40,000 paths](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-corners.html), including 1,600 development paths. A [reproducibility note](recheck.md) covers a temporary working tree change and a fresh rerun of 3,440 corner and extension trials.
 
 [Learning from eight attempts on the same image](tournament/README.md) compares new proposal and ranking networks trained on 196,608 short practice attempts. The auxiliary losses improved prediction of future contact features, with little benefit for choosing a timely opening on validation starts.

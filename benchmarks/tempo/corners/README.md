@@ -46,6 +46,10 @@ Of the 203 immediate Sweep misses, 155 never achieved a full gap and 48 cleared 
 
 The run replayed the recorded commands against the physics engine. During a separate development edit I briefly overwrote a source file covered by the registration. I restored and verified the original and repeated every nearby batch from a clean process. All arrays matched for the 1,200 corner trials checked around that time. See the [timing, file hashes and replay receipts](../recheck.md). Those additional checks count zero times in the estimates.
 
+## What went wrong after the slide?
+
+In [1,999,125 short physics experiments](forks/README.md) we tested alternative slides and pries from the actual states reached in fit 0. Only 18 of the 65 original misses that reached a first pry could open a finger-width gap with any of the 525 alternatives from that point. These diagnostic runs used the simulator state and do not count toward the score. Any recovery rule informed by these trials needs fresh evaluation.
+
 ## Development results
 
 We used the same **320 deliberately tucked starts** throughout development. Each starts with a different fingertip placement, object pose and goal. The starts are grouped by eight shape and camera pairs. These results are exploratory. We tried 27 configurations with fit 0, for 8,640 attempts, and used their results to choose the controller.

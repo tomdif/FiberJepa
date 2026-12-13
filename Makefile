@@ -66,8 +66,11 @@ evidence:
 	$(PYTHON) -m experiments.tempo.extra_report select
 	$(PYTHON) -m experiments.tempo.vision_audit
 	$(PYTHON) -m experiments.tempo.extra_report fractional
+	$(PYTHON) -m experiments.tempo.extra_report swivel
+	$(PYTHON) -m experiments.tempo.target_fits swivel
 	$(PYTHON) -m experiments.tempo.corner_report --pilot
 	$(PYTHON) -m experiments.tempo.corner_report
+	$(PYTHON) -m experiments.tempo.corner_forks slide pry
 	$(PYTHON) -m experiments.tempo_pro.analyze
 	$(PYTHON) tools/check_inventory.py
 	$(PYTHON) tools/check_docs.py
