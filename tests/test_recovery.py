@@ -233,3 +233,33 @@ def test_unified_clock_and_memory_at_retry_boundaries():
     fresh = Session(wider, g, 5)
     assert fresh.advance(x).shape == (5, 5)
     assert fresh.memory[0] == 5 and full.memory[0] == 100
+
+
+def test_ten_command_comparison_uses_one_observation():
+    from experiments.shared.unified_public import HeldFrame
+
+    class Recorder:
+        step = 5
+        meta = {"commit": 5}
+
+        def __init__(self):
+            self.calls = []
+
+        def recurrent(self, obs, memory):
+            self.calls.append((obs, memory))
+            return np.full((len(memory), 5, 2), len(self.calls) / 4, np.float32), [
+                len(self.calls)
+            ] * len(memory)
+
+    base = Recorder()
+    wrapper = HeldFrame(base)
+    history = np.zeros((2, 5, 2), np.float32)
+    x, g = object(), object()
+    obs = SimpleNamespace(current=x, goal=g, history=history, replan=False)
+    u, state = wrapper.recurrent(obs, [None, None])
+    assert len(base.calls) == 2 and u.shape == (2, 10, 2)
+    assert base.calls[0][1] == [None, None] and base.calls[1][1] == [1, 1] and state == [2, 2]
+    assert all(o.current is x and o.goal is g for o, _ in base.calls)
+    np.testing.assert_array_equal(base.calls[1][0].history, u[:, :5])
+    assert base.calls[1][0].replan and not obs.replan
+    assert (u[:, :5] == 0.25).all() and (u[:, 5:] == 0.5).all()
