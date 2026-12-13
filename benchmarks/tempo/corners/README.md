@@ -4,6 +4,12 @@ A fingertip can push from the front or the side. How can it push an object *away
 
 [Problem that prompted the study](../boundary/beam.md#a-wedged-l-in-the-lower-right) · [Sweep code](../../../fiber/tempo/sweep.py) · [Independent test protocol](protocol.md) · [Test registration](lock.json) · [Settings](settings.json) · [All starts](cases.csv)
 
+## Compare the same push
+
+[Download the interactive replay](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-corner-demo.html) and open it locally in a recent browser. Use **Zoom into corner** and step from move 12 to 15. The side gap grows from 15.4 to 50.2 units, enough for the 30-unit finger. The recovery rule steers through command 14. At 15 the regular planner takes over. The second example shows the one loss against early Ratchet by 80.
+
+The [viewer](../../../experiments/tempo/corner_view.py) packages five controllers on all 320 development starts. It draws 1,600 archived trajectories in board coordinates. These overhead poses are for inspection only. The controllers receive the goal image and current camera view. All success indicators are computed from full-precision records before drawing.
+
 ## Development results
 
 We used the same **320 deliberately tucked starts** throughout development. Each starts with a different fingertip placement, object pose and goal. The starts are grouped by eight shape and camera pairs. These results are exploratory. We tried 27 configurations with fit 0, for 8,640 attempts, and used their results to choose the controller.
@@ -40,6 +46,7 @@ python -m experiments.tempo.corner_report --pilot
 python -m experiments.tempo.corner_panel verify
 python tools/artifacts.py fetch tempo-pin
 python -m experiments.tempo.corner_report --pilot --root results
+python -m experiments.tempo.corner_view --pilot --out reports/Fiber-JEPA-corner-demo.html
 ```
 
 For physical replay and a new run, use the [Linux setup](../README.md#run-the-comparison) with the original Tempo weights. The evaluation replays every recorded action sequence and checks exact equality of all object poses, fingertip positions and velocities. Use a new output directory for a new comparison.

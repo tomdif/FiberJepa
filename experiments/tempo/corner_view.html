@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Fiber-JEPA · Getting out of a corner</title>
+<style>
+:root{color-scheme:light;--text:#172f33;--sub:#4c6266;--teal:#006b60;--rust:#9f4315;--line:#cedbd7;--white:#fff;--paper:#f5f6f2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1020px;margin:auto;padding:24px 24px 40px}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.095em;font-weight:700;text-transform:uppercase}
+a{color:var(--teal);text-underline-offset:3px}h1,h2,p{margin:0}h1{font-size:clamp(29px,4vw,42px);letter-spacing:-.045em;line-height:1.15;margin:18px 0 6px}h2{font-size:18px}
+.intro{max-width:760px;color:var(--sub);font-size:16px}.story{margin:15px 0 14px;display:flex;gap:6px;flex-wrap:wrap}
+button,select{max-width:100%;font:inherit;color:var(--text);padding:7px 11px;border-radius:7px;border:1px solid #b9c9c4;background:#fff;cursor:pointer;line-height:1.28;min-height:36px}
+button{font-weight:600}button:hover,select:hover{border-color:var(--teal)}button.active,.primary{background:var(--text);border-color:var(--text);color:#fff}
+:focus-visible{outline:3px solid #1977c5;outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+label{font-size:12px;font-weight:600;color:var(--sub)}label select{font-size:14px;display:block;margin-top:3px;width:100%}
+.filters{display:grid;grid-template-columns:1.3fr 1.25fr 1.1fr .8fr 1.4fr;gap:10px;padding:9px 0 0;border-top:1px solid var(--line)}
+.deck{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 14px}
+.top select{font-weight:700;font-size:17px;border-color:transparent;padding:3px 5px;border-bottom:1px solid var(--line);max-width:70%}
+.badge{font-size:12px;font-weight:640;color:var(--sub);white-space:nowrap}
+.badge.good{color:var(--teal)}
+.viz{position:relative;padding:0 12px}canvas{display:block;max-width:100%;width:100%;height:auto;aspect-ratio:1}
+.metrics{display:flex;text-align:left;justify-content:space-between;gap:4px;padding:10px 16px 12px}
+.metrics div{display:flex;flex-direction:column;gap:1px}.metrics span{font-size:12px;color:var(--sub)}.metrics strong{font-size:20px}
+.strip{height:5px;display:flex;gap:1px;padding:0 12px}.strip i{flex:1;background:#dfe7e4}.strip i.p{background:#cf6426}.strip i.b{background:#166ca8}.strip i.s{background:#087e6c}.strip i.on{box-shadow:0 0 0 1.6px var(--text)}
+.transport{display:flex;gap:10px;align-items:center;margin:10px 0 12px}
+.transport input{flex:1;min-width:65px;max-width:100%;accent-color:var(--teal);cursor:pointer}
+.transport output{font-size:14px;min-width:65px;font-weight:650;text-align:right}
+#play{min-width:88px}#rate{font-size:13px}
+.key button{font-size:12px;padding:4px 8px;min-height:32px}.key{display:flex;flex-wrap:wrap;align-items:center;gap:5px 16px;color:var(--sub);font-size:12px;font-weight:550;margin:10px 0 12px}
+.key span{display:flex;align-items:center;gap:5px}.key i{background:#28495b;width:12px;height:11px;border-radius:2px}
+.key .f{background:#f8b174;border:1.5px solid #7e3911;border-radius:50%}.key .goal{background:#d4ede3;border:1.5px dashed #067a66}
+.key .bar{height:4px;background:#cf6426}.key .brake{height:4px;background:#166ca8}.key .inside{height:4px;background:#087e6c}
+.note{background:#e4efea;padding:12px 16px;border-radius:9px;font-size:15px}.note p+ p{margin-top:4px}
+.outcomes{padding:20px 0 14px;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.meta{font-size:13px;color:var(--sub);margin-top:5px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+th,td{padding:7px 4px;border-bottom:1px solid var(--line)}th{font-weight:600;font-size:12px;color:var(--sub)}td:first-child,th:first-child{text-align:left}tr.focus{background:#e1eee9}td:first-child{font-weight:600}
+.details{border-top:1px solid var(--line);padding-top:16px}details summary{font-weight:650;cursor:pointer}details p{margin:10px 0 0;color:var(--sub)}
+footer{margin-top:20px;font-size:13px;color:var(--sub)}#failure{color:#943514}
+@media(max-width:770px){
+main{padding:15px 14px 26px}.filters{grid-template-columns:1fr 1fr 1fr}.deck{gap:9px}.top{display:block;padding:7px 8px}
+.top select{font-size:15px;max-width:100%;width:100%;padding:4px 2px}.badge{display:block;padding:1px 3px 0}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:9px 11px}.metrics strong{font-size:17px}
+.outcomes{display:flex;flex-direction:column;gap:10px}.viz,.strip{padding:0 6px}.strip{gap:0}
+.transport{gap:5px;flex-wrap:wrap}.transport input{order:-1;flex:1 0 77%}.transport output{order:-1;min-width:56px}.transport:after{content:"";order:-1;flex-basis:100%;height:0}#rate{margin-left:auto}.key{gap:5px 12px}
+.story button{font-size:13px;padding:6px 8px}.intro{font-size:14px}.note{font-size:14px}header{font-size:10px}
+}
+@media(max-width:460px){
+.filters{grid-template-columns:1fr 1fr;gap:6px}.filters label:last-child{grid-column:1 / -1}.filters label select{font-size:13px;padding:6px}
+.filters{padding:7px 0 0}.metrics span{font-size:11px}.metrics strong{font-size:15px}.top select{font-size:14px}
+main{padding:13px 10px 28px}.transport button{padding:6px 9px}.badge{font-size:11px}.panel{border-radius:9px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>Fiber-JEPA &nbsp; / &nbsp; Tempo</span><a href="https://github.com/tomdif/FiberJepa/tree/main/benchmarks/tempo/corners" rel="noopener">Study &amp; data ↗</a></header>
+<h1>Getting out of a corner</h1>
+<p class="intro">The finger can push, but it cannot pull. Watch the finger press one tip to open a gap behind the part. Both controllers start from the same image.</p>
+<nav class="story" aria-label="Development examples"><button id="show" class="active">Opening a gap</button><button id="counter">When Ratchet wins</button><button id="late">Waiting until move 17</button></nav>
+<div class="filters">
+<label>Study<select id="group"></select></label>
+<label>Shape and camera<select id="pair"></select></label>
+<label>Start<select id="start"></select></label>
+<label>Model fit<select id="fit"></select></label>
+<label>Jump to another case<select id="jump"><option value="">Choose a result…</option><option value="win">Sweep wins at 80</option><option value="loss">Ratchet wins at 80</option><option value="tie">Both finish by 80</option><option value="fail">Neither finishes</option><option value="fast">Planner wins at 25</option></select></label>
+</div>
+<div id="failure" role="alert"></div>
+<div class="transport">
+<button id="play" class="primary">Play</button>
+<button id="back" aria-label="Previous move">−1</button><button id="next" aria-label="Next move">+1</button>
+<input id="time" aria-label="Command" type="range" min="0" max="80" value="14"><output id="when" for="time">14 / 80</output>
+<button id="reset">Reset</button>
+<select id="rate" aria-label="Playback speed"><option value="2.5">¼ speed</option><option value="5" selected>½ speed</option><option value="10">Real time</option><option value="20">2× speed</option></select>
+</div>
+<section class="deck" aria-label="Paired recordings"></section>
+<div class="key"><button id="zoom" aria-pressed="false">Zoom into corner</button><span><i class="f"></i>Finger</span><span><i></i>Part</span><span><i class="goal"></i>Goal</span><span><i class="bar"></i>Recovery</span><span><i class="brake"></i>Brake</span><span><i class="inside"></i>Inside target</span></div>
+<div class="note"><p id="why"></p><p id="caption"></p></div>
+<section class="outcomes">
+<div><h2 id="summary"></h2><p id="sample" class="meta"></p><p class="meta">The finger is 30 units wide. The gap shows the larger of the clearances to the nearest horizontal and vertical walls. A wide gap can allow a new approach. The score depends only on the pose and hold.</p>
+<p class="meta">Success requires ten consecutive poses within 20 units of the target center and 20° of its orientation. The hold counter resets when either limit is exceeded. The first success still counts.</p></div>
+<table aria-label="Successes at three budgets"><thead><tr><th>Controller</th><th>25</th><th>40</th><th>80</th></tr></thead><tbody id="counts"></tbody></table>
+</section>
+<div class="details"><details><summary>How to read this replay</summary>
+<p>Each recorded move lasts 0.1 simulated seconds. Use the arrow keys to step. Select either controller above its board. The strip marks the action taken and gives priority to a pose inside both tolerances. The numbers use the first qualifying hold by the indicated budget.</p>
+<p>Both policies evaluate 384 candidate paths per move. Ratchet and Sweep can replace the proposed command with a hand-designed recovery maneuver. The variants marked “from 17” wait until the earliest possible start of a final hold at the 25-command deadline has passed.</p>
+<p>The controllers see the current and goal RGB images. This top-down reconstruction uses archived simulator poses for explanation. It does not reproduce the camera view. Positions are rounded to 0.01 units and angles to 0.0001 radians for display. The archive supplies the full-precision grades.</p>
+<p>The featured examples were selected on development starts. The “jump” filter cycles through the selected study for the current fit, using early Sweep and early Ratchet. The final option finds an early success for the planner alone that Sweep misses by move 25. IDs begin at zero.</p>
+</details></div>
+<footer>Simulation research · Thomas DiFiore · <a href="https://github.com/tomdif/FiberJepa/blob/main/benchmarks/tempo/corners/protocol.md">Protocol</a> · <a href="https://github.com/tomdif/FiberJepa/releases/tag/research-v1">Download records</a></footer>
+</main>
+<script id="dataset" type="application/json">@@TRACKS@@</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id), info=JSON.parse(get('dataset').textContent);
+const arms=info.arms, labels=info.labels, $group=get("group"), $fit=get("fit"), $pair=get("pair"), $start=get("start");
+const fmt=n=>n.toLocaleString("en-US"), inRange=(t,max)=>t>0&&t<=max;
+const options=(el,items)=>{el.replaceChildren(...items.map(([a,b])=>new Option(b,a)))};
+const steps=80, size=40, rows=steps*size, stride=rows*13;
+let raw, panel, current, loadID=0, time=14, timer=null, featured="show";
+const nodes=['A','B'].map((letter,i)=>{
+ const card=document.createElement("article");
+ card.className="panel";
+ card.innerHTML='<div class="top"><select aria-label="Controller '+letter+'"></select><span class="badge"></span></div><div class="viz"><canvas width="1024" height="1024" aria-label="Controller '+letter+' replay"></canvas></div><div class="strip" aria-hidden="true"></div><div class="metrics">'+['Wall gap','Hold','Center error','Angle error'].map(s=>'<div><span>'+s+'</span><strong></strong></div>').join('')+'</div>';
+ document.querySelector(".deck").append(card);
+ const pick=card.querySelector("select"),strip=card.querySelector(".strip"),badge=card.querySelector(".badge");
+ strip.replaceChildren(...Array.from({length:80},()=>document.createElement("i")));
+ options(pick,arms.map(a=>[a,labels[a]]));pick.value=i?'clear':'early';
+ pick.onchange=()=>{mark("");plot()};
+ return {pick,strip,badge,metrics:[...card.querySelectorAll("strong")],ctx:card.querySelector("canvas").getContext('2d')};
+});
+function selectGroup(index) {
+ $group.value=index;const g=info.groups[index];
+ options($pair,g.panels.map((p,i)=>[i,'Pair '+i]));
+ options($fit,g.panels[0].fits.map((r,i)=>[i,r.seed]));
+ $fit.disabled=$fit.options.length===1;
+ const cells=arms.map(()=>[0,0,0]);
+ for(const p of g.panels)for(const f of p.fits)f.records.forEach((records,k)=>records.forEach(r=>[25,40,80].forEach((t,j)=>cells[k][j]+=Number(inRange(r[1],t)))));
+ get('summary').textContent=g.name+' results';
+ get('sample').textContent=fmt(g.n)+' attempts per controller across '+g.panels.length+' shape and camera pairs, '+size+' starts each, '+g.panels[0].fits.length+' model '+(g.panels[0].fits.length>1?'fits.':'fit. Five of the 27 development configurations are shown.');
+ get('counts').innerHTML=arms.map((a,k)=>'<tr><td>'+labels[a]+'</td>'+cells[k].map(n=>'<td>'+fmt(n)+'</td>').join('')+'</tr>').join('');
+}
+function mark(id){
+ featured=id;
+ for(const b of document.querySelectorAll(".story button")){b.classList.toggle("active",id===b.id);b.setAttribute("aria-pressed",id===b.id)}
+}
+async function decode(trace){
+ const bytes=Uint8Array.from(atob(trace),s=>s.charCodeAt(0));
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+ const buffer=await new Response(stream).arrayBuffer();
+ if(buffer.byteLength!==stride*arms.length)throw Error('Damaged trace');
+ return new DataView(buffer);
+}
+function getTrack(bin,k,i,board){
+ const base=k*stride, start=board.cases[i][0], out=[{v:start,gap:initialGap(board,start),flag:0,hold:0}];
+ let values=[0,0,0,0,0], streak=0;
+ for(let t=0;t<steps;t++){
+  for(let j=0;j<5;j++) values[j]=(values[j]+bin.getUint16(base+2*((i*5+j)*steps+t),true))&65535;
+  const v=values.map((x,j)=>j===4?x/10000:x/100-32),idx=i*steps+t, flag=bin.getUint8(base+rows*10+idx);
+  const gap=bin.getInt16(base+rows*11+idx*2,true)/100;
+  streak=(flag&1)?streak+1:0;
+  out.push({v,flag,gap,hold:streak});
+ }
+ return out;
+}
+function initialGap(board,v){
+ const [cx,cy]=board.com, c=Math.cos(v[4]),s=Math.sin(v[4]);let gx=999,gy=999;
+ for(const [bx,by,w,h] of board.boxes)for(const dx of [-w,w])for(const dy of [-h,h]){
+  const x=bx+dx-cx,y=by+dy-cy,X=v[2]+c*x-s*y,Y=v[3]+s*x+c*y;
+  gx=Math.min(gx,X-7,504-X);gy=Math.min(gy,Y-7,504-Y);
+ }
+ return Math.max(gx,gy);
+}
+function draw(ctx,track,goal,b,t){
+ const frame=track[t],v=frame.v;
+ const close=get("zoom").getAttribute("aria-pressed")==="true", magnify=close?4.5:2;
+ const dx=close&&track[0].v[2]>255.5?1024-512*magnify:0,dy=close&&track[0].v[3]>255.5?1024-512*magnify:0;
+ ctx.setTransform(magnify,0,0,magnify,dx,dy);ctx.fillStyle="#eaf0ee";ctx.fillRect(0,0,512,512);
+ ctx.fillStyle="#fff";ctx.fillRect(7,7,497,497);
+ ctx.save();ctx.strokeStyle='#94aca8';ctx.lineWidth=2;ctx.strokeRect(6,6,499,499);
+ ctx.fillStyle="#d5e1df";
+ for(let y=32;y<512;y+=32) for(let x=32;x<512;x+=32){ctx.beginPath();ctx.arc(x,y,1.1,0,2*Math.PI);ctx.fill()}
+ function shape(q,target){
+   ctx.save();ctx.translate(q[2],q[3]);ctx.rotate(q[4]);
+   const [cx,cy]=b.com;
+   const [a,z]=b.boxes;
+   ctx.beginPath();
+   for (const [x,y,w,h] of [a,z])ctx.rect(x-w-cx,y-h-cy,2*w,2*h);
+   ctx.fillStyle=target?"#cdece1":"#28495b";ctx.fill();
+   if(target){ctx.strokeStyle='#087963';ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.stroke()}
+   ctx.restore();
+ }
+ shape(goal,true);
+ function trail(k,color,line,width) {
+  ctx.beginPath();ctx.setLineDash(line);ctx.moveTo(track[0].v[k],track[0].v[k+1]);
+  for(let m=1;m<=t;m++)ctx.lineTo(track[m].v[k],track[m].v[k+1]);
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin="round";ctx.stroke();ctx.setLineDash([]);
+ }
+ trail(2,'#618a99',[6,4],2.2);trail(0,'#d2773b',[],2.5);
+ shape(v,false);
+ ctx.beginPath();ctx.arc(v[2],v[3],4.2,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();
+ ctx.beginPath();ctx.arc(goal[2],goal[3],6,0,Math.PI*2);ctx.lineWidth=2.2;ctx.strokeStyle="#09866d";ctx.stroke();
+ ctx.beginPath();ctx.arc(v[0],v[1],15,0,Math.PI*2);ctx.fillStyle="#f8b174";ctx.fill();ctx.strokeStyle="#763915";ctx.lineWidth=2.4;ctx.stroke();ctx.restore();
+}
+function plot(){
+ if(!raw||!current)return;
+ const i=+$start.value, b=panel.board, goal=b.cases[i][1];
+ for(const c of nodes){
+  const k=arms.indexOf(c.pick.value),record=current.records[k][i];
+  c.track=getTrack(raw,k,i,b);c.record=record;
+  [...c.strip.children].forEach((bar,j)=>{const h=c.track[j+1].flag;bar.className=h&1?"s":h&4?"p":h&2?"b":""});
+ }
+ [...get('counts').children].forEach((r,i)=>r.classList.toggle("focus",nodes.some(c=>c.pick.value===arms[i])));
+ const a=nodes[0],z=nodes[1],status=c=>labels[c.pick.value]+(c.record[1]>0?' finishes at '+c.record[1]:' misses by 80');
+ get('caption').textContent=status(a)+'. '+status(z)+'.';
+ get('why').textContent=featured==='show'?"The finger reaches the right wall at move 12. Sweep moves the part left, opening a 30-unit gap by move 15. The planner regains control on that move.":featured==='counter'?"This is the one development loss for early Sweep against early Ratchet at 80 commands. Watch whether the center or the angle keeps the part outside the target.":featured==='late'?"Both controllers have the same first 16 moves. Compare the time spent approaching the part before and after the recovery rule starts.":"Each run has the same 80-command limit. The gray strip represents ordinary planning outside the target.";
+ update(time);
+}
+function update(t){
+ time=Math.max(0,Math.min(80,t));get("time").value=time;get("when").textContent=time+" / 80";
+ get('next').disabled=time===80;get('back').disabled=time===0;
+ if(!current||!nodes[0].track)return;
+ const goal=panel.board.cases[+$start.value][1];
+ for(const c of nodes){
+  const f=c.track[time],v=f.v, hit=c.record[1], passed=inRange(hit,time), da=v[4]-goal[4];
+  draw(c.ctx,c.track,goal,panel.board,time);
+  const dist=Math.hypot(v[2]-goal[2],v[3]-goal[3]),ang=Math.abs(Math.atan2(Math.sin(da),Math.cos(da)))*180/Math.PI;
+  const mode=time===0?'Start':(f.flag&4)?'Recovery':(f.flag&2)?'Braking':'Planning';
+  c.badge.textContent=passed?'Solved at '+hit:time===80?'Missed':mode;
+  c.badge.classList.toggle('good',passed);
+  const items=[f.gap.toFixed(1), Math.min(10,f.hold)+' / 10',dist.toFixed(1),ang.toFixed(1)+'°'];
+  c.metrics.forEach((el,k)=>el.textContent=items[k]);
+  [...c.strip.children].forEach((el,k)=>el.classList.toggle('on',k===time-1));
+ }
+}
+function pause(){clearInterval(timer);timer=null;get('play').textContent="Play"}
+function play(){
+ if(timer){pause();return}
+ if(time>=80)update(0);
+ get('play').textContent="Pause";
+ timer=setInterval(()=>{update(time+1);if(time===80)pause()},1000/Number(get("rate").value));
+}
+async function load(){
+ pause();const id=++loadID;
+ const p=info.groups[+$group.value].panels[+$pair.value], f=p.fits[+$fit.value];
+ get('play').disabled=true;zoom(false);get('failure').textContent="";
+ try{
+  const binary=await decode(f.trace);if(id!==loadID)return;
+  raw=binary;panel=p;current=f;plot();get('play').disabled=false;
+ }catch(e){get('failure').textContent="The recording could not be opened. Use a current browser with local decompression support.";throw e}
+}
+function demo(id,p,i,t,a,z){
+ selectGroup(0);$pair.value=p;$start.value=i;$fit.value=0;
+ nodes[0].pick.value=a;nodes[1].pick.value=z;mark(id);time=t;load();
+}
+get("show").onclick=()=>demo("show",6,27,14,"early","clear");
+get("counter").onclick=()=>demo("counter",0,17,30,"early","clear");
+get("late").onclick=()=>demo("late",6,27,16,"renew","sixteen");
+get("jump").onchange=function(){
+ const filter=this.value;if(!filter)return;
+ this.value="";const list=info.groups[+$group.value].panels;
+ const start=Number($pair.value)*size+Number($start.value),count=list.length*size;
+ for(let step=1;step<=count;step++){
+   const ix=(start+step)%count,j=Math.floor(ix/size),i=ix%size;
+   const rec=list[j].fits[+$fit.value].records,hit=(tag,cap=80)=>inRange(rec[arms.indexOf(tag)][i][1],cap);
+   const a=hit("early"),b=hit("clear"),test={win:b&&!a,loss:a&&!b,tie:a&&b,fail:!a&&!b,fast:hit("renew",25)&&!hit("clear",25)};
+   if(test[filter]){
+    $pair.value=j;$start.value=i;mark("");time=0;
+    nodes[0].pick.value=filter==='fast'?'renew':'early';nodes[1].pick.value='clear';load();return;
+   }
+ }
+ get("failure").textContent="This fit has no case matching that result.";
+};
+options($group,info.groups.map((g,i)=>[i,g.name]));options($start,Array.from({length:size},(_,i)=>[i,'Start '+i]));
+$group.onchange=()=>{selectGroup(+$group.value);$start.value=0;time=0;mark('');load()};
+$fit.onchange=$pair.onchange=$start.onchange=()=>{mark("");time=0;load()};
+get("time").oninput=e=>{pause();update(+e.target.value)};
+get("rate").onchange=()=>{if(timer){pause();play()}};
+function zoom(enabled){
+ const b=get("zoom");b.setAttribute("aria-pressed",enabled);b.classList.toggle('active',enabled);
+ b.textContent=enabled?"Show full board":"Zoom into corner";
+}
+get("zoom").onclick=()=>{zoom(get("zoom").getAttribute("aria-pressed")!=="true");update(time)};
+get("play").onclick=play;
+function step(d){pause();update(time+d)}
+get("reset").onclick=()=>step(-80);
+get("next").onclick=()=>step(1);get("back").onclick=()=>step(-1);
+document.addEventListener("keydown",e=>{
+ if(e.target.closest('input,select,button')||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(['ArrowLeft','ArrowRight',' '].includes(e.key)){e.preventDefault();if(e.key===' ')play();else step(e.key==='ArrowLeft'?-1:1)}
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+get("show").click();
+</script>
+</body>
+</html>
