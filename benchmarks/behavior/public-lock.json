@@ -1,0 +1,81 @@
+{
+  "utc": "2026-12-13T03:34:33.657348+00:00",
+  "design": {
+    "task": "turning_on_radio",
+    "upstream": "cd28eb2f978d3120c9ef8fd6ec0d4e3b25741def",
+    "mode": "public_test",
+    "track": "omnigibson.eval.wrappers.RGBDFullResWrapper",
+    "groups": {
+      "a": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "b": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "chunk": 6,
+    "order": [
+      "fiber_a",
+      "fiber_b",
+      "linear_a",
+      "direct_b",
+      "direct_a",
+      "linear_b"
+    ],
+    "rollouts": 1,
+    "override_max_steps": false,
+    "policy": {
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "msgpack": "1.2.4",
+      "websockets": "15.0.1"
+    },
+    "files": {
+      "experiments/behavior/__init__.py": "5d0cb65801034852c547194f6ed7b2eb665b0975d4a7edb72f66afc3133dd007",
+      "experiments/behavior/policy.py": "1b533e588337a2c6741a1a714d77a53648e6a214b373da9f8a9d7174437a134e",
+      "experiments/behavior/motion.py": "133f7f4b7e0faf692d1ed6c80ff14ac9d42e9ddc2dd659d49ec17cc130c5be71",
+      "experiments/behavior/geometry.py": "8531c468983ec6a903f2aad8c5e72f4f2fd39462ba7dda339b36ff636448e003",
+      "experiments/behavior/perception.py": "3a5cc10e0648441c312e5b7ed6dd9fa6fb08b6f46c7087d006575038fb6177dc",
+      "experiments/behavior/response.py": "f0e1ff9ef8968e2641526e57dc196a3514a0e58cb2a561d7f63e6faa417ab9e9",
+      "experiments/behavior/forecast.py": "227264be1dfe2518fa6bb5defad5d61ccf4866a48756ff52460fda6bb42e84d6",
+      "experiments/behavior/server.py": "519d1810bad42a97f65a6efc3b2a536f43d5a0ed55f1b1e8d1fe902240f9fcb1",
+      "experiments/behavior/table.py": "083e15709c0bfe399901ca8da5a9f1e0858a9a73c5777bf25802ee12e9c20ab8",
+      "experiments/behavior/stance.py": "d8e8538792545465125b72b4ad844f9a02c4e0537a6efe7a80e1870ae52cc47c",
+      "experiments/behavior/public.py": "b13fd8c180ea2bd54973ea3a889e2c879396feeaf33378614b14e764ee7e904e",
+      "benchmarks/behavior/public-protocol.md": "ffa0445be0a1eda4a63395b26258536be2da734da92656b76e880311925ac8e2",
+      "benchmarks/behavior/reach.csv": "2a0734cade179f689d9b00702c74e4a8effde2c08181d903fd2ca90cc6655324",
+      "benchmarks/behavior/tilted.csv": "df7299cb05d4dafca0d420124418e002e84fe0664ea83f51e9d109fbbded2e49",
+      "benchmarks/behavior/relaxed.csv": "f44fefc42796bae3524b18b1644703525b2ef137a68fa953873580bcce767475",
+      "benchmarks/behavior/radio.json": "ad43a343a9cac2b3a2fc3c5862f499c33145802b0529e4c0a3a2a805eff4c100"
+    },
+    "models": {
+      "models/behavior/forecast.npz": "bf45289c6f41d60b15a323a3137f4080b86d1e3facfc5aefeee768005a4ba7f3",
+      "models/behavior/response.json": "d0d149ac60fc249c5f9da6e58b907d7f9a909f887cc92b87386e1b57a0bed536"
+    }
+  },
+  "evaluator": {
+    "OmniGibson/omnigibson/eval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OmniGibson/omnigibson/eval/eval.py": "5f4ad00625d0960f8584d0871ea22056a878ef440b06dbce2302b637e8a316dd",
+    "OmniGibson/omnigibson/eval/evaluator.py": "4b380736f3156a58d48071d2bf6be2fc762b439b65ebd9097c52e3ece58067c0",
+    "OmniGibson/omnigibson/eval/policies.py": "a4283cf82d9040a061d3b3967f12863a3f4c76c91aceb2f7325046b58ea6a0b7",
+    "OmniGibson/omnigibson/eval/r1pro.yaml": "a98fa8a81472adfecfb642778d4d7a01e20131be7f70824e0ae095d665cdbb93",
+    "OmniGibson/omnigibson/eval/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OmniGibson/omnigibson/eval/utils/dataset_utils.py": "576e7357ea2de4fd6ae2cda93199a87b4f814e0a3e43ece705ed437be841507a",
+    "OmniGibson/omnigibson/eval/utils/eval_utils.py": "3240c6ca879f812210249e01747ce2013ca9664a9d426c0f8196e3c511d7c1cb",
+    "OmniGibson/omnigibson/eval/utils/light_utils.py": "b23ea858fc171b82799395f7eed7fda02cd0198400ce3ce019f3a87f13fc534e",
+    "OmniGibson/omnigibson/eval/utils/network_utils.py": "0ff4bf67a4ea978d928275682a893228282197491bacd8cad6e37d9398c36580",
+    "OmniGibson/omnigibson/eval/utils/obs_utils.py": "3368c300dc339f20ea8cc895b328b2a361b31f02058b4ced0c8b3430d9d36e08",
+    "OmniGibson/omnigibson/eval/utils/score_utils.py": "18ae9e9c681a047be90993bd06f0933b73321fbd6636cfad803c97050b8c6654",
+    "OmniGibson/omnigibson/eval/wrappers/__init__.py": "e1cb29ee9176217cf31fa6fead0fac98b26ed233e460d549a677583326f45d59",
+    "OmniGibson/omnigibson/eval/wrappers/default_wrapper.py": "069fbfdc4387c45da528ac05fade4a99c1428e0544fde4183e443ec4181673eb",
+    "OmniGibson/omnigibson/eval/wrappers/rgbd_full_res_wrapper.py": "22056ef420e2fc8f7ea546f8316f8ca9120e236a1b65da3f577fab7abcc4bb19"
+  }
+}

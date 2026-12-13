@@ -1,0 +1,22 @@
+# Public radio pilot
+
+Can a simulated mobile manipulator turn on a radio using only its own RGB-D camera and proprioception? This study uses one task from Stanford's BEHAVIOR-1K. The [challenge evaluation guide](https://github.com/StanfordVL/BEHAVIOR-1K/blob/cd28eb2f978d3120c9ef8fd6ec0d4e3b25741def/docs/challenge/evaluation.md) specifies the first ten public instance indices, one rollout each, and the default limit of 1.5 times the mean human demonstration length.
+
+## Scope
+
+Use the [upstream Isaac Sim 6.2 migration](https://github.com/StanfordVL/BEHAVIOR-1K/commit/cd28eb2f978d3120c9ef8fd6ec0d4e3b25741def) unmodified. The earlier simulator failed to initialize on the test host. This is an unofficial compatibility experiment. The simulator, public tasks, asset license and robot model remain under their respective upstream terms. Results do not establish performance on other tasks, hidden instances or real hardware. No challenge submission is planned.
+
+Development used the training split, public training demonstrations, kinematic queries and synthetic checks. The [training data record](radio.json) and [fitted parameters](../artifacts/radio-models.json) precede public testing. We modified the policy in response to training runs. Record the training attempts separately, including early failures and group timeouts. Do not use public results to select among policies, choose seeds, retune parameters or replace a rollout.
+
+## Procedure fixed before public scoring
+
+- Use the stock R1Pro, `turning_on_radio`, the full-resolution RGB-D wrapper, a loopback WebSocket policy and chunks of six actions. Use the default step and wall-clock limits. Do not change task success, the robot, the physics, the camera or the initial states.
+- Use `public_test` indices 0 to 4 together and then 5 to 9 together. These correspond to instance IDs 301–310 at this revision. Use five logical environments, one per instance. Each environment has its own policy memory. Reload the evaluator and server for every group. Use the [runner's fixed order](../../experiments/behavior/public.py) for all six groups. No other test instances enter this study.
+- The policy receives a head RGB frame, linear depth and robot measurements from the evaluator. The server reads the requested replay length. It uses no instance identifier, privileged state, wrist frames, ground truth contact, success, benchmark file, or future observation. The same hand-built detector, table memory, navigation, retry rule and inverse kinematics apply to each arm of the comparison. A failed reach can trigger a second approach in the same rollout. Every action counts.
+- **Fiber**, the primary method, projects 32 proposed joint paths onto the same final position under a fitted linear joint response. It ranks them using a learned nonlinear correction and approximate approach geometry. The projection does not enforce equality of actual final poses. **Linear** omits the nonlinear correction during ranking. **Direct** executes the inverse-kinematic reference path, the first of the same 32. It still computes the diagnostics. These comparisons concern the reach, which is just one stage of the policy.
+- The evaluator may keep stepping a finished environment while other environments complete. Use its result at the first termination. Keep all scores including disconnections and timeouts. Archive proposal chunks for diagnosis, including proposals that may be ignored after termination or at the end of a chunk. Keep sensor hashes only. Do not release input frames or assets.
+- If the program fails before any observations in a group, disclose the issue and retry that initialization. Stop for review of an interrupted group after observations have begun. Retain all original scores. Do not substitute a later success for a recorded failure or combine the best runs from multiple policies.
+
+## Report
+
+Use success count and mean final Q-score over ten indices for each policy. Publish per-instance success, Q, step count, simulator time, movement distances, normalized metrics and reported failures. Separate the ten primary trials from the controls. For each control count paired gains, losses and ties using success, and record whether the robot proposed an arm motion. Describe any difference in initial image and joint-state hashes. The simulator can vary across restarts. With ten instances these are descriptive results, with little power to attribute small changes to any individual component.
