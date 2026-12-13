@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-106 ZIP archives contain **39,457 files** including **248 PyTorch checkpoints**. Downloading all of them takes 6,143.4 MB. The installed files occupy 8.16 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+107 ZIP archives contain **39,505 files** including **248 PyTorch checkpoints**. Downloading all of them takes 6,145.8 MB. The installed files occupy 8.17 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -81,6 +81,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [radio-public](https://github.com/tomdif/FiberJepa/releases/download/research-v1/radio-public.zip) | 1.6 | 48 | Thirty BEHAVIOR-1K radio evaluations with raw scores, commands, initial observation hashes and run receipts | [SHA-256](radio-public.json) |
 | [replication-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/replication-runs.zip) | 70.0 | 2,880 | 60 new shapes and cameras, 57,600 paired raw and rectified replays with all fitted matrices | [SHA-256](replication-runs.json) |
 | [revisit](https://github.com/tomdif/FiberJepa/releases/download/research-v1/revisit.zip) | 29.8 | 126 | Space controller and objective control on the original public PAARBench PushObj and Shift draws | [SHA-256](revisit.json) |
+| [shared-peer](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-peer.zip) | 2.4 | 48 | Re-evaluation of INTACT Direct shared-encoder E5 on the public draws. No upstream weights | [SHA-256](shared-peer.json) |
 | [shared-pilot](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-pilot.zip) | 12.2 | 65 | Four-task feasibility study with a single pooled policy, six schedules, specialist comparisons, every validation action and trained shared weights | [SHA-256](shared-pilot.json) |
 | [slip-calibration](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-calibration.zip) | 20.7 | 448 | A visual history from a different object. Paired calibration, reversed grip and reset controls on 16 development groups | [SHA-256](slip-calibration.json) |
 | [slip-compatible](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-compatible.zip) | 17.7 | 384 | Visual agreement across paired histories. Six memory conditions on 2,560 development attempts each | [SHA-256](slip-compatible.json) |

@@ -18,7 +18,7 @@ Each task has three draws of 100 starts. One TwoRoom start repeats across draws,
 
 These are **local reproductions** on a familiar public panel. The name `official` refers to [the sampling rule](../../fiber/data.py). No external organization certified these results. We examined failures on these tasks during development. Treat them as regression tests. Fiber uses task-specific structure. Some methods use substantially more inference-time search than others. Fiber and INTACT can see five prior actions, padded at the start of an episode. LeWM starts without those actions. See [the paired table](official.csv).
 
-The INTACT column uses direct prediction with public single-task E1 weights. The paper reports other configurations and training seeds. Its guarded variants are separate methods. Compare these entries only with runs using the same protocol.
+The INTACT column uses direct prediction with public single-task E1 weights. The [four-task E5 comparison](../shared/peer.md) uses a shared image encoder and different prediction and action networks per task. The paper reports other configurations and training seeds. Its guarded variants are separate methods. Compare these entries only with runs using the same protocol.
 
 [Cube training controls](../cube/README.md) compare the same predictor before and after terminal corrections with two retrained variants. On 1,000 reserved source episodes the differences in command accuracy were easier to measure than the differences in task success.
 
