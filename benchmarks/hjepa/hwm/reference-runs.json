@@ -1,0 +1,977 @@
+{
+  "references/fourroom/hwm_l3/seed42.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 1100,
+          "horizons": [
+            1,
+            2
+          ],
+          "iterations": 34444,
+          "recorded_seconds": 874.736062765,
+          "samples_per_call": [
+            50
+          ],
+          "samples_times_iterations": 1722200
+        },
+        "2": {
+          "calls": 950,
+          "horizons": [
+            2
+          ],
+          "iterations": 30444,
+          "recorded_seconds": 783.387766838,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 6088800
+        },
+        "3": {
+          "calls": 850,
+          "horizons": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "iterations": 29303,
+          "recorded_seconds": 1228.346922636,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 5860600
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "state": {
+                "value": "state"
+              }
+            },
+            "method": "_set_state"
+          },
+          {
+            "args": {
+              "goal_state": {
+                "value": "goal_state"
+              }
+            },
+            "method": "_set_goal_state"
+          },
+          {
+            "args": {
+              "distractor_xy": {
+                "value": "distractor_xy"
+              }
+            },
+            "method": "_set_distractor_positions"
+          }
+        ],
+        "dataset_name": "fourroom_tp35_d1_val",
+        "eval_budget": 210,
+        "goal_offset_steps": 60,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "hierarchical_plan_config": {
+        "level1": {
+          "action_block": 5,
+          "action_cost_weight": 0.0,
+          "cost_last_n": 2,
+          "horizon": 2,
+          "pre_decay_horizon": 2
+        },
+        "level2": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 2,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1,
+          "pre_decay_horizon": 2
+        },
+        "level3": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 6,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1
+        },
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "hierarchical_solver.HierarchicalSolver",
+        "solvers": {
+          "level1": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 50,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.08
+            },
+            "seed": 42,
+            "var_scale": 1.0
+          },
+          "level2": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 200,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 42,
+            "var_scale": 1.0
+          },
+          "level3": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 200,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 42,
+            "var_scale": 1.0
+          }
+        }
+      },
+      "world": {
+        "agent_radius": 3.5,
+        "agent_speed": 2.5,
+        "close_door_prob": 0.5,
+        "distractor_action_noise": 0.0,
+        "distractor_explore": {
+          "initial_turn_rate_std": 0.0,
+          "speed_noise_std": 0.0,
+          "switch_mode": "periodic",
+          "switch_tau": null,
+          "target_heading_gain": 0.0,
+          "teleport_mode": "poisson",
+          "teleport_tau": 35,
+          "turn_autocorr": 0.0,
+          "turn_noise_std": 0.0
+        },
+        "distractor_policy": "explore",
+        "distractor_speed": 2.5,
+        "door_positions": {
+          "bottom": 168,
+          "left": 56,
+          "right": 168,
+          "top": 56
+        },
+        "door_size": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "env_name": "swm/FourRoomDistractors-v0",
+        "frame_skip": 1,
+        "history_size": 1,
+        "max_distractors": 5,
+        "max_episode_steps": "???",
+        "min_distractors": 0,
+        "num_envs": 50,
+        "target_min_steps": null,
+        "wall_thickness": 10
+      }
+    },
+    "first": [
+      174,
+      140,
+      172,
+      150,
+      175,
+      155,
+      183,
+      139,
+      174,
+      182,
+      165,
+      143,
+      168,
+      170,
+      172,
+      181,
+      184,
+      0,
+      158,
+      183,
+      158,
+      143,
+      163,
+      0,
+      137,
+      177,
+      156,
+      184,
+      132,
+      178,
+      181,
+      182,
+      129,
+      164,
+      178,
+      163,
+      173,
+      157,
+      165,
+      187,
+      169,
+      178,
+      180,
+      156,
+      147,
+      143,
+      167,
+      167,
+      130,
+      143
+    ],
+    "lengths": [
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "panel": "fourroom/fourroom_tp35_cross2_goal75_n50_d1.pt",
+    "release": {
+      "checkpoint": "9f6d653f6a0e731f0c4d4432c8bb8e0e2223cf3c4bede859d4d76926f539d5c0",
+      "env": "fourroom",
+      "limit": null,
+      "model": "hwm_l3",
+      "normalizer": "2bea02d68a9126303779a1bd9896191556b221d4723d2f0525ae9414e3fab9bf",
+      "parameters": 21367302,
+      "planner_seed": 42,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 42,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "9df2c76d277dc9e5687b13fe9c6412e5193eae768d248eb35d0a7e03b4914f9b",
+    "task_sha256": "c2942918f7f6484de3b58f26023a8a49349da8d4bc82bb293e7347699c5f52ba"
+  },
+  "references/fourroom/hwm_l3/seed43.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 1100,
+          "horizons": [
+            1,
+            2
+          ],
+          "iterations": 34447,
+          "recorded_seconds": 1127.920721769,
+          "samples_per_call": [
+            50
+          ],
+          "samples_times_iterations": 1722350
+        },
+        "2": {
+          "calls": 950,
+          "horizons": [
+            2
+          ],
+          "iterations": 30595,
+          "recorded_seconds": 1012.359423637,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 6119000
+        },
+        "3": {
+          "calls": 850,
+          "horizons": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "iterations": 28948,
+          "recorded_seconds": 1401.007603884,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 5789600
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "state": {
+                "value": "state"
+              }
+            },
+            "method": "_set_state"
+          },
+          {
+            "args": {
+              "goal_state": {
+                "value": "goal_state"
+              }
+            },
+            "method": "_set_goal_state"
+          },
+          {
+            "args": {
+              "distractor_xy": {
+                "value": "distractor_xy"
+              }
+            },
+            "method": "_set_distractor_positions"
+          }
+        ],
+        "dataset_name": "fourroom_tp35_d1_val",
+        "eval_budget": 210,
+        "goal_offset_steps": 60,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "hierarchical_plan_config": {
+        "level1": {
+          "action_block": 5,
+          "action_cost_weight": 0.0,
+          "cost_last_n": 2,
+          "horizon": 2,
+          "pre_decay_horizon": 2
+        },
+        "level2": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 2,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1,
+          "pre_decay_horizon": 2
+        },
+        "level3": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 6,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1
+        },
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "hierarchical_solver.HierarchicalSolver",
+        "solvers": {
+          "level1": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 50,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.08
+            },
+            "seed": 43,
+            "var_scale": 1.0
+          },
+          "level2": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 200,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 43,
+            "var_scale": 1.0
+          },
+          "level3": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 200,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 43,
+            "var_scale": 1.0
+          }
+        }
+      },
+      "world": {
+        "agent_radius": 3.5,
+        "agent_speed": 2.5,
+        "close_door_prob": 0.5,
+        "distractor_action_noise": 0.0,
+        "distractor_explore": {
+          "initial_turn_rate_std": 0.0,
+          "speed_noise_std": 0.0,
+          "switch_mode": "periodic",
+          "switch_tau": null,
+          "target_heading_gain": 0.0,
+          "teleport_mode": "poisson",
+          "teleport_tau": 35,
+          "turn_autocorr": 0.0,
+          "turn_noise_std": 0.0
+        },
+        "distractor_policy": "explore",
+        "distractor_speed": 2.5,
+        "door_positions": {
+          "bottom": 168,
+          "left": 56,
+          "right": 168,
+          "top": 56
+        },
+        "door_size": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "env_name": "swm/FourRoomDistractors-v0",
+        "frame_skip": 1,
+        "history_size": 1,
+        "max_distractors": 5,
+        "max_episode_steps": "???",
+        "min_distractors": 0,
+        "num_envs": 50,
+        "target_min_steps": null,
+        "wall_thickness": 10
+      }
+    },
+    "first": [
+      159,
+      138,
+      178,
+      184,
+      174,
+      162,
+      142,
+      168,
+      178,
+      159,
+      127,
+      178,
+      185,
+      182,
+      177,
+      176,
+      180,
+      136,
+      180,
+      180,
+      174,
+      183,
+      188,
+      185,
+      164,
+      174,
+      183,
+      175,
+      180,
+      143,
+      174,
+      184,
+      149,
+      176,
+      180,
+      191,
+      180,
+      147,
+      173,
+      163,
+      165,
+      149,
+      179,
+      162,
+      162,
+      184,
+      160,
+      165,
+      162,
+      189
+    ],
+    "lengths": [
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "panel": "fourroom/fourroom_tp35_cross2_goal75_n50_d1.pt",
+    "release": {
+      "checkpoint": "4dcdfd2d065ea014f5525cf56a87743861a47f8ee11c58d3df8eec2e398b791f",
+      "env": "fourroom",
+      "limit": null,
+      "model": "hwm_l3",
+      "normalizer": "2bea02d68a9126303779a1bd9896191556b221d4723d2f0525ae9414e3fab9bf",
+      "parameters": 21367302,
+      "planner_seed": 43,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 43,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "92a56556bcd75f6c4a1f9b7864f554acc939a62e49c44741836e6b5e43087dd8",
+    "task_sha256": "c2942918f7f6484de3b58f26023a8a49349da8d4bc82bb293e7347699c5f52ba"
+  },
+  "references/fourroom/hwm_l3/seed44.json": {
+    "compute": {
+      "by_level": {
+        "1": {
+          "calls": 1100,
+          "horizons": [
+            1,
+            2
+          ],
+          "iterations": 34066,
+          "recorded_seconds": 1042.216817856,
+          "samples_per_call": [
+            50
+          ],
+          "samples_times_iterations": 1703300
+        },
+        "2": {
+          "calls": 950,
+          "horizons": [
+            2
+          ],
+          "iterations": 30466,
+          "recorded_seconds": 947.68846488,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 6093200
+        },
+        "3": {
+          "calls": 850,
+          "horizons": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "iterations": 28273,
+          "recorded_seconds": 1308.021556854,
+          "samples_per_call": [
+            200
+          ],
+          "samples_times_iterations": 5654600
+        }
+      },
+      "cases": 50
+    },
+    "config": {
+      "eval": {
+        "callables": [
+          {
+            "args": {
+              "state": {
+                "value": "state"
+              }
+            },
+            "method": "_set_state"
+          },
+          {
+            "args": {
+              "goal_state": {
+                "value": "goal_state"
+              }
+            },
+            "method": "_set_goal_state"
+          },
+          {
+            "args": {
+              "distractor_xy": {
+                "value": "distractor_xy"
+              }
+            },
+            "method": "_set_distractor_positions"
+          }
+        ],
+        "dataset_name": "fourroom_tp35_d1_val",
+        "eval_budget": 210,
+        "goal_offset_steps": 60,
+        "img_size": 224,
+        "num_eval": 50
+      },
+      "hierarchical_plan_config": {
+        "level1": {
+          "action_block": 5,
+          "action_cost_weight": 0.0,
+          "cost_last_n": 2,
+          "horizon": 2,
+          "pre_decay_horizon": 2
+        },
+        "level2": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 2,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1,
+          "pre_decay_horizon": 2
+        },
+        "level3": {
+          "action_block": 1,
+          "action_dim": 4,
+          "cost_last_n": 1,
+          "horizon": 6,
+          "horizon_one_goal_cost_space": "upper",
+          "num_subgoals": 1
+        },
+        "receding_horizon": 2
+      },
+      "solver": {
+        "_target_": "hierarchical_solver.HierarchicalSolver",
+        "solvers": {
+          "level1": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 50,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.08
+            },
+            "seed": 44,
+            "var_scale": 1.0
+          },
+          "level2": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 200,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 44,
+            "var_scale": 1.0
+          },
+          "level3": {
+            "_target_": "stable_worldmodel.solver.GradientSolver",
+            "action_noise": 0,
+            "batch_size": 1,
+            "device": "cuda",
+            "n_steps": 90,
+            "num_samples": 200,
+            "optimizer_cls": {
+              "_target_": "hydra.utils.get_class",
+              "path": "torch.optim.AdamW"
+            },
+            "optimizer_kwargs": {
+              "lr": 0.1
+            },
+            "seed": 44,
+            "var_scale": 1.0
+          }
+        }
+      },
+      "world": {
+        "agent_radius": 3.5,
+        "agent_speed": 2.5,
+        "close_door_prob": 0.5,
+        "distractor_action_noise": 0.0,
+        "distractor_explore": {
+          "initial_turn_rate_std": 0.0,
+          "speed_noise_std": 0.0,
+          "switch_mode": "periodic",
+          "switch_tau": null,
+          "target_heading_gain": 0.0,
+          "teleport_mode": "poisson",
+          "teleport_tau": 35,
+          "turn_autocorr": 0.0,
+          "turn_noise_std": 0.0
+        },
+        "distractor_policy": "explore",
+        "distractor_speed": 2.5,
+        "door_positions": {
+          "bottom": 168,
+          "left": 56,
+          "right": 168,
+          "top": 56
+        },
+        "door_size": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "env_name": "swm/FourRoomDistractors-v0",
+        "frame_skip": 1,
+        "history_size": 1,
+        "max_distractors": 5,
+        "max_episode_steps": "???",
+        "min_distractors": 0,
+        "num_envs": 50,
+        "target_min_steps": null,
+        "wall_thickness": 10
+      }
+    },
+    "first": [
+      182,
+      151,
+      192,
+      134,
+      156,
+      184,
+      164,
+      141,
+      172,
+      184,
+      180,
+      169,
+      162,
+      188,
+      160,
+      180,
+      181,
+      133,
+      143,
+      155,
+      180,
+      147,
+      153,
+      156,
+      182,
+      184,
+      167,
+      175,
+      169,
+      192,
+      180,
+      157,
+      179,
+      155,
+      176,
+      183,
+      137,
+      129,
+      158,
+      160,
+      188,
+      156,
+      138,
+      175,
+      182,
+      150,
+      144,
+      174,
+      181,
+      182
+    ],
+    "lengths": [
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "panel": "fourroom/fourroom_tp35_cross2_goal75_n50_d1.pt",
+    "release": {
+      "checkpoint": "62707bf796a3756dbbf38d5f8002bf08f33f917c959e998f0a5b9c2284915a1e",
+      "env": "fourroom",
+      "limit": null,
+      "model": "hwm_l3",
+      "normalizer": "2bea02d68a9126303779a1bd9896191556b221d4723d2f0525ae9414e3fab9bf",
+      "parameters": 21367302,
+      "planner_seed": 44,
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0",
+      "seed": 44,
+      "torch": "2.7.1+cu126"
+    },
+    "sha256": "9b7966cd5812870010755852b67e7d97bae900bc2f579d66e3fb5bef1cc78e79",
+    "task_sha256": "c2942918f7f6484de3b58f26023a8a49349da8d4bc82bb293e7347699c5f52ba"
+  }
+}
