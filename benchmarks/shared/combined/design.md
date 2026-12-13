@@ -19,6 +19,12 @@ The previous procedure exhausted eligible FourRoom source episodes. TwoRoom has 
 
 All simulator parameters, coordinates and route solutions are evaluator-only. The controller has to infer the passage from the images. The room tests are new tasks in these simulators and have no official ranking.
 
+## Late joint-control episodes
+
+Draw [512 more episodes each](../../../experiments/shared/combined_archive.py) in Cube and Reacher. Exclude the prefix, previous restricted and public source pools, the [entire first confirmation draw](../confirmation/draws.csv), and every reset family with multiple episodes. For Reacher exclude the additional development sample. For Cube also exclude the [earlier timing comparison](../../../experiments/shared/exposure.py) including public, development and held episodes before drawing. Check initial pose and velocity hashes against the existing archive audit. These checks concern the pooled training protocol and these specified earlier comparisons. They cannot guarantee that an unrelated model has never seen an episode.
+
+Draw 256 ordinary episodes uniformly without replacement, then a uniform valid start in each. Draw another 256 distinct qualifying episodes, and within each one a uniform qualifying window. Match the same 25-command gap and difficulty criteria as before. Use elbow angle magnitude above 2.845 radians at the recorded goal, or block height starting at or below 0.025 and ending at or above 0.10. Require both archived RGB hashes. Include every draw regardless of whether the simulator can reproduce the recording from this reset. Unlike the synthetic panels these cases have no new witness of feasibility. Use 50 commands, cold start and the native first hit.
+
 ## Policy selection and evaluation
 
 Keep one checkpoint per fit across all tasks, including the two camera intervals. Choose the training condition only from the [proposal practice rule](../hindsight/design.md). Choose the search change only from the [forecast reuse comparison](../secants/design.md). Test the [preselected correction](../response/practice.md) on top of them. Include the previous Unified controller with the same 641-forecast budget. Report the fitting and computational costs. No modification is selected using reserved tasks, any independent control-response results or the external comparisons. Freeze all panels, variants, first-hit rules, analysis and artifact hashes before grading.
