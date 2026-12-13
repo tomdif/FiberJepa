@@ -1,6 +1,6 @@
 # Benchmark index
 
-[Results by task](#results-by-task) · [Model size and timing data](performance/README.md) · [Download weights and trial records](artifacts/README.md) · [How Fiber differs](../docs/differences.md) · [License and credit](../NOTICE)
+[Results by task](#results-by-task) · [Corrections and reproducibility](../docs/release-audit.md) · [Model size and timing data](performance/README.md) · [Download weights and trial records](artifacts/README.md) · [How Fiber differs](../docs/differences.md) · [License and credit](../NOTICE)
 
 These are local research runs. A row is a particular evaluation contract. Repeated training seeds on one task are repeated measurements. Different observation rules, command limits and success tests make a pooled ranking misleading.
 
