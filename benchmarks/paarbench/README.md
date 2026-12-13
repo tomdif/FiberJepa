@@ -14,6 +14,8 @@ There are two distinct experiments. The [controller protocol](frozen-protocol.md
 
 [Orbit](orbit/README.md) took 199 of 200 regular development draws by 100 commands. Unlike Covered, it has a catalogue of all seven outlines and replans from the image at every command. The [separate registered test](orbit/protocol.md) asks if it helps to try more than one visually identical orientation when the angle grader can tell them apart.
 
+A [follow-up on rotation](turns/README.md) studies why a bar or square can be difficult to push. It separates the representation of the shape, the size of the predicted motion and the timing of a forced withdrawal. The new sources are separate from the original evaluation cohorts.
+
 ## Frozen controller
 
 [Registered source, weights and targets](frozen-lock.json) · [Per-draw first hits](frozen-first.csv) · [Full statistics](frozen-results.json) · [Commands and checkpoint errors](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-frozen.zip)
