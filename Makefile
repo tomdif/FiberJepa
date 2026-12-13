@@ -41,6 +41,7 @@ evidence:
 	$(PYTHON) -m experiments.shared.confirm_report
 	$(PYTHON) -m experiments.shared.prefix_audit
 	$(PYTHON) -m experiments.shared.short_unified_report
+	$(PYTHON) -m experiments.shared.short_direct_report
 	$(PYTHON) -m experiments.shared.challenge verify
 	$(PYTHON) -m experiments.shared.exploration routes
 	$(PYTHON) -m experiments.shared.exploration proposals

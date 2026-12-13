@@ -39,6 +39,23 @@ Each row compares Shared against the named alternative at command 50. Positive d
 
 **How strong is the reference result?** On generated pushes, [INTACT E5 Direct](../peer.md) solved 203 of 3,072. It used its PushT head, a different training set and a different amount of computation. All requests were in bounds, with peak absolute value 0.8541. Return and avoidance are deliberately constructed motions. This is a local simulation comparison. [Public draws](../familiar.md) test a different distribution.
 
+### Does Direct need a longer execution interval?
+
+We [repeated all 3,072 E5 attempts](direct.md) using the released 25-command schedule. The full block before replanning solved 161 (5.24%). The five-command interval solved 203 (6.61%). All **15,360** initial issued commands matched exactly. The normal interval regained 60 solves and lost 102. The maximum absolute request remained 0.8541. This check does not explain the low scores through feedback frequency alone.
+
+| Goal | Trials | Five moves per image | 25 moves per image |
+| --- | ---: | ---: | ---: |
+| Translate | 768 | 36 | 38 |
+| Rotate | 768 | 52 | 40 |
+| Return | 768 | 0 | 0 |
+| Avoid | 768 | 115 | 83 |
+| Total by 50 | 3,072 | 203 | 161 |
+| Total by 25 | 3,072 | 10 | 6 |
+
+[Every first hit and initial difference](direct.csv) · [By training fit](direct.json) · [Additional commands and replay receipts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-direct.zip) · [SHA-256](../../artifacts/shared-direct.json)
+
+The original eight comparisons are unchanged. The initial images differ sharply from continuation frames in a recorded demonstration. With its normal interval on [public PushT continuations](../peer.md), this actor solved 774 of 900. We have no basis to interpret the gap on the constructed scenes as a general performance ratio between architectures.
+
 ## Differences before the late correction
 
 Both Shared and `no_late` produced identical first blocks on all 16,128 pairs. A [post hoc check](prefix.json) found 5,572 pairs with some command difference before the correction could start at move 36. All occurred in Reacher or Cube, after an observation update. Eleven exceeded 0.01 on any command coordinate. The maximum was 0.034. Twenty-two pairs differed on first-hit time through 35. Two changed success status by 35, one in each direction. No early difference occurred in PushT or TwoRoom. [Every comparison](prefix.csv).
@@ -47,13 +64,16 @@ In the extreme Reacher subset, both solved 1,132 of 1,536 by 35. One win and one
 
 ## Reproduction
 
-Run the first three commands in a checkout to check the compact ledgers. The next three check all recorded controls. For live simulator replay see the [setup and commands](README.md#reproducibility).
+Run the first three commands in a checkout to check the compact ledgers. The remaining commands check all recorded controls and the supplementary Direct comparison. For live simulator replay see the [setup and commands](README.md#reproducibility).
 
 ```bash
 python -m experiments.shared.confirm_report
 python -m experiments.shared.exposure --results
 python -m experiments.shared.prefix_audit
-python tools/artifacts.py fetch shared-confirmation
+python tools/artifacts.py fetch shared-confirmation shared-direct
 python -m experiments.shared.confirm_report --raw results/shared/confirmation
 python -m experiments.shared.prefix_audit --raw results/shared/confirmation
+python -m experiments.shared.short_direct_report --raw results/shared
 ```
+
+Use `CUBLAS_WORKSPACE_CONFIG=:4096:8 python -m experiments.shared.short_direct verify` in the simulator environment to replay Direct. Replace `verify` with `run --dest scratch/direct-repeat` for a new collection.

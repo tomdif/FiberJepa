@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-149 ZIP archives contain **95,392 files** including **290 PyTorch checkpoints**. Downloading all of them takes 8,919.7 MB. The installed files occupy 12.10 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+150 ZIP archives contain **95,398 files** including **290 PyTorch checkpoints**. Downloading all of them takes 8,923.1 MB. The installed files occupy 12.11 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -84,6 +84,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [shared-base](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-base.zip) | 22.8 | 66 | Matched shared models trained on narrower source episodes. Both weights and every validation action under all sixteen settings | [SHA-256](shared-base.json) |
 | [shared-confirmation](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-confirmation.zip) | 110.5 | 486 | Every trial record and native replay proof of the 164,352-run shared policy confirmation | [SHA-256](shared-confirmation.json) |
 | [shared-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-controls.zip) | 143.8 | 15 | Additional matched comparison weights for the independent shared-policy study. Three action fits, six combinations, two simpler models and four components for the velocity controls | [SHA-256](shared-controls.json) |
+| [shared-direct](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-direct.zip) | 3.4 | 6 | 3,072 native replays with INTACT E5 Direct at its published 25-command interval on all constructed short pushes. Includes commands through the first hit | [SHA-256](shared-direct.json) |
 | [shared-discovery](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-discovery.zip) | 33.7 | 195 | Development of the shared RGB policy. All trials and controls for the smaller tracking model, training components and fixed-candidate diagnostic | [SHA-256](shared-discovery.json) |
 | [shared-feedback](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-feedback.zip) | 2.5 | 48 | Local comparison with the released INTACT E5 actors under five-command visual feedback. Every action on the original public starts, no external weights | [SHA-256](shared-feedback.json) |
 | [shared-horizon](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-horizon.zip) | 2.9 | 24 | Unmodified pooled controller on three longer public image-goal panels. Every command for three fits under both rules. Includes six superseded FourRoom runs in first for audit | [SHA-256](shared-horizon.json) |
