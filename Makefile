@@ -34,6 +34,7 @@ evidence:
 	$(PYTHON) -m experiments.paarbench.analyze_adapters control
 	$(PYTHON) -m experiments.paarbench.analyze_adapters chart
 	$(PYTHON) -m experiments.paarbench.switches chart
+	$(PYTHON) -m experiments.paarbench.slope_audit
 	$(PYTHON) -m experiments.paarbench.maze_audit
 	$(PYTHON) -m experiments.paarbench.maze_effects
 	$(PYTHON) -m experiments.paarbench.frontier response bridge control chart transport off

@@ -1,0 +1,17 @@
+name: fiber_slope
+display_name: "Fiber Slope"
+description: >
+  Use observed paths and two action perturbations per path to train a
+  visual correction that preserves directional differences. Keep the
+  episode updates, observation inputs and planner of Fiber Delta.
+reference: https://github.com/tomdif/FiberJepa/tree/main/experiments/paarbench/fiber_slope
+adapter: adapter:FiberSlope
+settings: [pushobj, pushobj_shift, pusht]
+requires_episode_isolation: false
+params:
+  pred_lr: 0.002
+  mix: 0.8
+  steps: 5
+  horizon: 5
+  memory: 6
+  training_rule: slope

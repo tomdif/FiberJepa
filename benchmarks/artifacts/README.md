@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-59 ZIP archives contain **23,635 files** including **165 PyTorch checkpoints**. Downloading all of them takes 2,102.3 MB. The installed files occupy 3.18 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+61 ZIP archives contain **24,263 files** including **169 PyTorch checkpoints**. Downloading all of them takes 2,140.2 MB. The installed files occupy 3.22 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -59,6 +59,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [paar-frozen](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-frozen.zip) | 8.7 | 63 | PAARBench PushObj and PushObj Shift, 3,150 replayed controller trials, commands and errors | [SHA-256](paar-frozen.json) |
 | [paar-maze](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-maze.zip) | 0.5 | 22 | Four PAARBench maze settings with Transport, standard selection and two matched ablations | [SHA-256](paar-maze.json) |
 | [paar-response](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-response.zip) | 1.4 | 51 | PAARBench Response test and selection with per-replan metrics | [SHA-256](paar-response.json) |
+| [paar-slopes](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-slopes.zip) | 7.4 | 4 | Directional training and equal-duration controls on the visual correction for PushObj and PushT. Requires paar-charts and paar-deltas | [SHA-256](paar-slopes.json) |
 | [paired-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paired-runs.zip) | 113.5 | 16 | Matched eight-cube runs, including action arrays, call times, goal and initial hashes | [SHA-256](paired-runs.json) |
 | [pro-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/pro-controls.zip) | 33.7 | 51 | Development-only Push-T Pro training controls and all proposal traces | [SHA-256](pro-controls.json) |
 | [radio-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/radio-models.zip) | 0.1 | 2 | R1Pro arm prediction, fitted link geometry and two residual networks trained on public demonstrations | [SHA-256](radio-models.json) |
@@ -85,6 +86,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [tempo-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-practice.zip) | 80.5 | 1,489 | 20,000 play and 153,600 practice episodes, including validation groups, generated from simulated RGB and commands | [SHA-256](tempo-practice.json) |
 | [tempo-pro](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-pro.zip) | 71.8 | 96 | Public Push-T Pro grading, RGB measurements and physical replay for four controllers | [SHA-256](tempo-pro.json) |
 | [tempo-rally](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-rally.zip) | 20.4 | 416 | Action proposal and temporal subgoal comparisons on two practice draws | [SHA-256](tempo-rally.json) |
+| [tempo-select](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-select.zip) | 30.5 | 624 | Fixed candidate reranking sweeps and paired paths on two practice draws | [SHA-256](tempo-select.json) |
 | [tempo-teachers](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-teachers.zip) | 17.2 | 12 | Six earlier time and action models including the practice teachers, with six additional development checkpoints | [SHA-256](tempo-teachers.json) |
 | [tempo-tournament-fits](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-tournament-fits.zip) | 16.1 | 7 | Four continuation models and three action proposals trained on repeated attempts, with diagnostic curves | [SHA-256](tempo-tournament-fits.json) |
 | [tempo-tournament](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-tournament.zip) | 192.3 | 1,026 | Eight opening attempts per practice start, containing image measurements, proposals and commands | [SHA-256](tempo-tournament.json) |
