@@ -36,6 +36,7 @@ The Cube comparison uses the standard 25-command planner on an A100. Tempo and C
 | [Early switch confirmation](tempo/clock/README.md) | 6,400 fresh puzzles, three fitted models and three timing rules | Early switch 88.14% by 25, 99.20% by 30 and 99.92% by 40. +0.67 points over the matched rule by 30. | [57,600 attempts](tempo/clock/attempts.csv) · [Intervals](tempo/clock/summary.json) |
 | [Extra planning time](tempo/extensions/README.md) | Six rules, 5,120 new puzzles at three budgets | Early switch 87.14% by 25, 99.16% by 30, 99.88% by 40. Inconclusive brake comparison | [92,160 trials](tempo/extensions/attempts.csv) |
 | [Choosing a second path](slip/counter/README.md) | 1,536 puzzles, exact reset, seven alternatives per observed push | Forecast error fell 25.98% against visual memory. Hits rose by 0.60 points. Motion-only training tied within uncertainty |
+| [Across-job memory](slip/continuity/README.md) | 286,720 simulated attempts, including 10,240 prior jobs | Checking similarity gained 0.26 points at unchanged grip and lost 0.28 when grip changed | [All attempts](slip/continuity/attempts.csv) |
 | [Prior task memory](slip/calibration/README.md) | Carry evidence across a different shape and camera | A quickly fading estimate solved 2,224 / 2,560 with the same grip and 2,109 when grip changed. Reset solved 2,175. | [Paired pilot](slip/calibration/summary.json) |
 | [Changing the calibration history](slip/swap/README.md) | 61,440 trajectories at five grips, with 16 history assignments | Error at nine commands with visual memory from another start was 2.12 at matched grip vs 5.90 at a different grip | [Paired contrasts](slip/swap/summary.json) |
 | [Learning from contact impulses](slip/transfer/README.md) | 291,840 trials with a hidden grip coefficient | Visual memory 85.00% vs 80.82% without memory at unfamiliar grips, +4.18 points [3.48, 4.91] | [Results](slip/transfer/summary.json) · [Protocol](slip/transfer/protocol.md) |
@@ -84,7 +85,7 @@ The Cube comparison uses the standard 25-command planner on an A100. Tempo and C
 
 ## Evaluation still in progress
 
-- [Memory across two tasks](slip/continuity/protocol.md) tests whether a previous job helps when the camera, object and grip can change.
+- [Memory across two tasks](slip/continuity/README.md) found no clear benefit from selective memory when half of the contacts changed.
 - [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The [DROID comparison](droid/references.md) covers all 16 clips, three released checkpoint families and a separate learning rate check. The [four simulator comparisons](hjepa/README.md) report success by command count.
 
 ## Verify the results
