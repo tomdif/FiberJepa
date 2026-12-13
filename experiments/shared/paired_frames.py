@@ -148,7 +148,7 @@ def run(mode, panels, seeds, dest):
     initialize()
     table = draws()
     for p in panels:
-        with scene(p, table) as db:
+        with scene(p, table[p]) as db:
             for s in seeds:
                 path = dest / p / f"{s}.json"
                 receipt = path.with_suffix(".verified.json")
