@@ -1,0 +1,520 @@
+{
+  "revision": "0695d8e0649575ecc025a802a4ba0c9de0da4824",
+  "dependencies": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1"
+  },
+  "metrics": {
+    "pushobj": {
+      "frozen": {
+        "method": "frozen",
+        "setting": "pushobj",
+        "reference": "frozen",
+        "success": 0.5,
+        "n": 600,
+        "se": 0.02041241,
+        "cost": {
+          "adapt_s_per_replan": 8.07e-05,
+          "planner_s_per_replan": 4.53846879,
+          "adapt_fraction": 2.104e-05,
+          "adapt_peak_mb": 156.74853516
+        }
+      },
+      "adajepa_v2": {
+        "method": "adajepa_v2",
+        "setting": "pushobj",
+        "reference": "frozen",
+        "success": 0.69666667,
+        "n": 600,
+        "se": 0.01876709,
+        "cost": {
+          "adapt_s_per_replan": 0.23919827,
+          "planner_s_per_replan": 4.65605547,
+          "adapt_fraction": 0.0423246,
+          "adapt_peak_mb": 171.51123047
+        },
+        "n_paired": 600,
+        "distance": {
+          "n": 160,
+          "median": 209.67118073,
+          "frozen_median": 190.76086426,
+          "median_paired_delta": 7.52798843,
+          "ci95": [
+            -1.38943481,
+            18.06205721
+          ],
+          "wilcoxon_p": 0.06883518,
+          "both_fail_only": true
+        },
+        "catastrophe": {
+          "n": 160,
+          "catastrophe_rate": 0.14375,
+          "ci95": [
+            0.09375,
+            0.2
+          ],
+          "n_catastrophes": 23,
+          "multiple": 2.0,
+          "both_fail_only": true
+        },
+        "regret": {
+          "n": 160,
+          "worse_fraction": 0.55625,
+          "median_regret_when_worse": 51.45986938,
+          "p90_regret": 156.38832092,
+          "max_regret": 9251.95849609
+        },
+        "compounding": {
+          "by_replan": {
+            "0": 0.00029755,
+            "1": 0.05406189,
+            "2": 1.90066147,
+            "3": 1.42913818,
+            "4": 4.380867,
+            "5": 4.32528687,
+            "6": 7.9043808,
+            "7": 9.76782227,
+            "8": 11.34036255,
+            "9": 9.90192413,
+            "10": 11.38506317,
+            "11": 3.28725243,
+            "12": 2.3080368,
+            "13": 6.55155182,
+            "14": 2.46043015,
+            "15": 0.15598297,
+            "16": 5.82852173,
+            "17": 4.84810066,
+            "18": 9.74406815,
+            "19": 8.63749695
+          },
+          "slope_per_replan": 0.22371287,
+          "ci95": [
+            -0.24872123,
+            0.97523441
+          ],
+          "final_replan_delta": 8.63749695,
+          "n_pairs": 5572,
+          "n_episodes": 600
+        }
+      },
+      "fiber_bridge": {
+        "method": "fiber_bridge",
+        "setting": "pushobj",
+        "reference": "frozen",
+        "success": 0.7,
+        "n": 600,
+        "se": 0.01870829,
+        "cost": {
+          "adapt_s_per_replan": 0.78798282,
+          "planner_s_per_replan": 11.86370356,
+          "adapt_fraction": 0.05796609,
+          "adapt_peak_mb": 874.46435547
+        },
+        "n_paired": 600,
+        "distance": {
+          "n": 155,
+          "median": 216.71347046,
+          "frozen_median": 199.98670959,
+          "median_paired_delta": 8.95991516,
+          "ci95": [
+            0.66308594,
+            24.01292419
+          ],
+          "wilcoxon_p": 0.03993209,
+          "both_fail_only": true
+        },
+        "catastrophe": {
+          "n": 155,
+          "catastrophe_rate": 0.1483871,
+          "ci95": [
+            0.09677419,
+            0.20645161
+          ],
+          "n_catastrophes": 23,
+          "multiple": 2.0,
+          "both_fail_only": true
+        },
+        "regret": {
+          "n": 155,
+          "worse_fraction": 0.58064516,
+          "median_regret_when_worse": 56.72824097,
+          "p90_regret": 203.71345215,
+          "max_regret": 10944.06237793
+        },
+        "compounding": {
+          "by_replan": {
+            "0": 0.0,
+            "1": -0.00055313,
+            "2": 0.00407219,
+            "3": 1.16213989,
+            "4": 3.47336578,
+            "5": 1.06192017,
+            "6": 0.63723373,
+            "7": 1.91517639,
+            "8": 0.85377502,
+            "9": 0.94484329,
+            "10": 1.13234711,
+            "11": 0.27215195,
+            "12": 0.64735031,
+            "13": 1.58121872,
+            "14": 1.31516647,
+            "15": 1.31349182,
+            "16": 0.98564911,
+            "17": 0.56430626,
+            "18": 1.91517639,
+            "19": 1.17723083
+          },
+          "slope_per_replan": 0.02877889,
+          "ci95": [
+            -0.05227842,
+            0.17526397
+          ],
+          "final_replan_delta": 1.17723083,
+          "n_pairs": 12000,
+          "n_episodes": 600
+        }
+      }
+    },
+    "pushobj_shift": {
+      "frozen": {
+        "method": "frozen",
+        "setting": "pushobj_shift",
+        "reference": "frozen",
+        "success": 0.3,
+        "n": 450,
+        "se": 0.02160247,
+        "cost": {
+          "adapt_s_per_replan": 7.856e-05,
+          "planner_s_per_replan": 4.55144873,
+          "adapt_fraction": 2.132e-05,
+          "adapt_peak_mb": 156.74853516
+        }
+      },
+      "adajepa_v2": {
+        "method": "adajepa_v2",
+        "setting": "pushobj_shift",
+        "reference": "frozen",
+        "success": 0.40888889,
+        "n": 450,
+        "se": 0.0231756,
+        "cost": {
+          "adapt_s_per_replan": 0.23939863,
+          "planner_s_per_replan": 4.6739689,
+          "adapt_fraction": 0.04250518,
+          "adapt_peak_mb": 171.51123047
+        },
+        "n_paired": 450,
+        "distance": {
+          "n": 251,
+          "median": 168.60942078,
+          "frozen_median": 160.61230469,
+          "median_paired_delta": 0.89496613,
+          "ci95": [
+            -4.94108582,
+            8.86981964
+          ],
+          "wilcoxon_p": 0.57415777,
+          "both_fail_only": true
+        },
+        "catastrophe": {
+          "n": 251,
+          "catastrophe_rate": 0.15936255,
+          "ci95": [
+            0.11553785,
+            0.20717131
+          ],
+          "n_catastrophes": 40,
+          "multiple": 2.0,
+          "both_fail_only": true
+        },
+        "regret": {
+          "n": 251,
+          "worse_fraction": 0.5059761,
+          "median_regret_when_worse": 53.55322266,
+          "p90_regret": 203.51271057,
+          "max_regret": 12369.75544739
+        },
+        "compounding": {
+          "by_replan": {
+            "0": 0.00093842,
+            "1": 1.29917145,
+            "2": -0.75102615,
+            "3": -2.39489746,
+            "4": 1.91201782,
+            "5": 2.69982147,
+            "6": 8.3482666,
+            "7": 7.38576889,
+            "8": 6.64714813,
+            "9": 10.41849899,
+            "10": 8.193573,
+            "11": 6.38858795,
+            "12": 1.91404724,
+            "13": 5.73868179,
+            "14": 2.68774414,
+            "15": 3.64613342,
+            "16": 5.26202393,
+            "17": 6.39832306,
+            "18": 8.59434509,
+            "19": 2.84407806
+          },
+          "slope_per_replan": 0.26703616,
+          "ci95": [
+            -0.11754044,
+            0.6503836
+          ],
+          "final_replan_delta": 2.84407806,
+          "n_pairs": 6281,
+          "n_episodes": 450
+        }
+      },
+      "fiber_bridge": {
+        "method": "fiber_bridge",
+        "setting": "pushobj_shift",
+        "reference": "frozen",
+        "success": 0.40222222,
+        "n": 450,
+        "se": 0.02311515,
+        "cost": {
+          "adapt_s_per_replan": 0.80783527,
+          "planner_s_per_replan": 11.83756955,
+          "adapt_fraction": 0.0574429,
+          "adapt_peak_mb": 874.46435547
+        },
+        "n_paired": 450,
+        "distance": {
+          "n": 255,
+          "median": 179.30895996,
+          "frozen_median": 153.92521667,
+          "median_paired_delta": 15.61500549,
+          "ci95": [
+            5.59098816,
+            25.57904053
+          ],
+          "wilcoxon_p": 0.0038024,
+          "both_fail_only": true
+        },
+        "catastrophe": {
+          "n": 255,
+          "catastrophe_rate": 0.12941176,
+          "ci95": [
+            0.09019608,
+            0.16862745
+          ],
+          "n_catastrophes": 33,
+          "multiple": 2.0,
+          "both_fail_only": true
+        },
+        "regret": {
+          "n": 255,
+          "worse_fraction": 0.61176471,
+          "median_regret_when_worse": 53.39940262,
+          "p90_regret": 158.81293945,
+          "max_regret": 6805.49519348
+        },
+        "compounding": {
+          "by_replan": {
+            "0": 0.00035858,
+            "1": 0.06398392,
+            "2": 0.92135048,
+            "3": 0.06089783,
+            "4": 0.01084518,
+            "5": 3.11476898,
+            "6": 1.85865021,
+            "7": 4.33019257,
+            "8": 4.70975494,
+            "9": 4.05975342,
+            "10": 7.34522057,
+            "11": 8.70120239,
+            "12": 5.64108658,
+            "13": 9.28808594,
+            "14": 7.31784439,
+            "15": 9.62453461,
+            "16": 10.32080078,
+            "17": 13.43083191,
+            "18": 8.95513916,
+            "19": 8.95513916
+          },
+          "slope_per_replan": 0.64639851,
+          "ci95": [
+            0.31198677,
+            1.02606946
+          ],
+          "final_replan_delta": 8.95513916,
+          "n_pairs": 9000,
+          "n_episodes": 450
+        }
+      }
+    },
+    "pusht": {
+      "frozen": {
+        "method": "frozen",
+        "setting": "pusht",
+        "reference": "frozen",
+        "success": 0.34888889,
+        "n": 450,
+        "se": 0.02246802,
+        "cost": {
+          "adapt_s_per_replan": 8.369e-05,
+          "planner_s_per_replan": 4.52595479,
+          "adapt_fraction": 2.174e-05,
+          "adapt_peak_mb": 156.74853516
+        }
+      },
+      "adajepa_v2": {
+        "method": "adajepa_v2",
+        "setting": "pusht",
+        "reference": "frozen",
+        "success": 0.47777778,
+        "n": 450,
+        "se": 0.02354694,
+        "cost": {
+          "adapt_s_per_replan": 0.23794146,
+          "planner_s_per_replan": 4.72280575,
+          "adapt_fraction": 0.04271978,
+          "adapt_peak_mb": 171.51123047
+        },
+        "n_paired": 450,
+        "distance": {
+          "n": 221,
+          "median": 249.19567871,
+          "frozen_median": 208.73962402,
+          "median_paired_delta": 16.26959991,
+          "ci95": [
+            -4.97596741,
+            39.35510254
+          ],
+          "wilcoxon_p": 0.03134852,
+          "both_fail_only": true
+        },
+        "catastrophe": {
+          "n": 221,
+          "catastrophe_rate": 0.22171946,
+          "ci95": [
+            0.16742081,
+            0.2760181
+          ],
+          "n_catastrophes": 49,
+          "multiple": 2.0,
+          "both_fail_only": true
+        },
+        "regret": {
+          "n": 221,
+          "worse_fraction": 0.5520362,
+          "median_regret_when_worse": 108.98673248,
+          "p90_regret": 273.62567139,
+          "max_regret": 9110.61767578
+        },
+        "compounding": {
+          "by_replan": {
+            "0": 0.00078583,
+            "1": -0.07911682,
+            "2": -0.60370636,
+            "3": 0.6553154,
+            "4": 0.84403992,
+            "5": -0.32971191,
+            "6": -4.30789185,
+            "7": 6.77349854,
+            "8": 8.9025116,
+            "9": 7.24760818,
+            "10": 11.67736816,
+            "11": 10.72247314,
+            "12": 11.91117477,
+            "13": 15.35377121,
+            "14": 9.88108826,
+            "15": 8.10839844,
+            "16": 11.31153107,
+            "17": 29.94129944,
+            "18": 16.89260101,
+            "19": 21.62636566
+          },
+          "slope_per_replan": 1.23392927,
+          "ci95": [
+            0.37385193,
+            2.22955329
+          ],
+          "final_replan_delta": 21.62636566,
+          "n_pairs": 5976,
+          "n_episodes": 450
+        }
+      },
+      "fiber_bridge": {
+        "method": "fiber_bridge",
+        "setting": "pusht",
+        "reference": "frozen",
+        "success": 0.50888889,
+        "n": 450,
+        "se": 0.0235665,
+        "cost": {
+          "adapt_s_per_replan": 0.97949719,
+          "planner_s_per_replan": 14.73619459,
+          "adapt_fraction": 0.05569488,
+          "adapt_peak_mb": 874.46435547
+        },
+        "n_paired": 450,
+        "distance": {
+          "n": 211,
+          "median": 275.49029541,
+          "frozen_median": 211.52206421,
+          "median_paired_delta": 33.24842072,
+          "ci95": [
+            18.78300476,
+            53.63079834
+          ],
+          "wilcoxon_p": 0.00048066,
+          "both_fail_only": true
+        },
+        "catastrophe": {
+          "n": 211,
+          "catastrophe_rate": 0.18483412,
+          "ci95": [
+            0.13270142,
+            0.23696682
+          ],
+          "n_catastrophes": 39,
+          "multiple": 2.0,
+          "both_fail_only": true
+        },
+        "regret": {
+          "n": 211,
+          "worse_fraction": 0.63981043,
+          "median_regret_when_worse": 104.57393646,
+          "p90_regret": 304.25224304,
+          "max_regret": 8970.21044922
+        },
+        "compounding": {
+          "by_replan": {
+            "0": -0.00011063,
+            "1": -0.93761826,
+            "2": -1.85853577,
+            "3": -0.83946609,
+            "4": 1.25896454,
+            "5": -0.46614838,
+            "6": -0.00288582,
+            "7": 0.78762817,
+            "8": 4.06914902,
+            "9": 1.26146698,
+            "10": 2.41265202,
+            "11": 1.02406693,
+            "12": 2.74300003,
+            "13": 6.06584167,
+            "14": 2.35165882,
+            "15": 3.18207169,
+            "16": 7.12913513,
+            "17": 6.24098587,
+            "18": 8.46308517,
+            "19": 8.60983849
+          },
+          "slope_per_replan": 0.48065712,
+          "ci95": [
+            0.18702539,
+            0.85714581
+          ],
+          "final_replan_delta": 8.60983849,
+          "n_pairs": 9000,
+          "n_episodes": 450
+        }
+      }
+    }
+  }
+}

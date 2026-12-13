@@ -1,0 +1,794 @@
+{
+  "pushobj": {
+    "sha256": "cb00b78a15f7b131fad869bd69cc819a39485a4775b3fa0848e4aaeb5423263a",
+    "params": {
+      "pred_lr": 0.002,
+      "mix": 0.8,
+      "steps": 5,
+      "horizon": 5,
+      "memory": 6
+    },
+    "selection_rule": "standard (3-point grid + boundary expansion)",
+    "selection_cost_columns": 3,
+    "selection_cost_basis": "selected",
+    "success": 0.7,
+    "columns": {
+      "select00": {
+        "complete": true,
+        "setting": "pushobj",
+        "cohort": "selection",
+        "seed": 0,
+        "tag": "fiber_bridge/select00",
+        "n_evals": 50,
+        "n": 200,
+        "params": {
+          "pred_lr": 0.0005
+        },
+        "success_by_shape": {
+          "T": 0.58,
+          "L": 0.7,
+          "Z": 0.64,
+          "+": 0.66
+        },
+        "success": 0.645,
+        "failures": [],
+        "wall_seconds": 1139.4,
+        "sha256": "e90fcfb1fc75b20528e54cd0a6c4bdc2d02744af39215574a561fb06c6655b2d",
+        "traces": {
+          "T": {
+            "sha256": "0cfc2cb59f3f32e3a431b572d2cf408a3d9a8a81418ba3a2000069689c765154",
+            "replans": 1000,
+            "batch_planner_s": 246.107662,
+            "batch_adapt_s": 15.188178,
+            "peak_mb": 874.464355
+          },
+          "L": {
+            "sha256": "812f385ff9c8f78f4938961bde66cc5a2fad0cbb9bd3d127fcf02aa827f9e36c",
+            "replans": 1000,
+            "batch_planner_s": 217.344482,
+            "batch_adapt_s": 13.962836,
+            "peak_mb": 874.464355
+          },
+          "Z": {
+            "sha256": "9447668653d3cb4b6da54469c3b946182c3941018c20dc0f765d50b8fc5fb678",
+            "replans": 1000,
+            "batch_planner_s": 217.527481,
+            "batch_adapt_s": 14.178108,
+            "peak_mb": 874.464355
+          },
+          "+": {
+            "sha256": "c1d412a3cfd777673a2bf5c98e5cd4e638ecba8e87bda3d459aa0f6fed80b912",
+            "replans": 1000,
+            "batch_planner_s": 213.449337,
+            "batch_adapt_s": 13.543809,
+            "peak_mb": 874.464355
+          }
+        }
+      },
+      "select01": {
+        "complete": true,
+        "setting": "pushobj",
+        "cohort": "selection",
+        "seed": 0,
+        "tag": "fiber_bridge/select01",
+        "n_evals": 50,
+        "n": 200,
+        "params": {
+          "pred_lr": 0.002
+        },
+        "success_by_shape": {
+          "T": 0.6,
+          "L": 0.64,
+          "Z": 0.72,
+          "+": 0.66
+        },
+        "success": 0.655,
+        "failures": [],
+        "wall_seconds": 1096.0,
+        "sha256": "2cd5d3fa5430c7ee43f3f205e8e683372638df775c5649b878ebd3c32651d482",
+        "traces": {
+          "T": {
+            "sha256": "d78688866f3ac4588100e6bcdadbad5c9539355bf9eef277bc2cd9c77fe8a2f6",
+            "replans": 1000,
+            "batch_planner_s": 214.938846,
+            "batch_adapt_s": 13.701965,
+            "peak_mb": 874.464355
+          },
+          "L": {
+            "sha256": "6b7b65950d1fac78c5dcd7a61bf652beb600c36e9f6fa7184c4341e249ceb271",
+            "replans": 1000,
+            "batch_planner_s": 214.378708,
+            "batch_adapt_s": 13.26463,
+            "peak_mb": 874.464355
+          },
+          "Z": {
+            "sha256": "94301d4b2960c95c1c25d5123f589fd85f4b1b1b321915dc776e10be461d8dd5",
+            "replans": 1000,
+            "batch_planner_s": 215.777222,
+            "batch_adapt_s": 12.875536,
+            "peak_mb": 874.464355
+          },
+          "+": {
+            "sha256": "94e4be667e7f806ec7e4a8934a21276239410e2a067b7994ef631eade416f3ce",
+            "replans": 1000,
+            "batch_planner_s": 214.578066,
+            "batch_adapt_s": 12.969989,
+            "peak_mb": 874.464355
+          }
+        }
+      },
+      "select02": {
+        "complete": true,
+        "setting": "pushobj",
+        "cohort": "selection",
+        "seed": 0,
+        "tag": "fiber_bridge/select02",
+        "n_evals": 50,
+        "n": 200,
+        "params": {
+          "pred_lr": 0.008
+        },
+        "success_by_shape": {
+          "T": 0.6,
+          "L": 0.68,
+          "Z": 0.66,
+          "+": 0.68
+        },
+        "success": 0.655,
+        "failures": [],
+        "wall_seconds": 1156.5,
+        "sha256": "f00097fd9f21ca66c0a12e34fedb18f8a255e348c1dcdf2edf078d07b60de316",
+        "traces": {
+          "T": {
+            "sha256": "40da56a59f4afc44a09cf388ec0ee296544ab9e79d533c08d8b17e05f18b5ff2",
+            "replans": 1000,
+            "batch_planner_s": 216.522923,
+            "batch_adapt_s": 12.936569,
+            "peak_mb": 874.464355
+          },
+          "L": {
+            "sha256": "70dbe2b1a5956c6bf7fe5ff453d0b7e39a924b437620c11dd1d07c07531e7cc3",
+            "replans": 1000,
+            "batch_planner_s": 213.074375,
+            "batch_adapt_s": 13.737988,
+            "peak_mb": 874.464355
+          },
+          "Z": {
+            "sha256": "5d0fb2ac6a7f1914b958c0e14235fa56734a4380405101b2e2e4352d4dd02baa",
+            "replans": 1000,
+            "batch_planner_s": 240.314688,
+            "batch_adapt_s": 14.538407,
+            "peak_mb": 874.464355
+          },
+          "+": {
+            "sha256": "2683e4d7f0432aeebe9b5f565f816ba168afe6c901b57749daedc7d8fedfb819",
+            "replans": 1000,
+            "batch_planner_s": 249.615534,
+            "batch_adapt_s": 15.237045,
+            "peak_mb": 874.464355
+          }
+        }
+      },
+      "test100": {
+        "complete": true,
+        "setting": "pushobj",
+        "cohort": "test100",
+        "seed": 100,
+        "tag": "fiber_bridge",
+        "n_evals": 50,
+        "n": 200,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "T": 0.76,
+          "L": 0.76,
+          "Z": 0.74,
+          "+": 0.64
+        },
+        "success": 0.725,
+        "failures": [],
+        "wall_seconds": 1243.3,
+        "sha256": "35db516903a21c68557efaec159b68eccb0eebea9bd14585e3dbefcbd54af4a3",
+        "traces": {
+          "T": {
+            "sha256": "c171b9dd45caf89eca241154eff19254572c9453293b558300337a8c7c492f7d",
+            "replans": 1000,
+            "batch_planner_s": 243.658337,
+            "batch_adapt_s": 14.473801,
+            "peak_mb": 874.464355
+          },
+          "L": {
+            "sha256": "4235da74a2a5108c93a78731c6c3842a76383e92280f1052ecb5112e51ea67de",
+            "replans": 1000,
+            "batch_planner_s": 250.495433,
+            "batch_adapt_s": 13.226931,
+            "peak_mb": 874.464355
+          },
+          "Z": {
+            "sha256": "fc67492ec3b2accf3a3dea7a136e7cab14f8196ffeabdc6dbe1e51e4096fe4e7",
+            "replans": 1000,
+            "batch_planner_s": 250.640727,
+            "batch_adapt_s": 15.442913,
+            "peak_mb": 874.464355
+          },
+          "+": {
+            "sha256": "c88131687537c715a92c9ca926a1b9b69bf8713f4ce20526f35dc1d2c22375d5",
+            "replans": 1000,
+            "batch_planner_s": 247.677127,
+            "batch_adapt_s": 15.409598,
+            "peak_mb": 874.464355
+          }
+        }
+      },
+      "test200": {
+        "complete": true,
+        "setting": "pushobj",
+        "cohort": "test200",
+        "seed": 200,
+        "tag": "fiber_bridge",
+        "n_evals": 50,
+        "n": 200,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "T": 0.68,
+          "L": 0.74,
+          "Z": 0.7,
+          "+": 0.72
+        },
+        "success": 0.71,
+        "failures": [],
+        "wall_seconds": 1108.6,
+        "sha256": "9b2735fce7c55855ef5a1bf6842c1044ed808f0dd4cafaf06ce2fcf535eb3bbd",
+        "traces": {
+          "T": {
+            "sha256": "792ae9c63db794e0ec8eb71c8741a90c3abfbfda9f02ad76dbde377961d8e7fb",
+            "replans": 1000,
+            "batch_planner_s": 236.710664,
+            "batch_adapt_s": 15.041794,
+            "peak_mb": 874.464355
+          },
+          "L": {
+            "sha256": "c56201f1ed87f47915e8a29743cbb9c2dce4c772725e20521f99f3715840573e",
+            "replans": 1000,
+            "batch_planner_s": 204.56095,
+            "batch_adapt_s": 12.990283,
+            "peak_mb": 874.464355
+          },
+          "Z": {
+            "sha256": "a3a2f1e815d705b6b38036c4f3dc1f83adb96e7e453c803c7e1930f9547d6753",
+            "replans": 1000,
+            "batch_planner_s": 205.943518,
+            "batch_adapt_s": 13.505253,
+            "peak_mb": 874.464355
+          },
+          "+": {
+            "sha256": "28577d877e4488fbbcb742ee3d1f36dfbe56e734be8e5cf97c906b65ba2a2259",
+            "replans": 1000,
+            "batch_planner_s": 220.037099,
+            "batch_adapt_s": 13.75792,
+            "peak_mb": 874.464355
+          }
+        }
+      },
+      "test300": {
+        "complete": true,
+        "setting": "pushobj",
+        "cohort": "test300",
+        "seed": 300,
+        "tag": "fiber_bridge",
+        "n_evals": 50,
+        "n": 200,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "T": 0.6,
+          "L": 0.7,
+          "Z": 0.72,
+          "+": 0.64
+        },
+        "success": 0.6649999999999999,
+        "failures": [],
+        "wall_seconds": 1181.3,
+        "sha256": "61f56061db07f0031adaf0fb0955b5e30332abe2b3754d30d8ef631a9a7aac64",
+        "traces": {
+          "T": {
+            "sha256": "874f8b637eddbd85bcfcfb2d62be686d07c7257401afa99e931ec4cfed222b6c",
+            "replans": 1000,
+            "batch_planner_s": 221.066511,
+            "batch_adapt_s": 14.090983,
+            "peak_mb": 874.464355
+          },
+          "L": {
+            "sha256": "edb278d051341e238962d36e590f67624b22d169da7d541ff4937181d3a1bf3f",
+            "replans": 1000,
+            "batch_planner_s": 238.320278,
+            "batch_adapt_s": 14.534091,
+            "peak_mb": 874.464355
+          },
+          "Z": {
+            "sha256": "71c94fc15b10daf2e6f1d493070d8224fc85e5084aa3a1aa6cb10516ff9dc13b",
+            "replans": 1000,
+            "batch_planner_s": 237.52369,
+            "batch_adapt_s": 15.185516,
+            "peak_mb": 874.464355
+          },
+          "+": {
+            "sha256": "8524f20f18721e76266fade573c7eaa0f3756e01d521c2e1a140e365f0054d58",
+            "replans": 1000,
+            "batch_planner_s": 235.376444,
+            "batch_adapt_s": 14.141477,
+            "peak_mb": 874.464355
+          }
+        }
+      }
+    }
+  },
+  "pushobj_shift": {
+    "sha256": "26a6a02e34b6f654745bba369e84be4ed01991aad807a31584b0cffff55425e8",
+    "params": {
+      "pred_lr": 0.002,
+      "mix": 0.8,
+      "steps": 5,
+      "horizon": 5,
+      "memory": 6
+    },
+    "selection_rule": "inherited from pushobj (standard (3-point grid + boundary expansion), 3 column(s) there)",
+    "selection_cost_columns": 3,
+    "selection_cost_basis": "inherited",
+    "success": 0.4022222222222222,
+    "columns": {
+      "test100": {
+        "complete": true,
+        "setting": "pushobj_shift",
+        "cohort": "test100",
+        "seed": 100,
+        "tag": "fiber_bridge",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "I": 0.3,
+          "small_tee": 0.48,
+          "square": 0.28
+        },
+        "success": 0.35333333333333333,
+        "failures": [],
+        "wall_seconds": 888.4,
+        "sha256": "f5ece56edf0b3b393208aa17b7fcbbf366e89a3188a719aa40f5590bbabd4b73",
+        "traces": {
+          "I": {
+            "sha256": "9459e662ab189303117a2a7f6cbd353f4d4372dca9391877847f585cd7fa2ed4",
+            "replans": 1000,
+            "batch_planner_s": 236.668237,
+            "batch_adapt_s": 14.924809,
+            "peak_mb": 874.464355
+          },
+          "small_tee": {
+            "sha256": "ba5aca302d52830a9ecf98c5d9a665fd623e8973f28bff61c00b0073d9b3ee2e",
+            "replans": 1000,
+            "batch_planner_s": 235.771836,
+            "batch_adapt_s": 14.085147,
+            "peak_mb": 874.464355
+          },
+          "square": {
+            "sha256": "cd92831c0ded56141cb12f96e38e84c8dbda24ad34af4941af1dee1756d27ee1",
+            "replans": 1000,
+            "batch_planner_s": 236.622535,
+            "batch_adapt_s": 14.205778,
+            "peak_mb": 874.464355
+          }
+        }
+      },
+      "test200": {
+        "complete": true,
+        "setting": "pushobj_shift",
+        "cohort": "test200",
+        "seed": 200,
+        "tag": "fiber_bridge",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "I": 0.36,
+          "small_tee": 0.58,
+          "square": 0.34
+        },
+        "success": 0.4266666666666667,
+        "failures": [],
+        "wall_seconds": 881.6,
+        "sha256": "dc621a5179728532c8bad3d79976bcaf8e5bdb50930ac9f7f84d2781767b66fa",
+        "traces": {
+          "I": {
+            "sha256": "9fa6863c1453a19ce2acccb0bc1ac003465c5b65ccd804766fb163258f28e466",
+            "replans": 1000,
+            "batch_planner_s": 236.73632,
+            "batch_adapt_s": 14.189721,
+            "peak_mb": 874.464355
+          },
+          "small_tee": {
+            "sha256": "b21a5b171d7d7d069907f97aed27d73dadec58a331c41976ea57802de2b3fab4",
+            "replans": 1000,
+            "batch_planner_s": 236.054911,
+            "batch_adapt_s": 14.534684,
+            "peak_mb": 874.464355
+          },
+          "square": {
+            "sha256": "8b9dffac16e230f780106bf8352ca4df5dfe15f04a5799dee67a38743af2c885",
+            "replans": 1000,
+            "batch_planner_s": 235.271293,
+            "batch_adapt_s": 14.140074,
+            "peak_mb": 874.464355
+          }
+        }
+      },
+      "test300": {
+        "complete": true,
+        "setting": "pushobj_shift",
+        "cohort": "test300",
+        "seed": 300,
+        "tag": "fiber_bridge",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "I": 0.46,
+          "small_tee": 0.54,
+          "square": 0.28
+        },
+        "success": 0.4266666666666667,
+        "failures": [],
+        "wall_seconds": 895.2,
+        "sha256": "fbaa710c3dd25d567b7c2f5d1b082c0150a2be4c3cc094d6952270ad70787ea3",
+        "traces": {
+          "I": {
+            "sha256": "c437a66f2d32bd21fb6d787fefac83ca2582771379aa764db3faa2b95e4d50ec",
+            "replans": 1000,
+            "batch_planner_s": 235.404547,
+            "batch_adapt_s": 14.227017,
+            "peak_mb": 874.464355
+          },
+          "small_tee": {
+            "sha256": "4aa0e30e5a205d6c9232ccc6f97644c6b3eb0278179fe9538ec73b8348996ce1",
+            "replans": 1000,
+            "batch_planner_s": 236.534375,
+            "batch_adapt_s": 14.657232,
+            "peak_mb": 874.464355
+          },
+          "square": {
+            "sha256": "a18169c8488b14443d42035a45de46b0ce724191d6a599316c98e71ba918ac84",
+            "replans": 1000,
+            "batch_planner_s": 237.015952,
+            "batch_adapt_s": 14.606691,
+            "peak_mb": 874.464355
+          }
+        }
+      }
+    }
+  },
+  "pusht": {
+    "sha256": "35059e7bd1b2b1bc751036847bf9157430953d4b851285e5b8f3eaf1327bf26c",
+    "params": {
+      "pred_lr": 0.002,
+      "mix": 0.8,
+      "steps": 5,
+      "horizon": 5,
+      "memory": 6
+    },
+    "selection_rule": "standard (3-point grid + boundary expansion)",
+    "selection_cost_columns": 3,
+    "selection_cost_basis": "selected",
+    "success": 0.5088888888888888,
+    "columns": {
+      "select00": {
+        "complete": true,
+        "setting": "pusht",
+        "cohort": "selection",
+        "seed": 0,
+        "tag": "fiber_bridge/select00",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.0005
+        },
+        "success_by_shape": {
+          "T": 0.7,
+          "L": 0.38,
+          "Z": 0.16
+        },
+        "success": 0.41333333333333333,
+        "failures": [],
+        "wall_seconds": 896.2,
+        "sha256": "f0afa4323fae581ad3c9db6e7383746b9597a88bb4999fc77ebece02d706a397",
+        "traces": {
+          "T": {
+            "sha256": "7f6c885427beb5ae7cc4b0d156007d7d7f1966558850cc341513eb6537d5e69c",
+            "replans": 1000,
+            "batch_planner_s": 238.332108,
+            "batch_adapt_s": 14.901146,
+            "peak_mb": 874.464355
+          },
+          "L": {
+            "sha256": "ec466df0cf353ce58fbc9cc4033cf99b9ec6ea47f41f9fcb15b737650f9b5187",
+            "replans": 1000,
+            "batch_planner_s": 237.80744,
+            "batch_adapt_s": 14.343655,
+            "peak_mb": 874.464355
+          },
+          "Z": {
+            "sha256": "2496a4ffd1c6b51db3b590e3f8ad445c237edbae162f20d40622e430e6a3f23a",
+            "replans": 1000,
+            "batch_planner_s": 233.889847,
+            "batch_adapt_s": 13.909097,
+            "peak_mb": 874.464355
+          }
+        }
+      },
+      "select01": {
+        "complete": true,
+        "setting": "pusht",
+        "cohort": "selection",
+        "seed": 0,
+        "tag": "fiber_bridge/select01",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002
+        },
+        "success_by_shape": {
+          "T": 0.68,
+          "L": 0.38,
+          "Z": 0.22
+        },
+        "success": 0.4266666666666667,
+        "failures": [],
+        "wall_seconds": 899.1,
+        "sha256": "ce2e05fb85eb68b459dfc5c1380127272ac9b088f489494ef394b6416763d700",
+        "traces": {
+          "T": {
+            "sha256": "5d8d66144d320d0e37f0565840391665586d49430ea6321d844a14569717f4ea",
+            "replans": 1000,
+            "batch_planner_s": 233.332101,
+            "batch_adapt_s": 14.515901,
+            "peak_mb": 874.464355
+          },
+          "L": {
+            "sha256": "c53f0fc98166777fcf8d7048418075e78245b85b94b460d7894e7564ad5bf973",
+            "replans": 1000,
+            "batch_planner_s": 232.959784,
+            "batch_adapt_s": 14.134696,
+            "peak_mb": 874.464355
+          },
+          "Z": {
+            "sha256": "025c83983cdf8ee92fd955e1c8891acacebafa62ed562d9eb2944a28b19b0f16",
+            "replans": 1000,
+            "batch_planner_s": 248.766991,
+            "batch_adapt_s": 15.510749,
+            "peak_mb": 874.464355
+          }
+        }
+      },
+      "select02": {
+        "complete": true,
+        "setting": "pusht",
+        "cohort": "selection",
+        "seed": 0,
+        "tag": "fiber_bridge/select02",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.008
+        },
+        "success_by_shape": {
+          "T": 0.7,
+          "L": 0.34,
+          "Z": 0.22
+        },
+        "success": 0.42,
+        "failures": [],
+        "wall_seconds": 957.4,
+        "sha256": "f8fd6046398db3ce2183b6954507871cb7d61202a0ff2760414cc12042020720",
+        "traces": {
+          "T": {
+            "sha256": "35c15820133f78063fb999949d2be1bda33e06558a258fb28b45ee5f51be0c9f",
+            "replans": 1000,
+            "batch_planner_s": 232.148456,
+            "batch_adapt_s": 14.701541,
+            "peak_mb": 874.464355
+          },
+          "L": {
+            "sha256": "fc6263fe87dcfadb6e0d1aeee668b02c459763fd4c55acef9561714dbb1ce5bb",
+            "replans": 1000,
+            "batch_planner_s": 278.520307,
+            "batch_adapt_s": 16.666043,
+            "peak_mb": 874.464355
+          },
+          "Z": {
+            "sha256": "5e0eb2fc99df84aa7a90271729abf6882952ae46c2af35f4136fc8fa525f4ceb",
+            "replans": 1000,
+            "batch_planner_s": 243.295307,
+            "batch_adapt_s": 14.564468,
+            "peak_mb": 874.464355
+          }
+        }
+      },
+      "test100": {
+        "complete": true,
+        "setting": "pusht",
+        "cohort": "test100",
+        "seed": 100,
+        "tag": "fiber_bridge",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "T": 0.82,
+          "L": 0.44,
+          "Z": 0.26
+        },
+        "success": 0.5066666666666667,
+        "failures": [],
+        "wall_seconds": 1030.2,
+        "sha256": "ff25e17105b8aa61901312af6ce12fd2658b3fbb7b0ba546de0eae770541e7ea",
+        "traces": {
+          "T": {
+            "sha256": "b381996cadded6afe2d9c71a9350213fd7199711d79bccf245d842928269410d",
+            "replans": 1000,
+            "batch_planner_s": 279.277498,
+            "batch_adapt_s": 17.018096,
+            "peak_mb": 874.464355
+          },
+          "L": {
+            "sha256": "e6354213c99a28325f9b1936eeb518ca0e64890e91cd3b02f6d1e79bcdc3979b",
+            "replans": 1000,
+            "batch_planner_s": 278.2878,
+            "batch_adapt_s": 16.481477,
+            "peak_mb": 874.464355
+          },
+          "Z": {
+            "sha256": "4fccc84b8cb3e16ec8ad131551a0263fa14dddcb250893519253b99668dda4bb",
+            "replans": 1000,
+            "batch_planner_s": 276.55909,
+            "batch_adapt_s": 16.756556,
+            "peak_mb": 874.464355
+          }
+        }
+      },
+      "test200": {
+        "complete": true,
+        "setting": "pusht",
+        "cohort": "test200",
+        "seed": 200,
+        "tag": "fiber_bridge",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "T": 0.74,
+          "L": 0.42,
+          "Z": 0.36
+        },
+        "success": 0.5066666666666667,
+        "failures": [],
+        "wall_seconds": 1123.9,
+        "sha256": "e38f3ba1d4b4c749c5f3a05c1f999a17b91af86c2c4cc46d2b9d8747862a1b21",
+        "traces": {
+          "T": {
+            "sha256": "e377d9e469dc1d6b71fabd4d2c89f2c36ad706564771cda62dd920fa17510411",
+            "replans": 1000,
+            "batch_planner_s": 281.809937,
+            "batch_adapt_s": 17.056168,
+            "peak_mb": 874.464355
+          },
+          "L": {
+            "sha256": "fa7b4fc764444f04b44bcc8d44143f47d44b269e0b0447c6c17991bdb9d1b148",
+            "replans": 1000,
+            "batch_planner_s": 312.878309,
+            "batch_adapt_s": 18.217242,
+            "peak_mb": 874.464355
+          },
+          "Z": {
+            "sha256": "f22f581b122c300f8d5ae760f82632feeff7763c11ae852183095473395fb553",
+            "replans": 1000,
+            "batch_planner_s": 325.019501,
+            "batch_adapt_s": 19.262459,
+            "peak_mb": 874.464355
+          }
+        }
+      },
+      "test300": {
+        "complete": true,
+        "setting": "pusht",
+        "cohort": "test300",
+        "seed": 300,
+        "tag": "fiber_bridge",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "T": 0.7,
+          "L": 0.44,
+          "Z": 0.4
+        },
+        "success": 0.5133333333333333,
+        "failures": [],
+        "wall_seconds": 1206.2,
+        "sha256": "a1993ffe03d834a28eb40e989ab78b79c7d32f077295a2d06afda0a63de40fe9",
+        "traces": {
+          "T": {
+            "sha256": "857aa595942cf8c4ea5cb9f77b12bc3a409b1edcb1a7e4e06cd006dd15aa102e",
+            "replans": 1000,
+            "batch_planner_s": 326.968521,
+            "batch_adapt_s": 19.066654,
+            "peak_mb": 874.464355
+          },
+          "L": {
+            "sha256": "332536cad9310dc948458beb7b34d2ba01979ba22076a3ea68e2d95c6fba573c",
+            "replans": 1000,
+            "batch_planner_s": 330.149442,
+            "batch_adapt_s": 18.00597,
+            "peak_mb": 874.464355
+          },
+          "Z": {
+            "sha256": "6fe05f9bb0beb88d47ef5d7561788bcdd752e7edb52b944816f2622e8a4a7375",
+            "replans": 1000,
+            "batch_planner_s": 330.056339,
+            "batch_adapt_s": 19.799253,
+            "peak_mb": 874.464355
+          }
+        }
+      }
+    }
+  }
+}

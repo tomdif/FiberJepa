@@ -6,7 +6,9 @@ There are two distinct experiments. The [controller protocol](frozen-protocol.md
 
 ## Online adaptation
 
-[Fiber Response](response.md) reached **153 / 450 (34.00%)** on PushObj Shift with the upstream planner and a frozen predictor corrected using the current episode. The paired gain over the batched Frozen baseline was 4.00 points [0.48, 7.57]. The published AdaJEPA v2 result was 40.89%. See the [second adapter protocol](bridge-protocol.md) for the follow-up experiment.
+[Fiber Response](response.md) reached **153 / 450 (34.00%)** on PushObj Shift with the upstream planner and a frozen predictor corrected using the current episode. The paired gain over the batched Frozen baseline was 4.00 points [0.48, 7.57]. The published AdaJEPA v2 result was 40.89%.
+
+[Fiber Bridge](bridge.md) increased the Shift count to **181 / 450 (40.22%)** and reached **229 / 450 (50.89%)** on PushT. It solved more tasks than Frozen but had a larger median final error on joint failures. We include the [full benchmark metrics](frontier/bridge.json).
 
 ## Frozen controller
 
