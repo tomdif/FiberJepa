@@ -1,0 +1,182 @@
+{
+  "utc": "2026-12-13T06:25:04.363671+00:00",
+  "design": {
+    "benchmark": "0695d8e0649575ecc025a802a4ba0c9de0da4824",
+    "models": {
+      "models/orbit/orbit_0.pt": "cb9a870d3980817e4252460acdad6d4f1e56ce939993d9b809e9834ee0803e50",
+      "models/orbit/orbit_3072.pt": "331131875a4769f29ac4f79334c64b2806b72bda292e95215712694c5142170a",
+      "models/orbit/orbit_42.pt": "2c6ad271f5550d43fbf771b05c39ca705b3101e2ea76bf51bc71c429653e4276",
+      "models/orbit/motion_0.pt": "9e5c2448a97a0093cee73c862ddfb8c2051967ee504f78e3653327edced90611",
+      "models/orbit/motion_3072.pt": "9d03b0d2b10ad4c8ec02aa293bfad8a328bd572b363880ac557afc8dd3476cb1",
+      "models/orbit/motion_42.pt": "c0d4acf018f293ba22cfa12287845bbd323c4897ba59e65927655f3a72404a83"
+    },
+    "files": {
+      "benchmarks/paarbench/orbit/protocol.md": "f5a5217bc9fa78c6d3909d01c8b281dd18a27b949e0848a85e943d622722a39c",
+      "benchmarks/paarbench/orbit/models.json": "cd44b88e2519da7a3a244ce57559c70c3d99a21f2e1c98b6d396d402e409ead9",
+      "benchmarks/artifacts/orbit-models.json": "574588f810c0f90291b561cf50b7346642d9511734bb525c82aedd3af424d106",
+      "benchmarks/artifacts/orbit-controls.json": "57b61eb838c591f40fb3b9896da65b18e1a798507365d0e618e636b193209705",
+      "benchmarks/paarbench/orbit/controls.json": "8616b575b0c09d161f1eb84ef1ebdd74bb6a430b1093d9c47116e23cf977dde7",
+      "benchmarks/paarbench/frozen-lock.json": "e8eb083dc72b73f9b9caefd7549883650e9da1ba4405c6dd37e7ccb94900fd9c",
+      "benchmarks/paarbench/segments.json": "a932b39054e0ca7ac3650b996f386dd75a070e320bb98ab49b5782194dea21a5",
+      "benchmarks/paarbench/frozen-first.csv": "a0f6c29a9518a9c1283baf9dec6b2d6f39a64dd7d10522c1826677e1f76f855b",
+      "benchmarks/paarbench/upstream.csv": "a9b3f659f26ad24583fad2430a3d4756776218895b128101d863d6f6015c7bff",
+      "fiber/pro/model.py": "0ab871f3ddeb05564479692931d6acf9cad21e14f7f94efb4ff8a07ac1e0f526",
+      "experiments/transfer/records.py": "5d24568c34217878776ef907f339ebe2f24660927eb26225e90a1f4730605a01",
+      "fiber/orbit/__init__.py": "1ccb5236b632d25d3f25fdca0f83ba2783d4f2748ca81611b79bcf983189de9a",
+      "fiber/orbit/model.py": "43a249a7fa81006036b1a75e5c5029c041769fc6b5771d82db3807714171c437",
+      "fiber/orbit/planner.py": "546202e7be0bf90d5c30f4d91a108177a876d89921ace827ab9377dfd010d5fe",
+      "fiber/orbit/reposition.py": "c620a10f1231421b3cd76f6825eb546633b99e68ec2c2ba3c4a469c22d1d4e88",
+      "fiber/orbit/vision.py": "e8245ed0cc547df9c8e990fc69e6e919ab379335d182d4a30299cd769ae86ca6",
+      "experiments/orbit/__init__.py": "d3e4033f28281b0b96895a9be3a8cc5078bb3944c4be5ca2fcc1a0be9892256a",
+      "experiments/orbit/arena.py": "efc24f8114dd42e4f08258725b0e0c25fb1b7297da2afc27a7d3392c673e97f7",
+      "experiments/orbit/data.py": "db9cd131f840842e247a45948cc3ba028c1db3ef0aa1a67946d97d368bd26b33",
+      "experiments/orbit/fit.py": "788460d0929adbb8bdb493b49daff24ce0fddb1867d2c3add6ff95f95b263e9e",
+      "experiments/orbit/evaluate.py": "c259665ec5d6dc5094414827fb0ccfc3336b24b129e4989655d8bf3d11fb9c13",
+      "experiments/orbit/checkpoints.py": "a98637801e1997590c53b9dfc52c9c8cdd541d3814daa456ba9bfe969a69c1aa",
+      "experiments/orbit/study.py": "114c0d40cabbb7e6d88d97301757bff29638ebfe45a5a47753d00f00873b3875",
+      "experiments/orbit/audit.py": "a9767ab984d0c3f4f7a96c8b83e93c293369272dc3c972b50ceffccd3387b638",
+      "experiments/paarbench/arena.py": "2ef153377391f05b36da1dd8e0df3f77606a7bf36bab46573bf570a0d392875d",
+      "experiments/paarbench/frozen.py": "112b3d74b5a2a62b607b6d38e356b61a94872a6a601955139aeb126a32e2439f",
+      "experiments/paarbench/registry.py": "b7e26a59adc93c20fd5ed26ce0f92b7f3c760999a087b7941194bca9c4699dd3",
+      "experiments/paarbench/references.py": "0c7229b3389c4c30b66ca576ac3da1ca621f142a2dbcb38622dbd36dc972c6b4",
+      "experiments/paarbench/paired.py": "c14513480e077ecb6a71673132d8cf1dc085df35e8b5a3f70998d5a86a4ca1d7",
+      "experiments/paarbench/analyze_frozen.py": "4e91ea0f526ff8f5cb52b54d44c9995467eece9b524988d9679b43eabab8b6fd",
+      "benchmarks/paarbench/orbit/lock.json": "5d37ef4adac3c73e726147deb35951823f583af78e616bcc03f6edb1d198235a",
+      "benchmarks/paarbench/turns/panel.json": "2a72135622bf444a9e17c2118d682947d3b0b1a57e931f1a5b8a5d4fd58bc519",
+      "benchmarks/paarbench/turns/protocol.md": "1b42f956cb7c689bf5de36820b7ea26f52cea3decb0def45525a39fd0e4a5372",
+      "benchmarks/paarbench/turns/practice.csv": "c141f7292fa381d40d26217bfb01fa2c5192c90d38c5ddca6d19d12f8c02614e",
+      "benchmarks/paarbench/turns/practice.json": "55b77e9ae981816af303982f19b9e0d86184e77a38c41cc40923d125870b8db1",
+      "benchmarks/paarbench/turns/forecast.json": "e2bdb28b2ac82e1238f126d68caf3c3701fd0bad9ced7a2edf397ceb98bc5efe",
+      "benchmarks/artifacts/turns-practice.json": "731d7d729840f484a416721619a846a0c7d8a1726e34a6cd74263ed74be5ffde",
+      "experiments/turns/__init__.py": "3660acf940f30dfba482b1e87d0afcb7cf3382855f7076127b1e2ae094561c12",
+      "experiments/turns/study.py": "a83d7713dfd88c6720338cd62947295fab7b58a5049f088659786f481f47a13e",
+      "experiments/turns/run.py": "14092db9992417d0704d97d398fc824f69ee297a18d5b11adc34fc76ed02846b",
+      "experiments/turns/segments.py": "3176743fdde3bde3631b0234c4b9a0d591521a9f279156046fd2aa280a9d0439",
+      "experiments/turns/geometry.py": "cac7c48bb95e25345518a985a1083698ed9c2fb62b58f9143d68e9b93a5be632",
+      "experiments/turns/patience.py": "644ab1a3b9ae66fb9b733feb5f531158d24bdbffd35f735413a7f39b22a7d0ff",
+      "experiments/turns/feedback.py": "c908e0a44b9f1b1ccf1280f986870928fb1cde26f45a7e7fc651972ff20605e7",
+      "experiments/turns/simulator.py": "09a4d3499f1ac957b942ce4bd992531a18ac055557842e8f8d6eb0965a826873",
+      "experiments/turns/audit.py": "acc35a4157a6043330ee9aad75b74803bde35cd9036ce73a9a1f191ae63538ff",
+      "experiments/turns/forecast.py": "25148c86eb00c495c6d5c601274f6ec9f64496a8dce7057abe73b9bc4af09276",
+      "experiments/turns/trace.py": "4a7776ac3f8e2972690f9ec2783d3b34b15bc1064ca0c69cd9cd983ea60b5c0d"
+    },
+    "arms": [
+      "rim",
+      "split",
+      "inertia",
+      "space",
+      "motion"
+    ],
+    "fits": [
+      0,
+      42,
+      3072
+    ],
+    "shapes": [
+      "I",
+      "square",
+      "small_tee"
+    ],
+    "sources": 1350,
+    "attempts": 20250,
+    "caps": [
+      25,
+      100
+    ],
+    "primary": [
+      "space",
+      "rim",
+      100
+    ],
+    "contrasts": [
+      [
+        "space",
+        "rim"
+      ],
+      [
+        "inertia",
+        "rim"
+      ],
+      [
+        "split",
+        "rim"
+      ],
+      [
+        "inertia",
+        "split"
+      ],
+      [
+        "space",
+        "inertia"
+      ],
+      [
+        "space",
+        "motion"
+      ]
+    ],
+    "resamples": 20000,
+    "pcg64": 27805478,
+    "schedule": [
+      [
+        0,
+        "rim"
+      ],
+      [
+        0,
+        "split"
+      ],
+      [
+        0,
+        "inertia"
+      ],
+      [
+        0,
+        "space"
+      ],
+      [
+        0,
+        "motion"
+      ],
+      [
+        42,
+        "split"
+      ],
+      [
+        42,
+        "inertia"
+      ],
+      [
+        42,
+        "space"
+      ],
+      [
+        42,
+        "motion"
+      ],
+      [
+        42,
+        "rim"
+      ],
+      [
+        3072,
+        "inertia"
+      ],
+      [
+        3072,
+        "space"
+      ],
+      [
+        3072,
+        "motion"
+      ],
+      [
+        3072,
+        "rim"
+      ],
+      [
+        3072,
+        "split"
+      ]
+    ]
+  }
+}
