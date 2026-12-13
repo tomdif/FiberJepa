@@ -105,6 +105,12 @@ The strongest evidence is for the complete controller. Curved contact paths beat
 
 [See the two input images and all 12 comparisons](benchmarks/contour/README.md) · [Watch the first puzzle from the cameras](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-first-puzzle.html) · [Inspect all 108,000 trials offline](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-contour.html)
 
+### Which moves cost the most time?
+
+[Tempo](benchmarks/tempo/README.md) predicts how many moves a push leaves for the rest of the job. On [development starts](benchmarks/tempo/development/README.md) its three fits completed 5,489 of 6,240 attempts in 25 commands. They struggled when the finger needed to cross the board, get behind the object and push it back. In a [paired diagnostic](benchmarks/tempo/opening/README.md) all 247 failures of fit 0 missed the entry deadline. None first arrived in time and then lost the hold.
+
+These starts guided development. The [registered comparison](benchmarks/tempo/protocol.md) uses 9,600 other starts. We report extra time separately because moving the limit from 25 to 30 increases the time available for entry from 16 commands to 21.
+
 ## Standard visual control
 
 A [local comparison](benchmarks/standard/README.md) covers TwoRoom, Reacher, Cube and standard PushT. With no action history at the start, three Fiber fits solved all 200 starts each in the native evaluator. The released LeWorldModel checkpoints solved 163 of the same 200. These are familiar public tasks with different training and search procedures.
@@ -112,6 +118,8 @@ A [local comparison](benchmarks/standard/README.md) covers TwoRoom, Reacher, Cub
 On a separate **1,607-episode PushT panel**, the final planner solved 4,820 of 4,821 attempts across three fits. A control without the direct embedding loss in the contact model solved 4,819. The one-success difference came from a single episode. Read the [paired results](benchmarks/standard/prospective.json), [reproduce the suite](docs/standard.md) or run `python tools/check_standard.py` to recompute all three panels offline.
 
 On [PAARBench PushObj Shift](benchmarks/paarbench/README.md), the unchanged standard PushT controller solved 25.04% of the trials on three new shapes. The published Frozen baseline reached 30.00% with a different protocol for sensing and replanning. Under PAARBench’s own adaptation protocol, [Fiber Response](benchmarks/paarbench/response.md) reached **34.00%** and [Fiber Bridge](benchmarks/paarbench/bridge.md) reached **40.22%**. With optional training videos, [Fiber Chart](benchmarks/paarbench/chart.md) reached **42.67%** against the published **40.89%** for AdaJEPA v2. The interval for that difference ran from −1.96 to +5.45 percentage points. On PAARBench PushT, Chart fell to 44.22%, behind Bridge at 50.89% and AdaJEPA v2 at 47.78%.
+
+In [two PAARBench maze experiments](benchmarks/paarbench/maze/README.md), changing how the world model interpreted commands improved success when the simulated robot was lighter or more heavily damped. The matched control solved 232 of 300 attempts. Fiber Transport solved 246. On diverse layouts, where we did not run that paired control, Transport solved 92 / 150 and the published AdaJEPA v2 reference solved 109 / 150.
 
 The [benchmark index](benchmarks/README.md) also covers the four H-JEPA environments, up to eight simultaneous cube placements, a simulated precision test and batch-one latency. On the matched eight-cube experiment, all four controllers solved every task. A fitted affine response used slightly fewer commands than the neural controller.
 
