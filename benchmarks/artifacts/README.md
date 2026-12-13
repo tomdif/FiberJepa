@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-95 ZIP archives contain **36,495 files** including **217 PyTorch checkpoints**. Downloading all of them takes 3,490.6 MB. The installed files occupy 4.79 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+96 ZIP archives contain **36,900 files** including **217 PyTorch checkpoints**. Downloading all of them takes 3,592.1 MB. The installed files occupy 5.05 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -126,6 +126,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [tempo-tournament](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-tournament.zip) | 192.3 | 1,026 | Eight opening attempts per practice start, containing image measurements, proposals and commands | [SHA-256](tempo-tournament.json) |
 | [transfer-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/transfer-runs.zip) | 39.7 | 288 | Shape and camera transfer, 34,560 replayed trials with all actions, poses, measurements and receipts | [SHA-256](transfer-runs.json) |
 | [turns-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/turns-practice.zip) | 15.5 | 56 | Source-disjoint PushObj practice trials with image hashes, full commands and checkpoint errors for the rectangle study | [SHA-256](turns-practice.json) |
+| [turns-reserve](https://github.com/tomdif/FiberJepa/releases/download/research-v1/turns-reserve.zip) | 101.4 | 405 | Source-disjoint PushObj reserve trials with image hashes, full commands and checkpoint errors for the rectangle study | [SHA-256](turns-reserve.json) |
 <!-- end inventory -->
 
 Each manifest specifies the filename, size and SHA-256 digest for the ZIP and for every installed file. When available, checkpoint entries also include the seed, training step and configuration fields. Each ZIP includes attribution and a `SHA256SUMS` list. The installer extracts payload files into `models/` and `results/`. Synthetic play archives also install the numeric groups and manifests in `data/contour/`.

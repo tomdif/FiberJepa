@@ -24,7 +24,7 @@ On two changes of dynamics in the [point-maze study](maze/README.md), Fiber Tran
 
 [Orbit](orbit/README.md) reached 89.11% on Shift and 99.06% on regular tasks over three fits. Trying visually identical angles improved Shift by 16.37 points [13.69, 19.04]. Dropping the future embedding loss scored 91.48% on Shift. This controller has a catalogue of all seven outlines, uses state supervision in training and replans from the image at every command.
 
-A [follow-up on rotation](turns/README.md) studies why a bar or square can be difficult to push. It separates the representation of the shape, the size of the predicted motion and the timing of a forced withdrawal. The new sources are separate from the original evaluation cohorts.
+On [1,350 unused source episodes](turns/README.md) Space improved from Orbit’s 89.09% to 98.81% by command 100. Its motion control reached 99.23%. The three changes added 248 successes from representing the rectangle as two halves, 97 from rescaling motion and 49 from giving the controller more time between withdrawals.
 
 ## Frozen controller
 

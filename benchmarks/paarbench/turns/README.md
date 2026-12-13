@@ -1,5 +1,33 @@
 # A square can look right and still fail
 
+**Space solved 4,002 of 4,050 attempts on 1,350 unused episodes (98.81%).** The original Orbit controller solved 3,608 (89.09%). The [preregistered comparison](https://github.com/tomdif/FiberJepa/commit/d8831e8) gained 9.73 percentage points, with a paired 95% interval from 8.67 to 10.77. The control trained without the additional embedding loss solved 4,019 (99.23%).
+
+[All 20,250 attempts](reserve.csv) · [Full results and intervals](reserve.json) · [Command and error records](https://github.com/tomdif/FiberJepa/releases/download/research-v1/turns-reserve.zip) · [Checksums](../../artifacts/turns-reserve.json) · [Protocol](protocol.md) · [Audit](../../../experiments/turns/audit.py)
+
+## What changed on new episodes?
+
+These are 450 distinct source episodes for each of three shapes in the PAARBench PushObj Shift collection. We excluded the original selection and test draws and our practice sources. No bar, square or small tee transitions entered fitting. The tracker knows their outlines. The controller was trained with supervised physical targets, receives images at inference and gets a new image every command. This is a separate whole-controller evaluation. The [fixed optimization comparison](../slope.md) uses a different model, source sample and feedback schedule.
+
+| Controller | Bar by 100 | Square by 100 | Small T by 100 | All by 25 | All by 100 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Orbit Rim | 1,032 | 1,227 | 1,349 | 2,830 | 3,608 |
+| Split the rectangle | 1,260 | 1,247 | 1,349 | 3,096 | 3,856 |
+| Also rescale motion | 1,277 | 1,327 | 1,349 | 3,253 | 3,953 |
+| Space, also space out withdrawals | 1,309 | 1,344 | 1,349 | 3,272 | 4,002 |
+| Space with motion-only training | 1,320 | 1,349 | 1,350 | 3,246 | 4,019 |
+
+Each shape has 1,350 attempts across three fixed training fits. The 25-command and 100-command columns use the same trajectories. The controller receives no success signal at any time. We verified replay and grade for all 405 batches. For the small T, whose representation is unchanged, Space and Orbit matched on every command and frame digest.
+
+At 100, Space gained 412 cases and lost 18 against Orbit. Averaging the three fits within each source, 291 sources improved, eight worsened and 1,051 tied. The three net gains were 151, 107 and 136 successes. All three fits solved 1,307 of 1,350 sources. Every source had at least one successful fit. We keep all three in the score. The interval resamples whole sources within each shape 20,000 times and conditions on the three models.
+
+The largest increment was the split (+6.12 points). Rescaling added 2.40 points. Giving withdrawals more time added 1.21 points. At command 25 Space led the motion control by 0.64 points [−0.20, +1.51]. At 100 it trailed by 0.42 points [−0.84, −0.02], with 26 wins and 43 losses. These secondary intervals are unadjusted. Across both the [earlier public episodes](../revisit/) and these new sources we find no advantage for the additional embedding loss at 100.
+
+## How many misses looked right?
+
+By command 25, 778 Space attempts had failed the full test. **571 of those 778** had reached a visually equivalent target pose at an official checkpoint. A square can look the same after a quarter turn, a bar after a half turn. The hidden angle still decides the benchmark grade. At 100, 25 of 48 misses passed the visual diagnostic, including all six square failures and 19 of 41 bar failures. Of the 23 misses left even under that diagnostic, 22 involved a bar. The published results retain every failed full-angle test.
+
+## Development history
+
 On 100 bar and 100 square practice problems the original [Orbit](../orbit/README.md) scored **163 / 200**. A new controller, Space, reached **200 / 200** within 100 commands. The last square took 95 moves. We used these starts to inspect mistakes and choose changes. This is a development result. The [new protocol](protocol.md) reserves 1,350 other problems and includes a third shape, three trained models and four other controller configurations.
 
 [Registration](lock.json) · [Episodes and offsets](panel.json) · [Every practice outcome](practice.csv) · [Full curves and paired differences](practice.json) · [Motion forecasts](forecast.json) · [2,800 command traces](https://github.com/tomdif/FiberJepa/releases/download/research-v1/turns-practice.zip)
@@ -61,7 +89,9 @@ From the repository root in the project environment, verify the compact records 
 ```bash
 python -m experiments.turns.study verify
 python -m experiments.turns.audit practice
-python tools/artifacts.py fetch turns-practice orbit-models orbit-controls
+python -m experiments.turns.audit reserve
+python tools/artifacts.py fetch turns-practice turns-reserve orbit-models orbit-controls
+python -m experiments.turns.audit reserve --root results/turns
 python -m experiments.turns.audit practice --root results/turns
 ```
 
@@ -76,4 +106,4 @@ python -m experiments.turns.study run --root results/my-turns
 python -m experiments.turns.study replay --root results/my-turns
 ```
 
-All five reserve controllers receive the same images and use 384 proposals of ten commands per decision. The [execution order](lock.json) and [primary comparison](protocol.md#inference) were fixed before the reserve started.
+All five reserve controllers receive the same opening and goal images and use 384 proposals of ten commands per decision. The [execution order](lock.json) and [primary comparison](protocol.md#inference) were fixed before the reserve started.
