@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Fiber-JEPA · Turn and return</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header><div class="row wrap">
+  <span class="brand"><svg aria-hidden="true" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M1 7H10C20 7 18 25 28 25H39 M1 16H11C20 16 18 7 29 7H39 M1 25H9C19 25 19 16 29 16H39"/></svg> Fiber-JEPA</span>
+  <a href="https://github.com/tomdif/FiberJepa/tree/main/benchmarks/shared/turn_return" target="_blank" rel="noopener">Study &amp; evidence ↗</a>
+</div></header>
+<main class="wrap">
+  <div class="row title">
+    <div><p class="eyebrow">PUSHT &nbsp;/&nbsp; COMMAND REPLAY</p><h1>Turn and return</h1></div>
+    <div id="all"></div>
+  </div>
+  <p class="intro">Push the T into its outline and bring the fingertip to the small ring. Both targets must be reached on the same step.</p>
+  <section class="toolbar" aria-label="Browse cases">
+    <label>Motion<select id="group">
+      <option value="*">All motions</option>
+      <option value="translate">Translate</option><option value="turn">Turn</option>
+      <option value="translate_return">Translate &amp; return</option>
+      <option value="turn_return" selected>Turn &amp; return</option>
+    </select></label>
+    <label>Outcome<select id="filter">
+      <option value="*">All outcomes</option>
+      <option value="a" selected>A wins alone</option><option value="b">B wins alone</option>
+      <option value="both">Both succeed</option><option value="miss">Both miss</option>
+    </select></label>
+    <label>Run<select id="run"></select></label>
+    <div><span class="caption">Case ID</span><div class="row jump">
+      <button id="prev" aria-label="Previous matching case">‹</button>
+      <form id="jump"><input id="case" type="number" aria-label="Go to case ID, clearing filters if necessary" min="0" max="1023" step="1" required></form>
+      <button id="next" aria-label="Next matching case">›</button>
+    </div></div>
+  </section>
+  <div class="row status"><p id="where" role="status"></p><button class="plain" id="clear">Clear filters</button></div>
+  <section class="boards" id="boards" aria-label="Simultaneous replays"></section>
+  <div class="row playback">
+    <button id="play" aria-label="Play or pause">Play</button>
+    <button id="back" class="step" aria-label="Back one command">−1</button>
+    <input id="slider" type="range" min="0" max="90" value="0" aria-label="Command number">
+    <button id="forward" class="step" aria-label="Forward one command">+1</button>
+    <output id="clock" for="slider">0 / 90</output>
+    <select id="speed" aria-label="Playback speed">
+      <option value="5">½×</option><option value="10" selected>1×</option><option value="20">2×</option>
+    </select>
+  </div>
+  <div class="row tools">
+    <label><input type="checkbox" id="paths" checked>Show paths</label>
+    <label><input type="checkbox" id="marks" checked>Show camera steps</label>
+    <button class="plain" id="reset">Reset view</button>
+  </div>
+  <section class="summary">
+    <h2 id="scope">Matched starts</h2>
+    <p id="scopeText"></p>
+    <div id="balance"></div>
+    <div id="scores"></div>
+  </section>
+  <details><summary>How to read a replay</summary>
+    <p>A solid disk is the fingertip. An extra dark rim marks contact during the last command. The dashed outlines show the goal. A trail follows the fingertip and the block origin. Ticks under each board mark new camera images. A final look at command 85 is used by some ten-command planners.</p>
+    <p>The score combines the two position errors as a single Euclidean distance. It must be below 20 board units and the shortest angular error must be below 20°. The first joint hit stops that replay. A miss runs for all 90 commands. The simulator supplies exact grades. This viewer rounds positions to 1/16 unit and angles to 1/4096 radian for drawing. Rounding can affect the displayed errors near a cutoff.</p>
+    <p>Every track comes from running the recorded commands through the simulator again. The controllers receive images. The viewer uses physical coordinates only after the run. At 1× it advances ten recorded commands per second. This is playback speed and tells you nothing about inference time.</p>
+    <p id="runNote"></p>
+    <p>Use the case number to jump directly to an available start. This clears any filter hiding it. Left and right arrows step through commands when focus is outside a form control. Space pauses or resumes.</p>
+  </details>
+</main>
+<footer class="wrap">Thomas DiFiore &nbsp;·&nbsp; Fiber-JEPA &nbsp;·&nbsp; Research replay</footer>
+<template id="pane"><article>
+  <div class="choose"><span class="letter"></span><span class="mobileName" aria-hidden="true"></span><select></select></div>
+  <div class="row result"><span class="grade"></span><span class="fit"></span></div>
+  <canvas width="1024" height="1024" role="img"></canvas>
+  <div class="ruler"></div>
+  <div class="row metrics"><span class="xy"></span><span class="deg"></span><span class="touch"></span></div>
+</article></template>
+<script type="application/json" id="study">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

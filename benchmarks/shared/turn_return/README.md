@@ -4,6 +4,8 @@
 
 [Protocol](protocol.md) · [Registration preceding the trials](https://github.com/tomdif/FiberJepa/tree/7e4f013/benchmarks/shared/turn_return) · [All 1,024 tasks and solutions](independent.jsonl) · [First hits](outcomes.csv) · [All results and paired comparisons](summary.json) · [All 46,080 command sequences and receipts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-turn.zip) · [Familiar public tasks](public.md)
 
+[Replay any two controllers offline](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-turns.html) · [Reading the animation and verifying all 2,774,513 frames](../../../viewer/README.md)
+
 ## What is difficult here?
 
 For a turn with return, the fingertip in the two input pictures can look almost stationary. The block might point in the opposite direction. The controller has to plan a detour that moves something else and then avoid disturbing it on the way home.
