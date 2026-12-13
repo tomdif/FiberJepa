@@ -1,0 +1,2426 @@
+{
+  "420883": {
+    "log_sizes": [
+      8,
+      12,
+      84,
+      61,
+      35
+    ],
+    "average_option": 83.31785781,
+    "oracle": 99.93686275,
+    "scores": {
+      "native": {
+        "score": 95.90706641,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 96.5,
+        "ego_progress": 94.07695938,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "fusion": {
+        "score": 96.62941521,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 98.0,
+        "ego_progress": 94.31059651,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "mlp": {
+        "score": 92.45045431,
+        "no_at_fault_collisions": 96.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 89.0,
+        "ego_progress": 94.28109034,
+        "comfort": 100.0,
+        "driving_direction_compliance": 97.25
+      },
+      "relation": {
+        "score": 92.45217243,
+        "no_at_fault_collisions": 97.0,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 88.5,
+        "ego_progress": 94.78521383,
+        "comfort": 99.5,
+        "driving_direction_compliance": 97.0
+      },
+      "boundary_only": {
+        "score": 95.96229817,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 96.5,
+        "ego_progress": 94.20951561,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "risk_relative": {
+        "score": 95.62850224,
+        "no_at_fault_collisions": 99.0,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 96.0,
+        "ego_progress": 94.10840538,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "center": {
+        "score": 95.93766107,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 93.65038656,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "direct": {
+        "score": 96.00925828,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 93.82221987,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "point": {
+        "score": 96.00881103,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 93.82114646,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "field": {
+        "score": 96.00070744,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 93.80169785,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "direct_alone": {
+        "score": 96.67261309,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.5,
+        "ego_progress": 94.91427142,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "point_alone": {
+        "score": 96.43569637,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 94.8456713,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "field_alone": {
+        "score": 96.89254336,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 98.0,
+        "ego_progress": 94.94210407,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "field_12": {
+        "score": 96.00881103,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 93.82114646,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      }
+    },
+    "comparisons": {
+      "field__native": {
+        "change": 0.09364103,
+        "interval95": [
+          -0.17288348,
+          0.25153551
+        ],
+        "per_log": [
+          -0.05026779,
+          -0.12059805,
+          0.30685965,
+          0.03229711,
+          -0.20482314
+        ],
+        "balanced": -0.00730644,
+        "leave_one_out": [
+          0.09963723,
+          0.10731586,
+          -0.06075866,
+          0.12056174,
+          0.15695161
+        ],
+        "sequences": 3125,
+        "changed": 36,
+        "wins": 8,
+        "losses": 15,
+        "tied": 177,
+        "positive_contribution": 0.24705369,
+        "negative_contribution": -0.15341266
+      },
+      "field__fusion": {
+        "change": -0.62870777,
+        "interval95": [
+          -0.77597832,
+          -0.17534634
+        ],
+        "per_log": [
+          -0.05026779,
+          -0.19307571,
+          -0.80099057,
+          -0.7873184,
+          -0.22036782
+        ],
+        "balanced": -0.41040406,
+        "leave_one_out": [
+          -0.65280944,
+          -0.65651408,
+          -0.50395127,
+          -0.55910167,
+          -0.71532534
+        ],
+        "sequences": 3125,
+        "changed": 85,
+        "wins": 8,
+        "losses": 32,
+        "tied": 160,
+        "positive_contribution": 0.03120738,
+        "negative_contribution": -0.65991515
+      },
+      "field__mlp": {
+        "change": 3.55025313,
+        "interval95": [
+          -1.06759858,
+          18.04334554
+        ],
+        "per_log": [
+          -0.88744539,
+          50.50358955,
+          1.67518139,
+          1.3692069,
+          -3.23227836
+        ],
+        "balanced": 9.88565082,
+        "leave_one_out": [
+          3.73515724,
+          0.55323166,
+          4.9080637,
+          4.50740292,
+          4.98897193
+        ],
+        "sequences": 3125,
+        "changed": 171,
+        "wins": 30,
+        "losses": 76,
+        "tied": 94,
+        "positive_contribution": 5.61144954,
+        "negative_contribution": -2.06119641
+      },
+      "field__relation": {
+        "change": 3.54853501,
+        "interval95": [
+          -1.09681654,
+          18.36915959
+        ],
+        "per_log": [
+          -0.6021559,
+          50.4312755,
+          1.10305352,
+          1.93529649,
+          -2.89601825
+        ],
+        "balanced": 9.99429027,
+        "leave_one_out": [
+          3.72148046,
+          0.55601966,
+          5.31940091,
+          4.25650299,
+          4.91556146
+        ],
+        "sequences": 3125,
+        "changed": 188,
+        "wins": 30,
+        "losses": 80,
+        "tied": 90,
+        "positive_contribution": 5.17819112,
+        "negative_contribution": -1.62965611
+      },
+      "field__boundary_only": {
+        "change": 0.03840927,
+        "interval95": [
+          -0.17288348,
+          0.1425469
+        ],
+        "per_log": [
+          -0.05026779,
+          -0.12059805,
+          0.17535545,
+          0.03229711,
+          -0.20482314
+        ],
+        "balanced": -0.03360728,
+        "leave_one_out": [
+          0.04210414,
+          0.04855867,
+          -0.06075866,
+          0.04109158,
+          0.09000402
+        ],
+        "sequences": 3125,
+        "changed": 37,
+        "wins": 8,
+        "losses": 16,
+        "tied": 176,
+        "positive_contribution": 0.24705369,
+        "negative_contribution": -0.20864442
+      },
+      "field__risk_relative": {
+        "change": 0.3722052,
+        "interval95": [
+          -0.22148223,
+          2.70934669
+        ],
+        "per_log": [
+          -0.78071845,
+          8.21273528,
+          -0.06864175,
+          -0.08084131,
+          -0.20482314
+        ],
+        "balanced": 1.41554213,
+        "leave_one_out": [
+          0.42024368,
+          -0.12825417,
+          0.69143919,
+          0.57102416,
+          0.49460515
+        ],
+        "sequences": 3125,
+        "changed": 55,
+        "wins": 7,
+        "losses": 23,
+        "tied": 170,
+        "positive_contribution": 0.72696407,
+        "negative_contribution": -0.35475888
+      },
+      "field__center": {
+        "change": 0.06304637,
+        "interval95": [
+          0.0449291,
+          0.09478254
+        ],
+        "per_log": [
+          0.24169949,
+          0.0,
+          0.06634663,
+          0.053133,
+          0.05318426
+        ],
+        "balanced": 0.08287268,
+        "leave_one_out": [
+          0.05560249,
+          0.06707061,
+          0.06065653,
+          0.06739685,
+          0.06513834
+        ],
+        "sequences": 3125,
+        "changed": 10,
+        "wins": 9,
+        "losses": 0,
+        "tied": 191,
+        "positive_contribution": 0.06304637,
+        "negative_contribution": 0.0
+      },
+      "field__direct": {
+        "change": -0.00855084,
+        "interval95": [
+          -0.02654564,
+          0.03231817
+        ],
+        "per_log": [
+          0.13061926,
+          0.0,
+          -0.03279908,
+          0.0,
+          0.0
+        ],
+        "balanced": 0.01956404,
+        "leave_one_out": [
+          -0.0143496,
+          -0.00909664,
+          0.00900822,
+          -0.01230337,
+          -0.01036466
+        ],
+        "sequences": 3125,
+        "changed": 7,
+        "wins": 2,
+        "losses": 2,
+        "tied": 196,
+        "positive_contribution": 0.00664411,
+        "negative_contribution": -0.01519495
+      },
+      "field__point": {
+        "change": -0.00810359,
+        "interval95": [
+          -0.01653793,
+          0.0
+        ],
+        "per_log": [
+          0.0,
+          0.0,
+          -0.01929426,
+          0.0,
+          0.0
+        ],
+        "balanced": -0.00385885,
+        "leave_one_out": [
+          -0.00844124,
+          -0.00862084,
+          0.0,
+          -0.01165984,
+          -0.00982253
+        ],
+        "sequences": 3125,
+        "changed": 3,
+        "wins": 0,
+        "losses": 1,
+        "tied": 199,
+        "positive_contribution": 0.0,
+        "negative_contribution": -0.00810359
+      },
+      "field__direct_alone": {
+        "change": -0.67190565,
+        "interval95": [
+          -0.85781655,
+          -0.43104359
+        ],
+        "per_log": [
+          -0.78071845,
+          -0.31367377,
+          -0.63174503,
+          -0.92145002,
+          -0.43132184
+        ],
+        "balanced": -0.61578182,
+        "leave_one_out": [
+          -0.66737179,
+          -0.69477152,
+          -0.70098748,
+          -0.56239338,
+          -0.72293858
+        ],
+        "sequences": 3125,
+        "changed": 97,
+        "wins": 4,
+        "losses": 55,
+        "tied": 141,
+        "positive_contribution": 0.00584431,
+        "negative_contribution": -0.67774997
+      },
+      "field__point_alone": {
+        "change": -0.43498894,
+        "interval95": [
+          -0.82381787,
+          -0.14568485
+        ],
+        "per_log": [
+          -0.78071845,
+          -0.31367377,
+          -0.09801357,
+          -0.87964837,
+          -0.43132184
+        ],
+        "balanced": -0.5006752,
+        "leave_one_out": [
+          -0.42058354,
+          -0.44273246,
+          -0.67900558,
+          -0.23985063,
+          -0.43576681
+        ],
+        "sequences": 3125,
+        "changed": 97,
+        "wins": 5,
+        "losses": 53,
+        "tied": 142,
+        "positive_contribution": 0.21417765,
+        "negative_contribution": -0.64916658
+      },
+      "field__field_alone": {
+        "change": -0.89183593,
+        "interval95": [
+          -1.08011342,
+          -0.42148128
+        ],
+        "per_log": [
+          -0.78071845,
+          -0.31367377,
+          -1.1483915,
+          -0.93908,
+          -0.41738818
+        ],
+        "balanced": -0.71985038,
+        "leave_one_out": [
+          -0.89646582,
+          -0.92873989,
+          -0.7060543,
+          -0.87110291,
+          -0.99247636
+        ],
+        "sequences": 3125,
+        "changed": 99,
+        "wins": 3,
+        "losses": 59,
+        "tied": 138,
+        "positive_contribution": 0.00515653,
+        "negative_contribution": -0.89699246
+      },
+      "field__field_12": {
+        "change": -0.00810359,
+        "interval95": [
+          -0.01653793,
+          0.0
+        ],
+        "per_log": [
+          0.0,
+          0.0,
+          -0.01929426,
+          0.0,
+          0.0
+        ],
+        "balanced": -0.00385885,
+        "leave_one_out": [
+          -0.00844124,
+          -0.00862084,
+          0.0,
+          -0.01165984,
+          -0.00982253
+        ],
+        "sequences": 3125,
+        "changed": 4,
+        "wins": 0,
+        "losses": 1,
+        "tied": 199,
+        "positive_contribution": 0.0,
+        "negative_contribution": -0.00810359
+      },
+      "center__native": {
+        "change": 0.03059466,
+        "interval95": [
+          -0.24672624,
+          0.17812651
+        ],
+        "per_log": [
+          -0.29196729,
+          -0.12059805,
+          0.24051302,
+          -0.02083588,
+          -0.2580074
+        ],
+        "balanced": -0.09017912,
+        "leave_one_out": [
+          0.04403474,
+          0.04024525,
+          -0.1214152,
+          0.05316489,
+          0.09181327
+        ],
+        "sequences": 3125,
+        "changed": 36,
+        "wins": 5,
+        "losses": 19,
+        "tied": 176,
+        "positive_contribution": 0.22372886,
+        "negative_contribution": -0.19313421
+      },
+      "direct__center": {
+        "change": 0.07159722,
+        "interval95": [
+          0.039331,
+          0.09404981
+        ],
+        "per_log": [
+          0.11108023,
+          0.0,
+          0.0991457,
+          0.053133,
+          0.05318426
+        ],
+        "balanced": 0.06330864,
+        "leave_one_out": [
+          0.06995209,
+          0.07616725,
+          0.05164831,
+          0.07970022,
+          0.07550299
+        ],
+        "sequences": 3125,
+        "changed": 13,
+        "wins": 10,
+        "losses": 0,
+        "tied": 190,
+        "positive_contribution": 0.07159722,
+        "negative_contribution": 0.0
+      },
+      "point__center": {
+        "change": 0.07114996,
+        "interval95": [
+          0.0449291,
+          0.10514821
+        ],
+        "per_log": [
+          0.24169949,
+          0.0,
+          0.08564088,
+          0.053133,
+          0.05318426
+        ],
+        "balanced": 0.08673153,
+        "leave_one_out": [
+          0.06404373,
+          0.07569145,
+          0.06065653,
+          0.07905669,
+          0.07496087
+        ],
+        "sequences": 3125,
+        "changed": 13,
+        "wins": 10,
+        "losses": 0,
+        "tied": 190,
+        "positive_contribution": 0.07114996,
+        "negative_contribution": 0.0
+      },
+      "field_alone__native": {
+        "change": 0.98547695,
+        "interval95": [
+          0.2485978,
+          1.34523645
+        ],
+        "per_log": [
+          0.73045065,
+          0.19307571,
+          1.45525115,
+          0.97137712,
+          0.21256504
+        ],
+        "balanced": 0.71254393,
+        "leave_one_out": [
+          0.99610305,
+          1.03605576,
+          0.64529564,
+          0.99166465,
+          1.14942797
+        ],
+        "sequences": 3125,
+        "changed": 78,
+        "wins": 47,
+        "losses": 0,
+        "tied": 153,
+        "positive_contribution": 0.98547695,
+        "negative_contribution": 0.0
+      },
+      "field_alone__direct_alone": {
+        "change": 0.21993027,
+        "interval95": [
+          -0.00995261,
+          0.44283983
+        ],
+        "per_log": [
+          0.0,
+          0.0,
+          0.51664647,
+          0.01762999,
+          -0.01393366
+        ],
+        "balanced": 0.10406856,
+        "leave_one_out": [
+          0.22909403,
+          0.23396838,
+          0.00506682,
+          0.30870954,
+          0.26953777
+        ],
+        "sequences": 3125,
+        "changed": 24,
+        "wins": 7,
+        "losses": 3,
+        "tied": 190,
+        "positive_contribution": 0.2351437,
+        "negative_contribution": -0.01521343
+      },
+      "fusion__native": {
+        "change": 0.7223488,
+        "interval95": [
+          0.01997816,
+          1.01552164
+        ],
+        "per_log": [
+          0.0,
+          0.07247766,
+          1.10785022,
+          0.81961551,
+          0.01554468
+        ],
+        "balanced": 0.40309762,
+        "leave_one_out": [
+          0.75244667,
+          0.76382994,
+          0.4431926,
+          0.67966341,
+          0.87227695
+        ],
+        "sequences": 3125,
+        "changed": 57,
+        "wins": 19,
+        "losses": 4,
+        "tied": 177,
+        "positive_contribution": 0.73533804,
+        "negative_contribution": -0.01298924
+      },
+      "mlp__native": {
+        "change": -3.4566121,
+        "interval95": [
+          -18.06976028,
+          1.06416849
+        ],
+        "per_log": [
+          0.83717759,
+          -50.6241876,
+          -1.36832174,
+          -1.33690978,
+          3.02745522
+        ],
+        "balanced": -9.89295726,
+        "leave_one_out": [
+          -3.63552001,
+          -0.44591579,
+          -4.96882237,
+          -4.38684118,
+          -4.83202032
+        ],
+        "sequences": 3125,
+        "changed": 167,
+        "wins": 70,
+        "losses": 32,
+        "tied": 98,
+        "positive_contribution": 2.17455478,
+        "negative_contribution": -5.63116688
+      },
+      "relation__native": {
+        "change": -3.45489398,
+        "interval95": [
+          -18.39557433,
+          0.98222776
+        ],
+        "per_log": [
+          0.55188811,
+          -50.55187355,
+          -0.79619387,
+          -1.90299938,
+          2.69119511
+        ],
+        "balanced": -10.00159672,
+        "leave_one_out": [
+          -3.62184323,
+          -0.44870379,
+          -5.38015958,
+          -4.13594125,
+          -4.75860985
+        ],
+        "sequences": 3125,
+        "changed": 180,
+        "wins": 74,
+        "losses": 31,
+        "tied": 95,
+        "positive_contribution": 1.7424852,
+        "negative_contribution": -5.19737918
+      },
+      "boundary_only__native": {
+        "change": 0.05523176,
+        "interval95": [
+          0.0,
+          0.11271788
+        ],
+        "per_log": [
+          0.0,
+          0.0,
+          0.1315042,
+          0.0,
+          0.0
+        ],
+        "balanced": 0.02630084,
+        "leave_one_out": [
+          0.05753309,
+          0.05875719,
+          0.0,
+          0.07947016,
+          0.06694759
+        ],
+        "sequences": 3125,
+        "changed": 2,
+        "wins": 1,
+        "losses": 0,
+        "tied": 199,
+        "positive_contribution": 0.05523176,
+        "negative_contribution": 0.0
+      },
+      "risk_relative__native": {
+        "change": -0.27856417,
+        "interval95": [
+          -2.73576144,
+          0.34142213
+        ],
+        "per_log": [
+          0.73045065,
+          -8.33333333,
+          0.3755014,
+          0.11313842,
+          0.0
+        ],
+        "balanced": -1.42284857,
+        "leave_one_out": [
+          -0.32060645,
+          0.23557003,
+          -0.75219785,
+          -0.45046243,
+          -0.33765354
+        ],
+        "sequences": 3125,
+        "changed": 24,
+        "wins": 8,
+        "losses": 1,
+        "tied": 191,
+        "positive_contribution": 0.22143583,
+        "negative_contribution": -0.5
+      }
+    }
+  },
+  "42": {
+    "log_sizes": [
+      8,
+      12,
+      84,
+      61,
+      35
+    ],
+    "average_option": 83.31785781,
+    "oracle": 99.93686275,
+    "scores": {
+      "native": {
+        "score": 95.90706641,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 96.5,
+        "ego_progress": 94.07695938,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "fusion": {
+        "score": 96.62941521,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 98.0,
+        "ego_progress": 94.31059651,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "mlp": {
+        "score": 92.45045431,
+        "no_at_fault_collisions": 96.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 89.0,
+        "ego_progress": 94.28109034,
+        "comfort": 100.0,
+        "driving_direction_compliance": 97.25
+      },
+      "relation": {
+        "score": 92.45217243,
+        "no_at_fault_collisions": 97.0,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 88.5,
+        "ego_progress": 94.78521383,
+        "comfort": 99.5,
+        "driving_direction_compliance": 97.0
+      },
+      "boundary_only": {
+        "score": 95.96229817,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 96.5,
+        "ego_progress": 94.20951561,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "risk_relative": {
+        "score": 95.62850224,
+        "no_at_fault_collisions": 99.0,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 96.0,
+        "ego_progress": 94.10840538,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "center": {
+        "score": 95.93766107,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 93.65038656,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "direct": {
+        "score": 95.98374506,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 93.76098815,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "point": {
+        "score": 95.97889417,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 93.74934601,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "field": {
+        "score": 95.97889417,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 93.74934601,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "direct_alone": {
+        "score": 96.36621465,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 94.67891516,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "point_alone": {
+        "score": 96.37934136,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 94.71041926,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "field_alone": {
+        "score": 96.39709061,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 94.75301747,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "field_12": {
+        "score": 95.98374506,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 93.76098815,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      }
+    },
+    "comparisons": {
+      "field__native": {
+        "change": 0.07182776,
+        "interval95": [
+          -0.22859069,
+          0.22891872
+        ],
+        "per_log": [
+          -0.18088705,
+          -0.12059805,
+          0.28952333,
+          0.03229711,
+          -0.2580074
+        ],
+        "balanced": -0.04753441,
+        "leave_one_out": [
+          0.08235754,
+          0.08411026,
+          -0.08581386,
+          0.08917574,
+          0.14179279
+        ],
+        "sequences": 3125,
+        "changed": 36,
+        "wins": 8,
+        "losses": 17,
+        "tied": 175,
+        "positive_contribution": 0.24705369,
+        "negative_contribution": -0.17522593
+      },
+      "field__fusion": {
+        "change": -0.65052104,
+        "interval95": [
+          -0.78942063,
+          -0.22803111
+        ],
+        "per_log": [
+          -0.18088705,
+          -0.19307571,
+          -0.81832689,
+          -0.7873184,
+          -0.27355209
+        ],
+        "balanced": -0.45063203,
+        "leave_one_out": [
+          -0.67008913,
+          -0.67971968,
+          -0.52900647,
+          -0.59048767,
+          -0.73048415
+        ],
+        "sequences": 3125,
+        "changed": 85,
+        "wins": 8,
+        "losses": 34,
+        "tied": 158,
+        "positive_contribution": 0.03120738,
+        "negative_contribution": -0.68172842
+      },
+      "field__mlp": {
+        "change": 3.52843986,
+        "interval95": [
+          -1.10714148,
+          18.03339359
+        ],
+        "per_log": [
+          -1.01806465,
+          50.50358955,
+          1.65784507,
+          1.3692069,
+          -3.28546262
+        ],
+        "balanced": 9.84542285,
+        "leave_one_out": [
+          3.71787755,
+          0.53002605,
+          4.8830085,
+          4.47601692,
+          4.97381312
+        ],
+        "sequences": 3125,
+        "changed": 173,
+        "wins": 30,
+        "losses": 77,
+        "tied": 93,
+        "positive_contribution": 5.61144954,
+        "negative_contribution": -2.08300968
+      },
+      "field__relation": {
+        "change": 3.52672174,
+        "interval95": [
+          -1.13491597,
+          18.35920764
+        ],
+        "per_log": [
+          -0.73277516,
+          50.4312755,
+          1.0857172,
+          1.93529649,
+          -2.94920251
+        ],
+        "balanced": 9.9540623,
+        "leave_one_out": [
+          3.70420078,
+          0.53281405,
+          5.29434571,
+          4.22511699,
+          4.90040264
+        ],
+        "sequences": 3125,
+        "changed": 187,
+        "wins": 29,
+        "losses": 81,
+        "tied": 90,
+        "positive_contribution": 5.17759737,
+        "negative_contribution": -1.65087563
+      },
+      "field__boundary_only": {
+        "change": 0.016596,
+        "interval95": [
+          -0.22859069,
+          0.12413468
+        ],
+        "per_log": [
+          -0.18088705,
+          -0.12059805,
+          0.15801914,
+          0.03229711,
+          -0.2580074
+        ],
+        "balanced": -0.07383525,
+        "leave_one_out": [
+          0.02482446,
+          0.02535306,
+          -0.08581386,
+          0.00970558,
+          0.0748452
+        ],
+        "sequences": 3125,
+        "changed": 37,
+        "wins": 8,
+        "losses": 18,
+        "tied": 174,
+        "positive_contribution": 0.24705369,
+        "negative_contribution": -0.23045769
+      },
+      "field__risk_relative": {
+        "change": 0.35039193,
+        "interval95": [
+          -0.26660505,
+          2.69939475
+        ],
+        "per_log": [
+          -0.9113377,
+          8.21273528,
+          -0.08597807,
+          -0.08084131,
+          -0.2580074
+        ],
+        "balanced": 1.37531416,
+        "leave_one_out": [
+          0.40296399,
+          -0.15145978,
+          0.66638399,
+          0.53963817,
+          0.47944633
+        ],
+        "sequences": 3125,
+        "changed": 55,
+        "wins": 7,
+        "losses": 25,
+        "tied": 168,
+        "positive_contribution": 0.72696407,
+        "negative_contribution": -0.37657215
+      },
+      "field__center": {
+        "change": 0.0412331,
+        "interval95": [
+          0.00871218,
+          0.05676905
+        ],
+        "per_log": [
+          0.11108023,
+          0.0,
+          0.04901031,
+          0.053133,
+          0.0
+        ],
+        "balanced": 0.04264471,
+        "leave_one_out": [
+          0.03832281,
+          0.043865,
+          0.03560133,
+          0.03601085,
+          0.04997952
+        ],
+        "sequences": 3125,
+        "changed": 7,
+        "wins": 6,
+        "losses": 0,
+        "tied": 194,
+        "positive_contribution": 0.0412331,
+        "negative_contribution": 0.0
+      },
+      "field__direct": {
+        "change": -0.00485089,
+        "interval95": [
+          -0.03000551,
+          0.0
+        ],
+        "per_log": [
+          -0.12127228,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "balanced": -0.02425446,
+        "leave_one_out": [
+          0.0,
+          -0.00516052,
+          -0.00836361,
+          -0.0069797,
+          -0.00587987
+        ],
+        "sequences": 3125,
+        "changed": 1,
+        "wins": 0,
+        "losses": 1,
+        "tied": 199,
+        "positive_contribution": 0.0,
+        "negative_contribution": -0.00485089
+      },
+      "field__point": {
+        "change": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "per_log": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "balanced": 0.0,
+        "leave_one_out": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sequences": 3125,
+        "changed": 2,
+        "wins": 0,
+        "losses": 0,
+        "tied": 200,
+        "positive_contribution": 0.0,
+        "negative_contribution": 0.0
+      },
+      "field__direct_alone": {
+        "change": -0.38732048,
+        "interval95": [
+          -0.56363595,
+          -0.18907449
+        ],
+        "per_log": [
+          -0.9113377,
+          -0.31367377,
+          -0.51859841,
+          -0.12592579,
+          -0.43330199
+        ],
+        "balanced": -0.46056753,
+        "leave_one_out": [
+          -0.36548643,
+          -0.39202133,
+          -0.29225715,
+          -0.50203326,
+          -0.37756683
+        ],
+        "sequences": 3125,
+        "changed": 80,
+        "wins": 4,
+        "losses": 40,
+        "tied": 156,
+        "positive_contribution": 0.00584431,
+        "negative_contribution": -0.39316479
+      },
+      "field__point_alone": {
+        "change": -0.40044719,
+        "interval95": [
+          -0.57605264,
+          -0.20188486
+        ],
+        "per_log": [
+          -0.9113377,
+          -0.31367377,
+          -0.51840131,
+          -0.1398562,
+          -0.4845061
+        ],
+        "balanced": -0.47355502,
+        "leave_one_out": [
+          -0.37916009,
+          -0.40598592,
+          -0.31503214,
+          -0.51480727,
+          -0.38261651
+        ],
+        "sequences": 3125,
+        "changed": 85,
+        "wins": 5,
+        "losses": 45,
+        "tied": 150,
+        "positive_contribution": 0.21417765,
+        "negative_contribution": -0.61462484
+      },
+      "field__field_alone": {
+        "change": -0.41819644,
+        "interval95": [
+          -0.59418401,
+          -0.21631297
+        ],
+        "per_log": [
+          -0.9113377,
+          -0.31367377,
+          -0.54926781,
+          -0.15554578,
+          -0.4845061
+        ],
+        "balanced": -0.48286623,
+        "leave_one_out": [
+          -0.39764889,
+          -0.4248681,
+          -0.3232827,
+          -0.5334604,
+          -0.40413076
+        ],
+        "sequences": 3125,
+        "changed": 84,
+        "wins": 4,
+        "losses": 48,
+        "tied": 148,
+        "positive_contribution": 0.00584431,
+        "negative_contribution": -0.42404076
+      },
+      "field__field_12": {
+        "change": -0.00485089,
+        "interval95": [
+          -0.03000551,
+          0.0
+        ],
+        "per_log": [
+          -0.12127228,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "balanced": -0.02425446,
+        "leave_one_out": [
+          0.0,
+          -0.00516052,
+          -0.00836361,
+          -0.0069797,
+          -0.00587987
+        ],
+        "sequences": 3125,
+        "changed": 2,
+        "wins": 0,
+        "losses": 1,
+        "tied": 199,
+        "positive_contribution": 0.0,
+        "negative_contribution": -0.00485089
+      },
+      "center__native": {
+        "change": 0.03059466,
+        "interval95": [
+          -0.24672624,
+          0.17812651
+        ],
+        "per_log": [
+          -0.29196729,
+          -0.12059805,
+          0.24051302,
+          -0.02083588,
+          -0.2580074
+        ],
+        "balanced": -0.09017912,
+        "leave_one_out": [
+          0.04403474,
+          0.04024525,
+          -0.1214152,
+          0.05316489,
+          0.09181327
+        ],
+        "sequences": 3125,
+        "changed": 36,
+        "wins": 5,
+        "losses": 19,
+        "tied": 176,
+        "positive_contribution": 0.22372886,
+        "negative_contribution": -0.19313421
+      },
+      "direct__center": {
+        "change": 0.046084,
+        "interval95": [
+          0.0182085,
+          0.08077772
+        ],
+        "per_log": [
+          0.23235251,
+          0.0,
+          0.04901031,
+          0.053133,
+          0.0
+        ],
+        "balanced": 0.06689916,
+        "leave_one_out": [
+          0.03832281,
+          0.04902553,
+          0.04396494,
+          0.04299055,
+          0.05585939
+        ],
+        "sequences": 3125,
+        "changed": 8,
+        "wins": 7,
+        "losses": 0,
+        "tied": 193,
+        "positive_contribution": 0.046084,
+        "negative_contribution": 0.0
+      },
+      "point__center": {
+        "change": 0.0412331,
+        "interval95": [
+          0.00871218,
+          0.05676905
+        ],
+        "per_log": [
+          0.11108023,
+          0.0,
+          0.04901031,
+          0.053133,
+          0.0
+        ],
+        "balanced": 0.04264471,
+        "leave_one_out": [
+          0.03832281,
+          0.043865,
+          0.03560133,
+          0.03601085,
+          0.04997952
+        ],
+        "sequences": 3125,
+        "changed": 7,
+        "wins": 6,
+        "losses": 0,
+        "tied": 194,
+        "positive_contribution": 0.0412331,
+        "negative_contribution": 0.0
+      },
+      "field_alone__native": {
+        "change": 0.4900242,
+        "interval95": [
+          0.19601163,
+          0.79041342
+        ],
+        "per_log": [
+          0.73045065,
+          0.19307571,
+          0.83879114,
+          0.1878429,
+          0.2264987
+        ],
+        "balanced": 0.43533182,
+        "leave_one_out": [
+          0.48000643,
+          0.50897836,
+          0.23746883,
+          0.62263614,
+          0.54592355
+        ],
+        "sequences": 3125,
+        "changed": 62,
+        "wins": 34,
+        "losses": 1,
+        "tied": 165,
+        "positive_contribution": 0.49071198,
+        "negative_contribution": -0.00068778
+      },
+      "field_alone__direct_alone": {
+        "change": 0.03087596,
+        "interval95": [
+          0.0178893,
+          0.04128305
+        ],
+        "per_log": [
+          0.0,
+          0.0,
+          0.0306694,
+          0.02961999,
+          0.05120411
+        ],
+        "balanced": 0.0222987,
+        "leave_one_out": [
+          0.03216246,
+          0.03284677,
+          0.03102555,
+          0.03142715,
+          0.02656393
+        ],
+        "sequences": 3125,
+        "changed": 13,
+        "wins": 8,
+        "losses": 0,
+        "tied": 192,
+        "positive_contribution": 0.03087596,
+        "negative_contribution": 0.0
+      },
+      "fusion__native": {
+        "change": 0.7223488,
+        "interval95": [
+          0.01997816,
+          1.01552164
+        ],
+        "per_log": [
+          0.0,
+          0.07247766,
+          1.10785022,
+          0.81961551,
+          0.01554468
+        ],
+        "balanced": 0.40309762,
+        "leave_one_out": [
+          0.75244667,
+          0.76382994,
+          0.4431926,
+          0.67966341,
+          0.87227695
+        ],
+        "sequences": 3125,
+        "changed": 57,
+        "wins": 19,
+        "losses": 4,
+        "tied": 177,
+        "positive_contribution": 0.73533804,
+        "negative_contribution": -0.01298924
+      },
+      "mlp__native": {
+        "change": -3.4566121,
+        "interval95": [
+          -18.06976028,
+          1.06416849
+        ],
+        "per_log": [
+          0.83717759,
+          -50.6241876,
+          -1.36832174,
+          -1.33690978,
+          3.02745522
+        ],
+        "balanced": -9.89295726,
+        "leave_one_out": [
+          -3.63552001,
+          -0.44591579,
+          -4.96882237,
+          -4.38684118,
+          -4.83202032
+        ],
+        "sequences": 3125,
+        "changed": 167,
+        "wins": 70,
+        "losses": 32,
+        "tied": 98,
+        "positive_contribution": 2.17455478,
+        "negative_contribution": -5.63116688
+      },
+      "relation__native": {
+        "change": -3.45489398,
+        "interval95": [
+          -18.39557433,
+          0.98222776
+        ],
+        "per_log": [
+          0.55188811,
+          -50.55187355,
+          -0.79619387,
+          -1.90299938,
+          2.69119511
+        ],
+        "balanced": -10.00159672,
+        "leave_one_out": [
+          -3.62184323,
+          -0.44870379,
+          -5.38015958,
+          -4.13594125,
+          -4.75860985
+        ],
+        "sequences": 3125,
+        "changed": 180,
+        "wins": 74,
+        "losses": 31,
+        "tied": 95,
+        "positive_contribution": 1.7424852,
+        "negative_contribution": -5.19737918
+      },
+      "boundary_only__native": {
+        "change": 0.05523176,
+        "interval95": [
+          0.0,
+          0.11271788
+        ],
+        "per_log": [
+          0.0,
+          0.0,
+          0.1315042,
+          0.0,
+          0.0
+        ],
+        "balanced": 0.02630084,
+        "leave_one_out": [
+          0.05753309,
+          0.05875719,
+          0.0,
+          0.07947016,
+          0.06694759
+        ],
+        "sequences": 3125,
+        "changed": 2,
+        "wins": 1,
+        "losses": 0,
+        "tied": 199,
+        "positive_contribution": 0.05523176,
+        "negative_contribution": 0.0
+      },
+      "risk_relative__native": {
+        "change": -0.27856417,
+        "interval95": [
+          -2.73576144,
+          0.34142213
+        ],
+        "per_log": [
+          0.73045065,
+          -8.33333333,
+          0.3755014,
+          0.11313842,
+          0.0
+        ],
+        "balanced": -1.42284857,
+        "leave_one_out": [
+          -0.32060645,
+          0.23557003,
+          -0.75219785,
+          -0.45046243,
+          -0.33765354
+        ],
+        "sequences": 3125,
+        "changed": 24,
+        "wins": 8,
+        "losses": 1,
+        "tied": 191,
+        "positive_contribution": 0.22143583,
+        "negative_contribution": -0.5
+      }
+    }
+  },
+  "3072": {
+    "log_sizes": [
+      8,
+      12,
+      84,
+      61,
+      35
+    ],
+    "average_option": 83.31785781,
+    "oracle": 99.93686275,
+    "scores": {
+      "native": {
+        "score": 95.90706641,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 96.5,
+        "ego_progress": 94.07695938,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "fusion": {
+        "score": 96.62941521,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 98.0,
+        "ego_progress": 94.31059651,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "mlp": {
+        "score": 92.45045431,
+        "no_at_fault_collisions": 96.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 89.0,
+        "ego_progress": 94.28109034,
+        "comfort": 100.0,
+        "driving_direction_compliance": 97.25
+      },
+      "relation": {
+        "score": 92.45217243,
+        "no_at_fault_collisions": 97.0,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 88.5,
+        "ego_progress": 94.78521383,
+        "comfort": 99.5,
+        "driving_direction_compliance": 97.0
+      },
+      "boundary_only": {
+        "score": 95.96229817,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 96.5,
+        "ego_progress": 94.20951561,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "risk_relative": {
+        "score": 95.62850224,
+        "no_at_fault_collisions": 99.0,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 96.0,
+        "ego_progress": 94.10840538,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "center": {
+        "score": 95.93766107,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 93.65038656,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "direct": {
+        "score": 95.98598553,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 93.76636528,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "point": {
+        "score": 96.00031123,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 93.80074694,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "field": {
+        "score": 96.00581304,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 93.8139513,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "direct_alone": {
+        "score": 96.82193523,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 98.0,
+        "ego_progress": 94.77264456,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "point_alone": {
+        "score": 95.95456473,
+        "no_at_fault_collisions": 99.0,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 96.5,
+        "ego_progress": 94.39095535,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "field_alone": {
+        "score": 96.42548573,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 94.82116576,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      },
+      "field_12": {
+        "score": 96.01103781,
+        "no_at_fault_collisions": 99.5,
+        "drivable_area_compliance": 100.0,
+        "time_to_collision_within_bound": 97.0,
+        "ego_progress": 93.82649075,
+        "comfort": 99.5,
+        "driving_direction_compliance": 99.5
+      }
+    },
+    "comparisons": {
+      "field__native": {
+        "change": 0.09874663,
+        "interval95": [
+          -0.17361658,
+          0.26195511
+        ],
+        "per_log": [
+          -0.05961478,
+          -0.12059805,
+          0.31990603,
+          0.03229711,
+          -0.20482314
+        ],
+        "balanced": -0.00656656,
+        "leave_one_out": [
+          0.10534502,
+          0.11274735,
+          -0.06140328,
+          0.12790793,
+          0.16314022
+        ],
+        "sequences": 3125,
+        "changed": 36,
+        "wins": 8,
+        "losses": 16,
+        "tied": 176,
+        "positive_contribution": 0.25414505,
+        "negative_contribution": -0.15539842
+      },
+      "field__fusion": {
+        "change": -0.62360217,
+        "interval95": [
+          -0.76813552,
+          -0.17734037
+        ],
+        "per_log": [
+          -0.05961478,
+          -0.19307571,
+          -0.78794419,
+          -0.7873184,
+          -0.22036782
+        ],
+        "balanced": -0.40966418,
+        "leave_one_out": [
+          -0.64710165,
+          -0.65108258,
+          -0.50459589,
+          -0.55175548,
+          -0.70913673
+        ],
+        "sequences": 3125,
+        "changed": 85,
+        "wins": 8,
+        "losses": 33,
+        "tied": 159,
+        "positive_contribution": 0.03120738,
+        "negative_contribution": -0.65480955
+      },
+      "field__mlp": {
+        "change": 3.55535873,
+        "interval95": [
+          -1.06861594,
+          18.04263339
+        ],
+        "per_log": [
+          -0.89679237,
+          50.50358955,
+          1.68822777,
+          1.3692069,
+          -3.23227836
+        ],
+        "balanced": 9.8863907,
+        "leave_one_out": [
+          3.74086503,
+          0.55866315,
+          4.90741908,
+          4.51474911,
+          4.99516054
+        ],
+        "sequences": 3125,
+        "changed": 172,
+        "wins": 30,
+        "losses": 76,
+        "tied": 94,
+        "positive_contribution": 5.61144954,
+        "negative_contribution": -2.05609081
+      },
+      "field__relation": {
+        "change": 3.55364061,
+        "interval95": [
+          -1.09249516,
+          18.36844744
+        ],
+        "per_log": [
+          -0.61150289,
+          50.4312755,
+          1.1160999,
+          1.93529649,
+          -2.89601825
+        ],
+        "balanced": 9.99503015,
+        "leave_one_out": [
+          3.72718826,
+          0.56145115,
+          5.31875629,
+          4.26384918,
+          4.92175006
+        ],
+        "sequences": 3125,
+        "changed": 187,
+        "wins": 29,
+        "losses": 81,
+        "tied": 90,
+        "positive_contribution": 5.17759737,
+        "negative_contribution": -1.62395676
+      },
+      "field__boundary_only": {
+        "change": 0.04351487,
+        "interval95": [
+          -0.17361658,
+          0.15255598
+        ],
+        "per_log": [
+          -0.05961478,
+          -0.12059805,
+          0.18840184,
+          0.03229711,
+          -0.20482314
+        ],
+        "balanced": -0.0328674,
+        "leave_one_out": [
+          0.04781194,
+          0.05399016,
+          -0.06140328,
+          0.04843777,
+          0.09619263
+        ],
+        "sequences": 3125,
+        "changed": 37,
+        "wins": 8,
+        "losses": 17,
+        "tied": 175,
+        "positive_contribution": 0.25414505,
+        "negative_contribution": -0.21063018
+      },
+      "field__risk_relative": {
+        "change": 0.3773108,
+        "interval95": [
+          -0.21707474,
+          2.70863454
+        ],
+        "per_log": [
+          -0.79006543,
+          8.21273528,
+          -0.05559537,
+          -0.08084131,
+          -0.20482314
+        ],
+        "balanced": 1.41628201,
+        "leave_one_out": [
+          0.42595147,
+          -0.12282268,
+          0.69079457,
+          0.57837035,
+          0.50079375
+        ],
+        "sequences": 3125,
+        "changed": 55,
+        "wins": 7,
+        "losses": 24,
+        "tied": 169,
+        "positive_contribution": 0.73405544,
+        "negative_contribution": -0.35674464
+      },
+      "field__center": {
+        "change": 0.06815197,
+        "interval95": [
+          0.0449291,
+          0.09892935
+        ],
+        "per_log": [
+          0.23235251,
+          0.0,
+          0.07939301,
+          0.053133,
+          0.05318426
+        ],
+        "balanced": 0.08361256,
+        "leave_one_out": [
+          0.06131029,
+          0.0725021,
+          0.06001191,
+          0.07474304,
+          0.07132694
+        ],
+        "sequences": 3125,
+        "changed": 11,
+        "wins": 9,
+        "losses": 0,
+        "tied": 191,
+        "positive_contribution": 0.06815197,
+        "negative_contribution": 0.0
+      },
+      "field__direct": {
+        "change": 0.01982751,
+        "interval95": [
+          0.0047792,
+          0.05778832
+        ],
+        "per_log": [
+          0.12127228,
+          0.0,
+          0.0134985,
+          0.0,
+          0.05318426
+        ],
+        "balanced": 0.03759101,
+        "leave_one_out": [
+          0.01560064,
+          0.02109309,
+          0.02441058,
+          0.02852879,
+          0.01275183
+        ],
+        "sequences": 3125,
+        "changed": 6,
+        "wins": 3,
+        "losses": 0,
+        "tied": 197,
+        "positive_contribution": 0.01982751,
+        "negative_contribution": 0.0
+      },
+      "field__point": {
+        "change": 0.00550182,
+        "interval95": [
+          -0.02375829,
+          0.03137274
+        ],
+        "per_log": [
+          -0.13061926,
+          0.0,
+          0.00337938,
+          0.0,
+          0.05318426
+        ],
+        "balanced": -0.01481112,
+        "leave_one_out": [
+          0.01117353,
+          0.00585299,
+          0.00703875,
+          0.00791628,
+          -0.00461264
+        ],
+        "sequences": 3125,
+        "changed": 5,
+        "wins": 2,
+        "losses": 1,
+        "tied": 197,
+        "positive_contribution": 0.01072659,
+        "negative_contribution": -0.00522477
+      },
+      "field__direct_alone": {
+        "change": -0.81612219,
+        "interval95": [
+          -0.99096928,
+          -0.4195172
+        ],
+        "per_log": [
+          -0.79006543,
+          -0.31367377,
+          -1.0511267,
+          -0.82580584,
+          -0.41345801
+        ],
+        "balanced": -0.67882595,
+        "leave_one_out": [
+          -0.81720789,
+          -0.84819337,
+          -0.64594651,
+          -0.81187253,
+          -0.90153581
+        ],
+        "sequences": 3125,
+        "changed": 96,
+        "wins": 4,
+        "losses": 50,
+        "tied": 146,
+        "positive_contribution": 0.00584431,
+        "negative_contribution": -0.8219665
+      },
+      "field__point_alone": {
+        "change": 0.05124831,
+        "interval95": [
+          -0.55671621,
+          2.31933094
+        ],
+        "per_log": [
+          -0.79006543,
+          7.36788817,
+          -0.5655589,
+          -0.16510846,
+          -0.4075974
+        ],
+        "balanced": 1.0879116,
+        "leave_one_out": [
+          0.08630305,
+          -0.41577126,
+          0.49790181,
+          0.14619625,
+          0.14857922
+        ],
+        "sequences": 3125,
+        "changed": 100,
+        "wins": 6,
+        "losses": 51,
+        "tied": 143,
+        "positive_contribution": 0.67507136,
+        "negative_contribution": -0.62382305
+      },
+      "field__field_alone": {
+        "change": -0.41967269,
+        "interval95": [
+          -0.81854344,
+          -0.12355307
+        ],
+        "per_log": [
+          -0.79006543,
+          -0.31367377,
+          -0.07450324,
+          -0.87193757,
+          -0.41152758
+        ],
+        "balanced": -0.49234152,
+        "leave_one_out": [
+          -0.40423966,
+          -0.42643858,
+          -0.66962298,
+          -0.22119674,
+          -0.42140044
+        ],
+        "sequences": 3125,
+        "changed": 99,
+        "wins": 4,
+        "losses": 54,
+        "tied": 142,
+        "positive_contribution": 0.21348987,
+        "negative_contribution": -0.63316256
+      },
+      "field__field_12": {
+        "change": -0.00522477,
+        "interval95": [
+          -0.03231817,
+          0.0
+        ],
+        "per_log": [
+          -0.13061926,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "balanced": -0.02612385,
+        "leave_one_out": [
+          0.0,
+          -0.00555827,
+          -0.00900822,
+          -0.00751766,
+          -0.00633305
+        ],
+        "sequences": 3125,
+        "changed": 2,
+        "wins": 0,
+        "losses": 1,
+        "tied": 199,
+        "positive_contribution": 0.0,
+        "negative_contribution": -0.00522477
+      },
+      "center__native": {
+        "change": 0.03059466,
+        "interval95": [
+          -0.24672624,
+          0.17812651
+        ],
+        "per_log": [
+          -0.29196729,
+          -0.12059805,
+          0.24051302,
+          -0.02083588,
+          -0.2580074
+        ],
+        "balanced": -0.09017912,
+        "leave_one_out": [
+          0.04403474,
+          0.04024525,
+          -0.1214152,
+          0.05316489,
+          0.09181327
+        ],
+        "sequences": 3125,
+        "changed": 36,
+        "wins": 5,
+        "losses": 19,
+        "tied": 176,
+        "positive_contribution": 0.22372886,
+        "negative_contribution": -0.19313421
+      },
+      "direct__center": {
+        "change": 0.04832447,
+        "interval95": [
+          0.00871218,
+          0.06694534
+        ],
+        "per_log": [
+          0.11108023,
+          0.0,
+          0.06589451,
+          0.053133,
+          0.0
+        ],
+        "balanced": 0.04602155,
+        "leave_one_out": [
+          0.04570964,
+          0.05140901,
+          0.03560133,
+          0.04621425,
+          0.05857511
+        ],
+        "sequences": 3125,
+        "changed": 9,
+        "wins": 6,
+        "losses": 0,
+        "tied": 194,
+        "positive_contribution": 0.04832447,
+        "negative_contribution": 0.0
+      },
+      "point__center": {
+        "change": 0.06265016,
+        "interval95": [
+          0.0209104,
+          0.12269468
+        ],
+        "per_log": [
+          0.36297177,
+          0.0,
+          0.07601363,
+          0.053133,
+          0.0
+        ],
+        "balanced": 0.09842368,
+        "leave_one_out": [
+          0.05013676,
+          0.06664911,
+          0.05297316,
+          0.06682676,
+          0.07593959
+        ],
+        "sequences": 3125,
+        "changed": 12,
+        "wins": 8,
+        "losses": 0,
+        "tied": 192,
+        "positive_contribution": 0.06265016,
+        "negative_contribution": 0.0
+      },
+      "field_alone__native": {
+        "change": 0.51841932,
+        "interval95": [
+          0.24457581,
+          0.82880501
+        ],
+        "per_log": [
+          0.73045065,
+          0.19307571,
+          0.39440928,
+          0.90423469,
+          0.20670444
+        ],
+        "balanced": 0.48577495,
+        "leave_one_out": [
+          0.50958468,
+          0.53918594,
+          0.6082197,
+          0.34910467,
+          0.58454066
+        ],
+        "sequences": 3125,
+        "changed": 74,
+        "wins": 40,
+        "losses": 0,
+        "tied": 160,
+        "positive_contribution": 0.51841932,
+        "negative_contribution": 0.0
+      },
+      "field_alone__direct_alone": {
+        "change": -0.3964495,
+        "interval95": [
+          -0.83710582,
+          0.03752048
+        ],
+        "per_log": [
+          0.0,
+          0.0,
+          -0.97662346,
+          0.04613173,
+          -0.00193043
+        ],
+        "balanced": -0.18648443,
+        "leave_one_out": [
+          -0.41296823,
+          -0.42175479,
+          0.02367647,
+          -0.5906758,
+          -0.48013536
+        ],
+        "sequences": 3125,
+        "changed": 19,
+        "wins": 7,
+        "losses": 4,
+        "tied": 189,
+        "positive_contribution": 0.0354358,
+        "negative_contribution": -0.4318853
+      },
+      "fusion__native": {
+        "change": 0.7223488,
+        "interval95": [
+          0.01997816,
+          1.01552164
+        ],
+        "per_log": [
+          0.0,
+          0.07247766,
+          1.10785022,
+          0.81961551,
+          0.01554468
+        ],
+        "balanced": 0.40309762,
+        "leave_one_out": [
+          0.75244667,
+          0.76382994,
+          0.4431926,
+          0.67966341,
+          0.87227695
+        ],
+        "sequences": 3125,
+        "changed": 57,
+        "wins": 19,
+        "losses": 4,
+        "tied": 177,
+        "positive_contribution": 0.73533804,
+        "negative_contribution": -0.01298924
+      },
+      "mlp__native": {
+        "change": -3.4566121,
+        "interval95": [
+          -18.06976028,
+          1.06416849
+        ],
+        "per_log": [
+          0.83717759,
+          -50.6241876,
+          -1.36832174,
+          -1.33690978,
+          3.02745522
+        ],
+        "balanced": -9.89295726,
+        "leave_one_out": [
+          -3.63552001,
+          -0.44591579,
+          -4.96882237,
+          -4.38684118,
+          -4.83202032
+        ],
+        "sequences": 3125,
+        "changed": 167,
+        "wins": 70,
+        "losses": 32,
+        "tied": 98,
+        "positive_contribution": 2.17455478,
+        "negative_contribution": -5.63116688
+      },
+      "relation__native": {
+        "change": -3.45489398,
+        "interval95": [
+          -18.39557433,
+          0.98222776
+        ],
+        "per_log": [
+          0.55188811,
+          -50.55187355,
+          -0.79619387,
+          -1.90299938,
+          2.69119511
+        ],
+        "balanced": -10.00159672,
+        "leave_one_out": [
+          -3.62184323,
+          -0.44870379,
+          -5.38015958,
+          -4.13594125,
+          -4.75860985
+        ],
+        "sequences": 3125,
+        "changed": 180,
+        "wins": 74,
+        "losses": 31,
+        "tied": 95,
+        "positive_contribution": 1.7424852,
+        "negative_contribution": -5.19737918
+      },
+      "boundary_only__native": {
+        "change": 0.05523176,
+        "interval95": [
+          0.0,
+          0.11271788
+        ],
+        "per_log": [
+          0.0,
+          0.0,
+          0.1315042,
+          0.0,
+          0.0
+        ],
+        "balanced": 0.02630084,
+        "leave_one_out": [
+          0.05753309,
+          0.05875719,
+          0.0,
+          0.07947016,
+          0.06694759
+        ],
+        "sequences": 3125,
+        "changed": 2,
+        "wins": 1,
+        "losses": 0,
+        "tied": 199,
+        "positive_contribution": 0.05523176,
+        "negative_contribution": 0.0
+      },
+      "risk_relative__native": {
+        "change": -0.27856417,
+        "interval95": [
+          -2.73576144,
+          0.34142213
+        ],
+        "per_log": [
+          0.73045065,
+          -8.33333333,
+          0.3755014,
+          0.11313842,
+          0.0
+        ],
+        "balanced": -1.42284857,
+        "leave_one_out": [
+          -0.32060645,
+          0.23557003,
+          -0.75219785,
+          -0.45046243,
+          -0.33765354
+        ],
+        "sequences": 3125,
+        "changed": 24,
+        "wins": 8,
+        "losses": 1,
+        "tied": 191,
+        "positive_contribution": 0.22143583,
+        "negative_contribution": -0.5
+      }
+    }
+  }
+}
