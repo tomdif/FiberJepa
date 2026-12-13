@@ -111,6 +111,8 @@ The strongest evidence is for the complete controller. Curved contact paths beat
 
 These starts guided development. The [registered comparison](benchmarks/tempo/protocol.md) uses 9,600 other starts. We report extra time separately because moving the limit from 25 to 30 increases the time available for entry from 16 commands to 21.
 
+In a [separate stress test](benchmarks/tempo/corners/README.md#independent-test), every L-shaped part started next to two walls. A sliding maneuver increased success from 82.45% to **97.36% by move 80**. It needed time to make room for the finger. By 25 commands it solved just 1.20%. [Watch Sweep and Ratchet side by side](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-corners.html). The recovery rule is hand-written. Both controllers used the same learned planner.
+
 ## Standard visual control
 
 A [local comparison](benchmarks/standard/README.md) covers TwoRoom, Reacher, Cube and standard PushT. With no action history at the start, three Fiber fits solved all 200 starts each in the native evaluator. The released LeWorldModel checkpoints solved 163 of the same 200. These are familiar public tasks with different training and search procedures.

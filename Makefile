@@ -67,6 +67,7 @@ evidence:
 	$(PYTHON) -m experiments.tempo.vision_audit
 	$(PYTHON) -m experiments.tempo.extra_report fractional
 	$(PYTHON) -m experiments.tempo.corner_report --pilot
+	$(PYTHON) -m experiments.tempo.corner_report
 	$(PYTHON) -m experiments.tempo_pro.analyze
 	$(PYTHON) tools/check_inventory.py
 	$(PYTHON) tools/check_docs.py
