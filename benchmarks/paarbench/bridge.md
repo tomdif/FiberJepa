@@ -4,6 +4,8 @@
 
 [Protocol](bridge-protocol.md) · [Method and attribution](../../experiments/paarbench/fiber_bridge/README.md) · [Every first hit](bridge-first.csv) · [Run receipts](bridge-panels.json) · [Paired results](bridge-results.json) · [Upstream metrics](frontier/bridge.json) · [51,000 numeric records](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-bridge.zip)
 
+The [primary comparison](#does-the-motion-feedback-help) turned off motion feedback while retaining the low-rank adaptation. That control solved 187 / 450. We find no clear benefit of mixing the measured response into this planner.
+
 ## Method
 
 Imagine trying to move a puck with a sliding fingertip. The fingertip can keep drifting after you change direction. Every five commands Bridge uses the latest sensor readings and the earlier commands in that episode to estimate how far the fingertip will travel and how quickly it will move. In a simulated future, this estimate contributes 80% of the new proprioceptive embedding. A low-rank correction also learns from errors on the last six observed transitions, following [AdaJEPA v2](https://github.com/ThomasWalker1/PAARBench/tree/0695d8e0649575ecc025a802a4ba0c9de0da4824/methods/adajepa_v2).
@@ -27,6 +29,21 @@ The upstream checkpoint, action optimizer, horizon, observations, task and gradi
 On Shift, Bridge solved 60 cases Frozen missed and lost 14 that Frozen solved. Against AdaJEPA v2 the counts were 20 and 23. Against [Fiber Response](response.md), Bridge gained **6.22 points [2.70, 9.88]** on Shift, **7.83 [4.17, 11.53]** on PushObj and **11.56 [6.99, 16.05]** on PushT. Comparing these full methods combines differences in model updates, memory and optimization. The [registered control](bridge-protocol.md#primary-comparison) disables the pusher feedback within Bridge itself.
 
 The descriptive 95% intervals use 20,000 paired source-episode resamples within each shape, weighting shapes equally. The released AdaJEPA v2 used isolated episodes and a different selection budget. Conditioning on test source episodes absent from selection leaves 390 / 565 hits on PushObj and 219 / 422 on PushT. In that secondary PushT subset the shape-weighted gain over AdaJEPA v2 is +3.55 points [0.23, 6.93]. There is no selection-shape overlap on Shift. All comparisons use the [pinned reference records](upstream.csv).
+
+## Does the motion feedback help?
+
+We kept the rate selected for Bridge (0.002), the same 450 Shift draws, the same low-rank updates and the original planner. The [control](../../experiments/paarbench/bridge_control.py) sets `mix` to zero in both the update windows and the planning rollout. It is a conditional ablation with no separate sweep.
+
+| PushObj Shift | I | Small tee | Square | Total by 25 | Total by 100 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| With measured feedback | 56 | 80 | 45 | 121 | 181 / 450 |
+| Without measured feedback | 55 | 84 | 48 | 121 | 187 / 450 |
+
+Bridge gained 17 successes and lost 23 against the control. The other 410 outcomes tied. The [registered difference](bridge-protocol.md#primary-comparison) was **−1.33 percentage points [−4.44, +1.69]** with the same within-shape source resampling as above. The control was 11.56 points [7.67, 15.62] ahead of Frozen and 0.67 [−1.28, 2.51] ahead of AdaJEPA v2. The evidence supports a gain over Frozen for both configurations. It cannot attribute that gain to the feedback term.
+
+Of the 248 cases both the control and Frozen missed, the control finished farther away on 56.9%. The median difference was +5.2. In 32 cases the distance more than doubled under the upstream metric. Total logged wall time was 3,744.6 s, of which 177.63 s was logged as adaptation. Other workloads shared the device.
+
+[Every control hit](control-first.csv) · [Receipts](control-panels.json) · [Paired estimates](control-results.json) · [Upstream metrics](frontier/control.json) · [9,000 numeric records](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-control.zip)
 
 ## What happens on misses?
 
@@ -58,9 +75,13 @@ From a project environment, verify the compact evidence and then reconstruct it 
 
 ```bash
 python -m experiments.paarbench.analyze_adapters bridge
-python -m experiments.paarbench.frontier response bridge
-python tools/artifacts.py fetch paar-response paar-bridge
+python -m experiments.paarbench.analyze_adapters control
+python -m experiments.paarbench.frontier response bridge control
+python tools/artifacts.py fetch paar-response paar-bridge paar-control
 python -m experiments.paarbench.analyze_adapters bridge --traces results/paarbench
+python -m experiments.paarbench.analyze_adapters control --traces results/paarbench
 ```
 
-To recompute the additional upstream metrics use a separate Python 3.11 environment with NumPy 1.26.4, SciPy 1.13.1 and pandas 2.3.3. Run `python -m experiments.paarbench.frontier response bridge --root /path/to/PAARBench` from the project root. Each numeric trace records hit flags and distances. Reconstructing trajectories would require inputs beyond these records.
+To rerun just the control after completing Bridge on PushObj, run `PYTHONPATH=. python /path/to/FiberJepa/experiments/paarbench/bridge_control.py` from the upstream directory.
+
+To recompute the additional upstream metrics use a separate Python 3.11 environment with NumPy 1.26.4, SciPy 1.13.1 and pandas 2.3.3. Run `python -m experiments.paarbench.frontier response bridge control --root /path/to/PAARBench` from the project root. Each numeric trace records hit flags and distances. Reconstructing trajectories would require inputs beyond these records.

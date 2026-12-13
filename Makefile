@@ -29,7 +29,8 @@ evidence:
 	$(PYTHON) -m experiments.orbit.audit development
 	$(PYTHON) -m experiments.paarbench.analyze_adapters response
 	$(PYTHON) -m experiments.paarbench.analyze_adapters bridge
-	$(PYTHON) -m experiments.paarbench.frontier response bridge
+	$(PYTHON) -m experiments.paarbench.analyze_adapters control
+	$(PYTHON) -m experiments.paarbench.frontier response bridge control
 	$(PYTHON) -m experiments.behavior.records training
 	$(PYTHON) -m experiments.behavior.records public
 	$(PYTHON) -m experiments.behavior.reach_pairs

@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-47 ZIP archives contain **20,972 files** including **156 PyTorch checkpoints**. Downloading all of them takes 1,793.3 MB. The installed files occupy 2.83 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+48 ZIP archives contain **20,981 files** including **156 PyTorch checkpoints**. Downloading all of them takes 1,793.6 MB. The installed files occupy 2.83 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -53,6 +53,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [orbit-pilots](https://github.com/tomdif/FiberJepa/releases/download/research-v1/orbit-pilots.zip) | 4.9 | 28 | PAARBench controller development and quick checks on the regular selection draws with exact replay | [SHA-256](orbit-pilots.json) |
 | [paar-bridge](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-bridge.zip) | 1.3 | 51 | PAARBench Bridge test and selection with per-replan metrics | [SHA-256](paar-bridge.json) |
 | [paar-charts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-charts.zip) | 2.8 | 2 | PushObj and PushT visual correction networks fitted to the optional PAARBench training data | [SHA-256](paar-charts.json) |
+| [paar-control](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-control.zip) | 0.3 | 9 | PAARBench Bridge ablation on shifted targets with per-replan metrics | [SHA-256](paar-control.json) |
 | [paar-frozen](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-frozen.zip) | 8.7 | 63 | PAARBench PushObj and PushObj Shift, 3,150 replayed controller trials, commands and errors | [SHA-256](paar-frozen.json) |
 | [paar-response](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-response.zip) | 1.4 | 51 | PAARBench Response test and selection with per-replan metrics | [SHA-256](paar-response.json) |
 | [paired-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paired-runs.zip) | 113.5 | 16 | Matched eight-cube runs, including action arrays, call times, goal and initial hashes | [SHA-256](paired-runs.json) |

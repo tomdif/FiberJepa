@@ -34,7 +34,6 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 ## Evaluation still in progress
 
 - The [Orbit protocol](paarbench/orbit/protocol.md) covers the image-only controller, its rotation control and the training objective ablation.
-- The [Fiber Bridge control](paarbench/bridge-protocol.md) tests how much pusher feedback contributes.
 - [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The completed Fiber rows above do not imply a completed head-to-head comparison.
 
 ## Verify the results

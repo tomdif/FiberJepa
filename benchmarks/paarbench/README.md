@@ -8,7 +8,7 @@ There are two distinct experiments. The [controller protocol](frozen-protocol.md
 
 [Fiber Response](response.md) reached **153 / 450 (34.00%)** on PushObj Shift with the upstream planner and a frozen predictor corrected using the current episode. The paired gain over the batched Frozen baseline was 4.00 points [0.48, 7.57]. The published AdaJEPA v2 result was 40.89%.
 
-[Fiber Bridge](bridge.md) increased the Shift count to **181 / 450 (40.22%)** and reached **229 / 450 (50.89%)** on PushT. It solved more tasks than Frozen but had a larger median final error on joint failures. We include the [full benchmark metrics](frontier/bridge.json).
+[Fiber Bridge](bridge.md) increased the Shift count to **181 / 450 (40.22%)** and reached **229 / 450 (50.89%)** on PushT. It solved more tasks than Frozen but had a larger median final error on joint failures. The [registered control](bridge.md#does-the-motion-feedback-help) solved 187 / 450 on Shift without mixing in the measured response. We include the [full benchmark metrics](frontier/bridge.json).
 
 ## A controller for known outlines
 

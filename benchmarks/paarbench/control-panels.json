@@ -1,0 +1,162 @@
+{
+  "pushobj_shift": {
+    "sha256": "e3f396c2a860664235afd4387180bb88cefb5de193b0129df2beb832a86a9cd2",
+    "params": {
+      "pred_lr": 0.002,
+      "mix": 0.0,
+      "steps": 5,
+      "horizon": 5,
+      "memory": 6
+    },
+    "selection_rule": "Reuse the full Bridge rate",
+    "selection_cost_columns": 0,
+    "selection_cost_basis": "ablation",
+    "success": 0.4155555555555555,
+    "columns": {
+      "test100": {
+        "complete": true,
+        "setting": "pushobj_shift",
+        "cohort": "test100",
+        "seed": 100,
+        "tag": "bridge_no_mix",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.0,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "I": 0.3,
+          "small_tee": 0.5,
+          "square": 0.32
+        },
+        "success": 0.37333333333333335,
+        "failures": [],
+        "wall_seconds": 1199.6,
+        "sha256": "cabe6074732d6d897f59183a83d72752e40640b20c1b0671472cb3e02b4b637c",
+        "traces": {
+          "I": {
+            "sha256": "52a88788ee4208b0dfdb1f573b51a941f9be0e5212e2258236027221b7084e3b",
+            "replans": 1000,
+            "batch_planner_s": 326.910682,
+            "batch_adapt_s": 19.292086,
+            "peak_mb": 874.464355
+          },
+          "small_tee": {
+            "sha256": "338ba4c70e4165dbe34bc304694392323b49dde3a45ca7de3b3e207581990dbf",
+            "replans": 1000,
+            "batch_planner_s": 326.999696,
+            "batch_adapt_s": 19.004116,
+            "peak_mb": 874.464355
+          },
+          "square": {
+            "sha256": "6c4c9fe988a097bafb158de6cfba88ea60d9fd3af548b8e04bbe786c21425606",
+            "replans": 1000,
+            "batch_planner_s": 327.939554,
+            "batch_adapt_s": 18.634773,
+            "peak_mb": 874.464355
+          }
+        }
+      },
+      "test200": {
+        "complete": true,
+        "setting": "pushobj_shift",
+        "cohort": "test200",
+        "seed": 200,
+        "tag": "bridge_no_mix",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.0,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "I": 0.3,
+          "small_tee": 0.58,
+          "square": 0.36
+        },
+        "success": 0.4133333333333333,
+        "failures": [],
+        "wall_seconds": 1301.1,
+        "sha256": "9345095e9652a6da03f8f4046676485090a02ce609563c94df168eb4814e4c18",
+        "traces": {
+          "I": {
+            "sha256": "f93154cf80bc90b13e98ce1c4a7d0bce2898bd1cfc972e15e54666e4b990aa7e",
+            "replans": 1000,
+            "batch_planner_s": 344.103671,
+            "batch_adapt_s": 20.603163,
+            "peak_mb": 874.464355
+          },
+          "small_tee": {
+            "sha256": "d3e7cd318ca89f8a6249bb6bf52aa57707ed22c89de066f91bb12a315c615323",
+            "replans": 1000,
+            "batch_planner_s": 371.333375,
+            "batch_adapt_s": 21.539936,
+            "peak_mb": 874.464355
+          },
+          "square": {
+            "sha256": "7e2deeed3905f96742908c184444a92f2395d4c1dbff4bb38de9517e570a83c7",
+            "replans": 1000,
+            "batch_planner_s": 350.979045,
+            "batch_adapt_s": 20.462842,
+            "peak_mb": 874.464355
+          }
+        }
+      },
+      "test300": {
+        "complete": true,
+        "setting": "pushobj_shift",
+        "cohort": "test300",
+        "seed": 300,
+        "tag": "bridge_no_mix",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.0,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "I": 0.5,
+          "small_tee": 0.6,
+          "square": 0.28
+        },
+        "success": 0.46,
+        "failures": [],
+        "wall_seconds": 1243.9,
+        "sha256": "29ca236658eb4e7611a5dec0c2d979d83fbe3da1077da269c42740f4ea2574af",
+        "traces": {
+          "I": {
+            "sha256": "731385e71307fb240278f1c838758b36ee121e5a9afe12bfab3172cd998abc5d",
+            "replans": 1000,
+            "batch_planner_s": 336.804171,
+            "batch_adapt_s": 19.949698,
+            "peak_mb": 874.464355
+          },
+          "small_tee": {
+            "sha256": "bbc528fdf0d78f664e4c75b1a0a1693d01bfcac1e7330675e52e3507df19e4b4",
+            "replans": 1000,
+            "batch_planner_s": 339.6903,
+            "batch_adapt_s": 20.039587,
+            "peak_mb": 874.464355
+          },
+          "square": {
+            "sha256": "438874e0ed6fb08fa02d744844f5cb90c81e95ba420787a6720e2bef145049f8",
+            "replans": 1000,
+            "batch_planner_s": 337.856155,
+            "batch_adapt_s": 18.108439,
+            "peak_mb": 874.464355
+          }
+        }
+      }
+    }
+  }
+}
