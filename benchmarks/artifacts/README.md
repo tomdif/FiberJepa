@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-137 ZIP archives contain **93,331 files** including **269 PyTorch checkpoints**. Downloading all of them takes 8,303.2 MB. The installed files occupy 10.87 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+138 ZIP archives contain **93,619 files** including **269 PyTorch checkpoints**. Downloading all of them takes 8,329.3 MB. The installed files occupy 10.95 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -168,6 +168,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [unified-spans](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-spans.zip) | 19.6 | 96 | Sixteen ten-command camera schedules across 384 practice tasks and three fits. Every command of all 18,432 trials | [SHA-256](unified-spans.json) |
 | [unified-sparse-errors](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-sparse-errors.zip) | 12.4 | 12 | Independent errors after every command on the 10,008 pushes in the sparse-feedback study. All four controllers | [SHA-256](unified-sparse-errors.json) |
 | [unified-sparse](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-sparse.zip) | 18.4 | 84 | Ten-command observation test on additional PushT and FourRoom episodes and the public three-task suite, with regular and stale controls. All 21,180 attempts and replay receipts | [SHA-256](unified-sparse.json) |
+| [unified-uncertainty](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-uncertainty.zip) | 26.2 | 288 | Twelve ways to allocate the final search round on the practice tasks. All 27,648 action logs and replay receipts | [SHA-256](unified-uncertainty.json) |
 <!-- end inventory -->
 
 Each manifest specifies the filename, size and SHA-256 digest for the ZIP and for every installed file. When available, checkpoint entries also include the seed, training step and configuration fields. Each ZIP includes attribution and a `SHA256SUMS` list. The installer extracts payload files into `models/` and `results/`. Synthetic play archives also install the numeric groups and manifests in `data/contour/`.
