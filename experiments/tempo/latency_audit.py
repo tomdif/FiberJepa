@@ -54,6 +54,16 @@ def audit(backend="cpu", root=ROOT):
         reference = read(root / "cpu_1_tempo.json")
         check(read(root / "host.json"), reference)
         verify(read(root / "native.json"), reference)
+        omitted = None
+        for kind in ("eager", "trace"):
+            data = read(root / f"brake_{kind}.json")
+            require(data["skip_braked"] and data["trace"] == (kind == "trace"), "Timing mode")
+            verify(data, reference)
+            totals = [r["omitted"] for r in data["episodes"]]
+            require(all(type(n) is int and 0 <= n <= 25 for n in totals), "Skipped forecasts")
+            require(omitted is None or totals == omitted, "Different braking decisions")
+            omitted = totals
+            print(kind, sum(totals), "braking frames")
 
 
 if __name__ == "__main__":

@@ -29,6 +29,28 @@ The thread setting applies to the Python process. `trace_cpu` records the tensor
 
 Setup took 3.60 s in the public-interface test. Two full 25-command streams warmed the controller before measurement. Median goal processing took 5.20 ms. The timed action path starts from a uint8 RGB image in host memory, aligns the view from the measured board, estimates pose, plans, and returns a copied two-number action on the host. Each GPU timing also synchronizes. No disk I/O, simulator steps or logging enter the timer.
 
+## Can the controller skip unused forecasts?
+
+The brake has priority once the visible object is within the inner target. The normal controller still scores all 384 paths and discards the new solution on braking rows. The optional [skip_braked](../../../fiber/tempo/idle.py) mode skips that step when **every** row will brake. It still observes the frame and computes the stop, preserves its warm starts and consumes the usual random draws so it can resume on the next frame. It checks the local random stream before enabling the shortcut. On skipped frames `policy.solver.last_skip` is true and `policy.last_cost` is NaN. Disable this mode if you need the unused scores.
+
+```bash
+python -m examples.tempo --skip-braked
+python -m examples.tempo --trace --skip-braked
+```
+
+Call `skip_braked(policy)` after any call to `trace_cpu(policy)`. On one thread, 1,425 of the 3,000 frames allowed a skip. Both runs produced **exactly the original command bytes on every stream**. These are separate runs with the public controller interface. The rates depend on how often a stop is appropriate, so we report this optimization separately from the studies that score every candidate at every step. Different machines and loads can move the tail substantially.
+
+| Mode | Mean ms | Median ms | 95th | 99th | Worst | Under 100 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Eager with skips](brake_eager.json) | 29.32 | 38.26 | 71.03 | 87.29 | 167.77 | 2,989 / 3,000 |
+| [Traced with skips](brake_trace.json) | 21.59 | 28.94 | 51.76 | 63.73 | 143.59 | 2,998 / 3,000 |
+
+### PyTorch compatibility
+
+The tagged measurements used PyTorch 2.8.0. A second checkout with 2.15.0 ran the traced example and warned that [TorchScript is deprecated](https://docs.pytorch.org/docs/stable/notes/cpu_threading_torchscript_inference.html). The ordinary controller and the eager version with skips run without tracing. Compare commands within a fixed software version. Tiny numerical differences can change a later decision.
+
+A [small compatibility probe](../../../experiments/tempo/export_probe.py) used `torch.export.export` and the returned Python module with one synthetic input and a changed deadline and outline. After 20 searches, the final plans, score and random stream matched eager on both versions. Export took about 28–30 seconds. The median exported search alone took 107 ms with 2.8.0 and 98 ms with 2.15.0 in that probe. This measures execution of the exported graph without an optimizing backend. It excludes the camera and is separate from the 120-stream replay.
+
 ## Separate thread and trace effects
 
 All four schedules ran on every one of the 120 streams. Each of the 24 possible orders occurred five times. Timing began after switching the thread setting. All four schedules produced exactly the reference action bytes for all 120 streams. The machine also handled other work, including batch timing, so numbers from different passes can vary.
@@ -69,6 +91,9 @@ python -m experiments.tempo.latency --device cpu --batch 1 --out results/local-s
 python -m experiments.tempo.latency --device cpu --batch 40 --out results/local-speed
 python -m experiments.tempo.host_timing --run --out results/local-speed/host.json
 python -m experiments.tempo.native_timing --run --out results/local-speed/native.json
+python -m experiments.tempo.native_timing --run --skip-braked --out results/local-speed/brake_trace.json
+python -m experiments.tempo.native_timing --run --skip-braked --eager --out results/local-speed/brake_eager.json
+python -m experiments.tempo.export_probe
 ```
 
 To verify pixel identity with the original development trajectories use the [simulator environment](../../../docs/push-t-pro.md#2-prepare-a-linux-environment), fetch `tempo-development` and run `python -m experiments.tempo.timing_inputs --verify-only`. Every stored pose was first reconstructed by repeating the original commands.

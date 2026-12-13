@@ -15,6 +15,7 @@ def main():
     cli.add_argument(
         "--trace", action="store_true", help="Build a one-thread CPU trace before reset"
     )
+    cli.add_argument("--skip-braked", action="store_true", help="Omit search when already braking")
     args = cli.parse_args()
     policy = TempoPolicy(seed=0)
     if args.trace:
@@ -22,6 +23,11 @@ def main():
 
         torch.set_num_threads(1)
         trace_cpu(policy)
+    if args.skip_braked:
+        from fiber.tempo.idle import skip_braked
+
+        torch.set_num_threads(1)
+        skip_braked(policy)
     policy.reset(image("goal"))
     command = policy.act(image("start"))
     if command.shape != (1, 2) or not torch.isfinite(command).all() or command.abs().max() > 1:
