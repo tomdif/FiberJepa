@@ -1,5 +1,7 @@
 # Independent checks of the shared controller
 
+**[Read the 164,352 verified results](results.md).** Five of eight registered comparisons supported an improvement. [Unified on the same 5,376 cases](../transfer/short.md) adds a separate 16,128 attempts.
+
 [Protocol](protocol.md) · [Fixed image pairs and IDs](draws.csv) · [Sampling](../../../experiments/shared/sampling.py) · [Eight model controls plus two baselines](../../../experiments/shared/controls.py) · [Input checks](../../../experiments/shared/challenge.py) · [Run and replay](../../../experiments/shared/confirm.py) · [Analysis](../../../experiments/shared/confirm_report.py)
 
 The public comparisons use familiar draws. This study reserves different episodes before fitting, and includes later archive episodes and new reachable PushT scenes. Read the [reset audit](../families.md) when interpreting results. There are 5,376 cases and three training fits per arm. All ten Fiber variants run on all eight panels. The external E5 reference also runs on the 1,024 generated cases, bringing the planned total to 164,352 trials.

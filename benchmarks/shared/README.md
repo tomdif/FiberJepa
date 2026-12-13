@@ -14,6 +14,8 @@ The [development audit](discovery.md) traces the PushT failures to contact predi
 
 The [confirmation protocol](confirmation/protocol.md) fixes 5,376 start and goal pairs, ten shared controller variants and a separate INTACT reference on generated scenes. [Draws and image hashes](confirmation/draws.csv) and the [replay procedure](confirmation/README.md) are public.
 
+[Shorter independent tests](confirmation/results.md) now cover all 164,352 registered trials. A [separate check of Unified](transfer/short.md) found 94 recoveries and 75 losses by 50 commands, with remaining weaknesses on unseen resets and returns.
+
 ## First experiment
 
 **One 2.66M-parameter model solved 247 of 256 validation cases from a standing start.** With the same controller and the same settings in all four simulators, it matched the specialists on three tasks and trailed by seven on PushT. This first experiment selected a rule on validation cases. The separate [matched training design](design.md) sets aside new episodes before comparing the next models.

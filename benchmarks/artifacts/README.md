@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-147 ZIP archives contain **94,858 files** including **290 PyTorch checkpoints**. Downloading all of them takes 8,799.3 MB. The installed files occupy 11.73 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+149 ZIP archives contain **95,392 files** including **290 PyTorch checkpoints**. Downloading all of them takes 8,919.7 MB. The installed files occupy 12.10 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -82,6 +82,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [replication-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/replication-runs.zip) | 70.0 | 2,880 | 60 new shapes and cameras, 57,600 paired raw and rectified replays with all fitted matrices | [SHA-256](replication-runs.json) |
 | [revisit](https://github.com/tomdif/FiberJepa/releases/download/research-v1/revisit.zip) | 29.8 | 126 | Space controller and objective control on the original public PAARBench PushObj and Shift draws | [SHA-256](revisit.json) |
 | [shared-base](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-base.zip) | 22.8 | 66 | Matched shared models trained on narrower source episodes. Both weights and every validation action under all sixteen settings | [SHA-256](shared-base.json) |
+| [shared-confirmation](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-confirmation.zip) | 110.5 | 486 | Every trial record and native replay proof of the 164,352-run shared policy confirmation | [SHA-256](shared-confirmation.json) |
 | [shared-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-controls.zip) | 143.8 | 15 | Additional matched comparison weights for the independent shared-policy study. Three action fits, six combinations, two simpler models and four components for the velocity controls | [SHA-256](shared-controls.json) |
 | [shared-discovery](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-discovery.zip) | 33.7 | 195 | Development of the shared RGB policy. All trials and controls for the smaller tracking model, training components and fixed-candidate diagnostic | [SHA-256](shared-discovery.json) |
 | [shared-feedback](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-feedback.zip) | 2.5 | 48 | Local comparison with the released INTACT E5 actors under five-command visual feedback. Every action on the original public starts, no external weights | [SHA-256](shared-feedback.json) |
@@ -173,6 +174,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [unified-response](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-response.zip) | 19.9 | 144 | RGB response calibration on 256 practice scenes, three actuator settings, eight policies and three fits. All 18,432 sequences, effective command digests and replay receipts | [SHA-256](unified-response.json) |
 | [unified-retries](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-retries.zip) | 5.1 | 48 | All 6,144 action traces for 16 registered alternative partitions of the retry window on development episodes | [SHA-256](unified-retries.json) |
 | [unified-secants](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-secants.zip) | 16.4 | 192 | All 18,432 search comparisons using three matched fits and two camera intervals with action logs and native replay receipts | [SHA-256](unified-secants.json) |
+| [unified-short](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-short.zip) | 9.9 | 48 | Full actions and replay receipts for 16,128 supplementary Unified attempts on the earlier short case list | [SHA-256](unified-short.json) |
 | [unified-spans](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-spans.zip) | 19.6 | 96 | Sixteen ten-command camera schedules across 384 practice tasks and three fits. Every command of all 18,432 trials | [SHA-256](unified-spans.json) |
 | [unified-sparse-errors](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-sparse-errors.zip) | 12.4 | 12 | Independent errors after every command on the 10,008 pushes in the sparse-feedback study. All four controllers | [SHA-256](unified-sparse-errors.json) |
 | [unified-sparse](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-sparse.zip) | 18.4 | 84 | Ten-command observation test on additional PushT and FourRoom episodes and the public three-task suite, with regular and stale controls. All 21,180 attempts and replay receipts | [SHA-256](unified-sparse.json) |

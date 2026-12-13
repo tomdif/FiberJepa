@@ -1,5 +1,7 @@
 # A single policy on longer pushes and new routes
 
+[Short-task regression check](short.md) · [Longer follow-up](../deadlines/README.md) · [Large turns and returns](../turn_return/README.md)
+
 **[Fiber-JEPA Unified](../unified.md) raised success on long pushes from 71.19% to 96.29% and on FourRoom routes from 32.42% to 100%.** One checkpoint per training fit, the same five-command observation interval and the same planning rule handle both settings. All 27,648 attempts passed a separate simulator replay. These are local experiments in two simulators. There is no public leaderboard for these exact draws.
 
 [Plan](protocol.md) · [Registration before scoring](https://github.com/tomdif/FiberJepa/tree/44c2a42/benchmarks/shared/transfer) · [Analysis before grading](https://github.com/tomdif/FiberJepa/blob/3b703b3/experiments/shared/transfer_report.py) · [Every attempt](outcomes.csv) · [All deadlines and intervals](summary.json) · [Action traces and replay receipts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-transfer.zip) · [Checksums](../../artifacts/shared-transfer.json)

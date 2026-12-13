@@ -43,6 +43,7 @@ For the 25-command plans, Unified, Shared and E5 reobserve after five commands. 
 
 | Experiment | Inputs and task | Result | Records |
 | --- | --- | --- | --- |
+| [Shared and Unified on short tasks](shared/confirmation/results.md) | 5,376 pairs in four simulators | Later PushT 98.88% and 98.96%. Generated pushes 97.72% and 98.08% | [164,352 original](shared/confirmation/summary.json) · [16,128 Unified](shared/transfer/short.md) |
 | [Unified on additional episodes](shared/transfer/README.md) | Long pushes and opposite-quadrant crossings | PushT 96.29%, FourRoom 100% | [27,648 trials](shared/transfer/outcomes.csv) |
 | [When to try another path](shared/deadlines/README.md) | 834 more pushes, 856 more crossings | Unified 96.08% at 90, shorter retries 94.68% | [15,210 trials](shared/deadlines/outcomes.csv) |
 | [Unified on familiar tasks](shared/transfer/public.md) | Five moves per image | 3,590 / 3,600 short, 448 / 450 long | [All checks](shared/transfer/public.json) |
