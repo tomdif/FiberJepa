@@ -21,6 +21,21 @@ Median milliseconds per call after five warm-up streams for each method. The fir
 
 The two ten-move schedules use **different planning horizons**. Combined counts down to a 25-command attempt, then starts its longer retry. The two follow-up observations in this timing test fall on the short plans. Do not extrapolate that speed advantage to a whole 90-command rollout. Timings use fixed recorded frames. Each controller remembers what it requested, even when the next frame differs from the result of executing its request. Use simulator rollouts to measure success.
 
+## A100
+
+Median milliseconds per call using captured CUDA graphs for both policies. Each comparison alternates the running order on the same recordings at batch size one. The [raw records](a100/) include all 6,400 calls in both graph and eager execution, timing in nanoseconds and a hash of each returned command block. Three calls make up each ten-command stream. Its final planning horizon can be shorter for Combined.
+
+| Task | Commands | Earlier first | Combined first | Earlier later | Combined later |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| TwoRoom | 5 | [51.49](a100/tworoom_5_earlier_graph.json) | [56.42](a100/tworoom_5_combined_graph.json) | [34.70](a100/tworoom_5_earlier_graph.json) | [39.96](a100/tworoom_5_combined_graph.json) |
+| Reacher | 5 | [48.67](a100/reacher_5_earlier_graph.json) | [52.80](a100/reacher_5_combined_graph.json) | [30.96](a100/reacher_5_earlier_graph.json) | [36.87](a100/reacher_5_combined_graph.json) |
+| Cube | 5 | [48.57](a100/cube_5_earlier_graph.json) | [52.58](a100/cube_5_combined_graph.json) | [30.64](a100/cube_5_earlier_graph.json) | [35.84](a100/cube_5_combined_graph.json) |
+| PushT | 5 | [48.60](a100/pusht_5_earlier_graph.json) | [52.57](a100/pusht_5_combined_graph.json) | [30.68](a100/pusht_5_earlier_graph.json) | [36.06](a100/pusht_5_combined_graph.json) |
+| TwoRoom | 10 | [52.89](a100/tworoom_10_earlier_graph.json) | [56.64](a100/tworoom_10_combined_graph.json) | [48.27](a100/tworoom_10_earlier_graph.json) | [38.32](a100/tworoom_10_combined_graph.json) |
+| Reacher | 10 | [50.06](a100/reacher_10_earlier_graph.json) | [53.96](a100/reacher_10_combined_graph.json) | [43.93](a100/reacher_10_earlier_graph.json) | [33.31](a100/reacher_10_combined_graph.json) |
+| Cube | 10 | [50.03](a100/cube_10_earlier_graph.json) | [53.91](a100/cube_10_combined_graph.json) | [43.31](a100/cube_10_earlier_graph.json) | [33.21](a100/cube_10_combined_graph.json) |
+| PushT | 10 | [50.06](a100/pusht_10_earlier_graph.json) | [53.95](a100/pusht_10_combined_graph.json) | [43.01](a100/pusht_10_earlier_graph.json) | [33.46](a100/pusht_10_combined_graph.json) |
+
 ## Reproduce
 
 Start with the four LeWM archives as in the [training guide](../../shared/unified.md). From the source checkout use the same exploration seed and the 50 recorded starts per task. The cache contains only RGB, row indices and input history. The timing loop starts each session with zero history. Every controller goes first in rotation. Each record includes the input digest and a SHA-256 hash of each returned command block.
