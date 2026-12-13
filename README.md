@@ -37,6 +37,8 @@ If the camera updates only every ten moves, run `python examples/unified.py --in
 
 [Download Unified weights](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-proposals.zip) · [All 27,648 attempts](benchmarks/shared/transfer/outcomes.csv) · [Public comparisons](benchmarks/shared/transfer/public.md) · [Analysis and caveats](benchmarks/shared/transfer/README.md) · [Speed by device](benchmarks/performance/README.md)
 
+**How hard is it to bring the fingertip back?** The [turn and return study](benchmarks/shared/turn_return/README.md) used 1,024 new goals with verified solutions. Unified scored 91.44% across three fits. Penalizing predicted excursions beyond the image raised it to 93.39%. The hardest group required turning the object at least 120° and returning the fingertip to its start. A [separate replay](benchmarks/shared/candidates/README.md) tests every one of 492,288 candidate paths to see where planning breaks down.
+
 ### Earlier shared policy
 
 [Fiber-JEPA Shared](benchmarks/shared/policy.md) uses one 3.01M-parameter checkpoint for navigation, reaching, cube manipulation and pushing. It receives RGB images and a short action history. Its planner has the same settings across tasks and receives no task ID.

@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-139 ZIP archives contain **93,763 files** including **269 PyTorch checkpoints**. Downloading all of them takes 8,437.8 MB. The installed files occupy 11.06 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+140 ZIP archives contain **93,853 files** including **269 PyTorch checkpoints**. Downloading all of them takes 8,497.1 MB. The installed files occupy 11.25 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -169,6 +169,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [unified-spans](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-spans.zip) | 19.6 | 96 | Sixteen ten-command camera schedules across 384 practice tasks and three fits. Every command of all 18,432 trials | [SHA-256](unified-spans.json) |
 | [unified-sparse-errors](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-sparse-errors.zip) | 12.4 | 12 | Independent errors after every command on the 10,008 pushes in the sparse-feedback study. All four controllers | [SHA-256](unified-sparse-errors.json) |
 | [unified-sparse](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-sparse.zip) | 18.4 | 84 | Ten-command observation test on additional PushT and FourRoom episodes and the public three-task suite, with regular and stale controls. All 21,180 attempts and replay receipts | [SHA-256](unified-sparse.json) |
+| [unified-turn](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-turn.zip) | 59.3 | 90 | Full action histories and physical replay checks for all 46,080 attempts on 1,024 feasible pushes, including INTACT E5 at three intervals | [SHA-256](unified-turn.json) |
 | [unified-uncertainty](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-uncertainty.zip) | 26.2 | 288 | Twelve ways to allocate the final search round on the practice tasks. All 27,648 action logs and replay receipts | [SHA-256](unified-uncertainty.json) |
 <!-- end inventory -->
 
