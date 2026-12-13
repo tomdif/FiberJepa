@@ -4,6 +4,8 @@
 
 [Plan](protocol.md) · [Registration before scoring](https://github.com/tomdif/FiberJepa/tree/44c2a42/benchmarks/shared/transfer) · [Analysis before grading](https://github.com/tomdif/FiberJepa/blob/3b703b3/experiments/shared/transfer_report.py) · [Every attempt](outcomes.csv) · [All deadlines and intervals](summary.json) · [Action traces and replay receipts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-transfer.zip) · [Checksums](../../artifacts/shared-transfer.json)
 
+[The second study](../deadlines/README.md) found 96.08% success by command 90 on 834 additional pushes and 100% on 856 new room crossings. Shortening the retry helped by 75 but hurt by 90. See also the [public comparisons](public.md) and [diagnostic replay](../diagnosis/README.md).
+
 ## What made the difference?
 
 For a push, reaching the right place with the fingertip is only half the problem. The approach decides whether the block moves, turns or stays still. The new policy learns alternative approaches from demonstrations. With the search held at **641 candidates per decision**, the learned paths recovered 355 failures and lost 49 successes. That is **+9.96 percentage points** with an adjusted interval of +7.63 to +12.48.

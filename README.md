@@ -25,7 +25,7 @@ We also tested what happens when another group supplies the plans. On [D-JEPA’
 
 ## One model across four tasks
 
-**[Fiber-JEPA Unified](benchmarks/shared/unified.md)** learns alternative approaches from demonstrations and routes around visible obstacles. On [new episodes](benchmarks/shared/transfer/README.md) it raised long PushT success from **71.19% to 96.29%** and FourRoom success from **32.42% to 100%** over Shared. The same 3.59M-parameter fit handles both. The study used 1,024 pushes and 512 routes, each repeated with three fits. At a fixed search size, learned proposals added **9.96 percentage points** on long pushes. The longer retry improved success by command 90 but hurt it at 75.
+**[Fiber-JEPA Unified](benchmarks/shared/unified.md)** learns alternative approaches from demonstrations and routes around visible obstacles. On [new episodes](benchmarks/shared/transfer/README.md) it raised long PushT success from **71.19% to 96.29%** and FourRoom success from **32.42% to 100%** over Shared. The same 3.59M-parameter fit handles both. The study used 1,024 pushes and 512 routes, each repeated with three fits. At a fixed search size, learned proposals added **9.96 percentage points** on long pushes. The longer retry improved success by command 90 but hurt it at 75. A [second study](benchmarks/shared/deadlines/README.md) recorded **96.08%** on another 834 push episodes and **100%** on 856 additional room crossings.
 
 ```bash
 python -m pip install -e ".[unified]"
