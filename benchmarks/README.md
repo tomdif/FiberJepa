@@ -11,6 +11,7 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 | [Shape and camera transfer](transfer/README.md) | Four matched planners, 25 commands including the hold | New shapes and views together. Fiber 125 / 4,320, Smooth 86, Chord 58, Static 110. | [Paired analysis](transfer/summary.json) · [Replays](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-transfer.html) |
 | [Contour](contour/README.md) | 60 fresh pairs with the same 25-command limit and 60 pairs repeated separately | Fresh panel, 5,416 / 7,200 for Contour and 1,401 for the prior aligned policy. Removing the latent matching loss produced 5,470. | [Twelve contrasts](contour/summary.json) · [Fresh grades](contour/fresh.csv) · [Replays](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-contour.html) |
 | [Transfer replication](replication/README.md) | 60 new shape and camera pairs, 25 commands, four planners and two views of each start | Fiber 86 / 7,200 raw and 1,454 / 7,200 aligned. No clear advantage over the simpler conversion. | [All seven contrasts](replication/summary.json) · [Every attempt](replication/trials.csv) · [Figure](../docs/assets/replication.svg) |
+| [PAARBench adaptation](paarbench/response.md) | Frozen predictor corrected online with the episode’s measured command response | Shift 153 / 450 (34.00%), up 4.00 points on Frozen and 6.89 behind AdaJEPA v2 | [Trials](paarbench/response-first.csv) · [Paired intervals](paarbench/response-results.json) |
 | [PAARBench controller](paarbench/README.md) | PushObj and held-out PushObj Shift, joint pose and pusher target by 100 | Shift 338 / 1,350 (25.04%), regular 991 / 1,800 (55.06%) | [First hits](paarbench/frozen-first.csv) · [Upstream records](paarbench/upstream.csv) |
 | [Standard public draws](standard/README.md) | TwoRoom, Reacher, Cube and PushT. Up to five prior actions for Fiber and INTACT. | Fiber 3,600 / 3,600, INTACT 3,437 / 3,600. Familiar public tasks. | [First hits](standard/official.csv) · [Splits](standard/split.json) |
 | [Single-cube controls](cube/README.md) | 1,000 reserved starts, three fits and four ways to train or correct a 25-command plan | Fiber, Unprojected and Aligned 3,000 / 3,000 each. Inverse 2,999. | [Paired action errors](cube/summary.json) · [Trials](cube/trials.csv) |
@@ -29,7 +30,7 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 ## Evaluation still in progress
 
 - [BEHAVIOR-1K](behavior/README.md) tests a single household task. Recorded-action forecasts and live task success are different measurements.
-- [PAARBench](paarbench/adapter-protocol.md) evaluates online adaptation. This is separate from the frozen controller above.
+- [Fiber Bridge](paarbench/bridge-protocol.md) tests a second PAARBench adapter and its matched control.
 - [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The completed Fiber rows above do not imply a completed head-to-head comparison.
 
 ## Verify the results

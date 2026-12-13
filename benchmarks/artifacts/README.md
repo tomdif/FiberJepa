@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-30 ZIP archives contain **14,361 files** including **143 PyTorch checkpoints**. Downloading all of them takes 1,383.7 MB. The installed files occupy 2.37 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+31 ZIP archives contain **14,412 files** including **143 PyTorch checkpoints**. Downloading all of them takes 1,385.1 MB. The installed files occupy 2.39 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -49,6 +49,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [multi-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multi-models.zip) | 31.8 | 17 | Multi-cube sensing, arm and grip models, state-only controls and calibration | [SHA-256](multi-models.json) |
 | [multi-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multi-runs.zip) | 144.2 | 76 | OGBench two, three, four and eight cubes, RGB controls and development runs | [SHA-256](multi-runs.json) |
 | [paar-frozen](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-frozen.zip) | 8.7 | 63 | PAARBench PushObj and PushObj Shift, 3,150 replayed controller trials, commands and errors | [SHA-256](paar-frozen.json) |
+| [paar-response](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-response.zip) | 1.4 | 51 | PAARBench Response test and selection with per-replan metrics | [SHA-256](paar-response.json) |
 | [paired-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paired-runs.zip) | 113.5 | 16 | Matched eight-cube runs, including action arrays, call times, goal and initial hashes | [SHA-256](paired-runs.json) |
 | [pro-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/pro-controls.zip) | 33.7 | 51 | Development-only Push-T Pro training controls and all proposal traces | [SHA-256](pro-controls.json) |
 | [radio-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/radio-models.zip) | 0.1 | 2 | R1Pro arm prediction, fitted link geometry and two residual networks trained on public demonstrations | [SHA-256](radio-models.json) |

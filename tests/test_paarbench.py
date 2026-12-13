@@ -63,3 +63,31 @@ def test_incomplete_miss_is_invalid(tmp_path):
         + "\n"
     )
     assert trace(p, 1) == [10]
+
+
+def test_response_selection_and_shift_are_separate():
+    from experiments.paarbench.analyze_adapters import decode_first, records
+
+    info, table = records("response")
+    hits, tuning = decode_first("response", info, table)
+    assert (hits["pushobj_shift"] > 0).sum() == 153
+    assert "pushobj_shift" not in tuning
+    assert [v["hits"] for v in tuning["pushobj"]] == [113, 118, 113]
+    info["pushobj_shift"]["params"]["ridge"] = 10.0
+    with pytest.raises(ValueError, match="inherited"):
+        decode_first("response", info, table)
+
+
+def test_adapter_grid_ties_and_expansions():
+    from experiments.paarbench.analyze_adapters import selection
+
+    cols = {f"test{s}": {} for s in (100, 200, 300)}
+    for i, (ridge, score) in enumerate(
+        zip([0.1, 1.0, 10.0, 100.0], [0.5, 0.6, 0.7, 0.7], strict=True)
+    ):
+        cols[f"select{i:02d}"] = dict(
+            params=dict(ridge=ridge), success=score, wall_seconds=4.0, n=200
+        )
+    assert len(selection("response", cols, {"ridge": 10.0})) == 4
+    with pytest.raises(ValueError, match="Winner"):
+        selection("response", cols, {"ridge": 100.0})

@@ -4,6 +4,10 @@ How well does a controller that learned to move a T handle unfamiliar objects? W
 
 There are two distinct experiments. The [controller protocol](frozen-protocol.md) allows our own predictor, proposals, budget and replanning schedule. We record the results here for comparison. Only the [adaptation protocol](adapter-protocol.md) uses the official method interface, planner, pretrained predictor and selection procedure. All measurements here are local. No leaderboard submission has been made.
 
+## Online adaptation
+
+[Fiber Response](response.md) reached **153 / 450 (34.00%)** on PushObj Shift with the upstream planner and a frozen predictor corrected using the current episode. The paired gain over the batched Frozen baseline was 4.00 points [0.48, 7.57]. The published AdaJEPA v2 result was 40.89%. See the [second adapter protocol](bridge-protocol.md) for the follow-up experiment.
+
 ## Frozen controller
 
 [Registered source, weights and targets](frozen-lock.json) · [Per-draw first hits](frozen-first.csv) · [Full statistics](frozen-results.json) · [Commands and checkpoint errors](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-frozen.zip)
