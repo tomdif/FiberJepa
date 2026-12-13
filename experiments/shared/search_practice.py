@@ -30,11 +30,15 @@ from .uncertainty_report import metadata
 
 
 def agent(module, k, s, step):
+    if hasattr(module, "make_agent"):
+        return module.make_agent(k, s, step)
     actor = build(weights("unified", s), "cpu", step, "pose")
     return module.install(actor, k)
 
 
 def expected(module, prior, k, s, step):
+    if hasattr(module, "policy_spec"):
+        return module.policy_spec(prior, k, s, step)
     who = metadata(prior, step, "pose", s, "cpu")
     if (spec := module.TRIALS[k]) is not None:
         who[module.KEY] = asdict(spec)
@@ -156,7 +160,10 @@ def score(a):
 
 def report(module, text):
     tables, n = decode(module, text)
-    old = earlier(PREVIOUS.read_text())
+    if hasattr(module, "baseline"):
+        old = module.baseline()
+    else:
+        old = {key: group["pose"] for key, group in earlier(PREVIOUS.read_text()).items()}
     results = {}
     for k in module.TRIALS:
         panels = {}
@@ -174,7 +181,7 @@ def report(module, text):
             )
         results[k] = dict(points=points, cost=cost, panels=panels)
     repeated = {
-        f"{step}_{p}": int(np.sum(group["ordinary"] != old[step, p]["pose"]))
+        f"{step}_{p}": int(np.sum(group["ordinary"] != old[step, p]))
         for (step, p), group in tables.items()
     }
     return dict(
