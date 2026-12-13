@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-94 ZIP archives contain **36,489 files** including **217 PyTorch checkpoints**. Downloading all of them takes 3,490.5 MB. The installed files occupy 4.79 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+95 ZIP archives contain **36,495 files** including **217 PyTorch checkpoints**. Downloading all of them takes 3,490.6 MB. The installed files occupy 4.79 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -44,6 +44,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [cube-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/cube-controls.zip) | 59.5 | 6 | Aligned and inverse-only Cube retraining controls | [SHA-256](cube-controls.json) |
 | [cube-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/cube-runs.zip) | 1.4 | 102 | Single Cube trials including all three control fits | [SHA-256](cube-runs.json) |
 | [development-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/development-models.zip) | 64.4 | 7 | Exploratory fits including an intermediate Cube pilot, excluded from primary comparisons | [SHA-256](development-models.json) |
+| [droid-crossbuild](https://github.com/tomdif/FiberJepa/releases/download/research-v1/droid-crossbuild.zip) | 0.1 | 6 | Independent A100 reproduction of all 144 alternate step-size H-JEPA predictions on DROID. Compare with solver-droid | [SHA-256](droid-crossbuild.json) |
 | [droid-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/droid-models.zip) | 112.4 | 7 | Recorded robot path prediction and controls | [SHA-256](droid-models.json) |
 | [droid-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/droid-runs.zip) | 53.9 | 7 | DROID action forecasts, comparison paths, metrics and disjoint split registry | [SHA-256](droid-runs.json) |
 | [fixture-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/fixture-runs.zip) | 50.3 | 37 | Simulated precision tests, perturbations, development and confirmation | [SHA-256](fixture-runs.json) |

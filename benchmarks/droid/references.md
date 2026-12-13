@@ -16,7 +16,18 @@ A start image and end image define the problem. The model or optimizer returns 3
 | LeWM with inverse dynamics | 0.31398 | 0.32799 | 0.36507 | 0.33568 | 0.3357 | 0.240 m |
 | H-JEPA, alternate level-two rate | 0.33385 | 0.35812 | 0.35008 | 0.34735 | — | 0.240 m |
 
-The [paper table in the release](https://github.com/kevinghst/H-JEPA/blob/3cae9e340b2a9c8e00f2302ed1af8f9e9ab7f7c7/docs/RESULTS.md#droid-planning-figure-9b) reports values multiplied by 100. HWM and LeWM match to published precision. H-JEPA is lower here by 0.00187 in skill. We do not know why. The primary settings followed the [published command and YAML](README.md#reference-solver-settings), including 0.3 for the second level. The alternate 0.01 from the source comment used the same checkpoints in a separate run. Primary solvers ran on an A100 with PyTorch 2.7.1 and CUDA build 12.6. The alternate run used an RTX PRO 6000 and CUDA build 12.8. The difference in hardware and build limits attribution to the learning rate alone.
+The [paper table in the release](https://github.com/kevinghst/H-JEPA/blob/3cae9e340b2a9c8e00f2302ed1af8f9e9ab7f7c7/docs/RESULTS.md#droid-planning-figure-9b) reports values multiplied by 100. HWM and LeWM match to published precision. H-JEPA is lower here by 0.00187 in skill. We do not know why. The primary settings followed the [published command and YAML](README.md#reference-solver-settings), including 0.3 for the second level. The alternate 0.01 from the source comment used the same checkpoints in a separate run. Primary solvers ran on an A100 with PyTorch 2.7.1 and CUDA build 12.6. The alternate run first used an RTX PRO 6000 and PyTorch 2.7.1 with CUDA build 12.8. We repeated the alternate rate on the same A100 build as the primary run.
+
+## Repeating the alternate rate across GPUs
+
+All 144 plans changed in at least one float. The largest difference in one XYZ increment was 0.0000001845 m. The alternate score was 0.3473511292 on the RTX PRO 6000 and 0.3473511243 on the A100. The largest absolute change in the skill of a single plan was below 0.000001. Thus the lower score at the alternate rate also appears with the hardware and build held fixed. This check concerns that one setting and leaves the difference from the primary paper value unexplained. The repeat adds no new clips.
+
+[Matched measurements](crossbuild.json) · [Second set of plans and metadata](../artifacts/droid-crossbuild.json) · [Verification code](../../experiments/references/crossbuild.py)
+
+```bash
+python tools/artifacts.py fetch solver-droid droid-crossbuild droid-runs
+python -m experiments.references.crossbuild
+```
 
 ## Paired changes
 
