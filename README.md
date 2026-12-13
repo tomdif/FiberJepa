@@ -2,7 +2,7 @@
 
 **Many paths can reach the same point. What will each path move along the way?**
 
-[What sets Fiber apart](docs/differences.md) · [All benchmarks](benchmarks/README.md) · [Weights and trial data](benchmarks/artifacts/README.md) · [Method](docs/method.md) · [Model card](MODEL_CARD.md) · [Training](docs/push-t-pro.md) · [Evidence](benchmarks/pusht-pro/README.md) · [JEPA research index](docs/survey/README.md) · [Related work and licenses](docs/related-work.md)
+[What sets Fiber apart](docs/differences.md) · [All benchmarks](benchmarks/README.md) · [Model size and latency](benchmarks/performance/README.md) · [Weights and trial data](benchmarks/artifacts/README.md) · [Method](docs/method.md) · [Model card](MODEL_CARD.md) · [Training](docs/push-t-pro.md) · [Evidence](benchmarks/pusht-pro/README.md) · [JEPA research index](docs/survey/README.md) · [Related work and licenses](docs/related-work.md)
 
 A robot can reach the same point by taking many paths. In a pushing task, one path misses the object, one slides it, and another spins it. Fiber-JEPA learns how a control moves the part of the scene the robot can influence directly. It uses that response to construct plans, then predicts what else will move along each path.
 
@@ -120,6 +120,26 @@ A [separate test of six timing rules](benchmarks/tempo/extensions/README.md) use
 A [second timing study](benchmarks/tempo/clock/README.md) confirmed the effect on 6,400 different starts. The early switch completed 88.14% by 25, **99.20% by 30** and 99.92% by 40. Relative to the same policy without early switching it gained 144 and lost 16 successes at 30 across three fits, a net 0.67 points [0.51, 0.84].
 
 In a [separate stress test](benchmarks/tempo/corners/README.md#independent-test), every L-shaped part started next to two walls. A sliding maneuver increased success from 82.45% to **97.36% by move 80**. It needed time to make room for the finger. By 25 commands it solved just 1.20%. [Watch Sweep and Ratchet side by side](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-corners.html). The recovery rule is hand-written. Both controllers used the same learned planner.
+
+<!-- size-latency:start -->
+## Model size and planning latency
+
+Times are for one input at a time after warm-up. The 95th percentile (p95) shows how long the slower calls took. FP32 size counts four bytes per parameter. Runtime memory also includes activations, search buffers and other state.
+
+| Task and controller | Device | Output per call | Parameters | FP32 MiB | Median ms | p95 ms |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| [Tempo, traced](benchmarks/tempo/latency/native.json) | Apple M3 Max | 1 command | 938,353 | 3.58 | 38.12 | 58.92 |
+| [Tempo, traced with brake skips](benchmarks/tempo/latency/brake_trace.json) | Apple M3 Max | 1 command | 938,353 | 3.58 | 28.94 | 51.76 |
+| [Contour](benchmarks/tempo/latency/cpu_1_contour.json) | Apple M3 Max | 1 command | 80,741 | 0.31 | 46.76 | 69.64 |
+| [TwoRoom · Fiber](benchmarks/latency/tworoom.json) | CPU on A100 host | 25-command plan | 30,428 | 0.12 | 4.74 | 7.41 |
+| [Reacher · Fiber](benchmarks/latency/reacher.json) | CPU on A100 host | 25-command plan | 22,110 | 0.08 | 4.45 | 5.22 |
+| [Cube · Fiber](benchmarks/latency/cube.json) | A100 | 25-command plan | 2,655,791 | 10.13 | 7.51 | 11.75 |
+| [Cube · LeWM](benchmarks/latency/cube.json) | A100 | 25-command plan | 18,034,628 | 68.80 | 562.15 | 567.36 |
+
+[Results by model and device](benchmarks/performance/README.md) · [Download timing summary](benchmarks/performance/calls.csv)
+
+The Cube comparison uses the standard 25-command planner on an A100. Tempo and Contour run a feedback loop on an Apple M3 Max. A plan time cannot be divided by its length to estimate feedback latency.
+<!-- size-latency:end -->
 
 ## Standard visual control
 

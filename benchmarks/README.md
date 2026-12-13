@@ -1,8 +1,30 @@
 # Benchmark index
 
-[Download weights and trial records](artifacts/README.md) · [How Fiber differs](../docs/differences.md) · [License and credit](../NOTICE)
+[Results by task](#results-by-task) · [Model size and timing data](performance/README.md) · [Download weights and trial records](artifacts/README.md) · [How Fiber differs](../docs/differences.md) · [License and credit](../NOTICE)
 
 These are local research runs. A row is a particular evaluation contract. Repeated training seeds on one task are repeated measurements. Different observation rules, command limits and success tests make a pooled ranking misleading.
+
+<!-- size-latency:start -->
+## Model size and planning latency
+
+Times are for one input at a time after warm-up. The 95th percentile (p95) shows how long the slower calls took. FP32 size counts four bytes per parameter. Runtime memory also includes activations, search buffers and other state.
+
+| Task and controller | Device | Output per call | Parameters | FP32 MiB | Median ms | p95 ms |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| [Tempo, traced](tempo/latency/native.json) | Apple M3 Max | 1 command | 938,353 | 3.58 | 38.12 | 58.92 |
+| [Tempo, traced with brake skips](tempo/latency/brake_trace.json) | Apple M3 Max | 1 command | 938,353 | 3.58 | 28.94 | 51.76 |
+| [Contour](tempo/latency/cpu_1_contour.json) | Apple M3 Max | 1 command | 80,741 | 0.31 | 46.76 | 69.64 |
+| [TwoRoom · Fiber](latency/tworoom.json) | CPU on A100 host | 25-command plan | 30,428 | 0.12 | 4.74 | 7.41 |
+| [Reacher · Fiber](latency/reacher.json) | CPU on A100 host | 25-command plan | 22,110 | 0.08 | 4.45 | 5.22 |
+| [Cube · Fiber](latency/cube.json) | A100 | 25-command plan | 2,655,791 | 10.13 | 7.51 | 11.75 |
+| [Cube · LeWM](latency/cube.json) | A100 | 25-command plan | 18,034,628 | 68.80 | 562.15 | 567.36 |
+
+[Results by model and device](performance/README.md) · [Download timing summary](performance/calls.csv)
+
+The Cube comparison uses the standard 25-command planner on an A100. Tempo and Contour run a feedback loop on an Apple M3 Max. A plan time cannot be divided by its length to estimate feedback latency.
+<!-- size-latency:end -->
+
+## Results by task
 
 | Experiment | Inputs and task | Result | Records |
 | --- | --- | --- | --- |

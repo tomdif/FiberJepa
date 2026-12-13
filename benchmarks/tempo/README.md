@@ -44,7 +44,7 @@ In [16,640 feedback trials](rally/README.md), none of eight uses of the speed ta
 
 ## Plan a push on CPU
 
-The [CPU timing report](latency/README.md) gives a one-thread option, command parity and tail delays on 3,000 frames. Pass `--trace` to the example below to try it. The optional `--skip-braked` flag omits unused searches while all rows are braking.
+The [performance table](../performance/README.md) compares model sizes and measured delays. The [CPU timing report](latency/README.md) gives a one-thread option, command parity and tail delays on 3,000 frames. Pass `--trace` to the example below to try it. The optional `--skip-braked` flag omits unused searches while all rows are braking.
 
 After [installation](../../README.md#try-it-on-cpu), try the trained controller with the same two images used by [Contour](../contour/README.md). The goal and start are RGB images in the repository. This example needs no simulator.
 

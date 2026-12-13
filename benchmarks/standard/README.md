@@ -2,6 +2,8 @@
 
 The four environments come from [LeWorldModel](https://github.com/lucas-maes/le-wm). The experiments below use three different evaluation procedures. They have overlapping task families and different information budgets. Do not pool the scores.
 
+[Parameter counts, sizes and measured latency](../performance/README.md#standard-visual-control) · [Raw timings](../latency/README.md)
+
 ## Shared public starts
 
 Each task has three draws of 100 starts. One TwoRoom start repeats across draws, so there are 1,199 distinct starts. Fiber and INTACT each use three models trained with seeds 0, 42 and 3072. LeWM uses one released checkpoint per task. All systems have 50 commands and may replan after 25.

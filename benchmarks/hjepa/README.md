@@ -21,6 +21,19 @@ The offsets in the released [task files](../../scripts/get_hjepa.py) are 20 on C
 
 For each task we averaged the success indicators across that controller's three fits. We then resampled whole source episodes 50,000 times with replacement, keeping all tasks from each selected source together and using the same draw for each controller. PushT has 21 distinct source episodes and the other panels have 50 each. Intervals are descriptive, unadjusted and conditional on the weights. They do not quantify future hardware reliability.
 
+## Model size
+
+These are parameter counts for a single fitted controller on the named task. The four Fiber policies have different architectures. They commit ten actions at a time. The [standard plan timings](../performance/README.md) use a different protocol.
+
+| Task | Fiber | H-JEPA | LeWM |
+| --- | ---: | ---: | ---: |
+| Cube | 2,655,791 | 47,092,200 | 11,288,196 |
+| PushT | 1,767,931 | 23,222,714 | 11,288,046 |
+| Visual AntMaze | 2,117,869 | 34,758,834 | 12,349,210 |
+| FourRoom | 7,909 | 21,664,134 | 14,714,170 |
+
+[Model records](native.json) · [Reference checkpoints](reference-runs.json) · [Registered timing intervention on Cube](stride/protocol.md)
+
 ## When the answer changes
 
 The half-budget check below is exploratory. It uses first success during the original rollout. No planner was given a new deadline or retrained. Mean commands includes failures at the published cap, with columns in Fiber, H-JEPA, LeWM order.
