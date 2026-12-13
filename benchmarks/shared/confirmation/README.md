@@ -6,6 +6,18 @@ The public comparisons use familiar draws. This study reserves different episode
 
 The control policy receives RGB and its own history. The runner initializes the simulator separately, and verifies each start and goal frame against [the drawing record](draws.csv). After finishing a file it initializes fresh simulators, replays each recorded action without querying a model and checks the native success command. Each file has a companion replay receipt. An interrupted run can reuse a completed file only after replaying it. The programs do not choose models from intermediate scores.
 
+## Frozen inputs
+
+The [registration before scoring](https://github.com/tomdif/FiberJepa/tree/37c1543/benchmarks/shared/confirmation) fixes 30 training and evaluation files with distinct model hashes. The [additional controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-controls.zip) complete that set with 15 more fits and assemblies. All have [SHA-256 digests](../../artifacts/shared-controls.json). The [earlier Unified registration](../transfer/protocol.md) also calls for a separate descriptive check of the same 5,376 goals using the larger controller.
+
+From the checkout root, verify the study alone or download all 30 weight files and reconstruct the tensor checks.
+
+```bash
+python -m experiments.shared.challenge verify
+python tools/artifacts.py fetch shared-base shared-policy shared-replication shared-discovery shared-controls
+python -m experiments.shared.challenge weights
+```
+
 ## Earlier Cube episodes
 
 Before scoring, we compared every Cube draw with 190 distinct episodes used earlier for the [pickup studies](../../hjepa/stride/README.md). None of the 64 reserved Cube sources recurs there. Of the additional 1,024 episodes, **35** occurred in an earlier study. Six were development episodes, 20 were reserved pickups and nine were public H-JEPA tasks. Nineteen are in the random half of the additional draw and 16 in the lifting half. None starts at exactly the same time, but 11 windows share at least one frame.
