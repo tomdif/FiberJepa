@@ -36,10 +36,12 @@ evidence:
 	$(PYTHON) -m experiments.paarbench.analyze_adapters control
 	$(PYTHON) -m experiments.paarbench.analyze_adapters chart
 	$(PYTHON) -m experiments.paarbench.switches chart
+	$(PYTHON) -m experiments.paarbench.analyze_adapters delta
+	$(PYTHON) -m experiments.paarbench.switches delta
 	$(PYTHON) -m experiments.paarbench.slope_audit
 	$(PYTHON) -m experiments.paarbench.maze_audit
 	$(PYTHON) -m experiments.paarbench.maze_effects
-	$(PYTHON) -m experiments.paarbench.frontier response bridge control chart transport off
+	$(PYTHON) -m experiments.paarbench.frontier response bridge control chart delta transport off
 	$(PYTHON) -m experiments.behavior.records training
 	$(PYTHON) -m experiments.behavior.records public
 	$(PYTHON) -m experiments.behavior.reach_pairs

@@ -10,7 +10,7 @@ There are two distinct experiments. The [controller protocol](frozen-protocol.md
 
 [Fiber Bridge](bridge.md) increased the Shift count to **181 / 450 (40.22%)** and reached **229 / 450 (50.89%)** on PushT. It solved more tasks than Frozen but had a larger median final error on joint failures. The [registered control](bridge.md#does-the-motion-feedback-help) solved 187 / 450 on Shift without mixing in the measured response. We include the [full benchmark metrics](frontier/bridge.json).
 
-[Fiber Chart](chart.md) used optional training videos to correct predicted features with a measured estimate of the fingertip's motion. It reached **192 / 450 (42.67%)** on Shift, with a paired difference of +2.44 points [−0.80, 5.65] against Bridge. It did worse on PushT, down 6.67 points [−11.46, −1.95]. The [Delta protocol](delta-protocol.md) asks whether predicting the change from the most recent image can improve on Chart.
+[Fiber Chart](chart.md) used optional training videos to correct predicted features with a measured estimate of the fingertip's motion. It reached **192 / 450 (42.67%)** on Shift, with a paired difference of +2.44 points [−0.80, 5.65] against Bridge. It did worse on PushT, down 6.67 points [−11.46, −1.95]. [Delta](delta.md) gained two completions against Chart on Shift, an inconclusive +0.44 [−2.25, 3.15]. On PushT it gained 46 for **245 / 450 (54.44%)**.
 
 [Slope and its matched control](slope-protocol.md) test whether teaching the predictor which way to change a plan helps on Shift. Both start from Delta and use the same amount of practice.
 

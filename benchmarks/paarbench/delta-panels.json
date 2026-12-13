@@ -1,0 +1,506 @@
+{
+  "pushobj": {
+    "sha256": "06447fa21cb5b26c64bea0d28b723b667fc752c01be89a18b6616943305ea21a",
+    "params": {
+      "pred_lr": 0.002,
+      "mix": 0.8,
+      "steps": 5,
+      "horizon": 5,
+      "memory": 6
+    },
+    "selection_rule": "none (params authored, not selected)",
+    "selection_cost_columns": 0,
+    "selection_cost_basis": "authored",
+    "success": 0.715,
+    "columns": {
+      "test100": {
+        "complete": true,
+        "setting": "pushobj",
+        "cohort": "test100",
+        "seed": 100,
+        "tag": "fiber_delta",
+        "n_evals": 50,
+        "n": 200,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "T": 0.72,
+          "L": 0.78,
+          "Z": 0.8,
+          "+": 0.66
+        },
+        "success": 0.74,
+        "failures": [],
+        "wall_seconds": 1859.7,
+        "sha256": "834edee8a490a87296a0f4295487b262381bc61e9c3e43027b19961a4f3e3345",
+        "traces": {
+          "T": {
+            "sha256": "5985d2a841541666410061e5fd3e85d60a24da172105a7122601b1d2bb2f4c8d",
+            "replans": 1000,
+            "batch_planner_s": 363.386498,
+            "batch_adapt_s": 20.169167,
+            "peak_mb": 877.784668
+          },
+          "L": {
+            "sha256": "8e4b7169192a3db07c6886b682305cf3f160842e4329a4c8a3caf4cecaa2dd23",
+            "replans": 1000,
+            "batch_planner_s": 426.640772,
+            "batch_adapt_s": 24.046212,
+            "peak_mb": 877.784668
+          },
+          "Z": {
+            "sha256": "cb713735901c7768ec0c7594434af55a8eecd6dca56500ca71c569f9f181a2e1",
+            "replans": 1000,
+            "batch_planner_s": 372.562614,
+            "batch_adapt_s": 19.565316,
+            "peak_mb": 877.784668
+          },
+          "+": {
+            "sha256": "deb729be79db843c44e20a46c8fdeeab1d0950e5664618301401b45e056f42e0",
+            "replans": 1000,
+            "batch_planner_s": 393.944284,
+            "batch_adapt_s": 22.490721,
+            "peak_mb": 877.784668
+          }
+        }
+      },
+      "test200": {
+        "complete": true,
+        "setting": "pushobj",
+        "cohort": "test200",
+        "seed": 200,
+        "tag": "fiber_delta",
+        "n_evals": 50,
+        "n": 200,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "T": 0.72,
+          "L": 0.74,
+          "Z": 0.8,
+          "+": 0.66
+        },
+        "success": 0.73,
+        "failures": [],
+        "wall_seconds": 1930.6,
+        "sha256": "6ed771dea30552d83e6cfbe71a6f113f247ee5bebeee81f104331d5ad385a0df",
+        "traces": {
+          "T": {
+            "sha256": "41c9da4ce1887f3bd4cd9d2773c2b15167794ca4cd4b4041e44e630537013fda",
+            "replans": 1000,
+            "batch_planner_s": 407.720805,
+            "batch_adapt_s": 22.227729,
+            "peak_mb": 877.784668
+          },
+          "L": {
+            "sha256": "fb5c994eb1a1e9b34fc65336837d7a0f8fc16c361282b77056e7e25f592563cf",
+            "replans": 1000,
+            "batch_planner_s": 403.552153,
+            "batch_adapt_s": 22.658791,
+            "peak_mb": 877.784668
+          },
+          "Z": {
+            "sha256": "86ce90d170c263fd6ea019d4dad37da859d9ee1945647075b7ead9f906f60f98",
+            "replans": 1000,
+            "batch_planner_s": 402.783198,
+            "batch_adapt_s": 21.968879,
+            "peak_mb": 877.784668
+          },
+          "+": {
+            "sha256": "241228cc0d276d3d477b1229891f50bf76c9a13445687954ac0ed3b9683fa738",
+            "replans": 1000,
+            "batch_planner_s": 399.630028,
+            "batch_adapt_s": 22.472861,
+            "peak_mb": 877.784668
+          }
+        }
+      },
+      "test300": {
+        "complete": true,
+        "setting": "pushobj",
+        "cohort": "test300",
+        "seed": 300,
+        "tag": "fiber_delta",
+        "n_evals": 50,
+        "n": 200,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "T": 0.66,
+          "L": 0.68,
+          "Z": 0.72,
+          "+": 0.64
+        },
+        "success": 0.675,
+        "failures": [],
+        "wall_seconds": 1901.1,
+        "sha256": "8ded963ea0ac0d875a4fbfd31aedb5e58d272a3e9467a8a1288bfe6989732c7a",
+        "traces": {
+          "T": {
+            "sha256": "c47e93376d52f6fa41eda846d2da3020d12fda513c76730b18ac84c3191093a5",
+            "replans": 1000,
+            "batch_planner_s": 397.754306,
+            "batch_adapt_s": 20.174867,
+            "peak_mb": 877.784668
+          },
+          "L": {
+            "sha256": "f2d9d3cb76c0843c71765560c2dd19be834f219bcc7c21793ceb2179ec84449d",
+            "replans": 1000,
+            "batch_planner_s": 406.658111,
+            "batch_adapt_s": 21.433796,
+            "peak_mb": 877.784668
+          },
+          "Z": {
+            "sha256": "732eb4a4b8ea63760097702d606706181d0d78195310797b5e7b3d0dbe8cdcda",
+            "replans": 1000,
+            "batch_planner_s": 401.773865,
+            "batch_adapt_s": 22.54933,
+            "peak_mb": 877.784668
+          },
+          "+": {
+            "sha256": "9e4b989722dcb08504d87682df9e0cd1e5a8088aa663cb33d1eb4b3ecb739ab1",
+            "replans": 1000,
+            "batch_planner_s": 378.894439,
+            "batch_adapt_s": 20.513978,
+            "peak_mb": 877.784668
+          }
+        }
+      }
+    }
+  },
+  "pushobj_shift": {
+    "sha256": "8f4407a91b2a28399ec882e46d60d8c9b39be907fcbea658fdce41c74b039ac4",
+    "params": {
+      "pred_lr": 0.002,
+      "mix": 0.8,
+      "steps": 5,
+      "horizon": 5,
+      "memory": 6
+    },
+    "selection_rule": "none (params authored, not selected)",
+    "selection_cost_columns": 0,
+    "selection_cost_basis": "authored",
+    "success": 0.4311111111111111,
+    "columns": {
+      "test100": {
+        "complete": true,
+        "setting": "pushobj_shift",
+        "cohort": "test100",
+        "seed": 100,
+        "tag": "fiber_delta",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "I": 0.32,
+          "small_tee": 0.52,
+          "square": 0.38
+        },
+        "success": 0.40666666666666673,
+        "failures": [],
+        "wall_seconds": 1345.3,
+        "sha256": "0dfe1c61c0307a2e65f5efe54c2249bfe3d0f23ead0f3bf719887f9706053eda",
+        "traces": {
+          "I": {
+            "sha256": "349e82bac9cbff9f5f9a7a71b1573d0d588eea50341f24ed3ecb4e8b9495d610",
+            "replans": 1000,
+            "batch_planner_s": 404.80419,
+            "batch_adapt_s": 22.158946,
+            "peak_mb": 877.784668
+          },
+          "small_tee": {
+            "sha256": "d3e0556ac17c2c0055429d7fd4ed20c8622270c85b0662e52df7a4d70b7d66d9",
+            "replans": 1000,
+            "batch_planner_s": 366.87788,
+            "batch_adapt_s": 19.8733,
+            "peak_mb": 877.784668
+          },
+          "square": {
+            "sha256": "eb342de538aa24d20f3e93ba816e832c1580521c8597faf628c33e54b00530b9",
+            "replans": 1000,
+            "batch_planner_s": 353.173996,
+            "batch_adapt_s": 19.562814,
+            "peak_mb": 877.784668
+          }
+        }
+      },
+      "test200": {
+        "complete": true,
+        "setting": "pushobj_shift",
+        "cohort": "test200",
+        "seed": 200,
+        "tag": "fiber_delta",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "I": 0.32,
+          "small_tee": 0.62,
+          "square": 0.4
+        },
+        "success": 0.4466666666666666,
+        "failures": [],
+        "wall_seconds": 1273.3,
+        "sha256": "3cb7286c36f373df9e74829c39441bfdcf4089bb7567aecbdbb1b1127f1aa56a",
+        "traces": {
+          "I": {
+            "sha256": "9d592572ad2f052d0e4f2581f4a0102ddf9647a4941053bd39fc79d1086877e8",
+            "replans": 1000,
+            "batch_planner_s": 350.624068,
+            "batch_adapt_s": 19.407479,
+            "peak_mb": 877.784668
+          },
+          "small_tee": {
+            "sha256": "b22d5d8448c3b8280e4a75163575c24e13111e5c61b5405baf629cbb30f84467",
+            "replans": 1000,
+            "batch_planner_s": 349.290272,
+            "batch_adapt_s": 18.958219,
+            "peak_mb": 877.784668
+          },
+          "square": {
+            "sha256": "8c851b92c6ed3049d2051d44a233ef6cbbadc05d3c8598d9f674e92dc2c19936",
+            "replans": 1000,
+            "batch_planner_s": 350.295254,
+            "batch_adapt_s": 19.563415,
+            "peak_mb": 877.784668
+          }
+        }
+      },
+      "test300": {
+        "complete": true,
+        "setting": "pushobj_shift",
+        "cohort": "test300",
+        "seed": 300,
+        "tag": "fiber_delta",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "I": 0.46,
+          "small_tee": 0.58,
+          "square": 0.28
+        },
+        "success": 0.44,
+        "failures": [],
+        "wall_seconds": 1283.6,
+        "sha256": "6323ee903c8f45018ac05bc25c6196ff10d9704b49981af2274c4178c6881e7b",
+        "traces": {
+          "I": {
+            "sha256": "3678df8619e6c2f6266562ae53d32c62203c983bac433c11ea6eddf755271a15",
+            "replans": 1000,
+            "batch_planner_s": 348.383141,
+            "batch_adapt_s": 19.459494,
+            "peak_mb": 877.784668
+          },
+          "small_tee": {
+            "sha256": "b559218b4e6e5fa1a39678c174414f037c2a8c54d05bbbaa720fb65f768d238d",
+            "replans": 1000,
+            "batch_planner_s": 353.195509,
+            "batch_adapt_s": 19.172018,
+            "peak_mb": 877.784668
+          },
+          "square": {
+            "sha256": "fb1f83ee75e9b6a9995d1836f622126413d5468b08b2e6482413d54f0772e9e1",
+            "replans": 1000,
+            "batch_planner_s": 352.590213,
+            "batch_adapt_s": 19.022389,
+            "peak_mb": 877.784668
+          }
+        }
+      }
+    }
+  },
+  "pusht": {
+    "sha256": "d7a1fbb7c6c36b88eed7126844b6d0b372384db015b666497b40f42c2a099b1a",
+    "params": {
+      "pred_lr": 0.002,
+      "mix": 0.8,
+      "steps": 5,
+      "horizon": 5,
+      "memory": 6
+    },
+    "selection_rule": "none (params authored, not selected)",
+    "selection_cost_columns": 0,
+    "selection_cost_basis": "authored",
+    "success": 0.5444444444444444,
+    "columns": {
+      "test100": {
+        "complete": true,
+        "setting": "pusht",
+        "cohort": "test100",
+        "seed": 100,
+        "tag": "fiber_delta",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "T": 0.86,
+          "L": 0.44,
+          "Z": 0.26
+        },
+        "success": 0.52,
+        "failures": [],
+        "wall_seconds": 1290.2,
+        "sha256": "de7ee6c308fe54b192da5859a4fe2ad0519b5a0f2f6cc384b1f740e4e4acd447",
+        "traces": {
+          "T": {
+            "sha256": "858cc6e1d00689e00afce2d7d57110c4ab9b737c2717d4829d1e63466117a3a2",
+            "replans": 1000,
+            "batch_planner_s": 344.31954,
+            "batch_adapt_s": 19.046229,
+            "peak_mb": 877.784668
+          },
+          "L": {
+            "sha256": "76b3ef2f42500fa89cfca57e2a76d05eb25e5322c554977fe4cba7c356c2b962",
+            "replans": 1000,
+            "batch_planner_s": 343.788164,
+            "batch_adapt_s": 18.894935,
+            "peak_mb": 877.784668
+          },
+          "Z": {
+            "sha256": "86a313f8cc66560aa35cd3205b82a5ab275391799ef9c4c0f63bfe9e5d9da90c",
+            "replans": 1000,
+            "batch_planner_s": 344.509688,
+            "batch_adapt_s": 18.796705,
+            "peak_mb": 877.784668
+          }
+        }
+      },
+      "test200": {
+        "complete": true,
+        "setting": "pusht",
+        "cohort": "test200",
+        "seed": 200,
+        "tag": "fiber_delta",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "T": 0.8,
+          "L": 0.58,
+          "Z": 0.42
+        },
+        "success": 0.6,
+        "failures": [],
+        "wall_seconds": 1268.7,
+        "sha256": "fbbfa15dcea34d72b1fce77f1a02d6a86b89affa19a32fee29d8ba9d39658849",
+        "traces": {
+          "T": {
+            "sha256": "2252f63aca0921e5fbe574277880a25ed6c99ae969edb494c790fd1f21a67919",
+            "replans": 1000,
+            "batch_planner_s": 346.704401,
+            "batch_adapt_s": 18.891617,
+            "peak_mb": 877.784668
+          },
+          "L": {
+            "sha256": "7db19db921f7d12d276217baf7095a23883b91601e38a00784c1c8b058ec7017",
+            "replans": 1000,
+            "batch_planner_s": 347.306087,
+            "batch_adapt_s": 18.335156,
+            "peak_mb": 877.784668
+          },
+          "Z": {
+            "sha256": "7f0324617c3a24e011785459e6f04eab4350bc8a86764499f1abd127fbb7676a",
+            "replans": 1000,
+            "batch_planner_s": 338.976786,
+            "batch_adapt_s": 18.942869,
+            "peak_mb": 877.784668
+          }
+        }
+      },
+      "test300": {
+        "complete": true,
+        "setting": "pusht",
+        "cohort": "test300",
+        "seed": 300,
+        "tag": "fiber_delta",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6
+        },
+        "success_by_shape": {
+          "T": 0.72,
+          "L": 0.5,
+          "Z": 0.32
+        },
+        "success": 0.5133333333333333,
+        "failures": [],
+        "wall_seconds": 1190.8,
+        "sha256": "150c80445bf2cdc1a7f700822969289e1ad2685775d6d700bcebaa1ce94746b6",
+        "traces": {
+          "T": {
+            "sha256": "7b2ba558a5646b0e126e5b7c505c422e0b8de9acea57f05acbda092f9aa72e2d",
+            "replans": 1000,
+            "batch_planner_s": 342.922764,
+            "batch_adapt_s": 19.338595,
+            "peak_mb": 877.784668
+          },
+          "L": {
+            "sha256": "daad08e3c409bd6d460b87ac910fd83662e9493c13ebd60a245add8369e8334e",
+            "replans": 1000,
+            "batch_planner_s": 337.944809,
+            "batch_adapt_s": 18.680873,
+            "peak_mb": 877.784668
+          },
+          "Z": {
+            "sha256": "c979cf098d73c7f97316b5f25370f52a3860cb9fda49c3c24694ede2180dc23b",
+            "replans": 1000,
+            "batch_planner_s": 286.228585,
+            "batch_adapt_s": 16.168278,
+            "peak_mb": 877.784668
+          }
+        }
+      }
+    }
+  }
+}
