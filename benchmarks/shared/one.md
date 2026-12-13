@@ -1,5 +1,7 @@
 # FiberOne
 
+[Results for all three training conditions](one/README.md) · [Weights and replays](../../benchmarks/artifacts/shared-one.json)
+
 **Can the model learn which path will move the object without being told which object to look for?** In the [first pooled experiment](README.md), the pusher reached its own target in all seven extra pushing failures. The block did something else. FiberOne learns from pairs of paths that have the same total command but can move objects differently.
 
 [One network](../../fiber/shared/one.py) · [Feedback rule](../../fiber/shared/control.py) · [Joint loss](../../experiments/shared/joint.py) · [Data boundaries](design.md) · [Tests](../../tests/test_one_model.py)

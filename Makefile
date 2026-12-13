@@ -47,6 +47,8 @@ evidence:
 	$(PYTHON) -m experiments.shared.exploration proposals
 	$(PYTHON) -m experiments.shared.exploration retry
 	$(PYTHON) -m experiments.shared.retry_audit
+	$(PYTHON) -m experiments.shared.one_report
+	$(PYTHON) -m experiments.shared.one_effect
 	$(PYTHON) -m experiments.shared.transfer_report
 	$(PYTHON) -m experiments.shared.public_unified_report
 	$(PYTHON) -m experiments.shared.choose_cycle
