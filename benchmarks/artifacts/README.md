@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-52 ZIP archives contain **21,787 files** including **156 PyTorch checkpoints**. Downloading all of them takes 1,844.9 MB. The installed files occupy 2.91 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+53 ZIP archives contain **21,789 files** including **158 PyTorch checkpoints**. Downloading all of them takes 1,848.7 MB. The installed files occupy 2.91 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -54,6 +54,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [paar-bridge](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-bridge.zip) | 1.3 | 51 | PAARBench Bridge test and selection with per-replan metrics | [SHA-256](paar-bridge.json) |
 | [paar-charts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-charts.zip) | 2.8 | 2 | PushObj and PushT visual correction networks fitted to the optional PAARBench training data | [SHA-256](paar-charts.json) |
 | [paar-control](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-control.zip) | 0.3 | 9 | PAARBench Bridge ablation on shifted targets with per-replan metrics | [SHA-256](paar-control.json) |
+| [paar-deltas](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-deltas.zip) | 3.7 | 2 | PushObj and PushT residual predictors trained on visual displacements. Also requires paar-charts | [SHA-256](paar-deltas.json) |
 | [paar-frozen](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-frozen.zip) | 8.7 | 63 | PAARBench PushObj and PushObj Shift, 3,150 replayed controller trials, commands and errors | [SHA-256](paar-frozen.json) |
 | [paar-maze](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-maze.zip) | 0.5 | 22 | Four PAARBench maze settings with Transport, standard selection and two matched ablations | [SHA-256](paar-maze.json) |
 | [paar-response](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-response.zip) | 1.4 | 51 | PAARBench Response test and selection with per-replan metrics | [SHA-256](paar-response.json) |

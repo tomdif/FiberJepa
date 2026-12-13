@@ -25,6 +25,7 @@ METHODS = {
     "bridge": "fiber_bridge",
     "control": "bridge_no_mix",
     "chart": "fiber_chart",
+    "delta": "fiber_delta",
 }
 MEASUREMENTS = ("state_dist", "visual_dist", "proprio_dist")
 BATCH = ("planner_s", "adapt_s", "adapt_peak_mb")
@@ -256,12 +257,12 @@ def decode_first(kind, info, table):
             verify(params == expected, "Bridge options")
         else:
             verify(set(params) == {"ridge"}, "Response options")
-        if kind == "chart":
+        if kind in ("chart", "delta"):
             verify(
                 params["pred_lr"] == 0.002
                 and meta["selection_cost_columns"] == 0
                 and meta["selection_cost_basis"] == "authored",
-                "Only the fixed Chart configuration is allowed",
+                f"Only the fixed {kind.title()} configuration is allowed",
             )
         elif tuning:
             verify(meta["selection_cost_basis"] == "selected", "Selection")
@@ -352,19 +353,23 @@ def analyze(kind, info, table):
     identity = check()
     first, tuning = decode_first(kind, info, table)
     other = {}
-    if kind in ("bridge", "chart"):
+    if kind in ("bridge", "chart", "delta"):
         other, _ = decode_first("response", *records("response"))
-    if kind == "chart":
+    if kind in ("chart", "delta"):
         bridge, _ = decode_first("bridge", *records("bridge"))
+    if kind == "delta":
+        chart, _ = decode_first("chart", *records("chart"))
     if kind == "control":
         other, _ = decode_first("bridge", *records("bridge"))
     stats = {}
     for panel, v in first.items():
         report = compare(panel, v[:, None])
-        if kind in ("bridge", "chart"):
+        if kind in ("bridge", "chart", "delta"):
             report["against_response"] = extra_comparison(panel, v, other[panel])
-            if kind == "chart":
+            if kind in ("chart", "delta"):
                 report["against_bridge"] = extra_comparison(panel, v, bridge[panel])
+            if kind == "delta":
+                report["against_chart"] = extra_comparison(panel, v, chart[panel])
         elif kind == "control":
             report["bridge_minus_control"] = extra_comparison(panel, other[panel], v)
         test = [info[panel]["columns"][f"test{s}"] for s in COHORTS]
