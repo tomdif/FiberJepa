@@ -1,0 +1,30 @@
+# Learning contact grip from the last push
+
+[Experiment design](design.md) · [Code](../../experiments/slip/) · [All groups](practice.json) · [Archive index](../artifacts/slip-practice.json) · [Download training measurements](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-practice.zip)
+
+## Can the effects of grip be seen?
+
+Yes. In the held-out practice groups, the same commands led to a mean final position difference of **36.15 image pixels** at the lowest grip and **39.83 pixels** at the highest, relative to the original setting. A target circle has a radius of 8.75 pixels after alignment. The 0.3 comparison is a replay check. Every measured pose in that replay was identical to its original.
+
+| Coefficient | Pushes with fingertip load | Near friction limit | Pushes with wall load | Mean center change in pixels | Mean angle change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.025 | 97,683 | 84.8% | 9,638 | 36.15 | 49.99° |
+| 0.125 | 103,326 | 67.4% | 9,414 | 26.86 | 40.16° |
+| 0.3 | 115,215 | 46.6% | 8,510 | 0.00 | 0.00° |
+| 0.55 | 105,068 | 33.8% | 15,119 | 28.09 | 44.32° |
+| 1.05 | 99,395 | 21.7% | 17,443 | 39.83 | 57.37° |
+
+Each row contains 12,288 sequences of 21 commands, on 64 shape and camera pairs. We reuse the exact start and command sequence across the rows. One command can have both kinds of contact. Every sequence made fingertip contact at least once. The percentage is conditional on positive fingertip load. For each command, we sum the absolute tangential impulses and divide by summed normal impulses. We classify ratios at or above 95% of the coefficient as near the friction limit, with a denominator floor of 0.000001. A large ratio can be consistent with sliding. The images alone cannot measure the applied forces.
+
+We compare the final observation with the final observation at coefficient 0.3. These are accumulated changes of the observed pose along an open-loop sequence. They are neither task scores nor prediction errors. A planner allowed to change its later commands could correct the displacement.
+
+## Audit
+
+The new archive stores 320 groups under `data/slip`. For each group `after` contains the next six visual coordinates for every command, `impulse` contains four training labels and `drift` contains the three worst differences between the original and instrumented solver states. Across all **6,451,200** transitions each difference was zero. Use the corresponding `tempo-tournament` file for the starting coordinates and command sequence. The [meter](../../experiments/slip/meter.py) checks the pinned upstream source before compiling a temporary copy. In the online controller the original RGB sensor supplies every new observation.
+
+```bash
+python -m experiments.slip.profile
+python tools/artifacts.py fetch slip-practice tempo-tournament
+python -m experiments.slip.collect --verify-only
+python -m experiments.slip.profile --root data/slip
+```

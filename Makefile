@@ -57,6 +57,7 @@ evidence:
 	$(PYTHON) -m experiments.tempo.beam_report
 	$(PYTHON) -m experiments.tempo.pace_report
 	$(PYTHON) -m experiments.tempo.extension_report
+	$(PYTHON) -m experiments.slip.profile
 	$(PYTHON) -m experiments.tempo.extra_report grace
 	$(PYTHON) -m experiments.tempo.extra_report brake
 	$(PYTHON) -m experiments.tempo.brake_report brake

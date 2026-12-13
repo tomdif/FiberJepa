@@ -145,3 +145,19 @@ def test_pressure_loss_ignores_tangential_labels():
     d["impulse"][..., 1:] += 12.0
     assert torch.equal(pressure, objective(net, d, "pressure")[0])
     assert objective(net, d, "shear")[0] > shear
+
+
+def test_forecasts_keep_history_fixed_and_constant_probe_has_no_information():
+    from experiments.slip.probe import fit_probe, forecasts, memories
+
+    base, x, a, _ = setup()
+    x = x.repeat(1, 3, 1)[:, :22]
+    a = a.repeat(1, 3, 1)
+    features = pack(base, x, a, torch.zeros(3, 21, 4), torch.ones(3))
+    net = Adaptation()
+    h = memories(net, features)
+    actual = forecasts(base, net, x, a, h)
+    assert actual.shape == (3, 3, 4, 3)
+    torch.testing.assert_close(actual, forecasts(base, None, x, a, None))
+    blank = np.zeros((len(FRICTION) * BATCH, 5, 16))
+    assert abs(fit_probe(blank, blank)["21"]["r2"]) < 1e-9

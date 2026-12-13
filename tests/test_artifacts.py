@@ -67,6 +67,12 @@ def test_failed_member_does_not_publish_earlier_members(tmp_path):
     [
         "/invalid",
         "data/one.pt",
+        "data/slip/set0256.npz",
+        "data/slip/set0959.npz",
+        "data/slip/set1024.npz",
+        "data/slip/set0000.pkl",
+        "data/slip/../index.json",
+        "data/slip/practice.json",
         "data/contour/fixed/../play.json",
         "data/contour/fixed/group201.npz",
         "data/contour/varied/play.py",

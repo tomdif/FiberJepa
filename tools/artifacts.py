@@ -62,11 +62,17 @@ def check_manifest(name: str, record: dict) -> None:
             r"tournament/(?:settings\.json|practice\.json|set(?:0\d{3}|10[01]\d|102[0-3])\.npz))",
             key,
         )
+        slip = re.fullmatch(
+            r"data/slip/(?:index\.json|settings\.json|"
+            r"set(?:0[01]\d{2}|02[0-4]\d|025[0-5]|09[6-9]\d|10[01]\d|102[0-3])\.npz)",
+            key,
+        )
         require(
             (len(parts) >= 2 and parts[0] in VALID_TOP)
             or play is not None
             or practice is not None
-            or sample is not None,
+            or sample is not None
+            or slip is not None,
             f"Invalid destination: {key}",
         )
         require(
