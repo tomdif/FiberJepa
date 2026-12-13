@@ -37,7 +37,7 @@ The Cube comparison uses the standard 25-command planner on an A100. Tempo and C
 | [Choosing a second path](slip/counter/README.md) | 1,536 puzzles, exact reset, seven alternatives per observed push | Forecast error fell 25.98% against visual memory. Hits rose by 0.60 points. Motion-only training tied within uncertainty |
 | [Prior task memory](slip/calibration/README.md) | Carry evidence across a different shape and camera | A quickly fading estimate solved 2,224 / 2,560 with the same grip and 2,109 when grip changed. Reset solved 2,175. | [Paired pilot](slip/calibration/summary.json) |
 | [Changing the calibration history](slip/swap/README.md) | 61,440 trajectories at five grips, with 16 history assignments | Error at nine commands with visual memory from another start was 2.12 at matched grip vs 5.90 at a different grip | [Paired contrasts](slip/swap/summary.json) |
-| [Learning from contact impulses](slip/README.md) | RGB, unknown grip at the fingertip and walls | [25,600 development attempts](slip/pilot/README.md). Visual memory 84.96% vs 80.51% without history at changed grips | [Source](../experiments/slip/) |
+| [Learning from contact impulses](slip/transfer/README.md) | 291,840 trials with a hidden grip coefficient | Visual memory 85.00% vs 80.82% without memory at unfamiliar grips, +4.18 points [3.48, 4.91] | [Results](slip/transfer/summary.json) · [Protocol](slip/transfer/protocol.md) |
 | [Shape and camera transfer](transfer/README.md) | Four matched planners, 25 commands including the hold | New shapes and views together. Fiber 125 / 4,320, Smooth 86, Chord 58, Static 110. | [Paired analysis](transfer/summary.json) · [Replays](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-transfer.html) |
 | [Corner handoff](tempo/corners/handover/README.md) | 128 new L-shaped parts and cameras, 5,120 starts | By 80, handing back after one attempt reached 97.27% vs 96.23% with retries. Only 1.24% by 25. | [Results](tempo/corners/handover/summary.json) · [Monitoring disclosure](tempo/corners/handover/monitoring.md) |
 | [Tempo transfer](tempo/results.md) | 240 fresh outline and camera pairs, 40 starts each, three fits | 87.56% by command 25 vs 74.57% for Contour. The pose-only motion fit reached 87.55%. | [Every result](tempo/outcomes.csv) · [Full analysis](tempo/summary.json) · [Replays](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-tempo.html) |
@@ -83,7 +83,7 @@ The Cube comparison uses the standard 25-command planner on an A100. Tempo and C
 
 ## Evaluation still in progress
 
-- [Learning contact dynamics](slip/transfer/protocol.md) compares 18 matched fits on 5,120 further starts and 256 new grip coefficients.
+- [Memory across two tasks](slip/continuity/protocol.md) tests whether a previous job helps when the camera, object and grip can change.
 - [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The [DROID comparison](droid/references.md) covers all 16 clips, three released checkpoint families and a separate learning rate check. The [four simulator comparisons](hjepa/README.md) report success by command count.
 
 ## Verify the results

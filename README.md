@@ -123,7 +123,7 @@ The strongest evidence is for the complete controller. Curved contact paths beat
 
 [Tempo](benchmarks/tempo/README.md) predicts how many moves a push leaves for the rest of the job. On [development starts](benchmarks/tempo/development/README.md) its three fits completed 5,489 of 6,240 attempts in 25 commands. They struggled when the finger needed to cross the board, get behind the object and push it back. In a [paired diagnostic](benchmarks/tempo/opening/README.md) all 247 failures of fit 0 missed the entry deadline. None first arrived in time and then lost the hold.
 
-In a separate [development test with changing grip](benchmarks/slip/pilot/README.md), a short memory of how the object moved raised success from 80.51% to 84.96% compared with the same practice without memory. Teaching it to predict contact impulses reached 85.08%. The model used images and command history at test time.
+In [291,840 trials with different grips](benchmarks/slip/transfer/README.md), remembering how the object moved raised success from 80.82% to 85.00% at unfamiliar grips. Supervising extra contact impulses reached 84.83%. All versions used images and command history at test time.
 
 On [9,600 fresh starts](benchmarks/tempo/results.md) with three fits, **Tempo reached 87.56% by 25** and Contour reached 74.57%. Tempo improved on all 240 outline and camera pairs. A pose-only motion fit reached 87.55%. With a longer horizon and a separate recovery rule, 28,799 of 28,800 attempts succeeded by 100. [Watch any of the 691,200 attempts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-tempo.html).
 

@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-117 ZIP archives contain **77,536 files** including **255 PyTorch checkpoints**. Downloading all of them takes 7,410.7 MB. The installed files occupy 9.52 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+118 ZIP archives contain **84,832 files** including **255 PyTorch checkpoints**. Downloading all of them takes 7,694.9 MB. The installed files occupy 9.81 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -94,6 +94,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [slip-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-practice.zip) | 103.0 | 322 | Paired RGB measurements and training-only impulses from replays at five friction settings. Commands and initial frames are in tempo-tournament | [SHA-256](slip-practice.json) |
 | [slip-repeats](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-repeats.zip) | 4.4 | 12 | Two additional seeds for each of the six matched memory and impulse predictors. Requires tempo-models | [SHA-256](slip-repeats.json) |
 | [slip-swap](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-swap.zip) | 97.2 | 16 | Fifteen trained grip memories on matched and exchanged calibration histories, forecast errors for 64 groups | [SHA-256](slip-swap.json) |
+| [slip-transfer](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-transfer.zip) | 284.1 | 7,296 | Contact transfer on 128 fresh pairs with three coefficients per group, one common Tempo and 18 residual fits | [SHA-256](slip-transfer.json) |
 | [slip-trust](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-trust.zip) | 18.7 | 482 | Learned interpolation between the nominal predictor and contact memory, including six development runs and two risk models | [SHA-256](slip-trust.json) |
 | [solver-droid](https://github.com/tomdif/FiberJepa/releases/download/research-v1/solver-droid.zip) | 0.5 | 24 | Upstream trajectory optimizers on the 16 curated DROID clips, action predictions and solver records | [SHA-256](solver-droid.json) |
 | [solver-fourroom](https://github.com/tomdif/FiberJepa/releases/download/research-v1/solver-fourroom.zip) | 0.2 | 3 | Official HWM L3 planner and weight records for the three FourRoom seeds, all 150 attempts and no upstream weights | [SHA-256](solver-fourroom.json) |
