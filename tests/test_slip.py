@@ -161,3 +161,30 @@ def test_forecasts_keep_history_fixed_and_constant_probe_has_no_information():
     torch.testing.assert_close(actual, forecasts(base, None, x, a, None))
     blank = np.zeros((len(FRICTION) * BATCH, 5, 16))
     assert abs(fit_probe(blank, blank)["21"]["r2"]) < 1e-9
+
+
+def test_grip_summary_is_paired_and_excludes_reference_from_shift():
+    from experiments.slip.pilot_report import COLS, COUNT, analyze
+
+    fits, tags, levels = (0, 42), ("tempo", "shear"), (0.08, 0.3, 0.7)
+    rows = [",".join(COLS)]
+    for j in range(3):
+        for seed in fits:
+            for policy in tags:
+                for grip in levels:
+                    for i in range(COUNT):
+                        success = (grip == 0.3) == (policy == "tempo")
+                        times = "16,25" if success else "17,-1"
+                        rows.append(f"{j},{i},{seed},{policy},{grip},{times}")
+    text = "\n".join(rows) + "\n"
+    args = (3, tags, levels, fits, [("shear", "tempo")])
+    r = analyze(text, *args, draws=100)
+    score = r["contrasts"]["shear__tempo"]
+    assert r["attempts"] == 3 * len(fits) * len(tags) * len(levels) * COUNT
+    assert score["shift"]["interval95_pp"] == [100.0, 100.0]
+    assert score["shift"]["wins"] == 3 * len(fits) * 2 * COUNT
+    assert score["0.3"]["losses"] == 3 * len(fits) * COUNT
+    with pytest.raises(ValueError, match="Hold"):
+        analyze(text.replace("16,25", "17,25"), *args, draws=100)
+    with pytest.raises(ValueError, match="Order"):
+        analyze(text.replace("0.08", "0.30"), *args, draws=100)

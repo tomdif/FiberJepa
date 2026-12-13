@@ -58,6 +58,7 @@ evidence:
 	$(PYTHON) -m experiments.tempo.pace_report
 	$(PYTHON) -m experiments.tempo.extension_report
 	$(PYTHON) -m experiments.slip.profile
+	$(PYTHON) -m experiments.slip.audit
 	$(PYTHON) -m experiments.tempo.extra_report grace
 	$(PYTHON) -m experiments.tempo.extra_report brake
 	$(PYTHON) -m experiments.tempo.brake_report brake
@@ -86,6 +87,7 @@ evidence:
 	$(PYTHON) -m experiments.tempo.extra_report echo
 	$(PYTHON) -m experiments.tempo.extra_report goalset
 	$(PYTHON) -m experiments.tempo.extra_report secant
+	$(PYTHON) -m experiments.tempo.extra_report rail
 	$(PYTHON) -m experiments.tempo.corner_report --pilot
 	$(PYTHON) -m experiments.tempo.corner_report
 	$(PYTHON) -m experiments.tempo.corner_forks slide pry

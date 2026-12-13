@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-79 ZIP archives contain **32,284 files** including **176 PyTorch checkpoints**. Downloading all of them takes 3,137.6 MB. The installed files occupy 4.33 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+81 ZIP archives contain **32,758 files** including **182 PyTorch checkpoints**. Downloading all of them takes 3,162.8 MB. The installed files occupy 4.36 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -66,6 +66,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [radio-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/radio-models.zip) | 0.1 | 2 | R1Pro arm prediction, fitted link geometry and two residual networks trained on public demonstrations | [SHA-256](radio-models.json) |
 | [radio-public](https://github.com/tomdif/FiberJepa/releases/download/research-v1/radio-public.zip) | 1.6 | 48 | Thirty BEHAVIOR-1K radio evaluations with raw scores, commands, initial observation hashes and run receipts | [SHA-256](radio-public.json) |
 | [replication-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/replication-runs.zip) | 70.0 | 2,880 | 60 new shapes and cameras, 57,600 paired raw and rectified replays with all fitted matrices | [SHA-256](replication-runs.json) |
+| [slip-fits](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-fits.zip) | 2.2 | 6 | Matched visual memory, impulse, material and control fits for contact transfer. Requires tempo-models | [SHA-256](slip-fits.json) |
 | [slip-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-practice.zip) | 103.0 | 322 | Paired RGB measurements and training-only impulses from replays at five friction settings. Commands and initial frames are in tempo-tournament | [SHA-256](slip-practice.json) |
 | [solver-droid](https://github.com/tomdif/FiberJepa/releases/download/research-v1/solver-droid.zip) | 0.5 | 24 | Upstream trajectory optimizers on the 16 curated DROID clips, action predictions and solver records | [SHA-256](solver-droid.json) |
 | [standard-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/standard-models.zip) | 53.7 | 29 | Four standard environments, contact controls and fitted priors | [SHA-256](standard-models.json) |
@@ -98,6 +99,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [tempo-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-practice.zip) | 80.5 | 1,489 | 20,000 play and 153,600 practice episodes, including validation groups, generated from simulated RGB and commands | [SHA-256](tempo-practice.json) |
 | [tempo-pro](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-pro.zip) | 71.8 | 96 | Public Push-T Pro grading, RGB measurements and physical replay for four controllers | [SHA-256](tempo-pro.json) |
 | [tempo-pry](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-pry.zip) | 143.5 | 64 | Privileged eight-command forks at the first pry on completed corner trials. Requires tempo-corners | [SHA-256](tempo-pry.json) |
+| [tempo-rail](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-rail.zip) | 22.9 | 468 | Change the contact point while protecting the more strongly driven command axis | [SHA-256](tempo-rail.json) |
 | [tempo-rally](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-rally.zip) | 20.4 | 416 | Action proposal and temporal subgoal comparisons on two practice draws | [SHA-256](tempo-rally.json) |
 | [tempo-reclaim](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-reclaim.zip) | 17.1 | 160 | Reserve uninterrupted planning time after one corner recovery on sixteen known groups | [SHA-256](tempo-reclaim.json) |
 | [tempo-rescue](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-rescue.zip) | 17.2 | 160 | Full controller pressure and slide variation on sixteen development corner groups | [SHA-256](tempo-rescue.json) |
