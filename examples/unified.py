@@ -19,14 +19,21 @@ def image(path):
     return cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
 
 
-def demo(weights, device, current, goal, actuators, accelerate, interval=5):
+def demo(weights, device, current, goal, actuators, accelerate, interval=5, combined=False):
     torch.set_num_threads(2)
     cv2.setNumThreads(1)
-    api = {5: unified, 10: sparse}[interval]
-    model = api.controller(weights, device, accelerate=accelerate)
+    if combined:
+        from fiber import combined as api
+
+        path = weights or BASE / "models/hindsight/hindsight_0.pt"
+        model = api.controller(path, device, interval=interval, accelerate=accelerate)
+    else:
+        api = {5: unified, 10: sparse}[interval]
+        path = weights or BASE / "models/shared/prior_0.pt"
+        model = api.controller(path, device, accelerate=accelerate)
     episode = api.Session(model, image(goal), actuators)
     commands = episode.advance(image(current))
-    print(f"{model.meta['parameters']:,} parameters | {model.meta['forecasts']} candidate paths")
+    print(f"{model.meta['parameters']:,} parameters | {model.meta['forecasts']} forecasts")
     print(commands)
     print(f"Call episode.advance again after executing these {interval} simulated commands.")
     return commands
@@ -34,7 +41,10 @@ def demo(weights, device, current, goal, actuators, accelerate, interval=5):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--weights", type=Path, default=BASE / "models/shared/prior_0.pt")
+    p.add_argument("--weights", type=Path, help="Override the matching seed 0 weights")
+    p.add_argument(
+        "--combined", action="store_true", help="Use the version with online response calibration"
+    )
     p.add_argument("--device", default="cpu")
     p.add_argument("--accelerate", action="store_true")
     p.add_argument("--interval", type=int, choices=(5, 10), default=5)
