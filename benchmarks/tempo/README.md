@@ -8,7 +8,7 @@ The [development analysis](development/README.md) shows where the 25 commands ru
 
 [Fresh searches](boundary/beam.md) found two more legal paths at 25 commands and showed how fragile a corner escape could be. A [timing study](pacing/README.md) compares preserving the 25-command target with easing it on the fly when the time model predicts trouble.
 
-A [follow-up on late recovery](grace/README.md) kept 1,833 strict finishes and raised the 30-move count to 2,041 / 2,080 on development starts. Its two losses against Recovery both slipped out during a hold. A [direction-sensitive brake](brake/README.md) recovered both. A [conservative early switch](backup/README.md) raised the 30-move count to 2,051 with the same strict successes. A [registered replication](extensions/protocol.md) tests six rules on 128 fresh shape and camera pairs.
+A [follow-up on late recovery](grace/README.md) kept 1,833 strict finishes and raised the 30-move count to 2,041 / 2,080 on development starts. Its two losses against Recovery both slipped out during a hold. A [direction-sensitive brake](brake/README.md) recovered both. A [conservative early switch](backup/README.md) raised the 30-move count to 2,051 with the same strict successes. On [128 fresh pairs](extensions/README.md), the early switch reached **87.14% by 25**, **99.16% by 30** and **99.88% by 40**. The primary comparison of braking rules by 30 was inconclusive.
 
 A [check of image quality](fractional/README.md) cut mean orientation error from 0.614° to 0.169° over 3,000 frames. On 2,080 starts this change gained 13 finishes by move 25 and lost 16.
 
