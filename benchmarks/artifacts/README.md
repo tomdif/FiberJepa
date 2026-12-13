@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-70 ZIP archives contain **27,162 files** including **176 PyTorch checkpoints**. Downloading all of them takes 2,734.7 MB. The installed files occupy 3.82 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+71 ZIP archives contain **27,630 files** including **176 PyTorch checkpoints**. Downloading all of them takes 2,757.6 MB. The installed files occupy 3.84 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -77,6 +77,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [tempo-corners](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-corners.zip) | 104.0 | 960 | Independent boundary challenge with five controllers on tucked starts, including paired command records | [SHA-256](tempo-corners.json) |
 | [tempo-development](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-development.zip) | 154.5 | 3,576 | Tempo development, 143,040 attempts across 131 exploratory controller fits and draws | [SHA-256](tempo-development.json) |
 | [tempo-diagnostics](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-diagnostics.zip) | 23.2 | 462 | Development only, including extra time, simulator-assisted hindsight and corner probes | [SHA-256](tempo-diagnostics.json) |
+| [tempo-diversity](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-diversity.zip) | 22.9 | 468 | Using predicted contact codes, movement or actions to retain varied branches for the next search round | [SHA-256](tempo-diversity.json) |
 | [tempo-followup](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-followup.zip) | 42.2 | 836 | Pushing follow-ups on familiar development draws, all paths, timing models and inverse proposals | [SHA-256](tempo-followup.json) |
 | [tempo-fractional](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-fractional.zip) | 23.2 | 468 | Image measurement ablations with matching board transforms, outlines and 384 forecasts | [SHA-256](tempo-fractional.json) |
 | [tempo-gap](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-gap.zip) | 28.7 | 64 | Sixteen RGB recovery rules without the main planner on 64 familiar corner groups | [SHA-256](tempo-gap.json) |
