@@ -51,6 +51,8 @@ python -m experiments.behavior.train --geometry runs/radio/response.json --out r
 
 ## Live simulation
 
+See the [14 training pilots](training.md), including timeouts and early versions that never pressed the switch. The [public test protocol](public-protocol.md) and [code and evaluator hashes](public-lock.json) cover a separate comparison of three planners on ten public instances.
+
 This is a local research pilot. Isaac Sim 5.1 in the recommended release family crashed on this host during RTX initialization. We reproduced that failure independently of OmniGibson. [Stanford's Isaac Sim 6.2 migration](https://github.com/StanfordVL/BEHAVIOR-1K/commit/cd28eb2f978d3120c9ef8fd6ec0d4e3b25741def) loaded the training scene and accepted the evaluator's zero-action policy. The simulator version can affect physics, rendering and success. Keep this compatibility run separate from official results.
 
 The [demonstrations](https://huggingface.co/datasets/behavior-1k/2026-challenge-demos#license) are public under MIT. Get the simulator, robot assets and BEHAVIOR Data Bundle separately through the [Stanford project](https://github.com/StanfordVL/BEHAVIOR-1K) under their respective terms. Our release contains our own fitted parameters, code and numeric findings. It contains no household assets, videos or simulator binaries. This is not a policy for physical deployment.

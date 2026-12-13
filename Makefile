@@ -26,6 +26,7 @@ evidence:
 	$(PYTHON) -m experiments.replication.analyze
 	$(PYTHON) -m experiments.paarbench.analyze_frozen
 	$(PYTHON) -m experiments.paarbench.analyze_adapters response
+	$(PYTHON) -m experiments.behavior.records training
 	$(PYTHON) -m experiments.droid.analyze
 	$(PYTHON) -m experiments.clear.analyze
 	$(PYTHON) -m experiments.cube.analyze
