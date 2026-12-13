@@ -6,6 +6,16 @@ The public comparisons use familiar draws. This study reserves different episode
 
 The control policy receives RGB and its own history. The runner initializes the simulator separately, and verifies each start and goal frame against [the drawing record](draws.csv). After finishing a file it initializes fresh simulators, replays each recorded action without querying a model and checks the native success command. Each file has a companion replay receipt. An interrupted run can reuse a completed file only after replaying it. The programs do not choose models from intermediate scores.
 
+## Earlier Cube episodes
+
+Before scoring, we compared every Cube draw with 190 distinct episodes used earlier for the [pickup studies](../../hjepa/stride/README.md). None of the 64 reserved Cube sources recurs there. Of the additional 1,024 episodes, **35** occurred in an earlier study. Six were development episodes, 20 were reserved pickups and nine were public H-JEPA tasks. Nineteen are in the random half of the additional draw and 16 in the lifting half. None starts at exactly the same time, but 11 windows share at least one frame.
+
+[All 35 matches](cube-history.json) · [Audit code](../../../experiments/shared/exposure.py) · [State matches in the archive](../../hjepa/split_h_cube.json)
+
+The public window labels use local episode numbers 0–199. We identify the full-archive episode by matching three state sequences and check the 9,800 episode offset. The earlier studies used separate specialist models. Earlier evaluation of an episode is different from training on it. This audit covers these specific studies and cannot establish novelty relative to all prior experiments.
+
+Keep every entry in the [registered comparison](protocol.md). After the complete study, also describe the 989 additional episodes with no source match, including the 493 random and 496 lifting examples separately. This supplementary check has no role in the primary decision. Run `python -m experiments.shared.exposure` to verify the intersections independently of any model score.
+
 ## Reproducibility
 
 The [public policy](../policy.md) describes the environment and the three training stages. Install the four full archives and the [reference runtime](../peer.md), then prepare the case files using the [scene generator](../arrangements/README.md). The offline checks require no simulation.
