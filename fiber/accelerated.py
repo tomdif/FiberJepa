@@ -45,6 +45,8 @@ class Captured:
             from .receding import CONFIGS
             from .retry import DEFAULT, Flexible
 
+            if "decide" in vars(agent):
+                raise ValueError("Graph replay requires the original decision rule")
             if type(agent) is Flexible:
                 if agent.update != DEFAULT or agent.sampling != TRIALS["prior_focus"]:
                     raise ValueError("Unsupported retry schedule")

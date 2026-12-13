@@ -33,7 +33,7 @@ python tools/artifacts.py fetch shared-proposals
 python examples/unified.py
 ```
 
-[Download Unified weights](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-proposals.zip) · [All 27,648 attempts](benchmarks/shared/transfer/outcomes.csv) · [Analysis and caveats](benchmarks/shared/transfer/README.md) · [Speed by device](benchmarks/performance/README.md)
+[Download Unified weights](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-proposals.zip) · [All 27,648 attempts](benchmarks/shared/transfer/outcomes.csv) · [Public comparisons](benchmarks/shared/transfer/public.md) · [Analysis and caveats](benchmarks/shared/transfer/README.md) · [Speed by device](benchmarks/performance/README.md)
 
 ### Earlier shared policy
 
@@ -159,6 +159,8 @@ In a [separate stress test](benchmarks/tempo/corners/README.md#independent-test)
 
 <!-- size-latency:start -->
 ## Model size and planning latency
+
+[Optional search skipping](benchmarks/performance/bounded/README.md) reduced median first-call time on the M3 Max CPU to 7.23 ms on Cube and 7.56 ms on Reacher. It changed 13 first-hit times in 1,050 paired checks, with no change in success. It provided no speedup on PushT.
 
 Times are for one input at a time after warm-up. The 95th percentile (p95) shows how long the slower calls took. FP32 size counts four bytes per parameter. Runtime memory also includes activations, search buffers and other state.
 

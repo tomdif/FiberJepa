@@ -263,3 +263,41 @@ def test_ten_command_comparison_uses_one_observation():
     np.testing.assert_array_equal(base.calls[1][0].history, u[:, :5])
     assert base.calls[1][0].replan and not obs.replan
     assert (u[:, :5] == 0.25).all() and (u[:, 5:] == 0.5).all()
+
+
+@torch.inference_mode()
+def test_omission_bound_on_mixed_confidences_and_both_clocks():
+    from types import MethodType
+
+    from fiber.bounded import conditional
+    from fiber.retry import DEFAULT, Flexible
+
+    net = Tracker(CENTERS, flow=False).eval()
+    prior = PathPrior()
+    info = {"updates": 58_000, "prior_spec": {"steps": 18_000}}
+    actor = Flexible(net, "cpu", info, table(), prior, DEFAULT)
+    actor.counts = dict(eligible=0, skipped=0, requests=0)
+    actor.tolerance = 0.002
+    apply = MethodType(conditional, actor)
+    x = torch.randint(0, 256, (2, 112, 112, 3), dtype=torch.uint8)
+    h = torch.zeros(2, 5, 5)
+    code = actor.net.obs(x)
+    seen = torch.ones(2, 1)
+    m = actor.net.observe(code, code, h, seen)
+    view = actor.lens.read(x, x.flip(0))
+    for t, v in [
+        (0, [0.001, 1]),
+        (25, [0.0, 0.0009]),
+        (50, [0.0005, 0.001]),
+        (70, [0.002, 0.003]),
+        (85, [0.0, 0.0001]),
+        (90, [1.0, 0.0]),
+    ]:
+        active = torch.tensor(v)
+        obs = view._replace(active=active)
+        args = (code, code.flip(0), h, m, obs, t, None, code)
+        a, b = actor.decide(*args), apply(*args)
+        assert a.shape == b.shape
+        assert ((a - b).abs().amax(dim=(1, 2)) <= 2 * active + 2e-6).all()
+        torch.testing.assert_close(a[active > 0.001], b[active > 0.001], rtol=0, atol=0)
+    assert actor.counts == {"requests": 12, "eligible": 8, "skipped": 6}

@@ -1,5 +1,7 @@
 # One policy, four public tasks, three independent fits
 
+**Follow-up.** [Unified](transfer/public.md) reached 3,590/3,600 here, with nine recoveries and two regressions against Shared.
+
 **Fiber-JEPA Shared solved 3,583 of 3,600 attempts (99.53%).** The largest change from the previous pooled planner was in pushing. It gained **255 solves on 900 PushT attempts**, recovering 258 failures and losing three successes. The comparison uses the same global weights within each fit. The new planner includes a learned local predictor and evaluates more trajectories.
 
 These are **familiar public draws**. Each fit sees the same 1,200 draws, including one repeated start, for 1,199 distinct task and row combinations. The three fits give a check on training variability. They do not triple the number of different scenarios. The [separate study](confirmation/README.md) uses other episodes and generated scenes.

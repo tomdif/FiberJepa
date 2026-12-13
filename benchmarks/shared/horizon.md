@@ -1,5 +1,7 @@
 # Where the shared controller breaks down
 
+**Follow-up.** On these same tasks, [Unified](transfer/public.md) reached 148/150 pushes and 150/150 room goals. There is a separate [transfer study on additional episodes](transfer/README.md).
+
 The [four-task controller](policy.md) solved all 150 Cube attempts and 98 of 150 longer PushT attempts on the public H-JEPA goals. It solved **7 of 150** when transferred from TwoRoom to FourRoom. The original [specialist results](../hjepa/README.md) used separately trained controllers. The high [familiar score](familiar.md) says little about routing around a new arrangement of walls.
 
 [Every matched start](horizon.csv) · [First-hit summaries and correction counts](horizon.json) · [Full actions and superseded runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-horizon.zip) · [Manifest](../artifacts/shared-horizon.json) · [Evaluator](../../experiments/shared/horizon.py) · [Analysis](../../experiments/shared/horizon_report.py)

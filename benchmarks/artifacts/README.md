@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-127 ZIP archives contain **92,515 files** including **269 PyTorch checkpoints**. Downloading all of them takes 8,203.9 MB. The installed files occupy 10.49 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+129 ZIP archives contain **92,761 files** including **269 PyTorch checkpoints**. Downloading all of them takes 8,209.9 MB. The installed files occupy 10.51 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -157,6 +157,8 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [transfer-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/transfer-runs.zip) | 39.7 | 288 | Shape and camera transfer, 34,560 replayed trials with all actions, poses, measurements and receipts | [SHA-256](transfer-runs.json) |
 | [turns-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/turns-practice.zip) | 15.5 | 56 | Source-disjoint PushObj practice trials with image hashes, full commands and checkpoint errors for the rectangle study | [SHA-256](turns-practice.json) |
 | [turns-reserve](https://github.com/tomdif/FiberJepa/releases/download/research-v1/turns-reserve.zip) | 101.4 | 405 | Source-disjoint PushObj reserve trials with image hashes, full commands and checkpoint errors for the rectangle study | [SHA-256](turns-reserve.json) |
+| [unified-bounded](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-bounded.zip) | 0.8 | 42 | Closed-loop checks of optional approximate inference. Seven public panels, three fits, per-file search counts, full actions and replay receipts | [SHA-256](unified-bounded.json) |
+| [unified-public](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-public.zip) | 5.1 | 204 | The unified controller under two observation frequencies on three H-JEPA task panels and three public LeWM protocols on four tasks. All 8,700 action sequences and replay receipts | [SHA-256](unified-public.json) |
 | [unified-retries](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-retries.zip) | 5.1 | 48 | All 6,144 action traces for 16 registered alternative partitions of the retry window on development episodes | [SHA-256](unified-retries.json) |
 <!-- end inventory -->
 
