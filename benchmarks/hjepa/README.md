@@ -6,7 +6,7 @@
 
 ## What we compared
 
-We used the [released task files](https://huggingface.co/datasets/jepa-world-models/h-jepa) in the authors' [Stable WorldModel fork](https://github.com/kevinghst/H-JEPA/tree/3cae9e340b2a9c8e00f2302ed1af8f9e9ab7f7c7/stable_worldmodel). The [Fiber adapter](../../scripts/native_h.py) starts without previous actions and replans after every ten commands. Each task file contains 50 tasks, shared across fits 0, 42 and 3072.
+We used the [released task files](https://huggingface.co/datasets/jepa-world-models/h-jepa) in the authors' [Stable WorldModel fork](https://github.com/kevinghst/H-JEPA/tree/3cae9e340b2a9c8e00f2302ed1af8f9e9ab7f7c7/stable_worldmodel). The [Fiber adapter](../../scripts/native_h.py) starts without previous actions and replans after every ten commands. Each task file contains 50 tasks, shared across fits 0, 42 and 3072. On Cube, PushT and FourRoom the reference solvers use ten-command intervals until the final ten commands, which [split into two groups of five](../shared/interval/decisions.json).
 
 The [upstream runner](../../scripts/reference_h.py) uses the released evaluation configurations, weights and seeds 42, 43 and 44. The LeWM column uses the flat controller distributed with H-JEPA. We matched task file hashes, initial conditions, goals, simulator and maximum actions. Each system kept its own search, observation history and training procedure. Compute was unconstrained. These are local results for entire systems. They do not isolate the contribution of an embedding or reproduce a table from the [paper](https://arxiv.org/abs/2610.06805).
 

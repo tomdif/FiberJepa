@@ -33,7 +33,7 @@ python tools/artifacts.py fetch shared-proposals
 python examples/unified.py
 ```
 
-If the camera updates only every ten moves, run `python examples/unified.py --interval 10`. On the three [public H-JEPA panels](benchmarks/shared/interval/README.md#public-h-jepa-starts-with-ten-commands-per-observation), this mode reached **438/450** compared with **288/450** for H-JEPA and **163/450** for its LeWM baseline. These are local repeats of 150 familiar starts, with different training and search budgets. On 834 additional pushes the same mode solved 91.93%, below the five-move default.
+If the camera updates only every ten moves, run `python examples/unified.py --interval 10`. On the three [public H-JEPA panels](benchmarks/shared/interval/README.md#public-h-jepa-starts-with-ten-commands-per-observation), this mode reached **438/450** compared with **288/450** for H-JEPA and **163/450** for its LeWM baseline. These are local repeats of 150 familiar starts. Training and search budgets differ. The released solvers also [replan with five moves left](benchmarks/shared/interval/decisions.json). On 834 additional pushes the same mode solved 91.93%, below the five-move default.
 
 [Download Unified weights](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-proposals.zip) · [All 27,648 attempts](benchmarks/shared/transfer/outcomes.csv) · [Public comparisons](benchmarks/shared/transfer/public.md) · [Analysis and caveats](benchmarks/shared/transfer/README.md) · [Speed by device](benchmarks/performance/README.md)
 

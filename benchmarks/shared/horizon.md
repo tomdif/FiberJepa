@@ -24,7 +24,7 @@ The separate [HWM L3](../hjepa/hwm/reference-first.csv) reference reached **148 
 | PushT | 32, 33, 33 | 54.43 | 1, 1, 0 | 89.45 |
 | FourRoom | 4, 1, 2 | 204.52 | 1, 0, 2 | 209.03 |
 
-The new rows use the same stored images, native resets, simulator success and action limits as the [released tasks](../hjepa/README.md). They receive no recorded action history and see an updated image every five commands. The specialist and reference controllers in the [earlier evaluation](../hjepa/reference-first.csv) act for ten commands between observations. Different feedback, search, training data, objectives and control budgets preclude a pure architecture comparison. A miss costs the full budget in the means above.
+The new rows use the same stored images, native resets, simulator success and action limits as the [released tasks](../hjepa/README.md). They receive no recorded action history and see an updated image every five commands. The specialist uses ten-command intervals. In the [earlier evaluation](../hjepa/reference-first.csv), the reference controllers usually act for ten but [replan once more](interval/decisions.json) with five commands left. Different feedback, search, training data, objectives and control budgets preclude a pure architecture comparison. A miss costs the full budget in the means above.
 
 The shared rule already repeats its 25-command clock. For the earlier paths control only, an adapter repeats the last 25-command cycle after command 50 while keeping the actual action history and previous representation. Neither gets a goal offset, room layout, object coordinates, grades or simulator state as network input.
 

@@ -56,7 +56,9 @@ In 202 misses with the selected rule, the fingertip individually came within 20 
 
 ## Public H-JEPA starts with ten commands per observation
 
-The public panels motivated the study. These numbers are descriptive. All rows use one new RGB observation per ten commands. Budgets are 30 for Cube, 90 for PushT and 210 for FourRoom. Each task uses 50 familiar starts repeated three times. The Fiber rows use three training fits. Released reference models use three evaluation seeds.
+The public panels motivated the study. These numbers are descriptive. Fiber uses one new RGB observation per ten commands. The released solvers take one extra decision five commands before the end. See the correction below. Budgets are 30 for Cube, 90 for PushT and 210 for FourRoom. Each task uses 50 familiar starts repeated three times. The Fiber rows use three training fits. Released reference models use three checkpoints paired with the corresponding planner seeds 42, 43 and 44.
+
+**Timing correction.** The original text described the intervals as identical. [All 1,050 reference traces](decisions.json), including HWM, show that the solver commits two blocks of five until the last ten moves, then makes two decisions of five. The extra decision is at 25, 85 or 205 moves, respectively. We verified this by [reconstructing the execution horizons](../../../experiments/shared/ticks.py) and by logging actual policy calls on four practice runs with the PushT fork. This correction leaves all counts unchanged.
 
 | Controller | Cube | PushT | FourRoom | Total / 450 |
 | --- | ---: | ---: | ---: | ---: |
