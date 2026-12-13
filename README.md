@@ -83,6 +83,10 @@ The first development run solved [499 of 500](benchmarks/pusht-pro/dev/dev0.json
 
 On the **development** set, contact paths saved an average of 2.94 commands over smooth random proposals. Using a static gain for the same paths came within 0.05 commands of the full controller. Removing direct embedding agreement during training also left success at 100%. The [matched controls](benchmarks/pusht-pro/controls/README.md) separate the choice of path, the response model and the training objective.
 
+### Can the newer controller finish sooner?
+
+In a [registered return to the same public tasks](benchmarks/tempo-pro/README.md), **Tempo** completed the hold by command 25 in 1,313 of 1,500 test attempts (87.53%). Contour reached 74.73% and the archived Pro fits reached 49.40%. By command 40 the earlier Pro fits had caught up. Every controller tied at 100% under the official 300-command limit. The repeats use three fits on the same 500 tasks. Training and search differ from the original Pro runs.
+
 ## What happens when the object and camera change?
 
 With just **25 commands** including the hold, Fiber solved **52.22%** on the original T and view. Changing both the outline and the camera brought it down to **125 of 4,320 attempts (2.89%)**. The same encoder and scorer solved 1.99% with smooth proposals and 1.34% after flattening the contact paths to match their predicted endpoints. Both paired differences cleared zero. The 2.55% result from a simpler conversion of the same paths was statistically inconclusive against Fiber.
