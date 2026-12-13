@@ -35,6 +35,7 @@ evidence:
 	$(PYTHON) -m experiments.tempo.travel
 	$(PYTHON) -m experiments.tempo.followup
 	$(PYTHON) -m experiments.tempo.boundary_report
+	$(PYTHON) -m experiments.tempo.beam_report
 	$(PYTHON) -m experiments.tempo_pro.analyze
 	$(PYTHON) tools/check_inventory.py
 	$(PYTHON) tools/check_docs.py

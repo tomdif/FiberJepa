@@ -4,6 +4,8 @@ On 1,120 familiar puzzles, Tempo fit 0 completed 988 holds in the first 25 comma
 
 [All 132 misses](misses.csv) · [Counts and travel bins](results.json) · [Search](../../../experiments/tempo/boundary.py) · [Regrade](../../../experiments/tempo/boundary_report.py) · [Commands and poses](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-boundary.zip)
 
+[Additional searches from reset](beam.md) later found two more strict solutions. They also found paths for the last corner case by move 39 and measured how quickly those paths break under command noise. The table below retains the original search results.
+
 ## Did the search find working commands?
 
 | Command limit | Latest entry | Solutions found among the 132 | Demonstrated solutions among all 1,120 | Tempo with the original first 25 commands |

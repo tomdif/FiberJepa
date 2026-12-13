@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-36 ZIP archives contain **19,410 files** including **147 PyTorch checkpoints**. Downloading all of them takes 1,677.0 MB. The installed files occupy 2.68 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+37 ZIP archives contain **19,454 files** including **147 PyTorch checkpoints**. Downloading all of them takes 1,677.2 MB. The installed files occupy 2.68 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -58,6 +58,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [standard-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/standard-runs.zip) | 49.7 | 645 | Local, native and prospective results, planner controls, diagnostic panels and timing records | [SHA-256](standard-runs.json) |
 | [superseded](https://github.com/tomdif/FiberJepa/releases/download/research-v1/superseded.zip) | 0.1 | 7 | Excluded FourRoom fits with training overlap, retained only for provenance | [SHA-256](superseded.json) |
 | [tempo-additional](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-additional.zip) | 51.2 | 966 | Three further development-only sets from the Tempo teacher, excluded from registered training and evaluation | [SHA-256](tempo-additional.json) |
+| [tempo-beam](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-beam.zip) | 0.2 | 44 | Hindsight development searches with fresh branches for 96 cases, plus corner replays and perturbation counts | [SHA-256](tempo-beam.json) |
 | [tempo-boundary](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-boundary.zip) | 0.1 | 28 | Exact development replays of hindsight searches on 132 misses with 25 through 34 commands | [SHA-256](tempo-boundary.json) |
 | [tempo-development](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-development.zip) | 154.5 | 3,576 | Tempo development, 143,040 attempts across 131 exploratory controller fits and draws | [SHA-256](tempo-development.json) |
 | [tempo-diagnostics](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-diagnostics.zip) | 23.2 | 462 | Development only, including extra time, simulator-assisted hindsight and corner probes | [SHA-256](tempo-diagnostics.json) |
