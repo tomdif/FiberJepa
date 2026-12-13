@@ -2,7 +2,7 @@
 
 **The same Unified checkpoint per fit solved 3,590 of 3,600 short trials and 448 of 450 longer trials.** Its largest gains over [Shared](../policy.md) were on longer pushes and moving through doorways. The ten short misses all came from four PushT starts. The two long misses were also pushes. When the camera updated less often, simply repeating the old frame failed badly.
 
-[Short ledger](public-familiar.csv) · [Long ledger](public-horizon.csv) · [Scores and paired changes](public.json) · [Actions and replay receipts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-public.zip) · [New episodes](README.md)
+[Short ledger](public-familiar.csv) · [Long ledger](public-horizon.csv) · [Scores and paired changes](public.json) · [Actions and replay receipts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-public.zip) · [New episodes](README.md) · [What went wrong on both misses](../diagnosis/README.md)
 
 ## Short goals
 
