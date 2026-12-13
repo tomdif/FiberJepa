@@ -71,3 +71,28 @@ def test_synthetic_selector_comparisons():
     y[:, TAGS.index("terminal_direct")] = 1
     assert not summarize(y, boot=200)["passes_both"]
     assert binomial(0, 0) == 1.0 and binomial(3, 0) == 0.25
+
+
+def test_receipts_cover_released_pairings():
+    from experiments.decision.analysis import compute
+    from experiments.decision.study import DOC
+    from experiments.transfer.records import read
+
+    for name, file in (("calibration", "calibration-predictions"), ("confirmation", "predictions")):
+        record = read(DOC / f"{name}-counts.json")
+        assert record["receipt"] == read(DOC / f"{file}.json")
+        report = compute(record, details=False)
+        assert report["by_fit"] == read(DOC / f"{name}.json")["by_fit"]
+    orders = record["receipt"]["order"]
+    assert sum(s["order_changes"] for fit in orders.values() for s in fit.values()) == 1
+    assert all(
+        fit[v]["order_changes"] == 0
+        for fit in orders.values()
+        for v in ("terminal_direct", "terminal_region")
+    )
+    first = report["by_fit"]["11817"]
+    assert (
+        first["terminal_region"] == 246
+        and first["d_jepa"] == 223
+        and first["terminal_direct"] == 245
+    )

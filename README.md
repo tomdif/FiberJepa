@@ -21,6 +21,8 @@ A robot can reach the same point by taking many paths. In a pushing task, one pa
 
 The example above holds the predicted endpoint fixed. Push-T Pro leaves the pusher endpoint free, so the controller instead converts whole approach paths into commands. On its development tasks those paths saved 2.94 commands on average over smooth random proposals. A simpler conversion performed almost identically. [Compare nine related methods and inspect the controls](docs/differences.md).
 
+We also tested what happens when another group supplies the plans. On [D-JEPA’s independent PushT choices](benchmarks/decision/README.md), a supervised Fiber selector picked **246 / 256** successful pushes against **223 / 256** for the released relational checkpoint. A direct predictor and a command-only selector both picked **245**. The result supports the selector in this setting. It leaves open whether our extra training target helps or whether the gain carries over to online control.
+
 ## Try it on CPU
 
 Use Python 3.11 or 3.12. This example fits a delayed response to 2,048 simulated transitions and constructs two plans. It needs no GPU, checkpoint, simulator or dataset.
