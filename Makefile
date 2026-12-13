@@ -77,6 +77,7 @@ evidence:
 	$(PYTHON) -m experiments.tempo.target_fits knots
 	$(PYTHON) -m experiments.tempo.rescue_report
 	$(PYTHON) -m experiments.tempo.rescue_phases
+	$(PYTHON) -m experiments.tempo.reclaim_report
 	$(PYTHON) -m experiments.tempo.gap_report
 	$(PYTHON) -m experiments.tempo.extra_report diversity
 	$(PYTHON) -m experiments.tempo.handover verify

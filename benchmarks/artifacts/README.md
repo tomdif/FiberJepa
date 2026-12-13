@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-74 ZIP archives contain **28,510 files** including **176 PyTorch checkpoints**. Downloading all of them takes 2,856.9 MB. The installed files occupy 4.05 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+75 ZIP archives contain **28,670 files** including **176 PyTorch checkpoints**. Downloading all of them takes 2,874.0 MB. The installed files occupy 4.06 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -96,6 +96,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [tempo-pro](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-pro.zip) | 71.8 | 96 | Public Push-T Pro grading, RGB measurements and physical replay for four controllers | [SHA-256](tempo-pro.json) |
 | [tempo-pry](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-pry.zip) | 143.5 | 64 | Privileged eight-command forks at the first pry on completed corner trials. Requires tempo-corners | [SHA-256](tempo-pry.json) |
 | [tempo-rally](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-rally.zip) | 20.4 | 416 | Action proposal and temporal subgoal comparisons on two practice draws | [SHA-256](tempo-rally.json) |
+| [tempo-reclaim](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-reclaim.zip) | 17.1 | 160 | Reserve uninterrupted planning time after one corner recovery on sixteen known groups | [SHA-256](tempo-reclaim.json) |
 | [tempo-rescue](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-rescue.zip) | 17.2 | 160 | Full controller pressure and slide variation on sixteen development corner groups | [SHA-256](tempo-rescue.json) |
 | [tempo-select](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-select.zip) | 30.5 | 624 | Fixed candidate reranking sweeps and paired paths on two practice draws | [SHA-256](tempo-select.json) |
 | [tempo-slide](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-slide.zip) | 221.4 | 64 | Sixteen-command forks from the first recorded slide of wedged L shapes with physical response logs. Requires tempo-corners | [SHA-256](tempo-slide.json) |
