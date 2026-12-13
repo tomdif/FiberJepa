@@ -48,6 +48,7 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 - [Delta](paarbench/delta-protocol.md) tests a change to the visual forecast in the PAARBench planner.
 - [Space](paarbench/turns/protocol.md) tests whether contact modeling and recovery transfer to 1,350 further source episodes.
 
+- The [public Space follow-up](paarbench/revisit/protocol.md) brings the same frozen controller back to the familiar test draws, separate from the new source episodes.
 - The [Orbit protocol](paarbench/orbit/protocol.md) covers the image-only controller, its rotation control and the training objective ablation.
 - [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The [DROID comparison](droid/references.md) covers all 16 clips, three released checkpoint families and a separate learning rate check. The four simulator comparisons are tracked separately.
 

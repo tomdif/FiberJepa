@@ -29,6 +29,7 @@ evidence:
 	$(PYTHON) -m experiments.orbit.audit development
 	$(PYTHON) -m experiments.turns.study verify
 	$(PYTHON) -m experiments.turns.audit practice
+	$(PYTHON) -m experiments.revisit.run check
 	$(PYTHON) -m experiments.paarbench.analyze_adapters response
 	$(PYTHON) -m experiments.paarbench.analyze_adapters bridge
 	$(PYTHON) -m experiments.paarbench.analyze_adapters control

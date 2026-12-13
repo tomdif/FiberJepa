@@ -1,0 +1,67 @@
+{
+  "utc": "2026-12-13T09:12:54.697889+00:00",
+  "design": {
+    "benchmark": "0695d8e0649575ecc025a802a4ba0c9de0da4824",
+    "files": {
+      "benchmarks/paarbench/turns/lock.json": "3b0c1bd0309b3820d6dc98112200e688b3a1b43fe797424ac6607b9445670179",
+      "benchmarks/paarbench/frozen-first.csv": "a0f6c29a9518a9c1283baf9dec6b2d6f39a64dd7d10522c1826677e1f76f855b",
+      "benchmarks/paarbench/upstream.csv": "a9b3f659f26ad24583fad2430a3d4756776218895b128101d863d6f6015c7bff",
+      "benchmarks/paarbench/segments.json": "a932b39054e0ca7ac3650b996f386dd75a070e320bb98ab49b5782194dea21a5",
+      "benchmarks/paarbench/revisit/protocol.md": "9cce631353d8bf131cc2d317e439f444217aca29132e1679134290b82d80931b",
+      "experiments/revisit/__init__.py": "6f642c67f39a30044cddf66d11c489fa4ee3f24f65f21a4812fcedb782e32bdc",
+      "experiments/revisit/run.py": "1f03c842bbf4091f8acf8770cbdc28091a072813a270beabc1e385e03f8c80cc",
+      "experiments/revisit/audit.py": "ab2f9c08c033aac4ffdf326243949333011d6303fc187b8c76ff41491a871329"
+    },
+    "checkpoint_files": {
+      "models/orbit/orbit_0.pt": "cb9a870d3980817e4252460acdad6d4f1e56ce939993d9b809e9834ee0803e50",
+      "models/orbit/orbit_3072.pt": "331131875a4769f29ac4f79334c64b2806b72bda292e95215712694c5142170a",
+      "models/orbit/orbit_42.pt": "2c6ad271f5550d43fbf771b05c39ca705b3101e2ea76bf51bc71c429653e4276",
+      "models/orbit/motion_0.pt": "9e5c2448a97a0093cee73c862ddfb8c2051967ee504f78e3653327edced90611",
+      "models/orbit/motion_3072.pt": "9d03b0d2b10ad4c8ec02aa293bfad8a328bd572b363880ac557afc8dd3476cb1",
+      "models/orbit/motion_42.pt": "c0d4acf018f293ba22cfa12287845bbd323c4897ba59e65927655f3a72404a83"
+    },
+    "arms": [
+      "space",
+      "motion"
+    ],
+    "fits": [
+      0,
+      42,
+      3072
+    ],
+    "panels": {
+      "pushobj_shift": 450,
+      "pushobj": 600
+    },
+    "endpoints": [
+      25,
+      100
+    ],
+    "schedule": [
+      [
+        "space",
+        0
+      ],
+      [
+        "motion",
+        0
+      ],
+      [
+        "space",
+        42
+      ],
+      [
+        "motion",
+        42
+      ],
+      [
+        "space",
+        3072
+      ],
+      [
+        "motion",
+        3072
+      ]
+    ]
+  }
+}
