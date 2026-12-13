@@ -31,6 +31,7 @@ evidence:
 	$(PYTHON) -m experiments.shared.published
 	$(PYTHON) -m experiments.shared.peer_size
 	$(PYTHON) -m experiments.shared.cadence
+	$(PYTHON) -m experiments.shared.families --offline
 	$(PYTHON) -m experiments.transfer.analyze
 	$(PYTHON) -m experiments.replication.analyze
 	$(PYTHON) -m experiments.decision.analysis

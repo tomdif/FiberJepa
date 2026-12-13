@@ -4,6 +4,8 @@
 
 [Inputs and protocol](design.md) · [Matched training on restricted sources](base.md) · [FiberOne method](one.md) · [Four-task INTACT comparison](peer.md) · [Every validation result](pilot.csv) · [Policy configurations and scores](pilot.json) · [Failure replays](pilot-misses.json) · [Download weights and every action](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-pilot.zip) · [Checksums](../artifacts/shared-pilot.json)
 
+The [reset audit](families.md) found that all 64 development and all 64 reserved PushT episodes share a starting arrangement with the restricted pooled training set. The [additional panels](families.md#one-policy-trained-across-four-tasks) cover more arrangements.
+
 ## What is shared?
 
 A single CNN reads the current scene and desired scene. It predicts a plan from the difference between their learned representations and five previous commands. A recurrent model predicts future representations under these moves. The first three visual coordinates are trained to follow the first three control coordinates. Every task uses one set of weights, including the proposal and prediction heads. No model input specifies the simulator or requested number of outputs. A thin [adapter](../../fiber/shared/interface.py) resizes images to 112 × 112, appends zeros to short action histories and discards unused outputs.

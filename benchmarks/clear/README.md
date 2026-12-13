@@ -6,6 +6,8 @@ CLEAR tests task completion in familiar environments. In Strict PushT the block 
 
 This evaluation permits up to **50 commands**. The [transfer study](../contour/protocol.md) changes the physical objects and cameras, gives 25 commands and requires ten consecutive in-range poses. The scores answer different questions.
 
+The [PushT reset audit](../shared/families.md) found that all Strict and Moderate draws share an episode beginning with the longer training pool. The training and evaluation episodes themselves are disjoint.
+
 ## Results
 
 The first two numeric columns count successful Fiber attempts out of 900. All other columns are percentages. Each row consists of three fixed 100-pair manifests. One evaluation seed can reuse episodes or start–goal pairs from another. TwoRoom has 287 distinct Strict pairs and 286 Moderate pairs. All other rows have 300 distinct pairs per row.
