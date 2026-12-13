@@ -4,7 +4,7 @@ Can a robot learn which pushes leave enough time for the next one? The [register
 
 [Controller](../../fiber/tempo/controller.py) · [Training and evaluation](../../experiments/tempo/) · [Model and code hashes](lock.json) · [Geometry and cameras](settings.json) · [Starts and goals](cases.csv)
 
-The [development analysis](development/README.md) shows where the 25 commands run out, which missed starts admit a hindsight repair and how extra time changes the outcome. We used those puzzles to choose the system.
+The [development analysis](development/README.md) shows where the 25 commands run out, which missed starts admit a hindsight repair and how extra time changes the outcome. We used those puzzles to choose the system. [Another 33,280 exploratory attempts](followup/README.md) tested tighter timing models, alternative contact routes and triple the search effort on the same development puzzles.
 
 ## Plan a push on CPU
 
