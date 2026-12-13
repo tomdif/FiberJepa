@@ -75,7 +75,9 @@ python tools/artifacts.py fetch standard-models multi-models
 - **Predict interactions.** A [shared encoder and action-conditioned predictor](fiber/pro/model.py) learn future embeddings alongside explicit motion targets. Hand-designed visual features, task geometry and search contribute to the result.
 - **Execute and observe.** The [Push-T Pro controller](fiber/pro/policy.py) executes one action and replans from the next RGB observation. Other tasks use their own control intervals.
 
-The published benchmark systems use task-specific weights and planning rules. A separate [shared model experiment](benchmarks/shared/README.md) asks how much survives without those choices. One set of weights, no task ID and one fixed schedule solved **247 of 256 validation starts** across TwoRoom, Reacher, Cube and PushT. The specialists solved 254. All seven additional misses were on PushT. The [replays](benchmarks/shared/pilot-misses.json) show why reaching the fingertip target alone is insufficient.
+The earlier benchmark systems use task-specific weights and planning rules. [Fiber-JEPA Shared](benchmarks/shared/policy.md) uses one 3,008,653-parameter checkpoint across four tasks. [Download it](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-policy.zip) or [run the example](examples/shared.py).
+
+The [initial shared model experiment](benchmarks/shared/README.md) asked how much survives without those choices. One set of weights, no task ID and one fixed schedule solved **247 of 256 validation starts** across TwoRoom, Reacher, Cube and PushT. The specialists solved 254. All seven additional misses were on PushT. The [replays](benchmarks/shared/pilot-misses.json) show why reaching the fingertip target alone is insufficient.
 
 ## Push-T Pro
 

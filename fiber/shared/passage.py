@@ -28,11 +28,22 @@ class Search(Strategy):
     local_bias: float = 0.2
     robust: float = 0.0
     free: bool = False
+    persistence: float = 0.0
+    after: int = 25
+    agreement: float = 1.0
+    stalled: bool = False
+    focus: bool = False
+    feedback: float = 0.0
+    start: int = 25
 
     def __post_init__(self):
         super().__post_init__()
         if self.span != BLOCK or self.approach < 0 or self.keep_angle < 0 or self.robust < 0:
             raise ValueError("Approach parameters")
+        if self.persistence < 0 or self.after < 0 or not 0 <= self.agreement <= 1:
+            raise ValueError("Feedback strength or time")
+        if self.feedback < 0 or self.start < 0:
+            raise ValueError("Visual feedback")
         if not 0 <= self.local_bias <= 1:
             raise ValueError("Local bias")
         if self.reuse and self.bends == 0:
@@ -40,6 +51,53 @@ class Search(Strategy):
 
     def size(self):
         return super().size() + self.approach
+
+
+def sustain(path, history, rule, elapsed, measured, active):
+    """Retarget an unresolved move when an actuator keeps requesting effort.
+
+    Increase only the first block. An opposing or weak pair of requests gets
+    little or no boost. The gain increases as the time left for action falls.
+    This changes the common control sum before the alternatives are generated.
+    """
+    if not rule.persistence or elapsed < rule.after:
+        return path
+    recent = history.mean(1)
+    fresh = path[:, :BLOCK].mean(1)
+    agree = (recent * fresh).clamp(min=0)
+    gate = agree / (agree + 0.012)
+    boost = rule.persistence * (BLOCK / path.size(1)) ** 0.5
+    change = boost * fresh * (1 + rule.agreement * (gate - 1))
+    if rule.stalled:
+        # Training aligns the first coordinates with average control. Extra
+        # effort is useful only along an axis that did not respond. Attenuate
+        # this heuristic where the regional calibration already corrects it.
+        shortfall = recent * (recent - measured)
+        gain = (shortfall / (recent.square() + 0.002)).clamp(0, 1)
+        change = change * gain * (1 - active[:, None]).square()
+    if rule.focus:
+        strength = agree / agree.amax(dim=-1, keepdim=True).clamp_min(0.002)
+        change = change * strength
+    first = (path[:, :BLOCK] + change[:, None]).clamp(-1, 1)
+    return torch.cat((first, path[:, BLOCK:]), dim=1)
+
+
+def lead(x, m, base, active, net, cfg, elapsed):
+    """Distinguish action needed to move from action proposed to stand still.
+
+    Predict at the same observation and history under two image targets. The
+    common bias cancels in the difference. Amplify only this difference after
+    the first deadline, with a smaller gain where direct calibration works.
+    """
+    if not cfg.feedback or elapsed < cfg.start:
+        return base
+    n = base.shape[1] // BLOCK
+    left = x.new_full((len(x), 1), n)
+    stay, _ = net.propose(x, x, m, left)
+    direction = base[:, :BLOCK] - stay
+    scale = cfg.feedback * (1 - active[:, None, None]).square()
+    first = (base[:, :BLOCK] + scale * direction).clamp(-1, 1)
+    return torch.cat((first, base[:, BLOCK:]), 1)
 
 
 def draws(n):
@@ -141,13 +199,16 @@ class Passage(Plan):
             cost = cost + cfg.effect * view.active[:, None] * effect
         return cost
 
-    def decide(self, x, g, h, m, view, elapsed, prior):
+    def decide(self, x, g, h, m, view, elapsed, prior, previous):
         cfg = self.rule
         count = cfg.horizons[(elapsed // self.step) % len(cfg.horizons)]
         base, _ = self.net.path(x, g, m, count)
         base = self.net.correct(x, m, base, g, cfg.projection)
         if elapsed < cfg.earliest:
             return base
+        measured = x[:, : h.shape[-1]] - previous[:, : h.shape[-1]]
+        base = lead(x, m, base, view.active, self.net, cfg, elapsed)
+        base = sustain(base, h, cfg, elapsed, measured, view.active)
         if cfg.correct:
             base = self.lens.adjust(view, h, base, cfg.correct)
         bank = self.bank(x, g, m, view, base, prior)
@@ -186,7 +247,7 @@ class Passage(Plan):
         suffix = torch.stack([entry[2] for entry in memory]) if t else None
         mask = torch.full_like(x[:, :1], float(t > 0 and self.rule.memory))
         m = self.net.observe(x, previous, h, mask)
-        plan = self.decide(x, g, h, m, view, t, suffix)
+        plan = self.decide(x, g, h, m, view, t, suffix, previous)
         state = [
             (t + self.step, v.clone(), u[self.step :].clone()) for v, u in zip(x, plan, strict=True)
         ]

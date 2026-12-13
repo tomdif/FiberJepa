@@ -1,5 +1,9 @@
 # Can one Fiber policy handle four different tasks?
 
+**[Fiber-JEPA Shared](policy.md)** combines two visual predictions in one 3.01M-parameter checkpoint. [Download the policy](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-policy.zip) and [run the CPU example](../../examples/shared.py). The first feasibility experiment below used a smaller model.
+
+## First experiment
+
 **One 2.66M-parameter model solved 247 of 256 validation cases from a standing start.** With the same controller and the same settings in all four simulators, it matched the specialists on three tasks and trailed by seven on PushT. This first experiment selected a rule on validation cases. The separate [matched training design](design.md) sets aside new episodes before comparing the next models.
 
 [Inputs and protocol](design.md) · [Matched training on restricted sources](base.md) · [FiberOne method](one.md) · [Four-task INTACT comparison](peer.md) · [Every validation result](pilot.csv) · [Policy configurations and scores](pilot.json) · [Failure replays](pilot-misses.json) · [Download weights and every action](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-pilot.zip) · [Checksums](../artifacts/shared-pilot.json)

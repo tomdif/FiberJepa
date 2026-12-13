@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-115 ZIP archives contain **77,340 files** including **250 PyTorch checkpoints**. Downloading all of them takes 7,365.6 MB. The installed files occupy 9.43 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+116 ZIP archives contain **77,341 files** including **251 PyTorch checkpoints**. Downloading all of them takes 7,377.1 MB. The installed files occupy 9.44 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -85,6 +85,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [shared-feedback](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-feedback.zip) | 2.5 | 48 | Local comparison with the released INTACT E5 actors under five-command visual feedback. Every action on the original public starts, no external weights | [SHA-256](shared-feedback.json) |
 | [shared-peer](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-peer.zip) | 2.4 | 48 | Re-evaluation of INTACT Direct shared-encoder E5 on the public draws. No upstream weights | [SHA-256](shared-peer.json) |
 | [shared-pilot](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-pilot.zip) | 12.2 | 65 | Four-task feasibility study with a single pooled policy, six schedules, specialist comparisons, every validation action and trained shared weights | [SHA-256](shared-pilot.json) |
+| [shared-policy](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-policy.zip) | 11.4 | 1 | Fiber-JEPA Shared, one 3,008,653-parameter RGB policy for four tasks. Seed 0 for inference with examples.shared | [SHA-256](shared-policy.json) |
 | [slip-calibration](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-calibration.zip) | 20.7 | 448 | A visual history from a different object. Paired calibration, reversed grip and reset controls on 16 development groups | [SHA-256](slip-calibration.json) |
 | [slip-compatible](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-compatible.zip) | 17.7 | 384 | Visual agreement across paired histories. Six memory conditions on 2,560 development attempts each | [SHA-256](slip-compatible.json) |
 | [slip-fits](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-fits.zip) | 2.2 | 6 | Matched visual memory, impulse, material and control fits for contact transfer. Requires tempo-models | [SHA-256](slip-fits.json) |

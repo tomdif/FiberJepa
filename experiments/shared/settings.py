@@ -8,8 +8,37 @@ from fiber.shared.tracker import PROBES, Plan, load
 BASIC = PROBES["second"]
 QUIET = replace(BASIC, drift=0.08, image=0.01)
 ARC = Search(bends=16, via=16, approach=80, again=12, correct=1.0, rescue=True)
+STALLED = replace(ARC, persistence=5.0, stalled=True, after=45)
+SERVO = replace(STALLED, feedback=0.65)
 TRIALS = {
+    "servo": SERVO,
+    "small": replace(SERVO, feedback=0.3),
+    "double": replace(SERVO, feedback=1.0),
+    "final": replace(SERVO, feedback=1.0, start=45),
+    "last": replace(SERVO, feedback=0.7, start=40),
+    "focal": replace(SERVO, focus=True),
+    "directed": replace(SERVO, persistence=0.0),
+    "directlate": replace(SERVO, persistence=0.0, feedback=1.2, start=45),
+    "offset": replace(SERVO, feedback=1.2, start=35, persistence=3.0),
+    "braced": STALLED,
+    "strong": replace(STALLED, persistence=8.0),
+    "focus": replace(STALLED, persistence=8.0, focus=True),
+    "earlier": replace(STALLED, after=25),
+    "lasttwo": replace(STALLED, after=40),
+    "swift": replace(STALLED, after=15),
+    "grip": replace(STALLED, after=20, persistence=6.0, focus=True),
+    "focuswide": replace(
+        STALLED, persistence=8.0, focus=True, via=80, approach=144, bends=48, again=24
+    ),
     "arc": ARC,
+    "sustain": replace(ARC, persistence=2.0),
+    "stretch": replace(ARC, persistence=4.0),
+    "damped": replace(ARC, persistence=1.0),
+    "end": replace(ARC, persistence=3.0, after=45),
+    "once": replace(ARC, persistence=3.0, after=40),
+    "boost": replace(ARC, persistence=2.0, agreement=0.0),
+    "soft": replace(ARC, persistence=2.0, agreement=0.5),
+    "always": replace(ARC, persistence=2.0, after=5),
     "no_reuse": replace(ARC, reuse=False),
     "arc_moves": replace(ARC, image=0.0),
     "arc_without_local": replace(ARC, effect=0.0),

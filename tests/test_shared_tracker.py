@@ -147,3 +147,40 @@ def test_incomplete_checkpoints_are_rejected(tmp_path):
         Search(bends=0, reuse=True)
     with pytest.raises(ValueError):
         Search(local_bias=1.1)
+
+
+def test_stall_control_needs_unfinished_motion():
+    from fiber.shared.passage import sustain
+
+    v = torch.zeros(1, 5, 5)
+    v[..., 0] = 0.2
+    h = v.clone()
+    stationary = torch.zeros(1, 5)
+    calibrated = torch.ones(1)
+    uncertain = torch.zeros(1)
+    cfg = TRIALS["braced"]
+    assert torch.equal(sustain(v, h, cfg, 40, stationary, uncertain), v)
+    assert torch.equal(sustain(v, h, cfg, 45, stationary, calibrated), v)
+    assert torch.equal(sustain(v, h, cfg, 45, h.mean(1), uncertain), v)
+    assert torch.equal(sustain(v, -h, cfg, 45, stationary, uncertain), v)
+    strong = sustain(v, h, cfg, 45, stationary, uncertain)
+    assert strong.max() > 0.2 and strong.max() <= 1
+    assert torch.count_nonzero(strong[..., 1:]) == 0
+
+
+@torch.inference_mode()
+def test_second_deadline_preserves_first_solution(net):
+    from fiber.shared.passage import lead
+
+    x = torch.randn(2, 133)
+    state = net.backbone.observe(x, x, torch.zeros(2, 5, 5), torch.zeros(2, 1))
+    base, _ = net.backbone.path(x, x, state, 1)
+    rule = TRIALS["offset"]
+    v = torch.zeros(len(x))
+    assert torch.equal(lead(x, state, base, v, net.backbone, rule, 45), base)
+    base, _ = net.backbone.path(x, -x, state, 1)
+    assert torch.equal(lead(x, state, base, v, net.backbone, rule, 20), base)
+    assert torch.equal(lead(x, state, base, 1 - v, net.backbone, rule, 45), base)
+    adjusted = lead(x, state, base, v, net.backbone, rule, 45)
+    assert torch.isfinite(adjusted).all() and not torch.equal(base, adjusted)
+    assert adjusted.abs().max() <= 1
