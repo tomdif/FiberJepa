@@ -28,6 +28,7 @@ from .opening import TRIALS as OPENING
 from .pace_report import BASE as RECOVERY
 from .pace_report import altered, count
 from .pacing import STEPS
+from .rail import TRIALS as RAIL
 from .rally_trial import TRIALS as RALLY
 from .secant import TRIALS as SECANT
 from .select_trial import TRIALS as SELECT
@@ -38,6 +39,7 @@ from .travel import distances
 OUT = OUTPUT.parent
 ART = OUT.parent / "artifacts"
 TAGS = {
+    "rail": {draw: tuple(RAIL) for draw in DRAWS},
     "secant": {draw: tuple(SECANT) for draw in DRAWS},
     "goalset": {draw: tuple(GOALSET) for draw in DRAWS},
     "echo": {draw: tuple(ECHO) for draw in DRAWS},
@@ -211,6 +213,7 @@ def summarize(kind, text):
                         ("echo", "zero"),
                         ("goalset", "none"),
                         ("secant", "none"),
+                        ("rail", "none"),
                         ("select", "parity"),
                         ("fractional", "baseline"),
                     }:

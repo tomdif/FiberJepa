@@ -8,6 +8,8 @@ The [isolated recovery test](gap/README.md) shows what happens if no planner fol
 
 The [pressure and slide comparison](rescue/README.md) follows the full planner on 640 selected starts. It also checks why most of the remaining time can go to repeated attempts.
 
+The [new handoff protocol](handover/protocol.md) reserves 5,120 fresh corner starts to compare one intervention with repeated attempts. [Schedule and source digests](handover/lock.json).
+
 ## Compare the same push
 
 [Download the interactive replay](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-corners.html) and open it locally in a recent browser. Use **Zoom into corner** and step from move 12 to 15. The side gap grows from 15.4 to 50.2 units, enough for the 30-unit finger. The recovery rule steers through command 14. At 15 the regular planner takes over. The second example shows the one development loss against early Ratchet by 80. For a new failure, switch to **Independent**, pair 40, start 0 and fit 0. Ratchet finishes at 75. Sweep never opens a full gap. The planner alone finishes at 37.
