@@ -123,7 +123,13 @@ def mix(step, noise, spec):
     target = noise[None].expand(b, -1, -1, -1)
     factors = (1.0, 0.5, 1.5, 0.25, 0.75, 2.0)
     end = (1 + spec.count) * elite
-    scales = step.new_tensor(factors[: spec.count]).view(1, -1, 1, 1, 1)
+    if step.is_cuda:
+        # Fill constants on-device. Copying a Python tuple from the host
+        # is forbidden inside a CUDA graph capture.
+        scales = torch.stack([step.new_full((), f) for f in factors[: spec.count]])
+    else:
+        scales = step.new_tensor(factors[: spec.count])
+    scales = scales.view(1, -1, 1, 1, 1)
     if spec.reverse:
         scales = -scales
     changed = (step[:, None] * scales).reshape(b, -1, horizon, dim)
