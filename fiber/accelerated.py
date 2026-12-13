@@ -59,7 +59,22 @@ class Captured:
                 raise ValueError("Unsupported calibrated controller")
         elif type(agent) is not Passage or agent.rule != PRIMARY:
             raise ValueError("Only the default shared policy can be replayed")
-        self.meta = {**agent.meta, "cuda_graph": True}
+        self.allocate()
+
+    @staticmethod
+    def clock(t):
+        return phase(t)
+
+    @staticmethod
+    def length(t):
+        return 25 - t % 25
+
+    @staticmethod
+    def carry_count(t):
+        return 25 - t % 25 if t % 25 else 0
+
+    def allocate(self):
+        self.meta = {**self.agent.meta, "cuda_graph": True}
         self.graphs = {}
         self.times = {}
         with torch.cuda.device(self.device):
@@ -77,8 +92,9 @@ class Captured:
         view = p.lens.read(self.rgb, self.goal)
         x, g = p.net.obs(torch.cat((self.rgb, self.goal))).chunk(2)
         old = self.last if t else x
-        count = 25 - t % 25
-        prior = self.suffix[:, :count] if t % 25 else None
+        count = self.length(t)
+        n = self.carry_count(t)
+        prior = self.suffix[:, :n] if n else None
         known = torch.full_like(x[:, :1], float(t > 0))
         m = p.net.observe(x, old, self.actions, known)
         args = (x, g, self.actions, m, view, t, prior, old)
@@ -97,7 +113,7 @@ class Captured:
     def prepare(self, elapsed):
         if self.limit is not None and elapsed >= self.limit:
             raise ValueError("Long retries use eager inference")
-        k = phase(elapsed)
+        k = self.clock(elapsed)
         if k in self.graphs:
             return
         with torch.cuda.device(self.device):
@@ -114,7 +130,7 @@ class Captured:
             self.times[k] = time.perf_counter() - start
 
     def calibrate(self, t, m, first, last, recent):
-        count = 25 - t % 25
+        count = self.length(t)
         measurement = self.agent.lens.measure(torch.cat((self.rgb, self.goal))).cpu().numpy()
         moved = self.agent.field.movement(
             first[0], last[0], measurement, m[3] if t else None, recent[0], count
@@ -138,7 +154,7 @@ class Captured:
         # noise. Keep its full clock and unmodified state in eager mode.
         if self.limit is not None and t >= self.limit:
             return self.agent.recurrent(obs, memory)
-        k = phase(t)
+        k = self.clock(t)
         if bool(t) != obs.replan:
             raise ValueError("Incorrect reset or clock")
         first, last, recent = images(obs.current), images(obs.goal), history(obs.history)
@@ -148,7 +164,7 @@ class Captured:
             self.actions.copy_(torch.from_numpy(recent))
             if t:
                 self.last[0].copy_(m[1])
-                count = 25 - t % 25 if t % 25 else 0
+                count = self.carry_count(t)
                 if m[2].shape != (count, 5):
                     raise ValueError("Incorrect suffix")
                 if count:

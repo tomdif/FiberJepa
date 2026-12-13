@@ -105,7 +105,7 @@ Unified has 3,588,993 neural parameters and 1,464 additional calibration values.
 
 ## Longer public H-JEPA tasks
 
-Each row times a **new first plan** at 50 public starts, after five warm-ups. No subsequent buffer reads are counted. The observation and goal bytes match across the corresponding rows. Each GPU call waits for a host answer. The label gives the number of commands before another image is allowed. Unified with a held frame prepares ten commands in two internal calls using the same image. Its five-command mode uses one internal call.
+Each row times a **new first plan** at 50 public starts, after five warm-ups. No subsequent buffer reads are counted. The observation and goal bytes match across the corresponding rows. Each GPU call waits for a host answer. The label gives the number of commands before another image is allowed. Unified with a held frame prepares ten commands in two internal calls using the same image. The [ten-command option](../shared/interval/README.md) uses a single plan and estimates the missing intermediate observation. Its [timer and equivalence checks](sparse/summary.json) exclude graph setup.
 
 The specialists and reference solvers ran in rotating order. Unified ran separately on the same A100 with the same simulator fork. The Ant and FourRoom specialists use CPU. Unified accepts up to five actuator coordinates, which excludes the eight-actuator Ant. The Ant reference additionally uses body observations.
 
@@ -119,6 +119,8 @@ The specialists and reference solvers ran in rotating order. Unified ran separat
 | Cube | [Unified graph](../../benchmarks/performance/unified-cube.json) | A100 | 5 | 3,588,993 | 13.69 | 48.53 | 49.75 |
 | Cube | [Unified, held frame](../../benchmarks/performance/unified-cube.json) | A100 | 10 | 3,588,993 | 13.69 | 347.62 | 356.42 |
 | Cube | [Unified graph, held frame](../../benchmarks/performance/unified-cube.json) | A100 | 10 | 3,588,993 | 13.69 | 89.55 | 90.99 |
+| Cube | [Unified, ten commands](../../benchmarks/performance/sparse/cube.json) | A100 | 10 | 3,588,993 | 13.69 | 198.74 | 275.71 |
+| Cube | [Unified graph, ten commands](../../benchmarks/performance/sparse/cube.json) | A100 | 10 | 3,588,993 | 13.69 | 49.95 | 54.48 |
 | PushT | [Fiber specialist](../../benchmarks/performance/first-pusht.json) | A100 | 10 | 1,767,931 | 6.74 | 527.19 | 584.57 |
 | PushT | [H-JEPA L2](../../benchmarks/performance/first-pusht.json) | A100 | 10 | 23,222,714 | 88.59 | 4721.72 | 8113.23 |
 | PushT | [LeWM (H-JEPA release)](../../benchmarks/performance/first-pusht.json) | A100 | 10 | 11,288,046 | 43.06 | 8643.02 | 15438.44 |
@@ -126,6 +128,8 @@ The specialists and reference solvers ran in rotating order. Unified ran separat
 | PushT | [Unified graph](../../benchmarks/performance/unified-pusht.json) | A100 | 5 | 3,588,993 | 13.69 | 48.42 | 49.03 |
 | PushT | [Unified, held frame](../../benchmarks/performance/unified-pusht.json) | A100 | 10 | 3,588,993 | 13.69 | 349.43 | 363.81 |
 | PushT | [Unified graph, held frame](../../benchmarks/performance/unified-pusht.json) | A100 | 10 | 3,588,993 | 13.69 | 89.45 | 90.42 |
+| PushT | [Unified, ten commands](../../benchmarks/performance/sparse/pusht.json) | A100 | 10 | 3,588,993 | 13.69 | 200.60 | 303.65 |
+| PushT | [Unified graph, ten commands](../../benchmarks/performance/sparse/pusht.json) | A100 | 10 | 3,588,993 | 13.69 | 50.08 | 54.17 |
 | FourRoom | [Fiber specialist](../../benchmarks/performance/first-fourroom.json) | CPU on A100 host | 10 | 7,909 | 0.03 | 8.54 | 16.66 |
 | FourRoom | [H-JEPA L3](../../benchmarks/performance/first-fourroom.json) | A100 | 10 | 21,664,134 | 82.64 | 2957.75 | 3542.23 |
 | FourRoom | [LeWM (H-JEPA release)](../../benchmarks/performance/first-fourroom.json) | A100 | 10 | 14,714,170 | 56.13 | 9617.43 | 17446.15 |
@@ -133,6 +137,8 @@ The specialists and reference solvers ran in rotating order. Unified ran separat
 | FourRoom | [Unified graph](../../benchmarks/performance/unified-fourroom.json) | A100 | 5 | 3,588,993 | 13.69 | 49.29 | 56.25 |
 | FourRoom | [Unified, held frame](../../benchmarks/performance/unified-fourroom.json) | A100 | 10 | 3,588,993 | 13.69 | 349.85 | 367.34 |
 | FourRoom | [Unified graph, held frame](../../benchmarks/performance/unified-fourroom.json) | A100 | 10 | 3,588,993 | 13.69 | 91.20 | 98.16 |
+| FourRoom | [Unified, ten commands](../../benchmarks/performance/sparse/fourroom.json) | A100 | 10 | 3,588,993 | 13.69 | 207.46 | 307.50 |
+| FourRoom | [Unified graph, ten commands](../../benchmarks/performance/sparse/fourroom.json) | A100 | 10 | 3,588,993 | 13.69 | 57.43 | 63.15 |
 | AntMaze | [Fiber specialist](../../benchmarks/performance/first-ant.json) | CPU on A100 host | 10 | 2,117,869 | 8.08 | 21.30 | 25.74 |
 | AntMaze | [H-JEPA L3](../../benchmarks/performance/first-ant.json) | A100 | 10 | 34,758,834 | 132.59 | 3733.24 | 5731.79 |
 | AntMaze | [LeWM (H-JEPA release)](../../benchmarks/performance/first-ant.json) | A100 | 10 | 12,349,210 | 47.11 | 9182.80 | 17960.17 |

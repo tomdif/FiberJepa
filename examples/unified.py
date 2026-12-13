@@ -6,7 +6,7 @@ from pathlib import Path
 import cv2
 import torch
 
-from fiber.unified import Session, controller
+from fiber import sparse, unified
 
 BASE = Path(__file__).resolve().parents[1]
 PAIR = BASE / "benchmarks/shared/arrangements"
@@ -19,15 +19,16 @@ def image(path):
     return cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
 
 
-def demo(weights, device, current, goal, actuators, accelerate):
+def demo(weights, device, current, goal, actuators, accelerate, interval=5):
     torch.set_num_threads(2)
     cv2.setNumThreads(1)
-    model = controller(weights, device, accelerate=accelerate)
-    episode = Session(model, image(goal), actuators)
+    api = {5: unified, 10: sparse}[interval]
+    model = api.controller(weights, device, accelerate=accelerate)
+    episode = api.Session(model, image(goal), actuators)
     commands = episode.advance(image(current))
     print(f"{model.meta['parameters']:,} parameters | {model.meta['forecasts']} candidate paths")
     print(commands)
-    print("Call episode.advance again after executing these five simulated commands.")
+    print(f"Call episode.advance again after executing these {interval} simulated commands.")
     return commands
 
 
@@ -36,6 +37,7 @@ if __name__ == "__main__":
     p.add_argument("--weights", type=Path, default=BASE / "models/shared/prior_0.pt")
     p.add_argument("--device", default="cpu")
     p.add_argument("--accelerate", action="store_true")
+    p.add_argument("--interval", type=int, choices=(5, 10), default=5)
     p.add_argument("--current", type=Path, default=PAIR / "first.png")
     p.add_argument("--goal", type=Path, default=PAIR / "last.png")
     p.add_argument("--actuators", type=int, default=2)

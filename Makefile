@@ -40,6 +40,18 @@ evidence:
 	$(PYTHON) -m experiments.shared.exposure
 	$(PYTHON) -m experiments.shared.exploration routes
 	$(PYTHON) -m experiments.shared.exploration proposals
+	$(PYTHON) -m experiments.shared.exploration retry
+	$(PYTHON) -m experiments.shared.retry_audit
+	$(PYTHON) -m experiments.shared.transfer_report
+	$(PYTHON) -m experiments.shared.public_unified_report
+	$(PYTHON) -m experiments.shared.choose_cycle
+	$(PYTHON) -m experiments.shared.deadline_report
+	$(PYTHON) -m experiments.shared.choose_interval
+	$(PYTHON) -m experiments.shared.interval_report
+	$(PYTHON) -m experiments.shared.contact_report
+	$(PYTHON) -m experiments.shared.contact_report sparse
+	$(PYTHON) -m experiments.performance.omission_report
+	$(PYTHON) -m experiments.performance.sparse verify
 	$(PYTHON) -m experiments.transfer.analyze
 	$(PYTHON) -m experiments.replication.analyze
 	$(PYTHON) -m experiments.decision.analysis

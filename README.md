@@ -33,6 +33,8 @@ python tools/artifacts.py fetch shared-proposals
 python examples/unified.py
 ```
 
+If the camera updates only every ten moves, run `python examples/unified.py --interval 10`. On the three [public H-JEPA panels](benchmarks/shared/interval/README.md#public-h-jepa-starts-with-ten-commands-per-observation), this mode reached **438/450** compared with **288/450** for H-JEPA and **163/450** for its LeWM baseline. These are local repeats of 150 familiar starts, with different training and search budgets. On 834 additional pushes the same mode solved 91.93%, below the five-move default.
+
 [Download Unified weights](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-proposals.zip) · [All 27,648 attempts](benchmarks/shared/transfer/outcomes.csv) · [Public comparisons](benchmarks/shared/transfer/public.md) · [Analysis and caveats](benchmarks/shared/transfer/README.md) · [Speed by device](benchmarks/performance/README.md)
 
 ### Earlier shared policy
@@ -181,10 +183,13 @@ Times are for one input at a time after warm-up. The 95th percentile (p95) shows
 | [Cube · LeWM](benchmarks/latency/cube.json) | A100 | 25-command plan | 18,034,628 | 68.80 | 562.15 | 567.36 |
 | [PushT · Fiber Covered](benchmarks/performance/covered.json) | A100 | 25-command plan | 1,869,742 | 7.13 | 572.12 | 608.91 |
 | [PushT · LeWM repeat](benchmarks/performance/covered.json) | A100 | 25-command plan | 18,034,478 | 68.80 | 555.71 | 560.34 |
+| [PushT · H-JEPA L2](benchmarks/performance/first-pusht.json) | A100 | Fresh 10-command block | 23,222,714 | 88.59 | 4721.72 | 8113.23 |
+| [PushT · LeWM (H-JEPA release)](benchmarks/performance/first-pusht.json) | A100 | Fresh 10-command block | 11,288,046 | 43.06 | 8643.02 | 15438.44 |
+| [PushT · Unified graph, ten commands](benchmarks/performance/sparse/pusht.json) | A100 | Fresh 10-command block | 3,588,993 | 13.69 | 50.08 | 54.17 |
 
 [Results by model and device](benchmarks/performance/README.md) · [Download timing summary](benchmarks/performance/calls.csv)
 
-Unified, Shared and E5 return a 25-command plan and reobserve after five commands. Graph times exclude setup. Covered and the LeWM repeat are a separate standard PushT comparison. Tempo and Contour return a single command. A plan time cannot be divided by its length to estimate feedback latency.
+For the 25-command plans, Unified, Shared and E5 reobserve after five commands. The [longer public tasks](benchmarks/shared/interval/README.md) use ten-command blocks for the matched comparisons. Graph times exclude setup. Covered and the LeWM repeat are a separate standard PushT comparison. Tempo and Contour return a single command. A plan time cannot be divided by its length to estimate feedback latency.
 <!-- size-latency:end -->
 
 ## Standard visual control

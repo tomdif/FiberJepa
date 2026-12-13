@@ -33,6 +33,10 @@ Execute one block in the simulator. Then call `episode.advance(new_rgb)`. Pass `
 
 Use `device="cuda"` for GPU inference. The optional `accelerate=True` captures CUDA graphs on first use. Only one request may use a captured instance at a time. Graphs cover the first 50 commands. Longer attempts use the same unmodified eager planner with their full history.
 
+## When images arrive every ten moves
+
+Use the same file with `python examples/unified.py --interval 10` or import `Session` and `controller` from `fiber.sparse`. The session executes one planned block and estimates the intermediate representation. It assumes all ten requested actions are applied. See the [complete comparison and costs](interval/README.md). The default five-command controller is more reliable on the long pushes.
+
 ## Why retry
 
 A short straight movement often places the fingertip near the target while leaving the block at the wrong angle. The [development experiments](routes/README.md) isolate three contributions.

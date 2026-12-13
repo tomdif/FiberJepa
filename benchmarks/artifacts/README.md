@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-132 ZIP archives contain **92,899 files** including **269 PyTorch checkpoints**. Downloading all of them takes 8,232.2 MB. The installed files occupy 10.61 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+134 ZIP archives contain **92,995 files** including **269 PyTorch checkpoints**. Downloading all of them takes 8,263.0 MB. The installed files occupy 10.74 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -163,6 +163,8 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [unified-interval](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-interval.zip) | 7.7 | 84 | Development of ten-command observations on PushT and FourRoom. All 8,064 sequences across 12 candidates and two controls | [SHA-256](unified-interval.json) |
 | [unified-public](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-public.zip) | 5.1 | 204 | The unified controller under two observation frequencies on three H-JEPA task panels and three public LeWM protocols on four tasks. All 8,700 action sequences and replay receipts | [SHA-256](unified-public.json) |
 | [unified-retries](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-retries.zip) | 5.1 | 48 | All 6,144 action traces for 16 registered alternative partitions of the retry window on development episodes | [SHA-256](unified-retries.json) |
+| [unified-sparse-errors](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-sparse-errors.zip) | 12.4 | 12 | Independent errors after every command on the 10,008 pushes in the sparse-feedback study. All four controllers | [SHA-256](unified-sparse-errors.json) |
+| [unified-sparse](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-sparse.zip) | 18.4 | 84 | Ten-command observation test on additional PushT and FourRoom episodes and the public three-task suite, with regular and stale controls. All 21,180 attempts and replay receipts | [SHA-256](unified-sparse.json) |
 <!-- end inventory -->
 
 Each manifest specifies the filename, size and SHA-256 digest for the ZIP and for every installed file. When available, checkpoint entries also include the seed, training step and configuration fields. Each ZIP includes attribution and a `SHA256SUMS` list. The installer extracts payload files into `models/` and `results/`. Synthetic play archives also install the numeric groups and manifests in `data/contour/`.

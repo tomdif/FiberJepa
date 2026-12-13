@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 
 from .catalog import OUT, ROOT, measured, read, require
 
@@ -184,11 +185,64 @@ def shared():
             yield collect(d, path, task, k, {**policy, "fit": 0}, n)
 
 
+def sparse():
+    archive = ROOT / "shared/interval/lock.json"
+    expected = read(archive)["study"]["policies"]["0"]["selected"]
+
+    with (ROOT / "hjepa/reference-first.csv").open() as f:
+        cases = list(csv.DictReader(f))
+    for task in ("cube", "pusht", "fourroom"):
+        path = OUT / "sparse" / (task + ".json")
+        d = read(path)
+        ref = read(OUT / f"unified-{task}.json")
+        validate(d, task, [r for r in cases if r["task"] == task])
+        require(
+            d["policy"] == expected
+            and d["fit"] == 0
+            and d["lock"] == hashlib.sha256(archive.read_bytes()).hexdigest(),
+            "Ten-command policy",
+        )
+        require(d["gpu"] == ref["gpu"] and d["torch"] == ref["torch"], "Hardware and runtime")
+        for row, q in zip(d["records"], ref["records"], strict=True):
+            require(all(row[z] == q[z] for z in ("pixels", "goal", "index")), "Timer inputs")
+            a = row["calls"]
+            require(
+                set(a) == {"eager", "graph"} and a["eager"]["full"] == a["graph"]["full"],
+                "Ten-action output",
+            )
+            require(
+                all(
+                    v["action"] == q["calls"]["unified"]["action"]
+                    and v["first5"] == q["calls"]["unified"]["block"]
+                    for v in a.values()
+                ),
+                "Prefix",
+            )
+        for k, label in (
+            ("eager", "Unified, ten commands"),
+            ("graph", "Unified graph, ten commands"),
+        ):
+            yield measured(
+                suite="H-JEPA tasks",
+                task=TASK_NAMES[task],
+                model=label,
+                device="A100",
+                parameters=expected["parameters"],
+                unit="Fresh 10-command block",
+                threads=d["threads"],
+                times=[r["calls"][k]["ns"] / 1e6 for r in d["records"]],
+                source=path,
+                warmups=d["warmup"],
+                batch=d["batch"],
+                seed=d["fit"],
+            )
+
+
 def section(rows):
     content = [
         "## Longer public H-JEPA tasks",
         "",
-        "Each row times a **new first plan** at 50 public starts, after five warm-ups. No subsequent buffer reads are counted. The observation and goal bytes match across the corresponding rows. Each GPU call waits for a host answer. The label gives the number of commands before another image is allowed. Unified with a held frame prepares ten commands in two internal calls using the same image. Its five-command mode uses one internal call.",
+        "Each row times a **new first plan** at 50 public starts, after five warm-ups. No subsequent buffer reads are counted. The observation and goal bytes match across the corresponding rows. Each GPU call waits for a host answer. The label gives the number of commands before another image is allowed. Unified with a held frame prepares ten commands in two internal calls using the same image. The [ten-command option](../shared/interval/README.md) uses a single plan and estimates the missing intermediate observation. Its [timer and equivalence checks](sparse/summary.json) exclude graph setup.",
         "",
         "The specialists and reference solvers ran in rotating order. Unified ran separately on the same A100 with the same simulator fork. The Ant and FourRoom specialists use CPU. Unified accepts up to five actuator coordinates, which excludes the eight-actuator Ant. The Ant reference additionally uses body observations.",
         "",

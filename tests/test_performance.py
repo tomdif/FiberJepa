@@ -73,7 +73,11 @@ def test_multitask_inputs_counts_and_memory_checks():
         ]
         assert len(graph) == 8 and {v["parameters"] for v in graph} == {3_588_993}
         assert {row["calls"] for row in graph} == {50, 200}
-    assert sum(v["calls"] for v in r if v["suite"] == "H-JEPA tasks") == 1250
+    native = [v for v in r if v["suite"] == "H-JEPA tasks"]
+    sparse = [v for v in native if v["model"].endswith(", ten commands")]
+    assert sum(v["calls"] for v in native if v not in sparse) == 1250
+    assert len(sparse) == 6 and sum(v["calls"] for v in sparse) == 300
+    assert {v["timed_unit"] for v in sparse} == {"Fresh 10-command block"}
     for row in r:
         if row["suite"] == "H-JEPA tasks" and row["model"].startswith("Unified"):
             assert row["task"] != "AntMaze" and row["parameters"] == 3_588_993

@@ -171,6 +171,7 @@ def records():
         *native.standard_push(),
         *native.specialist(),
         *native.shared(),
+        *native.sparse(),
         *multitask.audited(),
     ]
 
@@ -190,6 +191,8 @@ def number(r):
 def digest_table(rows, prefix):
     text = [
         "## Model size and planning latency",
+        "",
+        f"[Optional search skipping]({prefix}performance/bounded/README.md) reduced median first-call time on the M3 Max CPU to 7.23 ms on Cube and 7.56 ms on Reacher. It changed 13 first-hit times in 1,050 paired checks, with no change in success. It provided no speedup on PushT.",
         "",
         "Times are for one input at a time after warm-up. The 95th percentile (p95) shows how long the slower calls took. FP32 size counts four bytes per parameter. Runtime memory also includes activations, search buffers and other state.",
         "",
@@ -217,6 +220,15 @@ def digest_table(rows, prefix):
             f"| [PushT · {r['model']}]({url}) | {r['device']} | 25-command plan | {number(r)} |"
         )
     for r in rows:
+        if r["task"] == "PushT" and r["model"] in (
+            "Unified graph, ten commands",
+            "H-JEPA L2",
+            "LeWM (H-JEPA release)",
+        ):
+            url = prefix + r["source"].removeprefix("benchmarks/")
+            text.append(
+                f"| [PushT · {r['model']}]({url}) | {r['device']} | {r['timed_unit']} | {number(r)} |"
+            )
         if r["model"] not in (
             "Tempo, traced",
             "Tempo, CUDA graph",
@@ -237,7 +249,7 @@ def digest_table(rows, prefix):
         "",
         f"[Results by model and device]({prefix}performance/README.md) · [Download timing summary]({prefix}performance/calls.csv)",
         "",
-        "Unified, Shared and E5 return a 25-command plan and reobserve after five commands. Graph times exclude setup. Covered and the LeWM repeat are a separate standard PushT comparison. Tempo and Contour return a single command. A plan time cannot be divided by its length to estimate feedback latency.",
+        f"For the 25-command plans, Unified, Shared and E5 reobserve after five commands. The [longer public tasks]({prefix}shared/interval/README.md) use ten-command blocks for the matched comparisons. Graph times exclude setup. Covered and the LeWM repeat are a separate standard PushT comparison. Tempo and Contour return a single command. A plan time cannot be divided by its length to estimate feedback latency.",
     ]
     return "\n".join(text)
 

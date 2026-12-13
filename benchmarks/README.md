@@ -9,6 +9,8 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 <!-- size-latency:start -->
 ## Model size and planning latency
 
+[Optional search skipping](performance/bounded/README.md) reduced median first-call time on the M3 Max CPU to 7.23 ms on Cube and 7.56 ms on Reacher. It changed 13 first-hit times in 1,050 paired checks, with no change in success. It provided no speedup on PushT.
+
 Times are for one input at a time after warm-up. The 95th percentile (p95) shows how long the slower calls took. FP32 size counts four bytes per parameter. Runtime memory also includes activations, search buffers and other state.
 
 | Task and controller | Device | Output per call | Parameters | FP32 MiB | Median ms | p95 ms |
@@ -28,16 +30,24 @@ Times are for one input at a time after warm-up. The 95th percentile (p95) shows
 | [Cube · LeWM](latency/cube.json) | A100 | 25-command plan | 18,034,628 | 68.80 | 562.15 | 567.36 |
 | [PushT · Fiber Covered](performance/covered.json) | A100 | 25-command plan | 1,869,742 | 7.13 | 572.12 | 608.91 |
 | [PushT · LeWM repeat](performance/covered.json) | A100 | 25-command plan | 18,034,478 | 68.80 | 555.71 | 560.34 |
+| [PushT · H-JEPA L2](performance/first-pusht.json) | A100 | Fresh 10-command block | 23,222,714 | 88.59 | 4721.72 | 8113.23 |
+| [PushT · LeWM (H-JEPA release)](performance/first-pusht.json) | A100 | Fresh 10-command block | 11,288,046 | 43.06 | 8643.02 | 15438.44 |
+| [PushT · Unified graph, ten commands](performance/sparse/pusht.json) | A100 | Fresh 10-command block | 3,588,993 | 13.69 | 50.08 | 54.17 |
 
 [Results by model and device](performance/README.md) · [Download timing summary](performance/calls.csv)
 
-Unified, Shared and E5 return a 25-command plan and reobserve after five commands. Graph times exclude setup. Covered and the LeWM repeat are a separate standard PushT comparison. Tempo and Contour return a single command. A plan time cannot be divided by its length to estimate feedback latency.
+For the 25-command plans, Unified, Shared and E5 reobserve after five commands. The [longer public tasks](shared/interval/README.md) use ten-command blocks for the matched comparisons. Graph times exclude setup. Covered and the LeWM repeat are a separate standard PushT comparison. Tempo and Contour return a single command. A plan time cannot be divided by its length to estimate feedback latency.
 <!-- size-latency:end -->
 
 ## Results by task
 
 | Experiment | Inputs and task | Result | Records |
 | --- | --- | --- | --- |
+| [Unified on additional episodes](shared/transfer/README.md) | Long pushes and opposite-quadrant crossings | PushT 96.29%, FourRoom 100% | [27,648 trials](shared/transfer/outcomes.csv) |
+| [When to try another path](shared/deadlines/README.md) | 834 more pushes, 856 more crossings | Unified 96.08% at 90, shorter retries 94.68% | [15,210 trials](shared/deadlines/outcomes.csv) |
+| [Unified on familiar tasks](shared/transfer/public.md) | Five moves per image | 3,590 / 3,600 short, 448 / 450 long | [All checks](shared/transfer/public.json) |
+| [Ten moves per image](shared/interval/README.md) | Same fits and 641 candidates, longer intervals between real observations | Additional pushes 91.93%, public long tasks 438 / 450 | [21,180 trials](shared/interval/summary.json) |
+| [Why the block missed](shared/diagnosis/README.md) | Post hoc native replay | Both public misses failed position at the best joint step | [Command diagnostics](shared/diagnosis/initial.csv) |
 | [Learning detours and visible routes](shared/routes/README.md) | 18,304 development runs, including controls and failures | Learned proposals 365 / 384 vs 313 off on long pushes. Route guidance 64 / 64 vs 21 without a map | [Pushes](shared/routes/proposals.csv) · [Navigation and controls](shared/routes/routes.csv) |
 | [Long goals with the same shared policy](shared/horizon.md) | Three public H-JEPA panels, five-command feedback | Out of 150 per task, Cube 150, PushT 98, FourRoom 7 | [By start](shared/horizon.csv) · [Reset audit](shared/horizon.md#fourroom-correction) |
 | [Shared public comparison](shared/familiar.md) | Five-command feedback, 300 familiar draws per task repeated with three fits | Fiber-JEPA Shared 3,583 / 3,600, earlier planner 3,314, INTACT E5 Direct 3,226 | [All draws](shared/familiar.csv) · [Prior work](shared/peer.md) |
