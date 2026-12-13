@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-75 ZIP archives contain **28,670 files** including **176 PyTorch checkpoints**. Downloading all of them takes 2,874.0 MB. The installed files occupy 4.06 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+76 ZIP archives contain **29,190 files** including **176 PyTorch checkpoints**. Downloading all of them takes 2,899.6 MB. The installed files occupy 4.09 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -83,6 +83,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [tempo-followup](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-followup.zip) | 42.2 | 836 | Pushing follow-ups on familiar development draws, all paths, timing models and inverse proposals | [SHA-256](tempo-followup.json) |
 | [tempo-fractional](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-fractional.zip) | 23.2 | 468 | Image measurement ablations with matching board transforms, outlines and 384 forecasts | [SHA-256](tempo-fractional.json) |
 | [tempo-gap](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-gap.zip) | 28.7 | 64 | Sixteen RGB recovery rules without the main planner on 64 familiar corner groups | [SHA-256](tempo-gap.json) |
+| [tempo-goalset](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-goalset.zip) | 25.5 | 520 | Aiming candidate pushes at the near side, edges, and past the goal with unchanged costs and grading | [SHA-256](tempo-goalset.json) |
 | [tempo-grace](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-grace.zip) | 15.1 | 312 | Post-deadline planning development trials at 40 commands | [SHA-256](tempo-grace.json) |
 | [tempo-impact](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-impact.zip) | 15.7 | 269 | Contact-aligned model, development paths and timing on original tasks for fit 0 | [SHA-256](tempo-impact.json) |
 | [tempo-knots](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-knots.zip) | 34.4 | 472 | Approach, half-motion and terminal image events for allocating corrections to command proposals | [SHA-256](tempo-knots.json) |
