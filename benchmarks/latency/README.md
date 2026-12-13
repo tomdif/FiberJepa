@@ -1,5 +1,7 @@
 # Batch-one planning latency
 
+For the newer push controller see the [Tempo latency study](../tempo/latency/README.md). It times a single feedback command with the newest camera frame.
+
 These measurements time one current and goal RGB pair through to a CPU-resident 25-command plan. Each row uses five warm-up calls, then one pass over the same 50 public starts. The [timing runner](../../scripts/latency.py) rotates method order and synchronizes CUDA before and after each call. It excludes model loading, simulator, rendering, image acquisition and disk I/O. No initial action history is available.
 
 | Task and system | Device | Parameters | Median ms | 95th percentile ms |

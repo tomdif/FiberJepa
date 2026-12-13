@@ -45,6 +45,7 @@ evidence:
 	$(PYTHON) -m experiments.cube.analyze
 	$(PYTHON) -m experiments.contour.pilots.audit
 	$(PYTHON) -m experiments.contour.analyze
+	$(PYTHON) -m experiments.tempo.latency_audit
 	$(PYTHON) -m experiments.tempo.development
 	$(PYTHON) -m experiments.tempo.travel
 	$(PYTHON) -m experiments.tempo.followup

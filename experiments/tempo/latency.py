@@ -76,7 +76,7 @@ def summarize(records):
 
 
 @torch.no_grad()
-def sample(policy, frames, seed, device):
+def sample(policy, frames, seed, device, *, internal=False):
     def sync():
         if device.type == "cuda":
             torch.cuda.synchronize(device)
@@ -85,14 +85,19 @@ def sample(policy, frames, seed, device):
     start = time.perf_counter_ns()
     torch.manual_seed(seed)
     goal = frames[0].to(device)
-    board = Board(goal)
-    policy.reset(board(goal))
+    if internal:
+        policy.reset(goal)
+        board = policy.board
+    else:
+        board = Board(goal)
+        policy.reset(board(goal))
     sync()
     reset = time.perf_counter_ns() - start
     times, actions = [], []
     for frame in frames[1:]:
         start = time.perf_counter_ns()
-        a = policy.act(board(frame.to(device))).detach().cpu().numpy().copy()
+        rgb = frame.to(device)
+        a = policy.act(rgb if internal else board(rgb)).detach().cpu().numpy().copy()
         sync()
         times.append(round((time.perf_counter_ns() - start) / 1000, 3))
         actions.append(a)

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import argparse
+
 import torch
 
 from examples.contour import image
@@ -9,7 +11,17 @@ from fiber.tempo.controller import TempoPolicy
 
 
 def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument(
+        "--trace", action="store_true", help="Build a one-thread CPU trace before reset"
+    )
+    args = cli.parse_args()
     policy = TempoPolicy(seed=0)
+    if args.trace:
+        from fiber.tempo.host import trace_cpu
+
+        torch.set_num_threads(1)
+        trace_cpu(policy)
     policy.reset(image("goal"))
     command = policy.act(image("start"))
     if command.shape != (1, 2) or not torch.isfinite(command).all() or command.abs().max() > 1:

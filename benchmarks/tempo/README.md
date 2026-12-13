@@ -10,13 +10,15 @@ The [development analysis](development/README.md) shows where the 25 commands ru
 
 A [follow-up on late recovery](grace/README.md) kept 1,833 strict finishes and raised the 30-move count to 2,041 / 2,080 on development starts. Its two losses against Recovery both slipped out during a hold. A [direction-sensitive brake](brake/README.md) recovered both. A [conservative early switch](backup/README.md) raised the 30-move count to 2,051 with the same strict successes. A [registered replication](extensions/protocol.md) tests six rules on 128 fresh shape and camera pairs.
 
-The [corner study](corners/README.md) asks how to slide a wedged object far enough to get a fingertip underneath it. It has a different start distribution and reports several command limits.
+The [corner study](corners/README.md) asks how to slide a wedged object far enough to get a fingertip underneath it. It has a different start distribution and reports several command limits. A [reproducibility note](recheck.md) covers a temporary working tree change and a fresh rerun of 3,440 corner and extension trials.
 
 [Learning from eight attempts on the same image](tournament/README.md) compares new proposal and ranking networks trained on 196,608 short practice attempts. The auxiliary losses improved prediction of future contact features, with little benefit for choosing a timely opening on validation starts.
 
 [Planning for the first useful touch](impact/README.md) recovered 17 strict finishes and lost 12 on two development draws with the same candidate budget.
 
 ## Plan a push on CPU
+
+The [CPU timing report](latency/README.md) gives a one-thread option, command parity and tail delays on 3,000 frames. Pass `--trace` to the example below to try it.
 
 After [installation](../../README.md#try-it-on-cpu), try the trained controller with the same two images used by [Contour](../contour/README.md). The goal and start are RGB images in the repository. This example needs no simulator.
 
