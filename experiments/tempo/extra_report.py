@@ -26,7 +26,10 @@ OUT = OUTPUT.parent
 ART = OUT.parent / "artifacts"
 TAGS = {
     "grace": {draw: tuple(AFTER) for draw in DRAWS},
-    "impact": {DRAWS[0]: ("impact", "mix", "far", "ahead", "long", "fast")},
+    "impact": {
+        DRAWS[0]: ("tempo", "impact", "mix", "far", "ahead", "long", "fast"),
+        DRAWS[1]: ("tempo", "mix", "long"),
+    },
 }
 COLUMNS = (
     "draw",

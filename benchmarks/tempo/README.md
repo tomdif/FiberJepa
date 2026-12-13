@@ -12,6 +12,8 @@ A [follow-up on late recovery](grace/README.md) kept 1,833 strict finishes and r
 
 The [corner study](corners/README.md) asks how to slide a wedged object far enough to get a fingertip underneath it. It has a different start distribution and reports several command limits.
 
+[Planning for the first useful touch](impact/README.md) recovered 17 strict finishes and lost 12 on two development draws with the same candidate budget.
+
 ## Plan a push on CPU
 
 After [installation](../../README.md#try-it-on-cpu), try the trained controller with the same two images used by [Contour](../contour/README.md). The goal and start are RGB images in the repository. This example needs no simulator.
