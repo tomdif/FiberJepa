@@ -78,6 +78,29 @@ def test_response_selection_and_shift_are_separate():
         decode_first("response", info, table)
 
 
+def test_chart_does_not_get_a_rate_sweep():
+    from experiments.paarbench.analyze_adapters import decode_first, records
+
+    # Build a fixed-parameter decoder fixture from the existing row order.
+    info, table = records("response")
+    test_only = "\n".join(r for r in table.splitlines() if not r.startswith("select"))
+    params = dict(pred_lr=0.002, mix=0.8, steps=5, horizon=5, memory=6)
+    for part in info.values():
+        part.update(params=params, selection_cost_basis="authored", selection_cost_columns=0)
+        part["columns"] = {k: row for k, row in part["columns"].items() if k.startswith("test")}
+        for row in part["columns"].values():
+            row.update(params=params, tag="fiber_chart")
+    _, tuning = decode_first("chart", info, test_only)
+    assert not tuning
+    info["pushobj_shift"]["selection_cost_basis"] = "inherited"
+    with pytest.raises(ValueError, match="fixed Chart"):
+        decode_first("chart", info, test_only)
+    info["pushobj_shift"]["selection_cost_basis"] = "authored"
+    params["pred_lr"] = 0.008
+    with pytest.raises(ValueError, match="fixed Chart"):
+        decode_first("chart", info, test_only)
+
+
 def test_adapter_grid_ties_and_expansions():
     from experiments.paarbench.analyze_adapters import selection
 
