@@ -36,6 +36,7 @@ evidence:
 	$(PYTHON) -m experiments.branch.audit
 	$(PYTHON) -m experiments.branch.validation
 	$(PYTHON) -m experiments.branch.study check
+	$(PYTHON) -m experiments.branch.results pilot
 	$(PYTHON) -m experiments.paarbench.analyze_adapters response
 	$(PYTHON) -m experiments.paarbench.analyze_adapters bridge
 	$(PYTHON) -m experiments.paarbench.analyze_adapters control
