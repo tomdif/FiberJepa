@@ -20,6 +20,7 @@ from .development import BASE, OUTPUT, inputs, load, pilot
 from .diversity import TRIALS as DIVERSITY
 from .echo_trial import TRIALS as ECHO
 from .fractional_trial import TRIALS as FRACTIONAL
+from .goalset import TRIALS as GOALSET
 from .grace import AFTER, DRAWS
 from .knot_trial import TRIALS as KNOTS
 from .lookahead import TRIALS as LOOKAHEAD
@@ -36,6 +37,7 @@ from .travel import distances
 OUT = OUTPUT.parent
 ART = OUT.parent / "artifacts"
 TAGS = {
+    "goalset": {draw: tuple(GOALSET) for draw in DRAWS},
     "echo": {draw: tuple(ECHO) for draw in DRAWS},
     "diversity": {draw: tuple(DIVERSITY) for draw in DRAWS},
     "lookahead": {draw: tuple(LOOKAHEAD) for draw in DRAWS},
@@ -205,6 +207,7 @@ def summarize(kind, text):
                         ("lookahead", "zero"),
                         ("diversity", "zero"),
                         ("echo", "zero"),
+                        ("goalset", "none"),
                         ("select", "parity"),
                         ("fractional", "baseline"),
                     }:
