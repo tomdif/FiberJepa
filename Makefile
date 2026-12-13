@@ -48,6 +48,10 @@ evidence:
 	$(PYTHON) -m experiments.shared.deadline_report
 	$(PYTHON) -m experiments.shared.choose_interval
 	$(PYTHON) -m experiments.shared.interval_report
+	$(PYTHON) -m experiments.shared.placement_report
+	$(PYTHON) -m experiments.shared.spans_report
+	$(PYTHON) -m experiments.shared.turn_lock verify
+	$(PYTHON) -m experiments.shared.turn_public_report
 	$(PYTHON) -m experiments.shared.contact_report
 	$(PYTHON) -m experiments.shared.contact_report sparse
 	$(PYTHON) -m experiments.performance.omission_report

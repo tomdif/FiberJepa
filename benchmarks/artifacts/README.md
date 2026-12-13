@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-136 ZIP archives contain **93,187 files** including **269 PyTorch checkpoints**. Downloading all of them takes 8,298.8 MB. The installed files occupy 10.86 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+137 ZIP archives contain **93,331 files** including **269 PyTorch checkpoints**. Downloading all of them takes 8,303.2 MB. The installed files occupy 10.87 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -158,6 +158,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [turns-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/turns-practice.zip) | 15.5 | 56 | Source-disjoint PushObj practice trials with image hashes, full commands and checkpoint errors for the rectangle study | [SHA-256](turns-practice.json) |
 | [turns-reserve](https://github.com/tomdif/FiberJepa/releases/download/research-v1/turns-reserve.zip) | 101.4 | 405 | Source-disjoint PushObj reserve trials with image hashes, full commands and checkpoint errors for the rectangle study | [SHA-256](turns-reserve.json) |
 | [unified-bounded](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-bounded.zip) | 0.8 | 42 | Closed-loop checks of optional approximate inference. Seven public panels, three fits, per-file search counts, full actions and replay receipts | [SHA-256](unified-bounded.json) |
+| [unified-clock](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-clock.zip) | 4.3 | 144 | Three familiar H-JEPA panels at five commands, ten commands and the measured reference schedule. All 3,600 Fiber trials and simulator replay receipts | [SHA-256](unified-clock.json) |
 | [unified-deadlines](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-deadlines.zip) | 10.8 | 36 | Reserve study of 834 long pushes and 856 additional routes, three controllers and three fits, with full actions and replay checks | [SHA-256](unified-deadlines.json) |
 | [unified-errors](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-errors.zip) | 3.8 | 18 | Independent native PushT replay. Per-command fingertip, block, orientation and contact diagnostics for 4,272 long and short trials | [SHA-256](unified-errors.json) |
 | [unified-interval](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-interval.zip) | 7.7 | 84 | Development of ten-command observations on PushT and FourRoom. All 8,064 sequences across 12 candidates and two controls | [SHA-256](unified-interval.json) |
