@@ -14,6 +14,8 @@ The [corner study](corners/README.md) asks how to slide a wedged object far enou
 
 [Learning from eight attempts on the same image](tournament/README.md) compares new proposal and ranking networks trained on 196,608 short practice attempts. The auxiliary losses improved prediction of future contact features, with little benefit for choosing a timely opening on validation starts.
 
+A [learned way to rank the same candidates](select/README.md) changed which starts succeeded. In 24,960 development trials the best variant recovered 12 misses and lost 12 other starts.
+
 In [16,640 feedback trials](rally/README.md), none of eight uses of the speed tags improved the pooled strict result on development starts. [Changing just the first search](opening/README.md) gained 16 and lost 12. Only two gains involved earlier visible movement at a two-unit threshold.
 
 [Planning for the first useful touch](impact/README.md) recovered 17 strict finishes and lost 12 on two development draws with the same candidate budget.

@@ -63,6 +63,8 @@ evidence:
 	$(PYTHON) -m experiments.tempo.extra_report rally
 	$(PYTHON) -m experiments.tempo.extra_report opening
 	$(PYTHON) -m experiments.tempo.opening_audit
+	$(PYTHON) -m experiments.tempo.extra_report select
+	$(PYTHON) -m experiments.tempo.vision_audit
 	$(PYTHON) -m experiments.tempo.corner_report --pilot
 	$(PYTHON) -m experiments.tempo_pro.analyze
 	$(PYTHON) tools/check_inventory.py

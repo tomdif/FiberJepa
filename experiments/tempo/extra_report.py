@@ -17,7 +17,10 @@ from experiments.transfer.records import read, require, sha
 from .backup import CONDITIONS
 from .brake import RULES
 from .development import BASE, OUTPUT, inputs, load, pilot
+from .fractional_trial import TRIALS as FRACTIONAL
 from .grace import AFTER, DRAWS
+from .knot_trial import TRIALS as KNOTS
+from .lookahead import TRIALS as LOOKAHEAD
 from .opening import TRIALS as OPENING
 from .pace_report import BASE as RECOVERY
 from .pace_report import altered, count
@@ -25,11 +28,16 @@ from .pacing import STEPS
 from .rally_trial import TRIALS as RALLY
 from .select_trial import TRIALS as SELECT
 from .statistics import grade
+from .swivel_trial import TRIALS as SWIVEL
 from .travel import distances
 
 OUT = OUTPUT.parent
 ART = OUT.parent / "artifacts"
 TAGS = {
+    "lookahead": {draw: tuple(LOOKAHEAD) for draw in DRAWS},
+    "knots": {draw: tuple(KNOTS) for draw in DRAWS},
+    "fractional": {draw: tuple(FRACTIONAL) for draw in DRAWS},
+    "swivel": {draw: tuple(SWIVEL) for draw in DRAWS},
     "opening": {draw: tuple(OPENING) for draw in DRAWS},
     "select": {draw: tuple(SELECT) for draw in DRAWS},
     "rally": {draw: tuple(RALLY) for draw in DRAWS},
@@ -56,12 +64,19 @@ COLUMNS = (
 EDGES = (0, 400, 500, 600, 650)
 
 
-def check(d, cases, body, length, reference):
+def check(d, cases, body, length, reference, *, sensor_change=False):
     u = d["actions"]
     require(u.shape == (COUNT, length, 2) and np.abs(u).max() <= 1.0, "Commands")
     require(d["pose"].shape == (COUNT, length, 3), "Object poses")
     require(all(np.isfinite(q).all() for q in d.values()), "Nonfinite value")
-    for key in ("goal", "geometry", "matrix", "estimated"):
+    if sensor_change:
+        require(d["goal"].shape == reference["goal"].shape, "Goal embedding shape")
+        require(
+            np.allclose(np.linalg.norm(d["goal"][:, 4:6], axis=-1), 1.0, atol=1.0e-5), "Direction"
+        )
+    else:
+        require(np.array_equal(d["goal"], reference["goal"]), "Different goal")
+    for key in ("geometry", "matrix", "estimated"):
         require(np.array_equal(d[key], reference[key]), "Different initial observation")
     first, hold = grade(cases, body, d["pose"])
     require(np.array_equal(d["first"], first) and np.array_equal(d["hold"], hold), "Wrong score")
@@ -96,7 +111,14 @@ def render(kind, root):
             travel = distances(cases)[..., 2]
             for tag in tags:
                 d = get(release, release, tag)
-                first, hold = check(d, cases, body, STEPS, base)
+                first, hold = check(
+                    d,
+                    cases,
+                    body,
+                    STEPS,
+                    base,
+                    sensor_change=kind == "fractional" and tag != "baseline",
+                )
                 changed = altered(base["actions"], d["actions"][:, :25])
                 for i in range(COUNT):
                     writer.writerow(
@@ -172,6 +194,15 @@ def summarize(kind, text):
                     require(h < 0 or (f > 0 and h >= f + 9), "Impossible hold")
                     if kind in {"grace", "brake"}:
                         require(c < 0 or c > 16, "Prefix drift")
+                    if (kind, tag) in {
+                        ("opening", "none"),
+                        ("knots", "none"),
+                        ("swivel", "zero"),
+                        ("lookahead", "zero"),
+                        ("select", "parity"),
+                        ("fractional", "baseline"),
+                    }:
+                        require(c < 0, "Baseline prefix changed")
                     if c < 0:
                         require((h if h <= 25 else -1) == a, "Same commands, different result")
                     rows[tag].append((travel, a, b, f, h, c))
