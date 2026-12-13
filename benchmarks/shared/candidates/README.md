@@ -1,5 +1,7 @@
 # What was missing from the first plan?
 
+[Ranking the same paths with updated contact predictors](../rollout/README.md) isolates which mistakes better forecasting can correct.
+
 **In 252 of 768 searches, the entire set of 641 paths lacked a solution within 25 moves.** Large rotations accounted for 249 of those searches. In another 129 searches, Fiber proposed a successful path but selected a different one. The two failures call for different fixes.
 
 [Design](design.md) · [Collect paths](../../../experiments/shared/candidates.py) · [Rebuild grades](../../../experiments/shared/candidate_report.py) · [Ledger](outcomes.csv) · [Counts](summary.json) · [Every proposal and native result](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-options.zip)

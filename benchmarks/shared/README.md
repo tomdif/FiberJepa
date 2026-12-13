@@ -16,6 +16,8 @@ The [confirmation protocol](confirmation/protocol.md) fixes 5,376 start and goal
 
 [Shorter independent tests](confirmation/results.md) now cover all 164,352 registered trials. A [separate check of Unified](transfer/short.md) found 94 recoveries and 75 losses by 50 commands, with remaining weaknesses on unseen resets and returns.
 
+[New contact training](rollout/README.md) raised the isolated contact score’s first-choice success from 396 to 456 on 768 sets of existing practice paths. In 252 of the searches, every proposed path failed.
+
 ## First experiment
 
 **One 2.66M-parameter model solved 247 of 256 validation cases from a standing start.** With the same controller and the same settings in all four simulators, it matched the specialists on three tasks and trailed by seven on PushT. This first experiment selected a rule on validation cases. The separate [matched training design](design.md) sets aside new episodes before comparing the next models.

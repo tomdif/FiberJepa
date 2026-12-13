@@ -61,6 +61,7 @@ evidence:
 	$(PYTHON) -m experiments.shared.curves report
 	$(PYTHON) -m experiments.shared.loop_bench report
 	$(PYTHON) -m experiments.shared.secant_bench report
+	$(PYTHON) -m experiments.shared.rollout_ranking report
 	$(PYTHON) -m experiments.shared.change_cases verify
 	$(PYTHON) -m experiments.shared.response_report
 	$(PYTHON) -m experiments.shared.change_lock verify
