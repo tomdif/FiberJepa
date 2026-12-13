@@ -51,7 +51,10 @@ def available(rows, receipt):
             if set(r) != {"name", "id", "unavailable"}:
                 raise ValueError("Unexpected missing row")
             continue
-        if not re.fullmatch(r"[0-9a-f]{40}(?:[0-9a-f]{24})?", r["blob"]) or not 0 <= r["size"] <= 1050000:
+        if (
+            not re.fullmatch(r"[0-9a-f]{40}(?:[0-9a-f]{24})?", r["blob"])
+            or not 0 <= r["size"] <= 1050000
+        ):
             raise ValueError("Invalid blob record")
         if r["tags"] != sorted(set(r["tags"]) & set(TAGS)):
             raise ValueError("Invalid tags")

@@ -1,6 +1,5 @@
 """Synthetic checks for the offline driving comparison. No external assets needed."""
 
-
 import numpy as np
 import pytest
 import torch
