@@ -25,6 +25,18 @@ We also tested what happens when another group supplies the plans. On [D-JEPA’
 
 ## One model across four tasks
 
+**[Fiber-JEPA Unified](benchmarks/shared/unified.md)** learns alternative approaches from demonstrations and routes around visible obstacles. On [new episodes](benchmarks/shared/transfer/README.md) it raised long PushT success from **71.19% to 96.29%** and FourRoom success from **32.42% to 100%** over Shared. The same 3.59M-parameter fit handles both. The study used 1,024 pushes and 512 routes, each repeated with three fits. At a fixed search size, learned proposals added **9.96 percentage points** on long pushes. The longer retry improved success by command 90 but hurt it at 75.
+
+```bash
+python -m pip install -e ".[unified]"
+python tools/artifacts.py fetch shared-proposals
+python examples/unified.py
+```
+
+[Download Unified weights](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-proposals.zip) · [All 27,648 attempts](benchmarks/shared/transfer/outcomes.csv) · [Analysis and caveats](benchmarks/shared/transfer/README.md) · [Speed by device](benchmarks/performance/README.md)
+
+### Earlier shared policy
+
 [Fiber-JEPA Shared](benchmarks/shared/policy.md) uses one 3.01M-parameter checkpoint for navigation, reaching, cube manipulation and pushing. It receives RGB images and a short action history. Its planner has the same settings across tasks and receives no task ID.
 
 On [familiar public starts](benchmarks/shared/familiar.md) Shared solved **3,583 of 3,600 attempts** across three training seeds. PushT improved from 631 to 886 solves out of 900. INTACT E5 Direct solved 803 of those pushes with the same feedback cadence. These totals repeat 300 draws per task. On the [longer H-JEPA goals](benchmarks/shared/horizon.md), the same weights reached 150 of 150 on Cube, 98 on PushT and only 7 on FourRoom. The [new evaluation protocol](benchmarks/shared/confirmation/README.md) sets aside other episodes and generated scenes.

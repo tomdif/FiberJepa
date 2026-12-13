@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-125 ZIP archives contain **92,401 files** including **269 PyTorch checkpoints**. Downloading all of them takes 8,168.5 MB. The installed files occupy 10.37 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+126 ZIP archives contain **92,467 files** including **269 PyTorch checkpoints**. Downloading all of them takes 8,198.8 MB. The installed files occupy 10.48 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -93,6 +93,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [shared-replication](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-replication.zip) | 50.5 | 120 | Two replicate fits of the four-task shared controller. Both primary checkpoints, global and local training components, and the earlier and revised rules on the same public draws | [SHA-256](shared-replication.json) |
 | [shared-retry](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-retry.zip) | 1.7 | 15 | Retry schedules for long pushes. All 1,920 development attempts with complete actions and a matching unchanged control | [SHA-256](shared-retry.json) |
 | [shared-routes](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-routes.zip) | 39.5 | 45 | Development on time, route guidance and visibility. Long pushes, FourRoom and seven regression panels, three calibrated checkpoints and all 5,376 action traces | [SHA-256](shared-routes.json) |
+| [shared-transfer](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-transfer.zip) | 30.3 | 66 | All 27,648 held attempts of the registered long transfer. PushT, FourRoom, full actions, matched controls and replay receipts for all three fits | [SHA-256](shared-transfer.json) |
 | [slip-calibration](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-calibration.zip) | 20.7 | 448 | A visual history from a different object. Paired calibration, reversed grip and reset controls on 16 development groups | [SHA-256](slip-calibration.json) |
 | [slip-compatible](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-compatible.zip) | 17.7 | 384 | Visual agreement across paired histories. Six memory conditions on 2,560 development attempts each | [SHA-256](slip-compatible.json) |
 | [slip-continuity](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-continuity.zip) | 322.1 | 7,168 | Previous-task memory on unseen contacts and object pairs. All first tasks, target tasks, reversed contacts and resets | [SHA-256](slip-continuity.json) |

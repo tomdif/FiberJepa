@@ -1,5 +1,7 @@
 # Can one Fiber policy handle four different tasks?
 
+**[Unified](unified.md)** now solves **96.29%** of long PushT attempts and **100%** of FourRoom attempts in a [27,648-trial registered comparison](transfer/README.md). These results use 1,024 pushes and 512 opposite-quadrant routes with three training fits. Unified had a lower 75-command score than the short-cycle variant. See [the follow-up plan](deadlines/protocol.md) and [batch-one timings](../performance/README.md).
+
 **[Fiber-JEPA Shared](policy.md)** combines two visual predictions in one 3.01M-parameter checkpoint. [Download the policy](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-policy.zip) and [run the CPU example](../../examples/shared.py). The first feasibility experiment below used a smaller model.
 
 Across [three fits on familiar public starts](familiar.md), the same controller solved 3,583 of 3,600 attempts with earlier commands available and 3,588 when they were withheld. PushT rose from 631 to 886 solves in 900 attempts. The [first fit](familiar-first.md) remains available separately.
