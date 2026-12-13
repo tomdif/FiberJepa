@@ -27,6 +27,7 @@ evidence:
 	$(PYTHON) tools/check_standard.py
 	$(PYTHON) -m experiments.performance.catalog
 	$(PYTHON) -m experiments.shared.pilot
+	$(PYTHON) -m experiments.shared.series
 	$(PYTHON) -m experiments.shared.published
 	$(PYTHON) -m experiments.shared.peer_size
 	$(PYTHON) -m experiments.shared.cadence

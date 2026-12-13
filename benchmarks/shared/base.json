@@ -1,0 +1,1816 @@
+{
+  "trials": 4096,
+  "csv_sha256": "3d9174bef44dd8db0cee5a8876cc3b2be72829ca3ea5566559ce44f5466ede4c",
+  "provenance": {
+    "training": {
+      "tworoom": {
+        "prefix": 920809,
+        "dimensions": 2,
+        "frames": 699785,
+        "windows": 470525,
+        "episodes": 7642,
+        "episode_ids": "cfb0fb8479450bf578f9e71ac50be1c84f5f62adec03fc982e7576fd56e5975e",
+        "source_rows": "1572f3e5cb76a85ebbe15c5d9c3588e7172964b2f4884a3a01db7a5e4644ea42",
+        "window_rows": "700e346491fe4d486e0ab422edcd93dc9ba6ccbfc8263093ec2c30d9594e0a81",
+        "action_sha256": "fcc1fe5754b7bc6bc3d6ecfd4e2d08297c3e239010cdfdc2e32f2262c3289570",
+        "probe_rows": [
+          0,
+          128078,
+          253012,
+          387036,
+          526307,
+          656669,
+          792184,
+          920808
+        ],
+        "small_rgb": "caa1060b54ba085c250438f5adf8fd4ba49e5e818a2262bd7cd99515037148bc",
+        "rgb_sha256": "9abd445165ebbc92fa711e458ed8a4a0f7ee678b5d058035d1a3715169416f7f"
+      },
+      "reacher": {
+        "prefix": 110000,
+        "dimensions": 2,
+        "frames": 51054,
+        "windows": 43434,
+        "episodes": 254,
+        "episode_ids": "881e0dc6ce795b6890fc976e9f6967fac5eb10f920f93ba50333ea5fc3936d0b",
+        "source_rows": "b9256c94f25378a353fa78ff4b0414646830ed0e84c073c6a466523fff9c8a91",
+        "window_rows": "32c4d06d9a5f91ca5f6f9610ab36cfb0959a4073d20c64a771c8504f4aa97d7f",
+        "action_sha256": "ef3bdca110b1ecb7f50b5e992a8af87a5068a36d2eb0321e14ae7e359c3029fd",
+        "probe_rows": [
+          0,
+          16740,
+          29058,
+          42984,
+          64348,
+          81088,
+          97828,
+          109745
+        ],
+        "small_rgb": "bff61bdbecd3866955aa57d2bb4fa393e6b585a386668573f110c291f3bb5fa6",
+        "rgb_sha256": "767c116bb1c2e51cdde1bc8fbc8824f6e5183420f571722ec3ceeafdb23cd6f6"
+      },
+      "cube": {
+        "prefix": 400000,
+        "dimensions": 5,
+        "frames": 223914,
+        "windows": 190494,
+        "episodes": 1114,
+        "episode_ids": "c0c6796b3b449b7a7fd346f4747294c2e42fc573abb64f17d0691b7000347d20",
+        "source_rows": "16f72f83e109c341cd69dcf7d4822a7e2dcf08c31862f02a3b366915a25c3ac2",
+        "window_rows": "33a9568521de4a26a0abaa7be52b8a762445a1c1bd85dcc78c502eefec016111",
+        "action_sha256": "2858bc9584d46d33c365a21041fccd8d018fa0bf3d653b977a42f0983de6705c",
+        "probe_rows": [
+          402,
+          51685,
+          103572,
+          161890,
+          221817,
+          281341,
+          343278,
+          399989
+        ],
+        "small_rgb": "3205284b072f49499c575b92b5f767cb5bc85dbcac81b4b9a1cad60aa74e8d15",
+        "rgb_sha256": "cfb597d01a9dc3e826c5c0bd5d722357dfe6645039c29cff6dd1027912ba3cb0"
+      },
+      "pusht": {
+        "prefix": 550000,
+        "dimensions": 2,
+        "frames": 362873,
+        "windows": 273383,
+        "episodes": 2983,
+        "episode_ids": "0b5702cdf267629537fb7986811781dd8a35ad42ddf72c8eca2913cb74f70280",
+        "source_rows": "983b529c683c2505fff9917ba87df62b26b5045c54bf56dfee8d09704f9cc29f",
+        "window_rows": "11998bb4fc9109a3ec0740b6d8cc8cec746eca5bb968e4f6da980db120aacba8",
+        "action_sha256": "d0f0759773be9603530fcfcf925c473567c05f77d579c5fbc9450ee3ad84cece",
+        "probe_rows": [
+          0,
+          78933,
+          153119,
+          234833,
+          314676,
+          398097,
+          475006,
+          549402
+        ],
+        "small_rgb": "5672937dd261fc24410535e220233df23897845271427816c137aa57aa069865",
+        "rgb_sha256": "772a92c612db1d80c100119f94e760d1ee799913fc3e6f64cbe6c908a5558584"
+      }
+    },
+    "models": {
+      "shared_plain_0": {
+        "sources": {
+          "experiments/shared/data.py": "5d24767da061037ad6b83cb3f69bc3ff5c397f6c857acdc358708caf97ab7f62",
+          "experiments/shared/fit.py": "f8b26563d5740cbea841c8e41ce26185f03f5136a2260d0954f1c88f0cd6594b",
+          "experiments/shared/partition.py": "d784625015201a85b9cbc0a654afa8fc24c6d6b775693ef00c04929980c13a59",
+          "experiments/shared/develop.py": "1fd4623022343df4a6528c3e5dab290b2d6a0b2f6ed3c39a37a826b2a1eb6758",
+          "experiments/shared/loss.py": "38dd73e76d1de2f3eac19bb41a5b65425dfd9aae9e85b29424bb646fe5e8c334",
+          "experiments/shared/plain.py": "09835ec88f2952b61055fc38d35430d0aa846f081e7e1a17f4f33b0c46d61948",
+          "fiber/shared/model.py": "19a0b55c01932b3320a1b4fc8d9c1a607e173bd95a81619d89a68a182d72a16f",
+          "fiber/data.py": "9ef1872580a23953b3134a61e70dd4b96f3b424cc8ab404d5cf08018c08a733b",
+          "fiber/neural.py": "63900423709424720753d380a508d1a10ae7eb543f79f54921c6de3a2e4913a4",
+          "scripts/small_rgb.py": "e273850c69b4348368fcbbe6dbe126471e2cc3a6cd8606d5943f03d17e358c48"
+        },
+        "parameters": 2655791,
+        "probes": null
+      },
+      "shared_full_0": {
+        "sources": {
+          "experiments/shared/data.py": "5d24767da061037ad6b83cb3f69bc3ff5c397f6c857acdc358708caf97ab7f62",
+          "experiments/shared/fit.py": "f8b26563d5740cbea841c8e41ce26185f03f5136a2260d0954f1c88f0cd6594b",
+          "experiments/shared/partition.py": "d784625015201a85b9cbc0a654afa8fc24c6d6b775693ef00c04929980c13a59",
+          "experiments/shared/develop.py": "1fd4623022343df4a6528c3e5dab290b2d6a0b2f6ed3c39a37a826b2a1eb6758",
+          "experiments/shared/loss.py": "38dd73e76d1de2f3eac19bb41a5b65425dfd9aae9e85b29424bb646fe5e8c334",
+          "experiments/shared/plain.py": "09835ec88f2952b61055fc38d35430d0aa846f081e7e1a17f4f33b0c46d61948",
+          "fiber/shared/model.py": "19a0b55c01932b3320a1b4fc8d9c1a607e173bd95a81619d89a68a182d72a16f",
+          "fiber/data.py": "9ef1872580a23953b3134a61e70dd4b96f3b424cc8ab404d5cf08018c08a733b",
+          "fiber/neural.py": "63900423709424720753d380a508d1a10ae7eb543f79f54921c6de3a2e4913a4",
+          "scripts/small_rgb.py": "e273850c69b4348368fcbbe6dbe126471e2cc3a6cd8606d5943f03d17e358c48"
+        },
+        "parameters": 2861448,
+        "probes": null
+      }
+    }
+  },
+  "policies": {
+    "shared_plain_0/standard": {
+      "model": "Shared NeuralFiber",
+      "ckpt": "fb866172e554b582eea138f3dd2f1c3accec8a33b452539082e0501b9baca620",
+      "parameters": 2655791,
+      "seed": 0,
+      "variant": "plain",
+      "updates": 32000,
+      "schedule": "standard",
+      "blocks": [
+        5,
+        5
+      ],
+      "iterations": 2,
+      "strength": 0.6,
+      "commit": 25,
+      "device": "cuda"
+    },
+    "shared_plain_0/unprojected": {
+      "model": "Shared NeuralFiber",
+      "ckpt": "fb866172e554b582eea138f3dd2f1c3accec8a33b452539082e0501b9baca620",
+      "parameters": 2655791,
+      "seed": 0,
+      "variant": "plain",
+      "updates": 32000,
+      "schedule": "unprojected",
+      "blocks": [
+        5,
+        5
+      ],
+      "iterations": 0,
+      "strength": 0.6,
+      "commit": 25,
+      "device": "cuda"
+    },
+    "shared_plain_0/feedback": {
+      "model": "Shared NeuralFiber",
+      "ckpt": "fb866172e554b582eea138f3dd2f1c3accec8a33b452539082e0501b9baca620",
+      "parameters": 2655791,
+      "seed": 0,
+      "variant": "plain",
+      "updates": 32000,
+      "schedule": "feedback",
+      "blocks": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "iterations": 2,
+      "strength": 0.6,
+      "commit": 5,
+      "device": "cuda"
+    },
+    "shared_plain_0/receding": {
+      "model": "Shared NeuralFiber",
+      "ckpt": "fb866172e554b582eea138f3dd2f1c3accec8a33b452539082e0501b9baca620",
+      "parameters": 2655791,
+      "seed": 0,
+      "variant": "plain",
+      "updates": 32000,
+      "schedule": "receding",
+      "blocks": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "iterations": 2,
+      "strength": 0.6,
+      "commit": 5,
+      "device": "cuda"
+    },
+    "shared_plain_0/short": {
+      "model": "Shared NeuralFiber",
+      "ckpt": "fb866172e554b582eea138f3dd2f1c3accec8a33b452539082e0501b9baca620",
+      "parameters": 2655791,
+      "seed": 0,
+      "variant": "plain",
+      "updates": 32000,
+      "schedule": "short",
+      "blocks": [
+        3,
+        2,
+        1,
+        2,
+        1,
+        3,
+        2,
+        1,
+        2,
+        1
+      ],
+      "iterations": 2,
+      "strength": 0.6,
+      "commit": 5,
+      "device": "cuda"
+    },
+    "shared_plain_0/bare": {
+      "model": "Shared NeuralFiber",
+      "ckpt": "fb866172e554b582eea138f3dd2f1c3accec8a33b452539082e0501b9baca620",
+      "parameters": 2655791,
+      "seed": 0,
+      "variant": "plain",
+      "updates": 32000,
+      "schedule": "bare",
+      "blocks": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "iterations": 0,
+      "strength": 0.6,
+      "commit": 5,
+      "device": "cuda"
+    },
+    "shared_full_0/open": {
+      "model": "SharedFiber",
+      "device": "cuda",
+      "commit": 25,
+      "rule": {
+        "horizons": [
+          5,
+          5
+        ],
+        "projection": 2,
+        "remember": false,
+        "span": 25,
+        "bends": 0,
+        "strength": 1.0,
+        "pressure": 0.0,
+        "patience": 0.0,
+        "flat": false
+      },
+      "parameters": 2861448,
+      "ckpt": "62f51be3e1b5c7386880b728e7347ffce81cd35062ddfe635cd2259955c12e7d",
+      "seed": 0,
+      "variant": "full",
+      "updates": 32000
+    },
+    "shared_full_0/plain": {
+      "model": "SharedFiber",
+      "device": "cuda",
+      "commit": 5,
+      "rule": {
+        "horizons": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "projection": 0,
+        "remember": false,
+        "span": 5,
+        "bends": 0,
+        "strength": 1.0,
+        "pressure": 0.0,
+        "patience": 0.0,
+        "flat": false
+      },
+      "parameters": 2861448,
+      "ckpt": "62f51be3e1b5c7386880b728e7347ffce81cd35062ddfe635cd2259955c12e7d",
+      "seed": 0,
+      "variant": "full",
+      "updates": 32000
+    },
+    "shared_full_0/recent": {
+      "model": "SharedFiber",
+      "device": "cuda",
+      "commit": 5,
+      "rule": {
+        "horizons": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "projection": 0,
+        "remember": true,
+        "span": 5,
+        "bends": 0,
+        "strength": 1.0,
+        "pressure": 0.0,
+        "patience": 0.0,
+        "flat": false
+      },
+      "parameters": 2861448,
+      "ckpt": "62f51be3e1b5c7386880b728e7347ffce81cd35062ddfe635cd2259955c12e7d",
+      "seed": 0,
+      "variant": "full",
+      "updates": 32000
+    },
+    "shared_full_0/guide": {
+      "model": "SharedFiber",
+      "device": "cuda",
+      "commit": 5,
+      "rule": {
+        "horizons": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "projection": 2,
+        "remember": true,
+        "span": 5,
+        "bends": 0,
+        "strength": 1.0,
+        "pressure": 0.0,
+        "patience": 0.0,
+        "flat": false
+      },
+      "parameters": 2861448,
+      "ckpt": "62f51be3e1b5c7386880b728e7347ffce81cd35062ddfe635cd2259955c12e7d",
+      "seed": 0,
+      "variant": "full",
+      "updates": 32000
+    },
+    "shared_full_0/short": {
+      "model": "SharedFiber",
+      "device": "cuda",
+      "commit": 5,
+      "rule": {
+        "horizons": [
+          3,
+          2,
+          1,
+          2,
+          1,
+          3,
+          2,
+          1,
+          2,
+          1
+        ],
+        "projection": 0,
+        "remember": true,
+        "span": 5,
+        "bends": 0,
+        "strength": 1.0,
+        "pressure": 0.0,
+        "patience": 0.0,
+        "flat": false
+      },
+      "parameters": 2861448,
+      "ckpt": "62f51be3e1b5c7386880b728e7347ffce81cd35062ddfe635cd2259955c12e7d",
+      "seed": 0,
+      "variant": "full",
+      "updates": 32000
+    },
+    "shared_full_0/correct": {
+      "model": "SharedFiber",
+      "device": "cuda",
+      "commit": 5,
+      "rule": {
+        "horizons": [
+          3,
+          2,
+          1,
+          2,
+          1,
+          3,
+          2,
+          1,
+          2,
+          1
+        ],
+        "projection": 2,
+        "remember": true,
+        "span": 5,
+        "bends": 0,
+        "strength": 1.0,
+        "pressure": 0.0,
+        "patience": 0.0,
+        "flat": false
+      },
+      "parameters": 2861448,
+      "ckpt": "62f51be3e1b5c7386880b728e7347ffce81cd35062ddfe635cd2259955c12e7d",
+      "seed": 0,
+      "variant": "full",
+      "updates": 32000
+    },
+    "shared_full_0/paths": {
+      "model": "SharedFiber",
+      "device": "cuda",
+      "commit": 5,
+      "rule": {
+        "horizons": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "projection": 0,
+        "remember": true,
+        "span": 5,
+        "bends": 20,
+        "strength": 1.0,
+        "pressure": 0.0,
+        "patience": 0.0,
+        "flat": false
+      },
+      "parameters": 2861448,
+      "ckpt": "62f51be3e1b5c7386880b728e7347ffce81cd35062ddfe635cd2259955c12e7d",
+      "seed": 0,
+      "variant": "full",
+      "updates": 32000
+    },
+    "shared_full_0/rank": {
+      "model": "SharedFiber",
+      "device": "cuda",
+      "commit": 5,
+      "rule": {
+        "horizons": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "projection": 0,
+        "remember": true,
+        "span": 5,
+        "bends": 20,
+        "strength": 1.0,
+        "pressure": 0.5,
+        "patience": 0.0,
+        "flat": false
+      },
+      "parameters": 2861448,
+      "ckpt": "62f51be3e1b5c7386880b728e7347ffce81cd35062ddfe635cd2259955c12e7d",
+      "seed": 0,
+      "variant": "full",
+      "updates": 32000
+    },
+    "shared_full_0/combine": {
+      "model": "SharedFiber",
+      "device": "cuda",
+      "commit": 5,
+      "rule": {
+        "horizons": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "projection": 2,
+        "remember": true,
+        "span": 5,
+        "bends": 20,
+        "strength": 1.0,
+        "pressure": 0.5,
+        "patience": 0.0,
+        "flat": false
+      },
+      "parameters": 2861448,
+      "ckpt": "62f51be3e1b5c7386880b728e7347ffce81cd35062ddfe635cd2259955c12e7d",
+      "seed": 0,
+      "variant": "full",
+      "updates": 32000
+    },
+    "shared_full_0/rapid": {
+      "model": "SharedFiber",
+      "device": "cuda",
+      "commit": 5,
+      "rule": {
+        "horizons": [
+          3,
+          2,
+          1,
+          2,
+          1,
+          3,
+          2,
+          1,
+          2,
+          1
+        ],
+        "projection": 0,
+        "remember": true,
+        "span": 5,
+        "bends": 20,
+        "strength": 1.0,
+        "pressure": 0.5,
+        "patience": 0.0,
+        "flat": false
+      },
+      "parameters": 2861448,
+      "ckpt": "62f51be3e1b5c7386880b728e7347ffce81cd35062ddfe635cd2259955c12e7d",
+      "seed": 0,
+      "variant": "full",
+      "updates": 32000
+    }
+  },
+  "scores": {
+    "shared_plain_0/standard": {
+      "tworoom": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 9.640625,
+        "by": {
+          "5": 23,
+          "10": 49,
+          "15": 56,
+          "20": 56,
+          "25": 56,
+          "30": 56,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "reacher": {
+        "cases": 64,
+        "solved": 51,
+        "capped": 36.765625,
+        "by": {
+          "5": 1,
+          "10": 1,
+          "15": 4,
+          "20": 14,
+          "25": 19,
+          "30": 19,
+          "40": 27,
+          "50": 51
+        }
+      },
+      "cube": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 11.03125,
+        "by": {
+          "5": 30,
+          "10": 31,
+          "15": 39,
+          "20": 43,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "pusht": {
+        "cases": 64,
+        "solved": 58,
+        "capped": 25.546875,
+        "by": {
+          "5": 0,
+          "10": 0,
+          "15": 1,
+          "20": 7,
+          "25": 57,
+          "30": 57,
+          "40": 57,
+          "50": 58
+        }
+      },
+      "all": {
+        "cases": 256,
+        "solved": 237,
+        "capped": 20.74609375,
+        "by": {
+          "5": 54,
+          "10": 81,
+          "15": 100,
+          "20": 120,
+          "25": 196,
+          "30": 196,
+          "40": 212,
+          "50": 237
+        }
+      }
+    },
+    "shared_plain_0/unprojected": {
+      "tworoom": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 9.671875,
+        "by": {
+          "5": 22,
+          "10": 49,
+          "15": 56,
+          "20": 56,
+          "25": 56,
+          "30": 56,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "reacher": {
+        "cases": 64,
+        "solved": 50,
+        "capped": 35.890625,
+        "by": {
+          "5": 1,
+          "10": 1,
+          "15": 4,
+          "20": 15,
+          "25": 22,
+          "30": 23,
+          "40": 29,
+          "50": 50
+        }
+      },
+      "cube": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 11.03125,
+        "by": {
+          "5": 30,
+          "10": 31,
+          "15": 39,
+          "20": 43,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "pusht": {
+        "cases": 64,
+        "solved": 58,
+        "capped": 25.5,
+        "by": {
+          "5": 0,
+          "10": 0,
+          "15": 1,
+          "20": 7,
+          "25": 57,
+          "30": 57,
+          "40": 57,
+          "50": 58
+        }
+      },
+      "all": {
+        "cases": 256,
+        "solved": 236,
+        "capped": 20.5234375,
+        "by": {
+          "5": 53,
+          "10": 81,
+          "15": 100,
+          "20": 121,
+          "25": 199,
+          "30": 200,
+          "40": 214,
+          "50": 236
+        }
+      }
+    },
+    "shared_plain_0/feedback": {
+      "tworoom": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 7.09375,
+        "by": {
+          "5": 23,
+          "10": 51,
+          "15": 64,
+          "20": 64,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "reacher": {
+        "cases": 64,
+        "solved": 60,
+        "capped": 22.546875,
+        "by": {
+          "5": 1,
+          "10": 2,
+          "15": 3,
+          "20": 21,
+          "25": 59,
+          "30": 59,
+          "40": 60,
+          "50": 60
+        }
+      },
+      "cube": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 10.984375,
+        "by": {
+          "5": 30,
+          "10": 31,
+          "15": 39,
+          "20": 43,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "pusht": {
+        "cases": 64,
+        "solved": 59,
+        "capped": 25.09375,
+        "by": {
+          "5": 0,
+          "10": 0,
+          "15": 1,
+          "20": 7,
+          "25": 58,
+          "30": 58,
+          "40": 58,
+          "50": 59
+        }
+      },
+      "all": {
+        "cases": 256,
+        "solved": 247,
+        "capped": 16.4296875,
+        "by": {
+          "5": 54,
+          "10": 84,
+          "15": 107,
+          "20": 135,
+          "25": 245,
+          "30": 245,
+          "40": 246,
+          "50": 247
+        }
+      }
+    },
+    "shared_plain_0/receding": {
+      "tworoom": {
+        "cases": 64,
+        "solved": 62,
+        "capped": 8.765625,
+        "by": {
+          "5": 23,
+          "10": 46,
+          "15": 62,
+          "20": 62,
+          "25": 62,
+          "30": 62,
+          "40": 62,
+          "50": 62
+        }
+      },
+      "reacher": {
+        "cases": 64,
+        "solved": 20,
+        "capped": 44.53125,
+        "by": {
+          "5": 1,
+          "10": 2,
+          "15": 2,
+          "20": 3,
+          "25": 6,
+          "30": 7,
+          "40": 15,
+          "50": 20
+        }
+      },
+      "cube": {
+        "cases": 64,
+        "solved": 46,
+        "capped": 20.28125,
+        "by": {
+          "5": 30,
+          "10": 31,
+          "15": 33,
+          "20": 37,
+          "25": 41,
+          "30": 43,
+          "40": 46,
+          "50": 46
+        }
+      },
+      "pusht": {
+        "cases": 64,
+        "solved": 16,
+        "capped": 44.96875,
+        "by": {
+          "5": 0,
+          "10": 0,
+          "15": 1,
+          "20": 1,
+          "25": 3,
+          "30": 9,
+          "40": 15,
+          "50": 16
+        }
+      },
+      "all": {
+        "cases": 256,
+        "solved": 144,
+        "capped": 29.63671875,
+        "by": {
+          "5": 54,
+          "10": 79,
+          "15": 98,
+          "20": 103,
+          "25": 112,
+          "30": 121,
+          "40": 138,
+          "50": 144
+        }
+      }
+    },
+    "shared_plain_0/short": {
+      "tworoom": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 5.75,
+        "by": {
+          "5": 31,
+          "10": 61,
+          "15": 64,
+          "20": 64,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "reacher": {
+        "cases": 64,
+        "solved": 61,
+        "capped": 14.609375,
+        "by": {
+          "5": 1,
+          "10": 11,
+          "15": 55,
+          "20": 57,
+          "25": 61,
+          "30": 61,
+          "40": 61,
+          "50": 61
+        }
+      },
+      "cube": {
+        "cases": 64,
+        "solved": 58,
+        "capped": 11.046875,
+        "by": {
+          "5": 30,
+          "10": 35,
+          "15": 52,
+          "20": 57,
+          "25": 58,
+          "30": 58,
+          "40": 58,
+          "50": 58
+        }
+      },
+      "pusht": {
+        "cases": 64,
+        "solved": 45,
+        "capped": 24.65625,
+        "by": {
+          "5": 0,
+          "10": 2,
+          "15": 43,
+          "20": 44,
+          "25": 45,
+          "30": 45,
+          "40": 45,
+          "50": 45
+        }
+      },
+      "all": {
+        "cases": 256,
+        "solved": 228,
+        "capped": 14.015625,
+        "by": {
+          "5": 62,
+          "10": 109,
+          "15": 214,
+          "20": 222,
+          "25": 228,
+          "30": 228,
+          "40": 228,
+          "50": 228
+        }
+      }
+    },
+    "shared_plain_0/bare": {
+      "tworoom": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 7.125,
+        "by": {
+          "5": 22,
+          "10": 52,
+          "15": 63,
+          "20": 64,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "reacher": {
+        "cases": 64,
+        "solved": 63,
+        "capped": 21.53125,
+        "by": {
+          "5": 1,
+          "10": 2,
+          "15": 4,
+          "20": 22,
+          "25": 61,
+          "30": 61,
+          "40": 62,
+          "50": 63
+        }
+      },
+      "cube": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 11.015625,
+        "by": {
+          "5": 30,
+          "10": 31,
+          "15": 39,
+          "20": 43,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "pusht": {
+        "cases": 64,
+        "solved": 59,
+        "capped": 25.109375,
+        "by": {
+          "5": 0,
+          "10": 0,
+          "15": 1,
+          "20": 6,
+          "25": 58,
+          "30": 58,
+          "40": 58,
+          "50": 59
+        }
+      },
+      "all": {
+        "cases": 256,
+        "solved": 250,
+        "capped": 16.1953125,
+        "by": {
+          "5": 53,
+          "10": 85,
+          "15": 107,
+          "20": 135,
+          "25": 247,
+          "30": 247,
+          "40": 248,
+          "50": 250
+        }
+      }
+    },
+    "shared_full_0/open": {
+      "tworoom": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 9.9375,
+        "by": {
+          "5": 21,
+          "10": 50,
+          "15": 55,
+          "20": 55,
+          "25": 55,
+          "30": 56,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "reacher": {
+        "cases": 64,
+        "solved": 53,
+        "capped": 34.0625,
+        "by": {
+          "5": 1,
+          "10": 2,
+          "15": 6,
+          "20": 24,
+          "25": 24,
+          "30": 24,
+          "40": 34,
+          "50": 53
+        }
+      },
+      "cube": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 11.0625,
+        "by": {
+          "5": 30,
+          "10": 31,
+          "15": 39,
+          "20": 44,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "pusht": {
+        "cases": 64,
+        "solved": 57,
+        "capped": 25.515625,
+        "by": {
+          "5": 0,
+          "10": 0,
+          "15": 1,
+          "20": 4,
+          "25": 57,
+          "30": 57,
+          "40": 57,
+          "50": 57
+        }
+      },
+      "all": {
+        "cases": 256,
+        "solved": 238,
+        "capped": 20.14453125,
+        "by": {
+          "5": 52,
+          "10": 83,
+          "15": 101,
+          "20": 127,
+          "25": 200,
+          "30": 201,
+          "40": 219,
+          "50": 238
+        }
+      }
+    },
+    "shared_full_0/plain": {
+      "tworoom": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 7.109375,
+        "by": {
+          "5": 21,
+          "10": 51,
+          "15": 64,
+          "20": 64,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "reacher": {
+        "cases": 64,
+        "solved": 63,
+        "capped": 20.5625,
+        "by": {
+          "5": 1,
+          "10": 3,
+          "15": 5,
+          "20": 23,
+          "25": 62,
+          "30": 63,
+          "40": 63,
+          "50": 63
+        }
+      },
+      "cube": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 11.25,
+        "by": {
+          "5": 30,
+          "10": 31,
+          "15": 37,
+          "20": 44,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "pusht": {
+        "cases": 64,
+        "solved": 55,
+        "capped": 26.625,
+        "by": {
+          "5": 0,
+          "10": 0,
+          "15": 2,
+          "20": 9,
+          "25": 53,
+          "30": 54,
+          "40": 54,
+          "50": 55
+        }
+      },
+      "all": {
+        "cases": 256,
+        "solved": 246,
+        "capped": 16.38671875,
+        "by": {
+          "5": 52,
+          "10": 85,
+          "15": 108,
+          "20": 140,
+          "25": 243,
+          "30": 245,
+          "40": 245,
+          "50": 246
+        }
+      }
+    },
+    "shared_full_0/recent": {
+      "tworoom": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 7.15625,
+        "by": {
+          "5": 21,
+          "10": 50,
+          "15": 64,
+          "20": 64,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "reacher": {
+        "cases": 64,
+        "solved": 62,
+        "capped": 21.28125,
+        "by": {
+          "5": 1,
+          "10": 3,
+          "15": 6,
+          "20": 23,
+          "25": 62,
+          "30": 62,
+          "40": 62,
+          "50": 62
+        }
+      },
+      "cube": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 11.046875,
+        "by": {
+          "5": 30,
+          "10": 31,
+          "15": 39,
+          "20": 44,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "pusht": {
+        "cases": 64,
+        "solved": 56,
+        "capped": 26.25,
+        "by": {
+          "5": 0,
+          "10": 0,
+          "15": 1,
+          "20": 7,
+          "25": 55,
+          "30": 55,
+          "40": 55,
+          "50": 56
+        }
+      },
+      "all": {
+        "cases": 256,
+        "solved": 246,
+        "capped": 16.43359375,
+        "by": {
+          "5": 52,
+          "10": 84,
+          "15": 110,
+          "20": 138,
+          "25": 245,
+          "30": 245,
+          "40": 245,
+          "50": 246
+        }
+      }
+    },
+    "shared_full_0/guide": {
+      "tworoom": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 7.203125,
+        "by": {
+          "5": 21,
+          "10": 50,
+          "15": 64,
+          "20": 64,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "reacher": {
+        "cases": 64,
+        "solved": 63,
+        "capped": 21.171875,
+        "by": {
+          "5": 1,
+          "10": 3,
+          "15": 5,
+          "20": 22,
+          "25": 62,
+          "30": 62,
+          "40": 63,
+          "50": 63
+        }
+      },
+      "cube": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 11.046875,
+        "by": {
+          "5": 30,
+          "10": 31,
+          "15": 39,
+          "20": 44,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "pusht": {
+        "cases": 64,
+        "solved": 56,
+        "capped": 26.25,
+        "by": {
+          "5": 0,
+          "10": 0,
+          "15": 1,
+          "20": 6,
+          "25": 55,
+          "30": 55,
+          "40": 55,
+          "50": 56
+        }
+      },
+      "all": {
+        "cases": 256,
+        "solved": 247,
+        "capped": 16.41796875,
+        "by": {
+          "5": 52,
+          "10": 84,
+          "15": 109,
+          "20": 136,
+          "25": 245,
+          "30": 245,
+          "40": 246,
+          "50": 247
+        }
+      }
+    },
+    "shared_full_0/short": {
+      "tworoom": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 5.53125,
+        "by": {
+          "5": 33,
+          "10": 61,
+          "15": 64,
+          "20": 64,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "reacher": {
+        "cases": 64,
+        "solved": 62,
+        "capped": 13.9375,
+        "by": {
+          "5": 2,
+          "10": 9,
+          "15": 59,
+          "20": 60,
+          "25": 62,
+          "30": 62,
+          "40": 62,
+          "50": 62
+        }
+      },
+      "cube": {
+        "cases": 64,
+        "solved": 61,
+        "capped": 9.484375,
+        "by": {
+          "5": 30,
+          "10": 34,
+          "15": 53,
+          "20": 60,
+          "25": 61,
+          "30": 61,
+          "40": 61,
+          "50": 61
+        }
+      },
+      "pusht": {
+        "cases": 64,
+        "solved": 42,
+        "capped": 27.28125,
+        "by": {
+          "5": 0,
+          "10": 1,
+          "15": 38,
+          "20": 38,
+          "25": 40,
+          "30": 40,
+          "40": 42,
+          "50": 42
+        }
+      },
+      "all": {
+        "cases": 256,
+        "solved": 229,
+        "capped": 14.05859375,
+        "by": {
+          "5": 65,
+          "10": 105,
+          "15": 214,
+          "20": 222,
+          "25": 227,
+          "30": 227,
+          "40": 229,
+          "50": 229
+        }
+      }
+    },
+    "shared_full_0/correct": {
+      "tworoom": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 5.5625,
+        "by": {
+          "5": 33,
+          "10": 61,
+          "15": 64,
+          "20": 64,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "reacher": {
+        "cases": 64,
+        "solved": 63,
+        "capped": 14.0,
+        "by": {
+          "5": 2,
+          "10": 9,
+          "15": 57,
+          "20": 59,
+          "25": 62,
+          "30": 62,
+          "40": 63,
+          "50": 63
+        }
+      },
+      "cube": {
+        "cases": 64,
+        "solved": 59,
+        "capped": 10.578125,
+        "by": {
+          "5": 29,
+          "10": 32,
+          "15": 52,
+          "20": 58,
+          "25": 59,
+          "30": 59,
+          "40": 59,
+          "50": 59
+        }
+      },
+      "pusht": {
+        "cases": 64,
+        "solved": 41,
+        "capped": 27.296875,
+        "by": {
+          "5": 0,
+          "10": 1,
+          "15": 39,
+          "20": 39,
+          "25": 40,
+          "30": 40,
+          "40": 41,
+          "50": 41
+        }
+      },
+      "all": {
+        "cases": 256,
+        "solved": 227,
+        "capped": 14.359375,
+        "by": {
+          "5": 64,
+          "10": 103,
+          "15": 212,
+          "20": 220,
+          "25": 225,
+          "30": 225,
+          "40": 227,
+          "50": 227
+        }
+      }
+    },
+    "shared_full_0/paths": {
+      "tworoom": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 7.171875,
+        "by": {
+          "5": 21,
+          "10": 50,
+          "15": 64,
+          "20": 64,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "reacher": {
+        "cases": 64,
+        "solved": 63,
+        "capped": 21.1875,
+        "by": {
+          "5": 1,
+          "10": 3,
+          "15": 5,
+          "20": 21,
+          "25": 63,
+          "30": 63,
+          "40": 63,
+          "50": 63
+        }
+      },
+      "cube": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 11.125,
+        "by": {
+          "5": 30,
+          "10": 31,
+          "15": 38,
+          "20": 43,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "pusht": {
+        "cases": 64,
+        "solved": 56,
+        "capped": 26.234375,
+        "by": {
+          "5": 0,
+          "10": 1,
+          "15": 3,
+          "20": 6,
+          "25": 55,
+          "30": 55,
+          "40": 55,
+          "50": 56
+        }
+      },
+      "all": {
+        "cases": 256,
+        "solved": 247,
+        "capped": 16.4296875,
+        "by": {
+          "5": 52,
+          "10": 85,
+          "15": 110,
+          "20": 134,
+          "25": 246,
+          "30": 246,
+          "40": 246,
+          "50": 247
+        }
+      }
+    },
+    "shared_full_0/rank": {
+      "tworoom": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 7.234375,
+        "by": {
+          "5": 20,
+          "10": 50,
+          "15": 64,
+          "20": 64,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "reacher": {
+        "cases": 64,
+        "solved": 63,
+        "capped": 21.15625,
+        "by": {
+          "5": 2,
+          "10": 3,
+          "15": 6,
+          "20": 18,
+          "25": 63,
+          "30": 63,
+          "40": 63,
+          "50": 63
+        }
+      },
+      "cube": {
+        "cases": 64,
+        "solved": 61,
+        "capped": 12.3125,
+        "by": {
+          "5": 30,
+          "10": 31,
+          "15": 39,
+          "20": 44,
+          "25": 61,
+          "30": 61,
+          "40": 61,
+          "50": 61
+        }
+      },
+      "pusht": {
+        "cases": 64,
+        "solved": 56,
+        "capped": 26.328125,
+        "by": {
+          "5": 0,
+          "10": 1,
+          "15": 2,
+          "20": 5,
+          "25": 55,
+          "30": 55,
+          "40": 55,
+          "50": 56
+        }
+      },
+      "all": {
+        "cases": 256,
+        "solved": 244,
+        "capped": 16.7578125,
+        "by": {
+          "5": 52,
+          "10": 85,
+          "15": 111,
+          "20": 131,
+          "25": 243,
+          "30": 243,
+          "40": 243,
+          "50": 244
+        }
+      }
+    },
+    "shared_full_0/combine": {
+      "tworoom": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 7.296875,
+        "by": {
+          "5": 20,
+          "10": 50,
+          "15": 64,
+          "20": 64,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "reacher": {
+        "cases": 64,
+        "solved": 63,
+        "capped": 21.203125,
+        "by": {
+          "5": 1,
+          "10": 4,
+          "15": 5,
+          "20": 22,
+          "25": 63,
+          "30": 63,
+          "40": 63,
+          "50": 63
+        }
+      },
+      "cube": {
+        "cases": 64,
+        "solved": 62,
+        "capped": 11.859375,
+        "by": {
+          "5": 30,
+          "10": 31,
+          "15": 40,
+          "20": 43,
+          "25": 62,
+          "30": 62,
+          "40": 62,
+          "50": 62
+        }
+      },
+      "pusht": {
+        "cases": 64,
+        "solved": 58,
+        "capped": 25.65625,
+        "by": {
+          "5": 0,
+          "10": 1,
+          "15": 2,
+          "20": 4,
+          "25": 56,
+          "30": 57,
+          "40": 57,
+          "50": 58
+        }
+      },
+      "all": {
+        "cases": 256,
+        "solved": 247,
+        "capped": 16.50390625,
+        "by": {
+          "5": 51,
+          "10": 86,
+          "15": 111,
+          "20": 133,
+          "25": 245,
+          "30": 246,
+          "40": 246,
+          "50": 247
+        }
+      }
+    },
+    "shared_full_0/rapid": {
+      "tworoom": {
+        "cases": 64,
+        "solved": 64,
+        "capped": 5.65625,
+        "by": {
+          "5": 29,
+          "10": 62,
+          "15": 64,
+          "20": 64,
+          "25": 64,
+          "30": 64,
+          "40": 64,
+          "50": 64
+        }
+      },
+      "reacher": {
+        "cases": 64,
+        "solved": 63,
+        "capped": 13.296875,
+        "by": {
+          "5": 3,
+          "10": 9,
+          "15": 60,
+          "20": 60,
+          "25": 63,
+          "30": 63,
+          "40": 63,
+          "50": 63
+        }
+      },
+      "cube": {
+        "cases": 64,
+        "solved": 60,
+        "capped": 10.15625,
+        "by": {
+          "5": 30,
+          "10": 34,
+          "15": 52,
+          "20": 58,
+          "25": 60,
+          "30": 60,
+          "40": 60,
+          "50": 60
+        }
+      },
+      "pusht": {
+        "cases": 64,
+        "solved": 42,
+        "capped": 27.015625,
+        "by": {
+          "5": 0,
+          "10": 0,
+          "15": 38,
+          "20": 39,
+          "25": 41,
+          "30": 41,
+          "40": 42,
+          "50": 42
+        }
+      },
+      "all": {
+        "cases": 256,
+        "solved": 229,
+        "capped": 14.03125,
+        "by": {
+          "5": 62,
+          "10": 105,
+          "15": 214,
+          "20": 221,
+          "25": 228,
+          "30": 228,
+          "40": 229,
+          "50": 229
+        }
+      }
+    }
+  }
+}

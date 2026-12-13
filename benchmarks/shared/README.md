@@ -2,7 +2,7 @@
 
 **One 2.66M-parameter model solved 247 of 256 validation cases from a standing start.** With the same controller and the same settings in all four simulators, it matched the specialists on three tasks and trailed by seven on PushT. This first experiment selected a rule on validation cases. The separate [matched training design](design.md) sets aside new episodes before comparing the next models.
 
-[Inputs and protocol](design.md) · [Four-task INTACT comparison](peer.md) · [Every validation result](pilot.csv) · [Policy configurations and scores](pilot.json) · [Failure replays](pilot-misses.json) · [Download weights and every action](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-pilot.zip) · [Checksums](../artifacts/shared-pilot.json)
+[Inputs and protocol](design.md) · [Matched training on restricted sources](base.md) · [FiberOne method](one.md) · [Four-task INTACT comparison](peer.md) · [Every validation result](pilot.csv) · [Policy configurations and scores](pilot.json) · [Failure replays](pilot-misses.json) · [Download weights and every action](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-pilot.zip) · [Checksums](../artifacts/shared-pilot.json)
 
 ## What is shared?
 
