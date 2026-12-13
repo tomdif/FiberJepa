@@ -1,0 +1,770 @@
+{
+  "fiber_transport": {
+    "maze_medium": {
+      "sha256": "c82c7e341d3db8c1d442a8786085acbeb93242cd4c7a143d03807ef12fe47ec3",
+      "params": {
+        "pred_lr": 0.008,
+        "mix": 0.0,
+        "strength": 0.8,
+        "steps": 5,
+        "horizon": 5,
+        "memory": 6
+      },
+      "selection_rule": "standard (3-point grid + boundary expansion)",
+      "selection_cost_columns": 4,
+      "selection_cost_basis": "selected",
+      "success": 0.8133333333333334,
+      "columns": {
+        "select00": {
+          "complete": true,
+          "setting": "maze_medium",
+          "cohort": "selection",
+          "seed": 0,
+          "tag": "fiber_transport/select00",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.0005
+          },
+          "success_by_shape": {
+            "medium": 0.76
+          },
+          "success": 0.76,
+          "failures": [],
+          "wall_seconds": 383.1,
+          "sha256": "7bbc6b9f30ec0542ab3f6a10880baefb658480f787878b565bd056f970caf63e",
+          "trace": {
+            "sha256": "18e1f504f5ef635009c393e467f0f9d1d6f0036a0cbaaa4ddf5ea471c67f6863",
+            "replans": 1000,
+            "batch_planner_s": 278.772651,
+            "batch_adapt_s": 20.823266,
+            "peak_mb": 580.460449
+          }
+        },
+        "select01": {
+          "complete": true,
+          "setting": "maze_medium",
+          "cohort": "selection",
+          "seed": 0,
+          "tag": "fiber_transport/select01",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.002
+          },
+          "success_by_shape": {
+            "medium": 0.72
+          },
+          "success": 0.72,
+          "failures": [],
+          "wall_seconds": 375.6,
+          "sha256": "bf22b450a2de0f0e055d4997256b2a38afeb3c3d1f20427ba6b9b47e7a8d739a",
+          "trace": {
+            "sha256": "680857476d7a62b3f239fde1f20ad75882e3f5c2fd8c01c8d354eb28182cdb79",
+            "replans": 1000,
+            "batch_planner_s": 276.399511,
+            "batch_adapt_s": 19.680739,
+            "peak_mb": 580.460449
+          }
+        },
+        "select02": {
+          "complete": true,
+          "setting": "maze_medium",
+          "cohort": "selection",
+          "seed": 0,
+          "tag": "fiber_transport/select02",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008
+          },
+          "success_by_shape": {
+            "medium": 0.84
+          },
+          "success": 0.84,
+          "failures": [],
+          "wall_seconds": 380.3,
+          "sha256": "ee8cbb627f1d64ef3f88fc2b1d6d8b80559944cf833ca215df8f78486cca209f",
+          "trace": {
+            "sha256": "371152013b585b04f3e084e1f2d57917aa13774f5f55e28c6114e726e3b9dc9f",
+            "replans": 1000,
+            "batch_planner_s": 277.327347,
+            "batch_adapt_s": 21.206295,
+            "peak_mb": 580.460449
+          }
+        },
+        "select03": {
+          "complete": true,
+          "setting": "maze_medium",
+          "cohort": "selection",
+          "seed": 0,
+          "tag": "fiber_transport/select03",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.032
+          },
+          "success_by_shape": {
+            "medium": 0.76
+          },
+          "success": 0.76,
+          "failures": [],
+          "wall_seconds": 386.4,
+          "sha256": "c5a5fbf2c77dc7f6b44a6dbb57e69c29497159f4405ec6b8912f769da14df874",
+          "trace": {
+            "sha256": "bf954b6511da19fa7b0904f13734eab684d919cb79634c9d18c95f03fca30d21",
+            "replans": 1000,
+            "batch_planner_s": 280.953795,
+            "batch_adapt_s": 21.588199,
+            "peak_mb": 580.460449
+          }
+        },
+        "test100": {
+          "complete": true,
+          "setting": "maze_medium",
+          "cohort": "test100",
+          "seed": 100,
+          "tag": "fiber_transport",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.8,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "medium": 0.84
+          },
+          "success": 0.84,
+          "failures": [],
+          "wall_seconds": 381.3,
+          "sha256": "f831ed6d4306a307022561e0c8ff22a6f1c5dc061d33a78b0ab7bf9b696d2986",
+          "trace": {
+            "sha256": "07f90ef89f57990d64d863fc40a920ac4c1328bb75241827f64a4bf47ae3e51c",
+            "replans": 1000,
+            "batch_planner_s": 275.877418,
+            "batch_adapt_s": 20.72883,
+            "peak_mb": 580.460449
+          }
+        },
+        "test200": {
+          "complete": true,
+          "setting": "maze_medium",
+          "cohort": "test200",
+          "seed": 200,
+          "tag": "fiber_transport",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.8,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "medium": 0.82
+          },
+          "success": 0.82,
+          "failures": [],
+          "wall_seconds": 382.7,
+          "sha256": "6db18fe1b475e80dde042514e360fe9814f12fc1ea13b7d4df8e8035736a70d0",
+          "trace": {
+            "sha256": "b02b94d440b82489d84e9cd1637ff186d2ead5beb68e3a6d26714d666547468f",
+            "replans": 1000,
+            "batch_planner_s": 277.563227,
+            "batch_adapt_s": 20.823305,
+            "peak_mb": 580.460449
+          }
+        },
+        "test300": {
+          "complete": true,
+          "setting": "maze_medium",
+          "cohort": "test300",
+          "seed": 300,
+          "tag": "fiber_transport",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.8,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "medium": 0.78
+          },
+          "success": 0.78,
+          "failures": [],
+          "wall_seconds": 383.1,
+          "sha256": "981c5dea7f8b67114cc1dcdaa773db2afe71c8c3fbb820d263366d5961efa84e",
+          "trace": {
+            "sha256": "4adcd29a441e53a613a356ee502d04742f71bd99b478546437cf91b2e23de628",
+            "replans": 1000,
+            "batch_planner_s": 275.183972,
+            "batch_adapt_s": 20.801014,
+            "peak_mb": 580.460449
+          }
+        }
+      }
+    },
+    "maze_medium_low_density": {
+      "sha256": "b0a2c37211488d4cebf59d6e567c4c344465e36ee9bdbeb830af8fb48e2d58a4",
+      "params": {
+        "pred_lr": 0.008,
+        "mix": 0.0,
+        "strength": 0.8,
+        "steps": 5,
+        "horizon": 5,
+        "memory": 6
+      },
+      "selection_rule": "inherited from maze_medium (standard (3-point grid + boundary expansion), 4 column(s) there)",
+      "selection_cost_columns": 4,
+      "selection_cost_basis": "inherited",
+      "success": 0.82,
+      "columns": {
+        "test100": {
+          "complete": true,
+          "setting": "maze_medium_low_density",
+          "cohort": "test100",
+          "seed": 100,
+          "tag": "fiber_transport",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.8,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "medium": 0.82
+          },
+          "success": 0.82,
+          "failures": [],
+          "wall_seconds": 394.1,
+          "sha256": "9637a4ad8444c0c723c004d3ab70399f7004d26f4c008b05877da01a6d8a3a91",
+          "trace": {
+            "sha256": "32c903385609d8a34a493eb1201f76f7726763191ded02c8a12f94dbe8d376fd",
+            "replans": 1000,
+            "batch_planner_s": 286.841193,
+            "batch_adapt_s": 22.166959,
+            "peak_mb": 580.460449
+          }
+        },
+        "test200": {
+          "complete": true,
+          "setting": "maze_medium_low_density",
+          "cohort": "test200",
+          "seed": 200,
+          "tag": "fiber_transport",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.8,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "medium": 0.8
+          },
+          "success": 0.8,
+          "failures": [],
+          "wall_seconds": 429.3,
+          "sha256": "9c76a13933f843ea7f8ed6cc9ac762a326d5d024bff996d3239472db07eff968",
+          "trace": {
+            "sha256": "5ca76744fdc4b011231132d49f9dbfb2a5e9993e0620e88bc786350b0addbdce",
+            "replans": 1000,
+            "batch_planner_s": 317.218229,
+            "batch_adapt_s": 24.301369,
+            "peak_mb": 580.460449
+          }
+        },
+        "test300": {
+          "complete": true,
+          "setting": "maze_medium_low_density",
+          "cohort": "test300",
+          "seed": 300,
+          "tag": "fiber_transport",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.8,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "medium": 0.84
+          },
+          "success": 0.84,
+          "failures": [],
+          "wall_seconds": 397.3,
+          "sha256": "5d71cc37d012e4b176f0b4446397f7e3108a53cb2a5187c9881fbcb1d1f35bf0",
+          "trace": {
+            "sha256": "23471ac9715bcc958fc6d225e52e157e667c1533f3bec4f04bb32e7eeb9149e6",
+            "replans": 1000,
+            "batch_planner_s": 286.07974,
+            "batch_adapt_s": 21.46044,
+            "peak_mb": 580.460449
+          }
+        }
+      }
+    },
+    "maze_medium_high_damping": {
+      "sha256": "4f8310805086c1c28ea149010d47113b941ed5c35043d442e3418f22a964a06e",
+      "params": {
+        "pred_lr": 0.008,
+        "mix": 0.0,
+        "strength": 0.8,
+        "steps": 5,
+        "horizon": 5,
+        "memory": 6
+      },
+      "selection_rule": "inherited from maze_medium (standard (3-point grid + boundary expansion), 4 column(s) there)",
+      "selection_cost_columns": 4,
+      "selection_cost_basis": "inherited",
+      "success": 0.82,
+      "columns": {
+        "test100": {
+          "complete": true,
+          "setting": "maze_medium_high_damping",
+          "cohort": "test100",
+          "seed": 100,
+          "tag": "fiber_transport",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.8,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "medium": 0.84
+          },
+          "success": 0.84,
+          "failures": [],
+          "wall_seconds": 408.0,
+          "sha256": "715f9ee1092612147bd2683b0705297a506ba9bdab50f717173e2ef8c37060b5",
+          "trace": {
+            "sha256": "51107d989e536d8284c51846eb0af439d112929db77d340f995f992d5fe98d93",
+            "replans": 1000,
+            "batch_planner_s": 296.828239,
+            "batch_adapt_s": 21.810285,
+            "peak_mb": 580.460449
+          }
+        },
+        "test200": {
+          "complete": true,
+          "setting": "maze_medium_high_damping",
+          "cohort": "test200",
+          "seed": 200,
+          "tag": "fiber_transport",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.8,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "medium": 0.8
+          },
+          "success": 0.8,
+          "failures": [],
+          "wall_seconds": 396.1,
+          "sha256": "7f5e3390cc9e29b56b0c12fb9e688129a8d125a4fbd495e6c8d4151d97048a0c",
+          "trace": {
+            "sha256": "ff090989d61e881000974aa877d42a5c9fd125cfbca79e824e7c7c9e04430622",
+            "replans": 1000,
+            "batch_planner_s": 284.735853,
+            "batch_adapt_s": 21.099614,
+            "peak_mb": 580.460449
+          }
+        },
+        "test300": {
+          "complete": true,
+          "setting": "maze_medium_high_damping",
+          "cohort": "test300",
+          "seed": 300,
+          "tag": "fiber_transport",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.8,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "medium": 0.82
+          },
+          "success": 0.82,
+          "failures": [],
+          "wall_seconds": 391.8,
+          "sha256": "62a4dd162ba028813b4f1864ea80b0ad8a0e990000afafc919a80c607b5d068e",
+          "trace": {
+            "sha256": "03c6d92ecf6f3b5c008edf1155d04c29537b6de14d887143188bc926a6d6dec8",
+            "replans": 1000,
+            "batch_planner_s": 280.996722,
+            "batch_adapt_s": 22.529767,
+            "peak_mb": 580.460449
+          }
+        }
+      }
+    },
+    "maze_diverse": {
+      "sha256": "5b35414c91c443d6d663fda1746744a50ed9a894ce4ea0f53d937a6a735f0780",
+      "params": {
+        "pred_lr": 0.008,
+        "mix": 0.0,
+        "strength": 0.8,
+        "steps": 5,
+        "horizon": 5,
+        "memory": 6
+      },
+      "selection_rule": "inherited from maze_medium (standard (3-point grid + boundary expansion), 4 column(s) there)",
+      "selection_cost_columns": 4,
+      "selection_cost_basis": "inherited",
+      "success": 0.6133333333333333,
+      "columns": {
+        "test100": {
+          "complete": true,
+          "setting": "maze_diverse",
+          "cohort": "test100",
+          "seed": 100,
+          "tag": "fiber_transport",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.8,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "heldout_layouts": 0.64
+          },
+          "success": 0.64,
+          "failures": [],
+          "wall_seconds": 359.7,
+          "sha256": "e22ce79d68c50c046521784285ff447fe6d7ac742e6bbee2d0a6c33512ce2960",
+          "trace": {
+            "sha256": "c98e56ce0a1cb3f0602623cec2a9e4ef1db554f793e4132b9c9b87cc79acf8e5",
+            "replans": 1000,
+            "batch_planner_s": 258.77229,
+            "batch_adapt_s": 19.684568,
+            "peak_mb": 580.460449
+          }
+        },
+        "test200": {
+          "complete": true,
+          "setting": "maze_diverse",
+          "cohort": "test200",
+          "seed": 200,
+          "tag": "fiber_transport",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.8,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "heldout_layouts": 0.56
+          },
+          "success": 0.56,
+          "failures": [],
+          "wall_seconds": 375.6,
+          "sha256": "3b39e5dffa9085b70ae88f932039229bb43b5de1889c740e27cedaad29b6c3dd",
+          "trace": {
+            "sha256": "47fca46f92be3e36f819715b4cf4b357528a4f6c8bbc3d97dfea1783f8a11ec5",
+            "replans": 1000,
+            "batch_planner_s": 273.734176,
+            "batch_adapt_s": 21.060103,
+            "peak_mb": 580.460449
+          }
+        },
+        "test300": {
+          "complete": true,
+          "setting": "maze_diverse",
+          "cohort": "test300",
+          "seed": 300,
+          "tag": "fiber_transport",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.8,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "heldout_layouts": 0.64
+          },
+          "success": 0.64,
+          "failures": [],
+          "wall_seconds": 404.5,
+          "sha256": "51745e63f17ede130c77e4e8a467ced4fcfca27d4314a80b798e9b5bf6353263",
+          "trace": {
+            "sha256": "e5b592d5fa595ee47e274d75d2982dad391acb6394995de567ef28c670dc80b8",
+            "replans": 1000,
+            "batch_planner_s": 293.74195,
+            "batch_adapt_s": 22.329823,
+            "peak_mb": 580.460449
+          }
+        }
+      }
+    }
+  },
+  "transport_off": {
+    "maze_medium_low_density": {
+      "sha256": "298fbc045539f6a2d19e29a02adc12a6665bf5f4032e39dc45a70403446a7c76",
+      "params": {
+        "pred_lr": 0.008,
+        "mix": 0.0,
+        "strength": 0.0,
+        "steps": 5,
+        "horizon": 5,
+        "memory": 6
+      },
+      "selection_rule": "Reuse the full Transport rate",
+      "selection_cost_columns": 0,
+      "selection_cost_basis": "ablation",
+      "success": 0.7666666666666666,
+      "columns": {
+        "test100": {
+          "complete": true,
+          "setting": "maze_medium_low_density",
+          "cohort": "test100",
+          "seed": 100,
+          "tag": "transport_off",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.0,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "medium": 0.86
+          },
+          "success": 0.86,
+          "failures": [],
+          "wall_seconds": 422.8,
+          "sha256": "cc9939d0e2dbe20bce52e504fe86916a7b955abc4b170d998c46124adff01f11",
+          "trace": {
+            "sha256": "ccf2103859f9d837263b03263242d814c3c69cebdb4c6316acc88f765c06a2bf",
+            "replans": 1000,
+            "batch_planner_s": 315.384514,
+            "batch_adapt_s": 23.353844,
+            "peak_mb": 580.460449
+          }
+        },
+        "test200": {
+          "complete": true,
+          "setting": "maze_medium_low_density",
+          "cohort": "test200",
+          "seed": 200,
+          "tag": "transport_off",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.0,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "medium": 0.7
+          },
+          "success": 0.7,
+          "failures": [],
+          "wall_seconds": 416.1,
+          "sha256": "5d8cf7dc2ba0247d658576e9171416f8abce45a21435cdc4314c3c7f2c87230d",
+          "trace": {
+            "sha256": "7694760ffb9372ca8ed93af3aaa2e909e70e5d2d721c11a993203816b15aba38",
+            "replans": 1000,
+            "batch_planner_s": 310.744811,
+            "batch_adapt_s": 22.703472,
+            "peak_mb": 580.460449
+          }
+        },
+        "test300": {
+          "complete": true,
+          "setting": "maze_medium_low_density",
+          "cohort": "test300",
+          "seed": 300,
+          "tag": "transport_off",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.0,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "medium": 0.74
+          },
+          "success": 0.74,
+          "failures": [],
+          "wall_seconds": 428.8,
+          "sha256": "45f41039701e11a160a1abc8baf6dfe0c46c2ea2e38c47cb03e8b601c41eba86",
+          "trace": {
+            "sha256": "a56cfbe6f0f0cbd62b69ab8ae354680abec40d4b88985cdbb159491c97ab50e1",
+            "replans": 1000,
+            "batch_planner_s": 320.427281,
+            "batch_adapt_s": 24.03568,
+            "peak_mb": 580.460449
+          }
+        }
+      }
+    },
+    "maze_medium_high_damping": {
+      "sha256": "a2344a153edf591dab73d1887343d605f3193ccc3e63666d0ae0a5275573ce35",
+      "params": {
+        "pred_lr": 0.008,
+        "mix": 0.0,
+        "strength": 0.0,
+        "steps": 5,
+        "horizon": 5,
+        "memory": 6
+      },
+      "selection_rule": "Reuse the full Transport rate",
+      "selection_cost_columns": 0,
+      "selection_cost_basis": "ablation",
+      "success": 0.7799999999999999,
+      "columns": {
+        "test100": {
+          "complete": true,
+          "setting": "maze_medium_high_damping",
+          "cohort": "test100",
+          "seed": 100,
+          "tag": "transport_off",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.0,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "medium": 0.8
+          },
+          "success": 0.8,
+          "failures": [],
+          "wall_seconds": 458.1,
+          "sha256": "a9095c3e9f9106d6ca96df45fe6815e19b41bbbcc531f232410a73d8c783f39f",
+          "trace": {
+            "sha256": "8fc39771d44b5340f92933262b4e1cc0e6eaddfc3258e344a3aea8d02407c9f4",
+            "replans": 1000,
+            "batch_planner_s": 346.794558,
+            "batch_adapt_s": 25.564879,
+            "peak_mb": 580.460449
+          }
+        },
+        "test200": {
+          "complete": true,
+          "setting": "maze_medium_high_damping",
+          "cohort": "test200",
+          "seed": 200,
+          "tag": "transport_off",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.0,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "medium": 0.76
+          },
+          "success": 0.76,
+          "failures": [],
+          "wall_seconds": 428.0,
+          "sha256": "7a37bf774889e8b33ace3bd8aa65d043a7ab2ee3e9c917d063c9d32379d108ae",
+          "trace": {
+            "sha256": "3635f4bacb54a9ae421eb044199c815c633a3da45b6436ea7ea4844fc186a27c",
+            "replans": 1000,
+            "batch_planner_s": 320.354577,
+            "batch_adapt_s": 23.695168,
+            "peak_mb": 580.460449
+          }
+        },
+        "test300": {
+          "complete": true,
+          "setting": "maze_medium_high_damping",
+          "cohort": "test300",
+          "seed": 300,
+          "tag": "transport_off",
+          "n_evals": 50,
+          "n": 50,
+          "params": {
+            "pred_lr": 0.008,
+            "mix": 0.0,
+            "strength": 0.0,
+            "steps": 5,
+            "horizon": 5,
+            "memory": 6
+          },
+          "success_by_shape": {
+            "medium": 0.78
+          },
+          "success": 0.78,
+          "failures": [],
+          "wall_seconds": 425.3,
+          "sha256": "e8ed3011e0edb51144b96223ab768746bc6faae10388c7a541d57310bcd27324",
+          "trace": {
+            "sha256": "920da9c678cf987e423771ba26a98d6d9fabf03e03bc0065b60d4d0cb7876c86",
+            "replans": 1000,
+            "batch_planner_s": 315.851717,
+            "batch_adapt_s": 23.830042,
+            "peak_mb": 580.460449
+          }
+        }
+      }
+    }
+  }
+}

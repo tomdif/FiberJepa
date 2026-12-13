@@ -10,6 +10,10 @@ There are two distinct experiments. The [controller protocol](frozen-protocol.md
 
 [Fiber Bridge](bridge.md) increased the Shift count to **181 / 450 (40.22%)** and reached **229 / 450 (50.89%)** on PushT. It solved more tasks than Frozen but had a larger median final error on joint failures. The [registered control](bridge.md#does-the-motion-feedback-help) solved 187 / 450 on Shift without mixing in the measured response. We include the [full benchmark metrics](frontier/bridge.json).
 
+## What if the same action moves the robot differently?
+
+On two changes of dynamics in the [point-maze study](maze/README.md), Fiber Transport reached **246 / 300**. Disabling its action correction gave 232 / 300. The paired gain was 4.67 points (95% interval +0.67 to +9.00). Published AdaJEPA v2 reached 227 / 300 on those two settings and led Transport on the standard maze and on varied layouts.
+
 ## A controller for known outlines
 
 [Orbit](orbit/README.md) took 199 of 200 regular development draws by 100 commands. Unlike Covered, it has a catalogue of all seven outlines and replans from the image at every command. The [separate registered test](orbit/protocol.md) asks if it helps to try more than one visually identical orientation when the angle grader can tell them apart.

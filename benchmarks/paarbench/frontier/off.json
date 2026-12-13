@@ -1,0 +1,350 @@
+{
+  "revision": "0695d8e0649575ecc025a802a4ba0c9de0da4824",
+  "dependencies": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.13.1"
+  },
+  "metrics": {
+    "maze_medium_low_density": {
+      "frozen": {
+        "method": "frozen",
+        "setting": "maze_medium_low_density",
+        "reference": "frozen",
+        "success": 0.74666667,
+        "n": 150,
+        "se": 0.03551108,
+        "cost": {
+          "adapt_s_per_replan": 0.00011471,
+          "planner_s_per_replan": 5.62461001,
+          "adapt_fraction": 2.286e-05,
+          "adapt_peak_mb": 169.03271484
+        }
+      },
+      "adajepa_v2": {
+        "method": "adajepa_v2",
+        "setting": "maze_medium_low_density",
+        "reference": "frozen",
+        "success": 0.77333333,
+        "n": 150,
+        "se": 0.03418468,
+        "cost": {
+          "adapt_s_per_replan": 0.23663832,
+          "planner_s_per_replan": 4.65063374,
+          "adapt_fraction": 0.04323039,
+          "adapt_peak_mb": 179.67333984
+        },
+        "n_paired": 150,
+        "distance": {
+          "n": 16,
+          "median": 6.40472126,
+          "frozen_median": 7.53046608,
+          "median_paired_delta": 0.1409483,
+          "ci95": [
+            -1.90974813,
+            1.09441853
+          ],
+          "wilcoxon_p": 0.74356079,
+          "both_fail_only": true
+        },
+        "catastrophe": {
+          "n": 16,
+          "catastrophe_rate": 0.0625,
+          "ci95": [
+            0.0,
+            0.1875
+          ],
+          "n_catastrophes": 1,
+          "multiple": 2.0,
+          "both_fail_only": true
+        },
+        "regret": {
+          "n": 16,
+          "worse_fraction": 0.5,
+          "median_regret_when_worse": 1.11583257,
+          "p90_regret": 3.65062368,
+          "max_regret": 7.55621243
+        },
+        "compounding": {
+          "by_replan": {
+            "0": 1.91e-06,
+            "1": -0.0037868,
+            "2": 0.00140572,
+            "3": 0.2627368,
+            "4": -0.12807894,
+            "5": -0.73074484,
+            "6": 1.67489338,
+            "7": 0.2444706,
+            "8": 0.52943873,
+            "9": 0.1308856,
+            "10": -0.1231091,
+            "11": -0.65440321,
+            "12": -0.22367263,
+            "13": 0.71299648,
+            "14": -0.11682773,
+            "15": 0.88649988,
+            "16": 0.82563686,
+            "17": 0.21849155,
+            "18": 0.85504365,
+            "19": -0.11183238
+          },
+          "slope_per_replan": 0.020192,
+          "ci95": [
+            -0.04850293,
+            0.09470925
+          ],
+          "final_replan_delta": -0.11183238,
+          "n_pairs": 1658,
+          "n_episodes": 150
+        }
+      },
+      "transport_off": {
+        "method": "transport_off",
+        "setting": "maze_medium_low_density",
+        "reference": "frozen",
+        "success": 0.76666667,
+        "n": 150,
+        "se": 0.03453393,
+        "cost": {
+          "adapt_s_per_replan": 1.28174391,
+          "planner_s_per_replan": 15.78872929,
+          "adapt_fraction": 0.06894509,
+          "adapt_peak_mb": 580.46044922
+        },
+        "n_paired": 150,
+        "distance": {
+          "n": 20,
+          "median": 9.13744068,
+          "frozen_median": 7.09713078,
+          "median_paired_delta": 0.92338681,
+          "ci95": [
+            -0.93413389,
+            5.73904943
+          ],
+          "wilcoxon_p": 0.21616745,
+          "both_fail_only": true
+        },
+        "catastrophe": {
+          "n": 20,
+          "catastrophe_rate": 0.3,
+          "ci95": [
+            0.1,
+            0.5
+          ],
+          "n_catastrophes": 6,
+          "multiple": 2.0,
+          "both_fail_only": true
+        },
+        "regret": {
+          "n": 20,
+          "worse_fraction": 0.6,
+          "median_regret_when_worse": 5.73904943,
+          "p90_regret": 10.79749112,
+          "max_regret": 13.23664379
+        },
+        "compounding": {
+          "by_replan": {
+            "0": -2.86e-06,
+            "1": -0.03941894,
+            "2": 0.2276572,
+            "3": 0.71466768,
+            "4": 0.12252188,
+            "5": -0.02288735,
+            "6": 0.03967798,
+            "7": -0.03438151,
+            "8": 0.43725848,
+            "9": -0.43259048,
+            "10": 0.04320109,
+            "11": -0.10855961,
+            "12": 0.00611734,
+            "13": 0.05975664,
+            "14": 0.01163101,
+            "15": -0.24884367,
+            "16": 0.40998995,
+            "17": 0.0680232,
+            "18": 0.01597846,
+            "19": 0.01351202
+          },
+          "slope_per_replan": -0.00733064,
+          "ci95": [
+            -0.03243539,
+            0.03055788
+          ],
+          "final_replan_delta": 0.01351202,
+          "n_pairs": 3000,
+          "n_episodes": 150
+        }
+      }
+    },
+    "maze_medium_high_damping": {
+      "frozen": {
+        "method": "frozen",
+        "setting": "maze_medium_high_damping",
+        "reference": "frozen",
+        "success": 0.56666667,
+        "n": 150,
+        "se": 0.04046031,
+        "cost": {
+          "adapt_s_per_replan": 0.00010885,
+          "planner_s_per_replan": 5.60849142,
+          "adapt_fraction": 2.306e-05,
+          "adapt_peak_mb": 169.03271484
+        }
+      },
+      "adajepa_v2": {
+        "method": "adajepa_v2",
+        "setting": "maze_medium_high_damping",
+        "reference": "frozen",
+        "success": 0.74,
+        "n": 150,
+        "se": 0.03581434,
+        "cost": {
+          "adapt_s_per_replan": 0.23934451,
+          "planner_s_per_replan": 4.65858718,
+          "adapt_fraction": 0.04308784,
+          "adapt_peak_mb": 179.67333984
+        },
+        "n_paired": 150,
+        "distance": {
+          "n": 29,
+          "median": 5.2992301,
+          "frozen_median": 5.38550615,
+          "median_paired_delta": -0.03340101,
+          "ci95": [
+            -0.73536015,
+            0.24009132
+          ],
+          "wilcoxon_p": 0.60888405,
+          "both_fail_only": true
+        },
+        "catastrophe": {
+          "n": 29,
+          "catastrophe_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n_catastrophes": 0,
+          "multiple": 2.0,
+          "both_fail_only": true
+        },
+        "regret": {
+          "n": 29,
+          "worse_fraction": 0.48275862,
+          "median_regret_when_worse": 0.61638784,
+          "p90_regret": 1.88762112,
+          "max_regret": 2.36000109
+        },
+        "compounding": {
+          "by_replan": {
+            "0": 0.0,
+            "1": 0.00569224,
+            "2": 0.01433015,
+            "3": 0.00604415,
+            "4": -0.08933067,
+            "5": 0.11445093,
+            "6": -0.02894402,
+            "7": 0.03172588,
+            "8": 0.13270903,
+            "9": 0.02449155,
+            "10": 0.00651765,
+            "11": -0.10635185,
+            "12": -0.06522989,
+            "13": -0.10375547,
+            "14": 0.16228235,
+            "15": 0.32896638,
+            "16": 0.11981869,
+            "17": -0.19654393,
+            "18": 0.33276463,
+            "19": -0.06748343
+          },
+          "slope_per_replan": 0.00442266,
+          "ci95": [
+            -0.0149654,
+            0.02421968
+          ],
+          "final_replan_delta": -0.06748343,
+          "n_pairs": 1972,
+          "n_episodes": 150
+        }
+      },
+      "transport_off": {
+        "method": "transport_off",
+        "setting": "maze_medium_high_damping",
+        "reference": "frozen",
+        "success": 0.78,
+        "n": 150,
+        "se": 0.03382307,
+        "cost": {
+          "adapt_s_per_replan": 1.35451756,
+          "planner_s_per_replan": 16.24372108,
+          "adapt_fraction": 0.06920814,
+          "adapt_peak_mb": 580.46044922
+        },
+        "n_paired": 150,
+        "distance": {
+          "n": 27,
+          "median": 5.52163506,
+          "frozen_median": 5.4407239,
+          "median_paired_delta": 0.10264635,
+          "ci95": [
+            -0.08296108,
+            0.49295521
+          ],
+          "wilcoxon_p": 0.34832761,
+          "both_fail_only": true
+        },
+        "catastrophe": {
+          "n": 27,
+          "catastrophe_rate": 0.03703704,
+          "ci95": [
+            0.0,
+            0.11111111
+          ],
+          "n_catastrophes": 1,
+          "multiple": 2.0,
+          "both_fail_only": true
+        },
+        "regret": {
+          "n": 27,
+          "worse_fraction": 0.62962963,
+          "median_regret_when_worse": 0.49295521,
+          "p90_regret": 1.33044891,
+          "max_regret": 2.61008
+        },
+        "compounding": {
+          "by_replan": {
+            "0": 9.5e-07,
+            "1": -0.00019836,
+            "2": 0.09839904,
+            "3": -0.13389468,
+            "4": -0.14618051,
+            "5": 0.09455895,
+            "6": 0.16078472,
+            "7": 0.16867948,
+            "8": 0.13571227,
+            "9": 0.10701871,
+            "10": -0.00303519,
+            "11": -0.15974808,
+            "12": -0.18841887,
+            "13": 0.12499154,
+            "14": -0.1036607,
+            "15": 0.03780842,
+            "16": 0.05701494,
+            "17": -0.03587651,
+            "18": 0.06283736,
+            "19": 0.08916569
+          },
+          "slope_per_replan": 0.00033147,
+          "ci95": [
+            -0.01899637,
+            0.01323203
+          ],
+          "final_replan_delta": 0.08916569,
+          "n_pairs": 3000,
+          "n_episodes": 150
+        }
+      }
+    }
+  }
+}

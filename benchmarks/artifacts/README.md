@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-51 ZIP archives contain **21,765 files** including **156 PyTorch checkpoints**. Downloading all of them takes 1,844.4 MB. The installed files occupy 2.90 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+52 ZIP archives contain **21,787 files** including **156 PyTorch checkpoints**. Downloading all of them takes 1,844.9 MB. The installed files occupy 2.91 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -55,6 +55,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [paar-charts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-charts.zip) | 2.8 | 2 | PushObj and PushT visual correction networks fitted to the optional PAARBench training data | [SHA-256](paar-charts.json) |
 | [paar-control](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-control.zip) | 0.3 | 9 | PAARBench Bridge ablation on shifted targets with per-replan metrics | [SHA-256](paar-control.json) |
 | [paar-frozen](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-frozen.zip) | 8.7 | 63 | PAARBench PushObj and PushObj Shift, 3,150 replayed controller trials, commands and errors | [SHA-256](paar-frozen.json) |
+| [paar-maze](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-maze.zip) | 0.5 | 22 | Four PAARBench maze settings with Transport, standard selection and two matched ablations | [SHA-256](paar-maze.json) |
 | [paar-response](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-response.zip) | 1.4 | 51 | PAARBench Response test and selection with per-replan metrics | [SHA-256](paar-response.json) |
 | [paired-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paired-runs.zip) | 113.5 | 16 | Matched eight-cube runs, including action arrays, call times, goal and initial hashes | [SHA-256](paired-runs.json) |
 | [pro-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/pro-controls.zip) | 33.7 | 51 | Development-only Push-T Pro training controls and all proposal traces | [SHA-256](pro-controls.json) |
