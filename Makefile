@@ -67,6 +67,7 @@ evidence:
 	$(PYTHON) -m experiments.shared.change_cases verify
 	$(PYTHON) -m experiments.shared.response_report
 	$(PYTHON) -m experiments.shared.change_lock verify
+	$(PYTHON) -m experiments.shared.change_report
 	$(PYTHON) -m experiments.shared.combined_lock verify
 	$(PYTHON) -m experiments.shared.candidate_report
 	$(PYTHON) -m experiments.shared.rare check

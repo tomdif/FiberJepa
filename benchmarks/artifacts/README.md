@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-155 ZIP archives contain **95,971 files** including **311 PyTorch checkpoints**. Downloading all of them takes 9,251.9 MB. The installed files occupy 12.52 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+156 ZIP archives contain **96,259 files** including **311 PyTorch checkpoints**. Downloading all of them takes 9,456.8 MB. The installed files occupy 13.16 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -161,6 +161,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [turns-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/turns-practice.zip) | 15.5 | 56 | Source-disjoint PushObj practice trials with image hashes, full commands and checkpoint errors for the rectangle study | [SHA-256](turns-practice.json) |
 | [turns-reserve](https://github.com/tomdif/FiberJepa/releases/download/research-v1/turns-reserve.zip) | 101.4 | 405 | Source-disjoint PushObj reserve trials with image hashes, full commands and checkpoint errors for the rectangle study | [SHA-256](turns-reserve.json) |
 | [unified-bounded](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-bounded.zip) | 0.8 | 42 | Closed-loop checks of optional approximate inference. Seven public panels, three fits, per-file search counts, full actions and replay receipts | [SHA-256](unified-bounded.json) |
+| [unified-change](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-change.zip) | 204.9 | 288 | All 147,456 fresh attempts across four actuator settings, twelve controls and three fits with commands, effective input hashes and replay receipts | [SHA-256](unified-change.json) |
 | [unified-clock](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-clock.zip) | 4.3 | 144 | Three familiar H-JEPA panels at five commands, ten commands and the measured reference schedule. All 3,600 Fiber trials and simulator replay receipts | [SHA-256](unified-clock.json) |
 | [unified-continuation-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-continuation-models.zip) | 122.0 | 9 | Nine full policy fits with proposal training on the first or last moves of the same 25-command simulated trajectories | [SHA-256](unified-continuation-models.json) |
 | [unified-continuation](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-continuation.zip) | 16.3 | 192 | Complete actions and independent replay checks from 18,432 trials of learning to continue a push and matching the duration of a plan | [SHA-256](unified-continuation.json) |
