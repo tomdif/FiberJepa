@@ -6,6 +6,8 @@ Can a robot learn which pushes leave enough time for the next one? The [register
 
 The [development analysis](development/README.md) shows where the 25 commands run out, which missed starts admit a hindsight repair and how extra time changes the outcome. We used those puzzles to choose the system. [Another 33,280 exploratory attempts](followup/README.md) tested tighter timing models, alternative contact routes and triple the search effort on the same development puzzles. A [simulator search on every miss](boundary/README.md) found legal paths on 36 of 132 at 25 commands and 127 at 30, with access to hidden states and previous attempts.
 
+[All 247 development misses with fit 0](deadline/README.md) missed the entry deadline at move 16. Only eight came within 10% of both tolerances.
+
 [Fresh searches](boundary/beam.md) found two more legal paths at 25 commands and showed how fragile a corner escape could be. A [timing study](pacing/README.md) compares preserving the 25-command target with easing it on the fly when the time model predicts trouble.
 
 A [follow-up on late recovery](grace/README.md) kept 1,833 strict finishes and raised the 30-move count to 2,041 / 2,080 on development starts. Its two losses against Recovery both slipped out during a hold. A [direction-sensitive brake](brake/README.md) recovered both. A [conservative early switch](backup/README.md) raised the 30-move count to 2,051 with the same strict successes. On [128 fresh pairs](extensions/README.md), the early switch reached **87.14% by 25**, **99.16% by 30** and **99.88% by 40**. The primary comparison of braking rules by 30 was inconclusive.

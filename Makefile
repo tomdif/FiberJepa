@@ -53,6 +53,7 @@ evidence:
 	$(PYTHON) -m experiments.tempo.latency_audit
 	$(PYTHON) -m experiments.tempo.development
 	$(PYTHON) -m experiments.tempo.travel
+	$(PYTHON) -m experiments.tempo.deadline_errors
 	$(PYTHON) -m experiments.tempo.followup
 	$(PYTHON) -m experiments.tempo.boundary_report
 	$(PYTHON) -m experiments.tempo.beam_report
