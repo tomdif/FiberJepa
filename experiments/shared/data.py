@@ -56,17 +56,18 @@ def rows_for(ep, episodes):
     return rows, samples
 
 
-def select(task, small=None):
+def select(task, small=None, *, subset=None):
     with Archive(task) as db:
         ep = db.episodes
-        ids = np.sort(ep.train)
+        ids = np.sort(ep.train if subset is None else subset(task, ep))
+        check(len(np.unique(ids)) == len(ids) and np.isin(ids, ep.train).all(), "Training subset")
         if small is not None:
             ids = ids[:small]
         r, take = rows_for(ep, ids)
         check(not ep.ban[ids].any(), "Public episode in training")
         for split in ("val", "test", "audit", "extra", "study", "reserve"):
             check(not np.intersect1d(getattr(ep, split), ids).size, "Split overlap")
-        if small is None:
+        if small is None and subset is None:
             check(np.array_equal(ep.windows(SPAN, PAST), r[take]), "Training window count")
         actions = pad(db.act[r])
         width = db.act.shape[-1]
@@ -91,9 +92,9 @@ def select(task, small=None):
 class Mixture:
     """Pack images once for training. Request only goals and actions from logs."""
 
-    def __init__(self, device, small=None):
+    def __init__(self, device, small=None, *, subset=None):
         self.device = device
-        info = {k: select(k, small) for k in TASKS}
+        info = {k: select(k, small, subset=subset) for k in TASKS}
         count = sum(len(r) for r, _, _, _ in info.values())
         print("Packing", count, "training frames", flush=True)
         self.rgb = torch.empty((count, SIDE, SIDE, 3), device=device, dtype=torch.uint8)
