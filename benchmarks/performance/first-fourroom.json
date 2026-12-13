@@ -1,0 +1,1242 @@
+{
+  "task": "fourroom",
+  "batch": 1,
+  "warmup": 5,
+  "n": 50,
+  "seed": 0,
+  "commit": 10,
+  "unit": "first action after planning",
+  "parameters": {
+    "fiber": {
+      "fit": 0,
+      "device": "cpu",
+      "parameters": 7909,
+      "object": "776251cde341499ccd153b6e21aa3b173508ae6fffdddddcec4c09962fb18806"
+    },
+    "hjepa_l3": {
+      "fit": 42,
+      "device": "cuda",
+      "parameters": 21664134,
+      "object": "d40d9f06279c4840e92330923dee437e7742df86bffb985285abf78f2f315163",
+      "normalizer": "2bea02d68a9126303779a1bd9896191556b221d4723d2f0525ae9414e3fab9bf",
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0"
+    },
+    "lewm": {
+      "fit": 42,
+      "device": "cuda",
+      "parameters": 14714170,
+      "object": "60f9a03f3d451cd17b3b50929459a9e852d0846462968370e785adf0cb0786fe",
+      "normalizer": "2bea02d68a9126303779a1bd9896191556b221d4723d2f0525ae9414e3fab9bf",
+      "revision": "08fc8a21208671a87741f2960aeba9b5db4420e0"
+    }
+  },
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.7.1+cu126",
+  "precision": "highest",
+  "cuda": "12.6",
+  "threads": 2,
+  "opencv": 1,
+  "python": "3.11.16",
+  "records": [
+    {
+      "index": 0,
+      "episode": 0,
+      "step": 0,
+      "pixels": "612f00ce72054519166039485317400836988da6167bb7f38b99d3718bd22b25",
+      "goal": "9efa524be33c4d2b9f40d7e9046648096362a0bf14570076497da867822364a8",
+      "calls": {
+        "fiber": {
+          "ms": 8.445321,
+          "action": "ccd5b9b4735f368a1912df2cabf59d23f5ebbad96b078f0d18e72a38c5a5273f",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 2833.047052,
+          "action": "eefa60982b22982848d943f67f78dcd8f7ece843c3f1aa5387d6e66bf94a535c",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 6101.230989,
+          "action": "655dbc7d44ba7bace3abd8d940b2d42bc413c4fabda6f53b0f5e3adfc332d35a",
+          "solves": 1
+        }
+      }
+    },
+    {
+      "index": 1,
+      "episode": 1,
+      "step": 0,
+      "pixels": "858f2377aa1af318925832f5d7f056e8e3b1fc63bc2d38f719dd08ac4987bf13",
+      "goal": "2c0de229a5d23bd089f9ff22f43562127b36ca4d1542c98460f32cd4683983cf",
+      "calls": {
+        "hjepa_l3": {
+          "ms": 2979.882567,
+          "action": "973880dbc445fee7f60ea39e54846ba5f95df44723002dc5fc18bdd9116a9a4e",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 5678.603884,
+          "action": "0d2979b96e4b93d3d8f13e93e4e9dcef84b2a675c7e9aa8ff17970607ce1bbc9",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 9.825511,
+          "action": "e9d2a3046ec2d3c32148d773e0be7d7fed5eebc33c1fa7dacaeca2097a09565c",
+          "solves": null
+        }
+      }
+    },
+    {
+      "index": 2,
+      "episode": 2,
+      "step": 0,
+      "pixels": "8a6c8c7adfa255d9a108b602e41e5effbacf2d70161958de15e72b6254fb66df",
+      "goal": "1849eef42d28d5c6612c27125ba165d39390a989a229138ba05f10f2cbb05d0c",
+      "calls": {
+        "lewm": {
+          "ms": 12802.315225,
+          "action": "64f466e6bd1571a21df93841e07b37b892a64690fa9563717b0c3ad0c968885a",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 38.123273,
+          "action": "b93dacf6611d5a74b9fe23554b1b11fe5e10a5248718ab4a278a4f8a6a60f42f",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 2746.858383,
+          "action": "f3657706021013e60c3530c7fb72211273bad88e53687458807162b9d0cf6cb4",
+          "solves": 3
+        }
+      }
+    },
+    {
+      "index": 3,
+      "episode": 3,
+      "step": 0,
+      "pixels": "ba58af01d728347de687d141fe6f9febdf5d119347ab1c127e14832845d312f6",
+      "goal": "4b25f372118cf1d2fe84e079875185715ba070c5deef1948dfceb4a9eab0928a",
+      "calls": {
+        "fiber": {
+          "ms": 7.993941,
+          "action": "b904d91f2631236c6d34f53a1d74eb4b7b3ca4c3a547c977e7a1570b99b1b6c3",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 3321.568923,
+          "action": "070fea1161893e61c8805fc8656f619f7c2c72374a7b50c254c2d974ed3e4a3f",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 5824.616369,
+          "action": "0c1338a5e8126e72f4383fcf6f7eb5422995fb3687a475b25059a498db5be677",
+          "solves": 1
+        }
+      }
+    },
+    {
+      "index": 4,
+      "episode": 4,
+      "step": 0,
+      "pixels": "ab1372b5775bf4206ca4d515a191a8bd13cf48a4fde108e610fb2fd1c6e83d83",
+      "goal": "aaec1f6b1cd67cbb0882f78c4b94fd6482cc5e84ba2ac14105976b18c84c649b",
+      "calls": {
+        "hjepa_l3": {
+          "ms": 3056.616234,
+          "action": "b4ce9c09c8356731cab4f4254ffd34e8408cef1ed8cd066268c21dc142ef7938",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 7999.26235,
+          "action": "6c07896a8b15c58a967ed0c4503f32808a2783b77a8bbec16bf908d64e3daab3",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.869659,
+          "action": "47e6830da22de25a31433a9f8e2a35ed883043d8d674a0cd9796ee4524aaadbf",
+          "solves": null
+        }
+      }
+    },
+    {
+      "index": 5,
+      "episode": 5,
+      "step": 0,
+      "pixels": "217d0a6f78e624ff3b45d71e39640cdd442d6a56097fac40fffb24d84c088546",
+      "goal": "6eac621a5c469c1a5823545cc1a43c0321f2c0eb3a35723ad2e2db19477b486e",
+      "calls": {
+        "lewm": {
+          "ms": 11196.179339,
+          "action": "b2d620a7614f92c5871216b4bce22cd226b6a38c1158531d6307579e2980e0f3",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.777113,
+          "action": "b6729bec589337d0360ef9967e0c70a04fe2393f699b080496e310761679f707",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 2865.30452,
+          "action": "2e6992ba09440993c8ec59695e3eed6b9ce974d1a078087ff5a1425194f3deb9",
+          "solves": 3
+        }
+      }
+    },
+    {
+      "index": 6,
+      "episode": 6,
+      "step": 0,
+      "pixels": "1e66a7519fd57e7b68db645696834f8db84345f7fdb095bb76f095ae019bd9a8",
+      "goal": "613421c3d8c964b9f9da94488d37e5212a6e49b2ddee5176e4f766788abb2807",
+      "calls": {
+        "fiber": {
+          "ms": 8.654903,
+          "action": "650fa946611150fc64689099622019fdcd59d4f78890e56d53321d856f23a51a",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 3076.45055,
+          "action": "a64013ebb1efe3c0c30b28e7407d1ab815a857b8577383c93721da6e5aac6b8e",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 14610.516086,
+          "action": "74cf664eb44c44505fd562eef1062af7e2e38c822ee22d83971208ed58023afc",
+          "solves": 1
+        }
+      }
+    },
+    {
+      "index": 7,
+      "episode": 7,
+      "step": 0,
+      "pixels": "b4714022c815503dd3988bd7b41217f624eab6386ba060c3b99e61aae0ae6d21",
+      "goal": "81377441baa4f589d2e47f237c83028aaa2c364866b4fbe95b5cc393b61fed4a",
+      "calls": {
+        "hjepa_l3": {
+          "ms": 2689.347228,
+          "action": "e156cd9442b33b5565300980cad3ab411f701b41a868f9224437481e7eb9e225",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 9212.460616,
+          "action": "b05cdfd2ef14072abbe27b8637439e425f4245c894a75bb354ed549ad0cdecd6",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 39.949578,
+          "action": "be46c0205b93cd1c38bcb726c5c35a4a2c44a8e53684f23a0ed79cfe35e1a525",
+          "solves": null
+        }
+      }
+    },
+    {
+      "index": 8,
+      "episode": 8,
+      "step": 0,
+      "pixels": "29611ab91ffc0dc5326e564ebfd89a15ee6d0fabf6defba9af2734f9c965036e",
+      "goal": "69fcc7c73324204da014eff3a1a7894737ad357cf50b105f523854344c94d531",
+      "calls": {
+        "lewm": {
+          "ms": 11219.678925,
+          "action": "53c2520349fad670954b68e1eecb44f6a83f507b37f92562e0ec6ebc41240117",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.565285,
+          "action": "3a6aeb798ea04113c2563772f032a0423b65ff8a3c4cd67cbc8af31c1d9c183c",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 2788.685729,
+          "action": "f1aa745e52a777f577e27c77f88e3440f35e53f2c68d88445d9a755691cd7efe",
+          "solves": 3
+        }
+      }
+    },
+    {
+      "index": 9,
+      "episode": 9,
+      "step": 0,
+      "pixels": "c79e0e768fd6ddc2fbe26f194415b7e1cd12d400ae966c48d25f0ecb3077b458",
+      "goal": "5893b71794e4c8da20a683e58fac87a3d3615e0a6ecaa589ee7e41f45fd414e6",
+      "calls": {
+        "fiber": {
+          "ms": 8.689171,
+          "action": "82a81c0984de8ebe3f80c4a08290a364ff2fae26587fb33c3c0521f2e459d344",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 2689.772764,
+          "action": "c2db4bcd60b68a390b9f050af3c2e9dda70b0fc5442b3acb675bdfcd8f85216c",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 9378.599297,
+          "action": "cd11a62522355a1f0a0cee7c7ad192893b1b8e16d2b2d922007ff494d03f461b",
+          "solves": 1
+        }
+      }
+    },
+    {
+      "index": 10,
+      "episode": 10,
+      "step": 0,
+      "pixels": "5f4c8c909bd8f662eaba40b6687a7ec90ea3d7112d0a8f4cb0016cfa8ff6903a",
+      "goal": "ef684bf56d34e47986df89975dac1cb86c4879fcfdecf3efa0a1e297709311c1",
+      "calls": {
+        "hjepa_l3": {
+          "ms": 2777.48896,
+          "action": "a5c605843acbcb577a3a27f98e796987cc27a458c15ff385c9c7fdb44c6cd766",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 12048.565954,
+          "action": "35ea81736ac3b3f9ed1ce8d57a34dd0b030513ba2a3a9dc7cd79299f6c2de606",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 12.013089,
+          "action": "14170bc0dc286238800cf1b421b62466ed733345329ad03f3b88d732824a0bb7",
+          "solves": null
+        }
+      }
+    },
+    {
+      "index": 11,
+      "episode": 11,
+      "step": 0,
+      "pixels": "a40b5f98234c8247e295bf25ad1b697797757d7d1e382c1462232a9997bf75d8",
+      "goal": "ee45b01a1325408d813b7dbdf8fc96e5d96e80edccfdc919a030c42e386c5a8a",
+      "calls": {
+        "lewm": {
+          "ms": 14522.361862,
+          "action": "0e295d8b12c24bd3860d3770d76934d79026b8263c390820854781ed256a2398",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.104921,
+          "action": "6e788c6737ea4941bc140cc613aae85f7fbead4ee9ebd895612af8e26fc19834",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 2935.610619,
+          "action": "71dd33c0c3e698f86351188273dd881f10d91a0bce17a0d35914118fbe029313",
+          "solves": 3
+        }
+      }
+    },
+    {
+      "index": 12,
+      "episode": 12,
+      "step": 0,
+      "pixels": "b8b191f51d30ca39108ceeb2c01c559988b57cc726c3a7d3d5c75fe82ec245e8",
+      "goal": "5ad27afe5e5367a1b5524e3d8847246c0ecc3bfb2fa8d421784433aeea960da6",
+      "calls": {
+        "fiber": {
+          "ms": 8.115003,
+          "action": "43905f723667830fb768a7b1ab06460375145d788d37aae8cfbc8a99a68c8f3f",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 2586.554389,
+          "action": "c8971459043c506ae98b05bc88589557478c69a24a3439d708e02e02b6fa55c4",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 9390.478897,
+          "action": "069160094d984ebe2df3d1b60db58afd8b3a1339fa7eee830be4d14424871de5",
+          "solves": 1
+        }
+      }
+    },
+    {
+      "index": 13,
+      "episode": 13,
+      "step": 0,
+      "pixels": "84694da8b4f0f9104d7959ad2e66802f35108bd0bb4194cc0b50b3bc65d4d0d8",
+      "goal": "e77907fb7140ac68f0dddaaca4b52391f8236341b96a7559281abbb948e3c099",
+      "calls": {
+        "hjepa_l3": {
+          "ms": 2909.810612,
+          "action": "ea8f3c2b6f51faf22cc2bd6aaba2c55c0c9b5a6d3995360aafc9885fd06245c2",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 14576.64169,
+          "action": "55b2eaa096004243efae376585b26d00c64b3342b3c473f9a7b846c30f289d2c",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 11.520609,
+          "action": "3f3365f00682985e715a0298de1172a54c9d6e2510a88dc8bc004d0b1ff61cb7",
+          "solves": null
+        }
+      }
+    },
+    {
+      "index": 14,
+      "episode": 14,
+      "step": 0,
+      "pixels": "c8657cc5f4f6d155b1ce5d5aac146bae966f06452f993347335ad8d47da25a33",
+      "goal": "a4e3165cb276d78b9f9b5019245a468acb48b2790b2b64eb0c5ad738602b7f75",
+      "calls": {
+        "lewm": {
+          "ms": 18388.750701,
+          "action": "aa5b612b3bc8bfa4687a7723d9780456acea614d52daad661d6587cd80d11747",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.844698,
+          "action": "d33be58873927c43d299e8d76c6614746628fb26e19ef59f530bcd9c2936e3ae",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 2920.050818,
+          "action": "06660bedc8991e7b0e9ae0de57bc204c599e6cd35669f0adc6be518a6a39c3a8",
+          "solves": 3
+        }
+      }
+    },
+    {
+      "index": 15,
+      "episode": 15,
+      "step": 0,
+      "pixels": "2ad4da3f9568f770f32f02e9267587736dd01b48fe25f964968ed0bf5e84b743",
+      "goal": "7010c1c070d8d65ccfbef75eddbdc4a2ffa0bb7cca71d1e7f21923f502acf252",
+      "calls": {
+        "fiber": {
+          "ms": 8.358151,
+          "action": "7fc75260dcb42259f83dfbabbd03f6884cb03c5af50591bd4730223cb0f9ced2",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 2752.578007,
+          "action": "4fde75386180839b9030aaa960449541a9dc77086edba31d1ff9d4d4ab6fb792",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 10786.977945,
+          "action": "91ae9e940bdb4fe340904cd1424f811d773f14e0cd309f7107aaeb3d4aed8e92",
+          "solves": 1
+        }
+      }
+    },
+    {
+      "index": 16,
+      "episode": 16,
+      "step": 0,
+      "pixels": "7bdf25ab37d60f2f2edae17525366fade06b6dfdd3f9fd015d5dc89d7ea19c0d",
+      "goal": "4536993c38744bb117a289f0942af8ca58fe77ec3d238dbbe45ff73785105011",
+      "calls": {
+        "hjepa_l3": {
+          "ms": 2841.519381,
+          "action": "fd7e71431a93e131f5fedaa3d575b96a20f55454d38a70fd65038bb7009b47d0",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 16603.443227,
+          "action": "12bf65198694d0f54e8ee4667917306bae17343939749def7f818c510681fca2",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.922929,
+          "action": "01a0d823a4d149386449f068a7dcfe753d48a5bf7a5d35a5c2549ab96636c16d",
+          "solves": null
+        }
+      }
+    },
+    {
+      "index": 17,
+      "episode": 17,
+      "step": 0,
+      "pixels": "fe1b9ef80ed221bb7237bb292ad8df5f2c912f354113cb33569b15f14161db83",
+      "goal": "5500076332becc7fbc80af3804c1ab3d959616b925f5d81c19f751ea4b883391",
+      "calls": {
+        "lewm": {
+          "ms": 5874.253355,
+          "action": "ab459ba9aac8203f05b93ed28863b743db3aa6fb2c012fd8b2fadfd1999f77e1",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 9.429543,
+          "action": "d13016c1457d36aac4163b554c59ff86fbd4db597344edeea72c49e5b826ef68",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 3283.030934,
+          "action": "c7622ca8f389fbd58da2f91af5c3629379670a7c44a06ad9f3badf8b3b8384ce",
+          "solves": 3
+        }
+      }
+    },
+    {
+      "index": 18,
+      "episode": 18,
+      "step": 0,
+      "pixels": "e13eeb87a686b37e39b1aef0521ab03de96e2b19cd7c64e6f1c43f4aaa022b94",
+      "goal": "6f3e991f1dfb040a606c806db88db90d56037d09ec8f3ba58297ddf5bc3a919f",
+      "calls": {
+        "fiber": {
+          "ms": 8.364221,
+          "action": "6a88c1832f02d0298b77ac5c1f6a27271c32510e9fcef6ebda1039e4078555c3",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 2637.117681,
+          "action": "4ae593531eaf25a038135893abb04302592c441524c80de8bb5ecb5c850b402e",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 9499.316851,
+          "action": "388746dd50e24d52ea30e4b4fdc04e442597a551d2c8429d9d5d9fd489afb71f",
+          "solves": 1
+        }
+      }
+    },
+    {
+      "index": 19,
+      "episode": 19,
+      "step": 0,
+      "pixels": "53e6c48ac05fa90ed580fdf575049cd2aa448a60b016574975135d9c24799157",
+      "goal": "c6e71569c994750e8668790dbf5abd130e61ffb1c9ac2f4aa3ad24b0182bf5db",
+      "calls": {
+        "hjepa_l3": {
+          "ms": 2612.541106,
+          "action": "8361226ec05d93b96605f93833cb14d50d94b6a177fc15572075dc972878eb2a",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 12306.904391,
+          "action": "e927481fb1640cd994740cc66e19f6b2d1bbe07ad2421043c58425925a7c6585",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 9.11299,
+          "action": "07496ee5d5f720dfbe4a0861e187d4fb7ce5540a8195edfa5c1b081ce2ed7573",
+          "solves": null
+        }
+      }
+    },
+    {
+      "index": 20,
+      "episode": 20,
+      "step": 0,
+      "pixels": "ff91afb681b706b7d8d2cc96ca7728e5dabdc2fbdc815cbc8086da7d2844d6ad",
+      "goal": "2d32ab31c1ec4eb8978488157c03ea01c0521f24f4cd1052f214bc1db5f8b8b6",
+      "calls": {
+        "lewm": {
+          "ms": 6307.947146,
+          "action": "5277f15d892252acc9489d776afc48e239a29c4fb0fc5402c8466e26b2c4a14b",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.317803,
+          "action": "1783e805d6d857dcfb553b9de7fa01eece7a0a7c4d762932efe8e3090d066d01",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 3072.967552,
+          "action": "a458821107472da99418d46f96b5538247db6f0c1954aada3e7145d221020baa",
+          "solves": 3
+        }
+      }
+    },
+    {
+      "index": 21,
+      "episode": 21,
+      "step": 0,
+      "pixels": "493eae6d2ded829e66555ffaea68ebfa8420b33ab315dfa29060942353593afc",
+      "goal": "83fb197e252bec6c0b35cb1c3b699a7db0cb8aa9e990cc4a63c51fbbffe1235f",
+      "calls": {
+        "fiber": {
+          "ms": 8.386601,
+          "action": "3293b9a54a93910234207969edb5c422e398d512c1aa1a9d3ee3c36661cc7f01",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 2790.670619,
+          "action": "5afc111259ea146f7ae2530c1cde57c79d0bf47204a076906c750b92a525a3d1",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 17357.63157,
+          "action": "a5d66d38b6123b1b3f87be232e55a4e5ff9043b023cfdea9ab68ed13783cc01c",
+          "solves": 1
+        }
+      }
+    },
+    {
+      "index": 22,
+      "episode": 22,
+      "step": 0,
+      "pixels": "f88efcff42eb5a51d6ad0eb9eea538c15f4fa5a61ac48bb33b55bf818d55e230",
+      "goal": "1cf48bf7ac0ec9edaa8aa5ee7591df8e97c9ac4e4673a826da9626d43eed9246",
+      "calls": {
+        "hjepa_l3": {
+          "ms": 3178.000621,
+          "action": "5584d04a1d480d8169ec8e1deb82b4f9144b5abb4f1614c7ac57abe1940c3af2",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 15285.459291,
+          "action": "0d990b44cefc9be05176921222733423cf20bb24b47e063f0caf95855ad178ce",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.079334,
+          "action": "cd9248ccb043aa98be90bd49ce007b3297d107fcfa1a81c1373188a13a0aba93",
+          "solves": null
+        }
+      }
+    },
+    {
+      "index": 23,
+      "episode": 23,
+      "step": 0,
+      "pixels": "de129620e8aaf04479e6f0341ce3c6745b46db9d5dc329de9699605c2dce671d",
+      "goal": "1c99dfee0741cbc8d354e805af7d1243bb54ac6122cc4416cbb5e00a6a8e8bf9",
+      "calls": {
+        "lewm": {
+          "ms": 17518.569117,
+          "action": "d4a52f57301bd29e7c67cc960a7b60c696d83182be6fdb5d8b799d7f1d1b85f9",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 12.395688,
+          "action": "c6ee44f46b7626ce2cc802fdb04f958a59c273cf615c910bc6274fe2667c1f33",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 2843.023569,
+          "action": "b44483059d5d50d52107806b4f951299b7142c02c8632898282a33c3cb2bd8d9",
+          "solves": 3
+        }
+      }
+    },
+    {
+      "index": 24,
+      "episode": 24,
+      "step": 0,
+      "pixels": "00f80f98ff5f791af6f3e7fbc6bf9eb7641a8c60548aab93378110516358f3b2",
+      "goal": "f38563d3ee5d8dce746ff60e15b9eee71a8a26ae8753fb8ce77c1351e44e74e6",
+      "calls": {
+        "fiber": {
+          "ms": 8.262177,
+          "action": "3cc9bb7b58c46b61d902821979eaa364655f88cc952c48314bb7202b59e7ba97",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 2786.415519,
+          "action": "4261344cbe1f4f1db0f6139e2e1fc66a308124d9f9045ac4967f9558ab3d796d",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 5962.247077,
+          "action": "0b6d561074e7d4c31e9e490df930f89da1428d70a3920c96e6a1295f5f5abf26",
+          "solves": 1
+        }
+      }
+    },
+    {
+      "index": 25,
+      "episode": 25,
+      "step": 0,
+      "pixels": "f2ae6faaf0e029e4decd08e558d8e7c7676e9721370d69f29bb969731d7e5949",
+      "goal": "89739336fb2daac798d5ba67971bf7fcac7e2c67dbca56e19ced911b1e53c60b",
+      "calls": {
+        "hjepa_l3": {
+          "ms": 2710.280879,
+          "action": "738c6a95e8cd0566a9783ce46b0f2af255a90bb69a93ef715a560558b8bf5cee",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 14438.199055,
+          "action": "61c2e349542be8ad368cff94ced2da4e625b223c890664479e5f58e0e3a4f850",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.186181,
+          "action": "d04b5abbe86420cdcabb43b0aedb307cb3233ff7401381c3ccf1624a0754180b",
+          "solves": null
+        }
+      }
+    },
+    {
+      "index": 26,
+      "episode": 26,
+      "step": 0,
+      "pixels": "78fe0e3c94423a6ce86b39fae318663e7a48ff713ad793f4d9491f9246da3448",
+      "goal": "0714d9d3c7b62834bd908043607e99ef1f98480385921f89d06ca27da6df4444",
+      "calls": {
+        "lewm": {
+          "ms": 6004.725173,
+          "action": "b603c86da7b6caa1c108e3c57dbd01fb793c915c258d94cc0dfd4b58ba581dcd",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.181695,
+          "action": "23558373f6de28ff1430579919d4f5296daa7b49fafc18526f78cf6d1ff7c5b0",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 3130.8089,
+          "action": "c288ca57777eb89226cc004df5ba16ca8a363bc8e5d7db68293dca503b75c7cb",
+          "solves": 3
+        }
+      }
+    },
+    {
+      "index": 27,
+      "episode": 27,
+      "step": 0,
+      "pixels": "73ef939dde7587469cf10cac7204e60744ca674ef95337a86a26712513be837b",
+      "goal": "7fc9c4e17945e34f9bd60dc61ba408a95db08cdcac874c4058e931839d1db21b",
+      "calls": {
+        "fiber": {
+          "ms": 8.017196,
+          "action": "99445cc1b79b9f3a63a0c6dd00df43a802862a92adf210dd1055615dcb976468",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 3131.524571,
+          "action": "542e89cb520f8c95db4ed3bfb00994db45efe9bc1c54fcb83156ba7e367a0b46",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 9495.608208,
+          "action": "e14d393bafba03e75c464993ca48519eb39920738daaa8faec2c004fccd96e3e",
+          "solves": 1
+        }
+      }
+    },
+    {
+      "index": 28,
+      "episode": 28,
+      "step": 0,
+      "pixels": "0f42c2c4cd968c00918ae9c528fd614327d89ec1fd1b03c67176231e6aec7028",
+      "goal": "ac79811b3a092264a1c63d23d2fb447c31b993c832a8b64b8e2b005e8fe0a6af",
+      "calls": {
+        "hjepa_l3": {
+          "ms": 2775.18381,
+          "action": "4cb68140689a6a38ce1a20af3cb8a673daded246fc31d65476f09513208ed321",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 14333.801642,
+          "action": "88ef3b1b7400113b3fd13261f885ab00b54d69c053f701749378ba96ab97f9da",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.353569,
+          "action": "ced25e8af8c1803f1afa8600a0ee83df9dffa910751e66cd6fd0541992b22154",
+          "solves": null
+        }
+      }
+    },
+    {
+      "index": 29,
+      "episode": 29,
+      "step": 0,
+      "pixels": "822112f9e58f2404c58e56f1c0aaa7e29f4caec8427094d908204b3b77dc01f2",
+      "goal": "7640d07981b8acf0629a01ec7165355324908fcd350ed8376b5506efc2dd9449",
+      "calls": {
+        "lewm": {
+          "ms": 5895.023058,
+          "action": "1ddcdcb3f6af28005d5939e28fd965fa123f2f3fdcb1a5caa0a189db5fcf6481",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.176446,
+          "action": "ffa88b10ebb84a571053baa7367e623dd526bb9ec24971903b1c59935fea1376",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 3200.504944,
+          "action": "0b8b04fa431c966cb3b30fb124ddd8871bc0234e4464357f1a7bfe91257c315b",
+          "solves": 3
+        }
+      }
+    },
+    {
+      "index": 30,
+      "episode": 30,
+      "step": 0,
+      "pixels": "1f64fe45bf548a599ccf50455b13670d471dbed88323dbfa9efda09c15d2cf26",
+      "goal": "73470815e5f33578a72ea7b6d83ba0adf27c997f62c9e8d433a24046319245f5",
+      "calls": {
+        "fiber": {
+          "ms": 11.629813,
+          "action": "6974ea1a221e8377f8d19f946a03eb7d42a88cc4faa26adfb4f9e6cdd1fde0ba",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 3031.305761,
+          "action": "c7dbb989ca515c4be338c196f928fdd52f06cbbe14925eb005cbbaa52e79b075",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 14125.583983,
+          "action": "dbf39cac3fad2cf36a886b2d7815e4c9c6d18f1394c094d6680b069981ef5879",
+          "solves": 1
+        }
+      }
+    },
+    {
+      "index": 31,
+      "episode": 31,
+      "step": 0,
+      "pixels": "789d14ddd76f39b4709880ca29c6252c770f0ebf64049de88a43988afc95df99",
+      "goal": "5750160bb4c124b32484bacbfcefcec1e01913b4f3ef40217275efd40d440150",
+      "calls": {
+        "hjepa_l3": {
+          "ms": 3584.491078,
+          "action": "527e01ab15a2174476bf1cff21419d3a9536b38bb0d628234ecee0cb9f6b5ac2",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 12344.663864,
+          "action": "9690d61ddd9bccd1f045ed2341f06817e47cd2fc75ce9af3b2b263b3b3948b19",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.515579,
+          "action": "687e4948ffa13ba884ab42a3a0d652c1bc3c12e0d848db58430b3173bff55277",
+          "solves": null
+        }
+      }
+    },
+    {
+      "index": 32,
+      "episode": 32,
+      "step": 0,
+      "pixels": "1bf9c7a47e89744b4533615d9793dfa4193f7d2a027c54ba8638c14a7d837f24",
+      "goal": "6f3dd98b3aa0326c8c1889780658a1cf9bb9136b47bec9ce05f40d9d1b5405ef",
+      "calls": {
+        "lewm": {
+          "ms": 15013.37924,
+          "action": "7d507240a8ba748652200e8e36f169bab9e4f22e4b0f046d551de128c7462bc1",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 12.428073,
+          "action": "40608c0bc52247389025e005f6bb2e35716651cdfffeb7a30e3e310a0279520d",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 3032.07859,
+          "action": "b3f21a292cffd416c2ea5f96be0024a7028fff4d92a2bee46f5a297b65f600d0",
+          "solves": 3
+        }
+      }
+    },
+    {
+      "index": 33,
+      "episode": 33,
+      "step": 0,
+      "pixels": "b601f76d638b5b60dfbf59a9c095472e08a2b40c5a2ea1f9cf816f88778cd28c",
+      "goal": "b3f987fe6afda9c4dd5012600c9f8bd99f542b4a15d5519ae089c8bc0d8161a1",
+      "calls": {
+        "fiber": {
+          "ms": 12.586421,
+          "action": "616e8ee11cf71db5c34da35678a33b372687ef1f6bff9c2b7aaa5e30823ff891",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 3551.66176,
+          "action": "9a295f4b7154aea3160f95cd1763a317cc97b113e1f127645e058cb9ae012b74",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 6615.98256,
+          "action": "b32641a9790219d336f500a61e286211181f230624bf36b0a73a6055fdaf8469",
+          "solves": 1
+        }
+      }
+    },
+    {
+      "index": 34,
+      "episode": 34,
+      "step": 0,
+      "pixels": "68a86cf29f12c62c4deac337adf13cf3b18e95bb3916b1b3570b99e9ff4ffb63",
+      "goal": "5bfc160c2e5d6e1641b7124c0cd53ce26d5ac829acb6b69b04889c75b0edc4ae",
+      "calls": {
+        "hjepa_l3": {
+          "ms": 3203.249626,
+          "action": "3f495c3a162f89d95f13c6338a0d4366f85de11b3469086fde16d81737965e2d",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 8242.843397,
+          "action": "6f38672f37e1c39f10991edf7337c23e8d233a4157e93c98f3ec6d5cb7b6e9fa",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.210997,
+          "action": "c9b45c77f522f3ddef0101f513b79e4c690317fa93072929a4a653ab08bdb243",
+          "solves": null
+        }
+      }
+    },
+    {
+      "index": 35,
+      "episode": 35,
+      "step": 0,
+      "pixels": "c108615eb456130ed62b5e76621c5e2b536ee31e004890322912998bfb772253",
+      "goal": "4c024e8a7359f8292f0596773bcba4be3b6010030bde317491396a76c89e456f",
+      "calls": {
+        "lewm": {
+          "ms": 9101.147117,
+          "action": "9d8c359c69f152bb2730590108877b3100b7ef07018b601e4738829b8bb0a0be",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 13.960966,
+          "action": "55f88b9fc6d4c5296438f2dec608b5968f1abf21b9953eb0bce4bbe204e6e666",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 3574.627577,
+          "action": "1639bc72244d7512b20bf0e9b39cde50e8fabd5a2e922fc1e07081e6d1133044",
+          "solves": 3
+        }
+      }
+    },
+    {
+      "index": 36,
+      "episode": 36,
+      "step": 0,
+      "pixels": "85f346c48f9992161a5562cf813e610d5dfed944a12e74a4108ada9ca9a7816e",
+      "goal": "223c851d982ba4fc511639281f3bddae69b99a377217f1ee495673217be5cdfd",
+      "calls": {
+        "fiber": {
+          "ms": 8.370251,
+          "action": "c56f73381c5425a8d2bfdc7eaa57f59278236db59277e143a1c5d3dd04e738de",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 3151.910523,
+          "action": "9d51cfcdf2c13bbb2aec141c8d347a9e1a898401ca39effb10be06261967d1d4",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 7295.7298,
+          "action": "4c6d2e0298420aeb522dba0071c105666200e62d67efe72a28b2f489fa1d42ed",
+          "solves": 1
+        }
+      }
+    },
+    {
+      "index": 37,
+      "episode": 37,
+      "step": 0,
+      "pixels": "c44be4a71f97943e2bd292806454552ab06508075215fcc236fd712e71bb9bad",
+      "goal": "3f454b9e24b29fec9da3133d62d8ad8ed0a26b6a636ccbccc4a6aa6b3f61045e",
+      "calls": {
+        "hjepa_l3": {
+          "ms": 3316.564383,
+          "action": "54e53c78f559f7bb9745aeb2377674545a8ee97526b361a76ee9e0f341c8f2d3",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 5703.078058,
+          "action": "72fdc2be7163445cfa05cf201f2d1173c755294ab4a2d136d048e61030526feb",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.178834,
+          "action": "46fd5757ccc55bfa651020a945f88209e3d78667db8badf3ef884e3067ff61da",
+          "solves": null
+        }
+      }
+    },
+    {
+      "index": 38,
+      "episode": 38,
+      "step": 0,
+      "pixels": "6e1278a65c44997e648baa977f42dc730f4f71d8a661254ca0e6d110d031349a",
+      "goal": "df5291e1fbaa62fcad5a8eac53a808872a8c3325160d9f84c2a5052bdf4b4afe",
+      "calls": {
+        "lewm": {
+          "ms": 6441.00804,
+          "action": "be60db6e2f09600599748f1850265bcf7e553b445d4a9639846373566694ca2f",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 9.543894,
+          "action": "1fba2712193ef4d4a860558f1f687f36bd0562884292f95a5f897b82a88ebaae",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 2837.896865,
+          "action": "7bc1ed4d1567d05e6ada17d415072c6cce9bf1031a6c3d339d812edd5dca8a64",
+          "solves": 3
+        }
+      }
+    },
+    {
+      "index": 39,
+      "episode": 39,
+      "step": 0,
+      "pixels": "a717906e2cc5bcd5a150e6baf8be2e16e0a783530f7789f73e7a110d38ad82f2",
+      "goal": "28fb41ce58a4e4006869bd40e58e04fa1bea355eca2851a2b43cc3a683fb260d",
+      "calls": {
+        "fiber": {
+          "ms": 8.018566,
+          "action": "66b17ec96316058bc8f78a65b081706df47cfe16982a34dff4598100fcf86d51",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 3041.750946,
+          "action": "7223998ee14df9da09337fd11c8d4050be48eef929814ad7b7d6d2a207564c7e",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 11938.889001,
+          "action": "df6c5965a1f02314d684c79302b6ad4a310cc666dadbde8f7c42dcf1a37c06e8",
+          "solves": 1
+        }
+      }
+    },
+    {
+      "index": 40,
+      "episode": 40,
+      "step": 0,
+      "pixels": "a34d204d58cb87a0bab92554d464a5c854bfbb4252c79d0b76fc8cbef77e5196",
+      "goal": "3cca5c550ea135ca73e57304763f059483de4f2781e4e335c9448275764a7238",
+      "calls": {
+        "hjepa_l3": {
+          "ms": 3476.85779,
+          "action": "1cf12bc34ede907653192029ca3e7608c1a934e5640a07a49f621f1c4a7f8a84",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 8202.017801,
+          "action": "38a4aa825538fdd739f7fb78f609d5babb3756d9efa6f38c04bee396f42cbe83",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.15758,
+          "action": "e1fe49d11af6c913cba7aa82dcbaf3094908586df29075a342b37fd4de0f058b",
+          "solves": null
+        }
+      }
+    },
+    {
+      "index": 41,
+      "episode": 41,
+      "step": 0,
+      "pixels": "e341197fb5fd85c0766ae596699913107b89e1340e8db89a279942a42194d62a",
+      "goal": "bebcb6c21a030d0998bc29499df3e30c559fe0e166371267bb0d9abb18831559",
+      "calls": {
+        "lewm": {
+          "ms": 8586.344155,
+          "action": "3b6a7b79d82d889cdf2dbc8891b750f669f7c106469d3a3a16129ba56c5baf36",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 13.942055,
+          "action": "056ec477aba88c6ca9bab17a2311b3d7664f4113598cc76fa291cf2038ab41fa",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 2634.853837,
+          "action": "ff77ec7fcb91b61fdbcd875016e54d24fa84f6828276fcc407f91fc8a0db9362",
+          "solves": 3
+        }
+      }
+    },
+    {
+      "index": 42,
+      "episode": 42,
+      "step": 0,
+      "pixels": "d763e984cfa32b063bc408e1a228736ada223187def3492a7fd19b0778983e33",
+      "goal": "c582fafaa7fd781b78608b3d7416c25e5d78939621279eb9ae202aaee4f17ae4",
+      "calls": {
+        "fiber": {
+          "ms": 8.096389,
+          "action": "4ff72b396c92fa455dcf767edc603f018c8e48176d43be6e1f3651fae3a360e5",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 2694.82367,
+          "action": "7706d50fea4d11ee6856ebd0bd8cf758f068bbc431076d864105a76be7f3420e",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 9726.563819,
+          "action": "4b5b2c3a9979c7f70788858d19b63b8fc9ab62e65ab955261ba582583044f0af",
+          "solves": 1
+        }
+      }
+    },
+    {
+      "index": 43,
+      "episode": 43,
+      "step": 0,
+      "pixels": "0af599778b405acc2b10d43fc18160ceed53ec3b511512f68b4c53d0b8595184",
+      "goal": "fd2fc000732ac5abd9f30329e4a4b38000f2f150419d54de7abb18284856d24b",
+      "calls": {
+        "hjepa_l3": {
+          "ms": 2712.227634,
+          "action": "5c7f81a62e63ea77199377c65decd165d1384f33489d0fea0215138e4d1b5aad",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 16874.565135,
+          "action": "c4ca1a3155eae44b2bd6eaf5bc071a0897415cf22710785294ccd2cff1d22f27",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.190362,
+          "action": "0e0e712dcbf3ac51d1e3f08e0b904ccf144f6adf4b656fa007daca5a324a9a0c",
+          "solves": null
+        }
+      }
+    },
+    {
+      "index": 44,
+      "episode": 44,
+      "step": 0,
+      "pixels": "8e6aec1b3a1c68430d90bee4c89ec4552c8832b18e9ae26912ed53263043f7ac",
+      "goal": "ec8690847396fb366f5215dd2cb6e3b4ab378cd056d31d0b56b541aa5decdaff",
+      "calls": {
+        "lewm": {
+          "ms": 15495.80643,
+          "action": "70076d838f23baaa01b5b66dfafcfc4f2dc88487f726aa6cf5c37b70c394f593",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.167512,
+          "action": "ee28cec515963f405ded9df105134ffb764f7c8f950bdd76e619853cdd324e7b",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 2751.090939,
+          "action": "5a4c6acb75c8f7973458a6a6f04c059a0eadadf6d6448e667a23860f1323b42e",
+          "solves": 3
+        }
+      }
+    },
+    {
+      "index": 45,
+      "episode": 45,
+      "step": 0,
+      "pixels": "c7f1c58a9ba407560d77aa905c4a7ff710f487d5b7c1c250e01c86d1ff29d82c",
+      "goal": "269258a68f687e4779e46a40996bf6b9e848cd4be6208925870c9742c55f8575",
+      "calls": {
+        "fiber": {
+          "ms": 9.146115,
+          "action": "9b0cbda603ea4401f958d5b10ac9efa4985da7c952b3505371fad235fa7f932c",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 3530.707842,
+          "action": "a71fbad486dbe458092d75eb7e4014d9a80b403212aaeaace3a7ef1f7d716cea",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 9582.735703,
+          "action": "87174b4005e70bb5ea1dfa6302ed4f8f004cd9bd65aaaee3afd9a2560ce92432",
+          "solves": 1
+        }
+      }
+    },
+    {
+      "index": 46,
+      "episode": 46,
+      "step": 0,
+      "pixels": "5c2fbd090a5a63ca145e47fffb01d3125bf80c48c23e03353e4b418307530e8e",
+      "goal": "a802ed6e553217186854791546d8802ed6d9439a0320aa2c07da6273d4828c43",
+      "calls": {
+        "hjepa_l3": {
+          "ms": 3006.356572,
+          "action": "47ef72299688e47e6b32f22b340a11731ad5c6b1e18aa505ce7df0f6c263473e",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 18387.401339,
+          "action": "91322c57b868a12d00cc033384d3710c9955612ec7d404cc1b9a5b4fd7c4f5bd",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 8.581823,
+          "action": "9a8d438a526f92b07b82a8661728605c9b67d868f7bfb8f077473b14f76e1e0e",
+          "solves": null
+        }
+      }
+    },
+    {
+      "index": 47,
+      "episode": 47,
+      "step": 0,
+      "pixels": "90de3011f5855e64dc88764eed2e5f90aeab616a9f9159c47a155aa0cd1eccc5",
+      "goal": "0eef254b93ca12020468a516047006394b0242a953f506762945a2c810ccbca1",
+      "calls": {
+        "lewm": {
+          "ms": 9652.13078,
+          "action": "fd37d20e950a44cb9c8453a338bb30ccb6e3c78dba30743b98cdc817665f5198",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 6.348346,
+          "action": "6b16f6e97ce791bab372e80d16f753c9f4959827b3ca216267cf60f3892756d4",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 3075.099159,
+          "action": "fa3ac27d440ab19d5a428c9a0940acae8019c8e0324e8472b63b75c5da2af673",
+          "solves": 3
+        }
+      }
+    },
+    {
+      "index": 48,
+      "episode": 48,
+      "step": 0,
+      "pixels": "b7135accd20232d65496afcd07c1fa9662e8468092da5d07267336ba71155070",
+      "goal": "632f76f52c7422c0e50aa9756e011e8af7f37adce35562896d207cf84f16de69",
+      "calls": {
+        "fiber": {
+          "ms": 18.877107,
+          "action": "68948ed649a6ab89bbd00c2b65108d1b78d51d78e1300872fa7b8ca349a6dcf3",
+          "solves": null
+        },
+        "hjepa_l3": {
+          "ms": 3121.171971,
+          "action": "57694a4d0bd8baccd3414e1f03c2f88e1ca3f9032106aa05834a895349dba349",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 9552.689982,
+          "action": "db044ec04f329e0d395d005900fab607bcf67263fd6127f8b31f49c9fd1f25ab",
+          "solves": 1
+        }
+      }
+    },
+    {
+      "index": 49,
+      "episode": 49,
+      "step": 0,
+      "pixels": "000f7e93701775cb11103d0cf8a1570047f7c8b0df524402dc4758f5d1f12e66",
+      "goal": "7e0c7dcc1c7af9b5d488bd49117b3b83951d0015f9d12160093ecc34705da35d",
+      "calls": {
+        "hjepa_l3": {
+          "ms": 3198.042924,
+          "action": "5f8778eb88a93908e02b614732a64793aaf8e22f3c0ed2bcd7b7400abeb5481c",
+          "solves": 3
+        },
+        "lewm": {
+          "ms": 8026.182307,
+          "action": "5ac3459f47a68fdfb25e8df7c3c67a1dbdc324aa7714611f18b95905b48aa87a",
+          "solves": 1
+        },
+        "fiber": {
+          "ms": 11.882394,
+          "action": "a54bb73d425f36caf679dcc50890e944da9c23820ec024cdd063d377c9114053",
+          "solves": null
+        }
+      }
+    }
+  ]
+}

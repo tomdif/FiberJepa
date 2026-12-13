@@ -163,7 +163,16 @@ def feedback():
 
 
 def records():
-    return [*feedback(), *standard()]
+    from . import multitask, native
+
+    return [
+        *feedback(),
+        *standard(),
+        *native.standard_push(),
+        *native.specialist(),
+        *native.shared(),
+        *multitask.audited(),
+    ]
 
 
 def csv_table(rows):
@@ -187,6 +196,26 @@ def digest_table(rows, prefix):
         "| Task and controller | Device | Output per call | Parameters | FP32 MiB | Median ms | p95 ms |",
         "| --- | --- | --- | ---: | ---: | ---: | ---: |",
     ]
+    selected = [
+        r
+        for r in rows
+        if r["suite"] == "One policy"
+        and r["task"] == "PushT"
+        and r["timed_unit"] == "First plan"
+        and (
+            (
+                r["model"] in ("Unified graph", "INTACT E5 Direct", "Shared graph")
+                and r["device"] == "A100"
+            )
+            or (r["model"] == "Unified graph" and r["device"] == "RTX PRO 6000")
+            or (r["model"] == "Unified" and r["device"] == "Apple M3 Max")
+        )
+    ]
+    for r in selected:
+        url = prefix + r["source"].removeprefix("benchmarks/")
+        text.append(
+            f"| [PushT · {r['model']}]({url}) | {r['device']} | 25-command plan | {number(r)} |"
+        )
     for r in rows:
         if r["model"] not in (
             "Tempo, traced",
@@ -194,6 +223,8 @@ def digest_table(rows, prefix):
             "Tempo, traced with brake skips",
             "Contour",
             "Fiber",
+            "Fiber Covered",
+            "LeWM repeat",
             "LeWM",
         ):
             continue
@@ -206,19 +237,23 @@ def digest_table(rows, prefix):
         "",
         f"[Results by model and device]({prefix}performance/README.md) · [Download timing summary]({prefix}performance/calls.csv)",
         "",
-        "The Cube comparison uses the standard 25-command planner on an A100. Tempo and Contour return a feedback command on the indicated hardware. A plan time cannot be divided by its length to estimate feedback latency.",
+        "Unified, Shared and E5 return a 25-command plan and reobserve after five commands. Graph times exclude setup. Covered and the LeWM repeat are a separate standard PushT comparison. Tempo and Contour return a single command. A plan time cannot be divided by its length to estimate feedback latency.",
     ]
     return "\n".join(text)
 
 
 def table(rows):
+    from . import multitask, native
+
     text = [
         "# Results, parameter counts and latency",
         "",
-        "**Identify the task and the controller first.** Fiber uses different networks and planners for different environments. Each row times one warm call, batch size one, including the transfer of the answer back to host memory. The links in the first column open the raw measurements.",
+        "**Unified uses one checkpoint across all four tasks.** The earlier specialists use separate networks. Every measurement times one input after warm-up, including transfer of the answer back to host memory. Click a controller for its raw timings.",
         "",
         "[All benchmark results](../README.md) · [CSV with exact counts and timing sources](calls.csv) · [Rebuild this page](../../experiments/performance/catalog.py)",
         "",
+        *multitask.timing_section(rows),
+        *native.section(rows),
         "## One fresh image to one pushing command",
         "",
         "The controller receives the goal at reset. Each timed call processes a new RGB frame, estimates the pose, decides how to move and returns one command. Each method gets the same 120 streams after two full streams for warm-up. CPU rows use an Apple M3 Max. CUDA graphs run on an RTX PRO 6000 Blackwell Server Edition. A skipped search still includes the observation and brake command. In the traced run 1,425 of 3,000 frames qualified for a skip.",
@@ -254,13 +289,13 @@ def table(rows):
         "",
         "[Native results](../standard/README.md) · [Timing protocol](../latency/README.md) · [Raw episode outcomes](../standard/native.csv)",
         "",
-        "Fiber success counts combine three fits on the same 50 starts, with timing for fit 0. LeWM has one checkpoint per task. The command budget for success is 50. A dash marks a timing control without this exact native score. In particular, the current native PushT controller uses Covered. An older timer for the initial planner or Bridge cannot establish its speed.",
+        "Fiber success counts combine three fits on the same 50 starts, with timing for fit 0. LeWM has one checkpoint per task. The command budget for success is 50. A dash marks a timing control without this exact native score. The current native PushT controller is Covered. We timed Covered and the LeWM repeat together with alternating order. The earlier timers for other PushT methods are separate sessions.",
         "",
         "## Reading the measurements",
         "",
         "Parameter counts refer to one deployed model configuration. The FP32 estimate is the parameter count times four divided by 1,048,576. Checkpoint files can contain additional arrays and metadata. Neither file size nor working memory is measured by this estimate.",
         "",
-        "Timing excludes model loading, image acquisition, simulator steps, rendering, file I/O and robot communication. Search budgets differ across systems. Compare matching task, hardware and output lengths. The [H-JEPA evaluations](../hjepa/README.md) use separate weights and planning schedules.",
+        "Timing excludes model loading, image acquisition, simulator steps, rendering, file I/O and robot communication. Search budgets differ across systems. Compare matching task, hardware and output lengths. The [H-JEPA evaluations](../hjepa/README.md) use the same weights for Unified and separate weights for the specialists and released planners.",
         "",
         "Run `python -m experiments.performance.catalog` from the repository root to recalculate the displayed figures and check the CSV against the per-call records.",
     ]

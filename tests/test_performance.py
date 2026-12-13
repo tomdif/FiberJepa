@@ -61,3 +61,21 @@ def test_every_hjepa_size_matches_released_records():
             assert len(s) == 1
             sizes.append(f"{s.pop():,}")
         assert " | ".join(sizes) in page
+
+
+def test_multitask_inputs_counts_and_memory_checks():
+    r = records()
+    shared = [row for row in r if row["suite"] == "One policy"]
+    assert len(shared) == 152 and sum(v["calls"] for v in shared) == 19_000
+    for machine in ("A100", "RTX PRO 6000"):
+        graph = [
+            row for row in shared if row["device"] == machine and row["model"] == "Unified graph"
+        ]
+        assert len(graph) == 8 and {v["parameters"] for v in graph} == {3_588_993}
+        assert {row["calls"] for row in graph} == {50, 200}
+    assert sum(v["calls"] for v in r if v["suite"] == "H-JEPA tasks") == 1250
+    for row in r:
+        if row["suite"] == "H-JEPA tasks" and row["model"].startswith("Unified"):
+            assert row["task"] != "AntMaze" and row["parameters"] == 3_588_993
+    covered = next(v for v in r if v["model"] == "Fiber Covered")
+    assert covered["parameters"] == 1_869_742 and covered["score"] == "150 / 150"

@@ -1,0 +1,784 @@
+{
+  "task": "pusht",
+  "device": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "precision": "highest",
+  "python": "3.12.3",
+  "threads": 2,
+  "batch": 1,
+  "offset": 25,
+  "horizon": 25,
+  "initial_history": false,
+  "warmup": 5,
+  "samples": 50,
+  "repeats": 1,
+  "models": {
+    "covered": {
+      "model": "PosteriorPush",
+      "ckpt": "b3676663988d37fe6fa593013baa1ad3d7d3668012844fc0da8209782436093f",
+      "n": 256,
+      "iters": 12,
+      "schedule": [
+        25
+      ],
+      "commit": 25,
+      "slack": 2.0,
+      "penalty": 0.1,
+      "bound": 1.0,
+      "risk": 1.0,
+      "startup": 1.6,
+      "warm": true,
+      "search_seed": 1900,
+      "rank": 64,
+      "sweep": true,
+      "rate": 1.0,
+      "device": "cuda",
+      "parameters": 1869742,
+      "seed": 0,
+      "edge_sha": "08d4f663edaf3e38a73994239b01bb5fade2b65c898ca6f43546ad3153154ea3",
+      "flow_ckpt": "10d9fea95463cc8773d64c80e49693423d5e399ce355ae95367098d4ddf4f002",
+      "temperature": 1.0,
+      "flow_steps": 7,
+      "explore": 0.2,
+      "greedy": 0.0,
+      "generations": 0,
+      "contact": "6cd8cee29fa977db6205b4aee3c70940075e2e58841f3da56f33a1df64e560fe",
+      "blend": 0.65,
+      "noise": 0.5,
+      "direct": true,
+      "hidden": null,
+      "weight": 0.0,
+      "efficiency": 1.0,
+      "radius": 7.5
+    },
+    "lewm": {
+      "model": "LeWM",
+      "ckpt": "48938400ae3464c9680731287f583a9cb516f55a8ec64ea13a91be47fb15b607",
+      "seed": 42,
+      "n": 300,
+      "iters": 30,
+      "topk": 30,
+      "parameters": 18034478,
+      "device": "cuda"
+    }
+  },
+  "records": [
+    {
+      "row": 150187,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 571.637483,
+          "actions_sha256": "bbbb7e0c03fb6be67029bb400f52dc352d3205bf1a6acdbb155d4d2b5ef026e6"
+        },
+        "lewm": {
+          "ms": 554.8092859999999,
+          "actions_sha256": "cd4962fac69ea8f4a8646da8c246e67b4af9a2702dba189dd6b7052f1bf1ad76"
+        }
+      }
+    },
+    {
+      "row": 159883,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 554.196316,
+          "actions_sha256": "31d62d7ffa3112b9bc99ff8e8fbc2082a78f6d39b4eb7b8f4f5beda1d625123f"
+        },
+        "covered": {
+          "ms": 572.040268,
+          "actions_sha256": "8d36ab93c1ff79dc3592955336d8cf86bb3ebafe6df0191642039e9aa7f6a57f"
+        }
+      }
+    },
+    {
+      "row": 201656,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 572.458265,
+          "actions_sha256": "8c38a9faa778c746aa2f031bccde84b99cdb5395c6976b12af189261fac27e82"
+        },
+        "lewm": {
+          "ms": 555.801391,
+          "actions_sha256": "d4526845e8fbc16d137fc57cec336153a8a30e8669396887aec589991c9e8672"
+        }
+      }
+    },
+    {
+      "row": 209210,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 564.755856,
+          "actions_sha256": "f3a55264854ce6ed4f0bdad0bb8e2c4aaeebf4f75978c936f824c951413238ab"
+        },
+        "covered": {
+          "ms": 615.753411,
+          "actions_sha256": "2af3db11d44def900c1cd3ab9d34a5bf07e929582aab905552535f0650f582fa"
+        }
+      }
+    },
+    {
+      "row": 216281,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 615.361046,
+          "actions_sha256": "87b6f18fb8b26737fe2460f71d57f65a2c64dc5b285739b4da2548e9e11e658a"
+        },
+        "lewm": {
+          "ms": 560.1933389999999,
+          "actions_sha256": "2b9e2c39677ea654ee2fb0f941bd6c0d925a4c89fb4138b070191ad266d53691"
+        }
+      }
+    },
+    {
+      "row": 221571,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 555.356777,
+          "actions_sha256": "42c0741c9df99ec637ec6ce80767f54529ba88994e6d608f8a17751a1f1aed8e"
+        },
+        "covered": {
+          "ms": 573.228269,
+          "actions_sha256": "136000cdfe268959f36def53017df97b65c9507e8664d26eddb1e38a7500cc4c"
+        }
+      }
+    },
+    {
+      "row": 305393,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 589.914184,
+          "actions_sha256": "5c195cb7a9e0e56b6cd91efadf849b3ab8e7c61fd984ba87c6acbed3dbb4073f"
+        },
+        "lewm": {
+          "ms": 559.879177,
+          "actions_sha256": "bf279d6ea769ec8d2d0d1220b05e1a0845d253f78fd3497a9f8dcc24eb29b2ff"
+        }
+      }
+    },
+    {
+      "row": 388512,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 561.348029,
+          "actions_sha256": "fae4ff7401c7e5813e67c123f08caeab8618cdaf344f9ccfac6fd378a6b56c86"
+        },
+        "covered": {
+          "ms": 566.728451,
+          "actions_sha256": "2608cf85180056d0394cbfd5b05ac31ab3b8f0f98dd732e035c1608b7dfcb053"
+        }
+      }
+    },
+    {
+      "row": 429216,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 567.9919679999999,
+          "actions_sha256": "814f71e54efe88364da4fe08eb4fd8f428524b6a4a06aae3cd5dbf6af854990e"
+        },
+        "lewm": {
+          "ms": 554.335121,
+          "actions_sha256": "06bb40f06158120dbebcf3306dc4dde3c066e47a89fef855a19c3f3da00fbbb5"
+        }
+      }
+    },
+    {
+      "row": 472611,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 555.7192279999999,
+          "actions_sha256": "ac45936b14dcf3e4e0df4be4061b09c3bb49cbd5ce81bed81e589aad6b5da491"
+        },
+        "covered": {
+          "ms": 584.327184,
+          "actions_sha256": "23f5551598805d129b30e3d34c9ac70ec3c84bd5213cf5942d38439e5d6f5523"
+        }
+      }
+    },
+    {
+      "row": 532318,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 573.4530599999999,
+          "actions_sha256": "d912ad81b53e3020d02c9eccbf0f74d4280504ddccb329f8fa22f5afce964f97"
+        },
+        "lewm": {
+          "ms": 556.483256,
+          "actions_sha256": "87d2772c0496230b36bc61e1b5da1a6a2fbbd76dd46c380864cc249038b53e14"
+        }
+      }
+    },
+    {
+      "row": 645504,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 556.047516,
+          "actions_sha256": "243b16bbd33b2ce3b8e488b32faca70bdc539604418662cbbeeaded3b4f9a13b"
+        },
+        "covered": {
+          "ms": 570.35038,
+          "actions_sha256": "c4850ca4d56aa5381e28f89e4ab59ae1377ed40328d561c8e09691bd6d976bd2"
+        }
+      }
+    },
+    {
+      "row": 829098,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 566.8040629999999,
+          "actions_sha256": "c42f16648ab02e13bf867f0b20b0f1a18fcecb4f7e152ccf5075c7788ae6254a"
+        },
+        "lewm": {
+          "ms": 557.112858,
+          "actions_sha256": "0d11594f6eb93782130619161c9db85d7c0b9309c3142113db20f105d7a5497e"
+        }
+      }
+    },
+    {
+      "row": 867812,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 556.117205,
+          "actions_sha256": "058dc53bbbd68e15c13a95d5cac42d39ec4a1e524529167fd524b1260098e4c2"
+        },
+        "covered": {
+          "ms": 565.6633009999999,
+          "actions_sha256": "7f9fd6d71152c0645c1a0f8640225b86c6ae0873d08b9159d7aeba52b01d396d"
+        }
+      }
+    },
+    {
+      "row": 941648,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 595.2859629999999,
+          "actions_sha256": "87e83dd1b173b5bcdb6d2efd5298f9157d6b5d1127b2871f056371999ace4e20"
+        },
+        "lewm": {
+          "ms": 555.429136,
+          "actions_sha256": "8909660d9999eece6ad6c28a78732440299ea4f94d6d38c822fe88dcc648777f"
+        }
+      }
+    },
+    {
+      "row": 1015425,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 554.5446059999999,
+          "actions_sha256": "e3ebb3821c15c0360e7bc2898f133ebe37192e88fdc249e0da7ea25f1a6c32f2"
+        },
+        "covered": {
+          "ms": 576.146626,
+          "actions_sha256": "0485ed8200ffc7b72d3d0195762cc91ec9bc30d7faff1e5451125047649574ba"
+        }
+      }
+    },
+    {
+      "row": 1028336,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 598.0438889999999,
+          "actions_sha256": "95d08a2099f932b6f0b4ac60ff580cc8bad6d448e542111654fbfc07e6119cc3"
+        },
+        "lewm": {
+          "ms": 554.3675499999999,
+          "actions_sha256": "c77d02516b262ee427c8335253841f973037305000ef8bfc16aed98e9c8e84ba"
+        }
+      }
+    },
+    {
+      "row": 1038327,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 555.939366,
+          "actions_sha256": "cef95c8c27234df5826668a3053b0f9a9e6f5e0e0a07d2885a4102cb61fbb1d1"
+        },
+        "covered": {
+          "ms": 567.642055,
+          "actions_sha256": "86037a4231d87beb2f53522e61b3971d56def1963b8ce2242b039ca8001f89a3"
+        }
+      }
+    },
+    {
+      "row": 1043460,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 560.194803,
+          "actions_sha256": "bdc01aadd9a4ad04a5ea268035f27ae6138f8c052156837960e40b68bfac0903"
+        },
+        "lewm": {
+          "ms": 554.97718,
+          "actions_sha256": "1b229781506bb626973410d5057f2b73f408e9ea7a8b5e77be93edfc031aba80"
+        }
+      }
+    },
+    {
+      "row": 1054182,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 555.135152,
+          "actions_sha256": "69c698d87e99017b20a7924fb59f9f59f0877727e82bec839570e4bda3cf6556"
+        },
+        "covered": {
+          "ms": 584.283896,
+          "actions_sha256": "f1bc5f814589cc54dc3846dd290518f13dc5b020ef9507bcbdf7bf45a38afad9"
+        }
+      }
+    },
+    {
+      "row": 1054375,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 570.9410439999999,
+          "actions_sha256": "ce59e85a487b260fda4878fc137d2004811c24e09ad9f9b29b696e5bbcf5027b"
+        },
+        "lewm": {
+          "ms": 555.7064849999999,
+          "actions_sha256": "3a5e2bdfe4156ed324ebf90729e30268fb14479b3fb40a2a09625153629bc8b2"
+        }
+      }
+    },
+    {
+      "row": 1175223,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 554.687416,
+          "actions_sha256": "90be6724949c833d6523b55817f6a9db8be9d64d2e62a9d212bf8c030097b177"
+        },
+        "covered": {
+          "ms": 567.5387569999999,
+          "actions_sha256": "de40a343be857c3e162f25e86be45f8156c280fe73d054f14f6437dd64cf6d32"
+        }
+      }
+    },
+    {
+      "row": 1206116,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 565.052364,
+          "actions_sha256": "594cd787ca04cc3f8bcf199ef4f1629ec72657d8103bb7f74f3475419e3ce524"
+        },
+        "lewm": {
+          "ms": 556.072681,
+          "actions_sha256": "5815249807c1be426abc7ed72200f337e5621cbf0688808ee343fcb9797622fd"
+        }
+      }
+    },
+    {
+      "row": 1237214,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 559.118889,
+          "actions_sha256": "94005bed17a23dab22e0b1814567b3211542c8018d7d490044a2e41ce476fcb6"
+        },
+        "covered": {
+          "ms": 586.559809,
+          "actions_sha256": "aab4d618a93a0e0129b3ca68bb6ed780d5ace8fdcbf07f59dae27dc361ca1fcf"
+        }
+      }
+    },
+    {
+      "row": 1279178,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 578.4721539999999,
+          "actions_sha256": "0eb62a523952dbf765d5099d8dd204696fee435ef66113797e42b49e85955813"
+        },
+        "lewm": {
+          "ms": 555.740855,
+          "actions_sha256": "847434890d483a7819c283565881de7f79418475b08bd568d84dd75f2360c5d8"
+        }
+      }
+    },
+    {
+      "row": 1299073,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 554.882963,
+          "actions_sha256": "318a7c59cc2153aea45c85ed1ad2fcf9edde0f7a41b5921cd0aac63c3563f054"
+        },
+        "covered": {
+          "ms": 563.7240409999999,
+          "actions_sha256": "bde080a7e3eec65825f2989318bae93636c49a84b27ae4fe9403aae6928420b9"
+        }
+      }
+    },
+    {
+      "row": 1475334,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 595.1504729999999,
+          "actions_sha256": "a449fc928b27bbe864daeb7325c175ad99b31bad7546f2acbac2107ad2ff3cbf"
+        },
+        "lewm": {
+          "ms": 555.878349,
+          "actions_sha256": "394020ff6b600c9edab537ee7b14b21432e45beb4ba7851ded457317290ad91a"
+        }
+      }
+    },
+    {
+      "row": 1504936,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 555.456356,
+          "actions_sha256": "aebfe8ef5adec92b393f9252cedc2cf733889ffdc449395b4ea2ef984193711b"
+        },
+        "covered": {
+          "ms": 568.219639,
+          "actions_sha256": "24f8f88774d3df5bbd802aae46b3263c93bca3ea84908a551f68dc4b360fab27"
+        }
+      }
+    },
+    {
+      "row": 1529287,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 565.21006,
+          "actions_sha256": "89e97e01855dcd5061cc6da501f96897b8c0975c7ab4f5ac907027e1d30d0b53"
+        },
+        "lewm": {
+          "ms": 556.8497649999999,
+          "actions_sha256": "2f51fa1f89e39df7d590d8fd17cae3f1924846c9a11d1ecfa83e4a85924ada0c"
+        }
+      }
+    },
+    {
+      "row": 1582218,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 556.2378699999999,
+          "actions_sha256": "d7acd6a8917b6814279b16e7f5c61c73e0a5f3c9974a111b5226a89252189af6"
+        },
+        "covered": {
+          "ms": 583.871464,
+          "actions_sha256": "5e8c2de218b2f9a9397f91c93531a9a71b3cf3f6c4530829214bfc5ef50eaf74"
+        }
+      }
+    },
+    {
+      "row": 1627801,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 574.230246,
+          "actions_sha256": "b30a80ccbda7fa1ec56035c167c98408866168cdb4a8551e14968f2e7fc1297e"
+        },
+        "lewm": {
+          "ms": 555.398021,
+          "actions_sha256": "c282766a253a97bba13467019e652860496ef9a72e99159e5cb225b0db63faa2"
+        }
+      }
+    },
+    {
+      "row": 1635424,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 555.339172,
+          "actions_sha256": "8edd85ee8972eeedd0b85d785b7f773c992b69663ba2c542f2b587bb25b2d37b"
+        },
+        "covered": {
+          "ms": 574.093848,
+          "actions_sha256": "733c33989ec6fbd0e6829d8a8403efbe655f8ef36705e1fd2d28e417d60a1285"
+        }
+      }
+    },
+    {
+      "row": 1673952,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 573.693275,
+          "actions_sha256": "084184c4d6ed34e0f4153cf069c3a46774c61f1d27a9d5a02fcc30057b7b31c0"
+        },
+        "lewm": {
+          "ms": 556.249703,
+          "actions_sha256": "2b0bbd7cae57e377544cee1f39bdf9d438b47fd87fc001eb1d369072610ca8b4"
+        }
+      }
+    },
+    {
+      "row": 1715192,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 559.082906,
+          "actions_sha256": "3aad3ac0d63a37a1cbb2f3e406c067a044c62491b95f6f23f1d70d0dfb091737"
+        },
+        "covered": {
+          "ms": 611.4252819999999,
+          "actions_sha256": "a0673396332adee39cd7194b55db34d112f0ff499d832fd0511cac3524215c19"
+        }
+      }
+    },
+    {
+      "row": 1768147,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 605.827998,
+          "actions_sha256": "bb403b67bf97f749850e07765cd59b77fb2806537655eb998bdab286b97f313f"
+        },
+        "lewm": {
+          "ms": 560.463904,
+          "actions_sha256": "2f7e20a9fd4c8efd6bc8621ad4d16f3b9fb2ef093fac5211088a7e3381d3b099"
+        }
+      }
+    },
+    {
+      "row": 1775706,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 560.013378,
+          "actions_sha256": "432cfb9aebdb3153fb630c9e5041e1fc25c86908f297addb0b70860ce110dd32"
+        },
+        "covered": {
+          "ms": 572.20544,
+          "actions_sha256": "7dc0c58279fbb06957efb0c280dd37b9917e6d5b6897939fcf30361409ece4f5"
+        }
+      }
+    },
+    {
+      "row": 1805133,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 589.112701,
+          "actions_sha256": "775455ca12bcac7319daedcbbcf01443e44a2b68f869abb9371988d6f6e8d731"
+        },
+        "lewm": {
+          "ms": 556.646942,
+          "actions_sha256": "30d94595d6a31587d020892d6968b2cffa7276cfe2dea6864e6d58c6e1f859a4"
+        }
+      }
+    },
+    {
+      "row": 1816073,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 555.522517,
+          "actions_sha256": "7a1edce5423fc6c4ef7fe33b9f1c6778734d9c4d054b785e206c285867d6ee7b"
+        },
+        "covered": {
+          "ms": 565.5647329999999,
+          "actions_sha256": "b7c2076564cdd75adfdc967349cb9bc1d5ba21068e6342f225c1ec4766b1f93a"
+        }
+      }
+    },
+    {
+      "row": 1823056,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 564.831828,
+          "actions_sha256": "204473ed3b7d858d507fc03af190c4d5fd1345d64dc2b591f832e72fe8cbdda7"
+        },
+        "lewm": {
+          "ms": 557.01672,
+          "actions_sha256": "1ca916fa339ee57869e3267c868eccdd695fb551cbabd811ae527aeece831d57"
+        }
+      }
+    },
+    {
+      "row": 1832756,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 555.23398,
+          "actions_sha256": "d8ea72ed92da85df4485f0abbd8e00da44a6816b5c8a97f06fb838fe4404fcd6"
+        },
+        "covered": {
+          "ms": 575.7125179999999,
+          "actions_sha256": "9eb27a5b54c4be934ed2f92786dd7e9284568f909fffea710aa01badf98ead57"
+        }
+      }
+    },
+    {
+      "row": 1920150,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 565.20358,
+          "actions_sha256": "5167f0c3ccfa5a30cd3005d1a03d42c86dc0f355ee467c78a8160881f246037a"
+        },
+        "lewm": {
+          "ms": 555.574903,
+          "actions_sha256": "6d375ea4a6e6a74b1cfea0d850baf6aa71ff2bc8ae8ddcd12524da5c701cb36d"
+        }
+      }
+    },
+    {
+      "row": 1933212,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 555.634764,
+          "actions_sha256": "a590c1883ee6d65ebdafc56e9f20b2b496712d93cc41fe710bd6c1e66f5ae1f8"
+        },
+        "covered": {
+          "ms": 565.312718,
+          "actions_sha256": "ddc05aa6b7e188edf28a3665fb52904dfba4b0f0de33a8622ea4454c4edf5907"
+        }
+      }
+    },
+    {
+      "row": 1962500,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 564.507621,
+          "actions_sha256": "5006ef685708a446fbd33128a2b61103db33f745d81cca97c41c7c8c3b6f2177"
+        },
+        "lewm": {
+          "ms": 554.611949,
+          "actions_sha256": "46fc9376562b5542c4483e9b2330ef2b1cd7579443044529b3f06e3dbe58dcfe"
+        }
+      }
+    },
+    {
+      "row": 2005033,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 553.0142079999999,
+          "actions_sha256": "2ca02ae8baf89034653bc06dcc6e959e962e63da11af05e8b220b3dde384b393"
+        },
+        "covered": {
+          "ms": 564.34372,
+          "actions_sha256": "310d1af346cb16aa6378f43e039435eddc1a40142769cb47c4e710e70f5e0f29"
+        }
+      }
+    },
+    {
+      "row": 2005680,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 564.3625109999999,
+          "actions_sha256": "3e96b0fcc4083d877187d90b6e3f4d2e44d68f1750bd84fab6bcd1efe431c0a9"
+        },
+        "lewm": {
+          "ms": 556.842884,
+          "actions_sha256": "0f3589b7c3b32ad9102d2ebe9cf690ca88b0fc738f6e37685929b8c3f394044a"
+        }
+      }
+    },
+    {
+      "row": 2069969,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 552.964618,
+          "actions_sha256": "8cebb76ec41b75e1e648cf388b46f0d18ca4ea40283451b30f30b7f3dc9f1bec"
+        },
+        "covered": {
+          "ms": 560.869282,
+          "actions_sha256": "8984d90dc9ced9271034b927f2f15a2b75e435bf9609d0ed75f4699bfe2cebaf"
+        }
+      }
+    },
+    {
+      "row": 2083086,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 590.817768,
+          "actions_sha256": "727cc31721fc5d831663fd4b492b674896c4843fb4e1483f419ae61cd524f027"
+        },
+        "lewm": {
+          "ms": 555.920848,
+          "actions_sha256": "70045660f7bef2ed63aa6b8a5e9e1e519f72694974026441cbcf4397b786f699"
+        }
+      }
+    },
+    {
+      "row": 2164264,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 553.307777,
+          "actions_sha256": "f8734c097b7e6936ba38e99bc48a232d8d235d40e611eceb24cc0c3c454537fd"
+        },
+        "covered": {
+          "ms": 562.965524,
+          "actions_sha256": "b28c6d9b10420f227d3736aa7c59563981b10eb9f2a8952319479e14d2151a5a"
+        }
+      }
+    },
+    {
+      "row": 2263297,
+      "repetition": 0,
+      "calls": {
+        "covered": {
+          "ms": 566.753415,
+          "actions_sha256": "b7353969bedceda41a1d81f5981039a5096ca89c644a929b65cf707680755e09"
+        },
+        "lewm": {
+          "ms": 553.060787,
+          "actions_sha256": "f331b9e2193ecdabd43e08f8bef2d7fe6aeac78608fdd092bd701423075bf7ba"
+        }
+      }
+    },
+    {
+      "row": 2275346,
+      "repetition": 0,
+      "calls": {
+        "lewm": {
+          "ms": 554.186421,
+          "actions_sha256": "6dccfd9d493dc8747a202b2e3339e0ef5a6112dde794ec96aa1126a5ec2fe1e6"
+        },
+        "covered": {
+          "ms": 587.746003,
+          "actions_sha256": "00c17624e4dc3a79e9ff6410100d1b55146096f52b349e3cae60628d8360e3c3"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "covered": {
+      "median_ms": 572.122854,
+      "p95_ms": 608.9065042,
+      "mean_ms": 576.6325676199999,
+      "min_ms": 560.194803,
+      "max_ms": 615.753411
+    },
+    "lewm": {
+      "median_ms": 555.7128564999999,
+      "p95_ms": 560.34214975,
+      "mean_ms": 556.1853275199999,
+      "min_ms": 552.964618,
+      "max_ms": 564.755856
+    }
+  }
+}

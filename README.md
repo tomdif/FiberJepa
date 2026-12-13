@@ -152,6 +152,11 @@ Times are for one input at a time after warm-up. The 95th percentile (p95) shows
 
 | Task and controller | Device | Output per call | Parameters | FP32 MiB | Median ms | p95 ms |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
+| [PushT · Unified](benchmarks/performance/shared/apple/pusht_unified.json) | Apple M3 Max | 25-command plan | 3,588,993 | 13.69 | 86.25 | 88.37 |
+| [PushT · Unified graph](benchmarks/performance/shared/rtx/pusht_unified_graph.json) | RTX PRO 6000 | 25-command plan | 3,588,993 | 13.69 | 38.32 | 38.46 |
+| [PushT · Shared graph](benchmarks/performance/shared/a100/pusht_captured.json) | A100 | 25-command plan | 3,008,653 | 11.48 | 21.01 | 21.26 |
+| [PushT · Unified graph](benchmarks/performance/shared/a100/pusht_unified_graph.json) | A100 | 25-command plan | 3,588,993 | 13.69 | 48.31 | 48.94 |
+| [PushT · INTACT E5 Direct](benchmarks/performance/shared/a100/pusht_e5.json) | A100 | 25-command plan | 21,144,386 | 80.66 | 49.72 | 58.74 |
 | [Tempo, traced](benchmarks/tempo/latency/native.json) | Apple M3 Max | 1 command | 938,353 | 3.58 | 38.12 | 58.92 |
 | [Tempo, traced with brake skips](benchmarks/tempo/latency/brake_trace.json) | Apple M3 Max | 1 command | 938,353 | 3.58 | 28.94 | 51.76 |
 | [Contour](benchmarks/tempo/latency/cpu_1_contour.json) | Apple M3 Max | 1 command | 80,741 | 0.31 | 46.76 | 69.64 |
@@ -160,10 +165,12 @@ Times are for one input at a time after warm-up. The 95th percentile (p95) shows
 | [Reacher · Fiber](benchmarks/latency/reacher.json) | CPU on A100 host | 25-command plan | 22,110 | 0.08 | 4.45 | 5.22 |
 | [Cube · Fiber](benchmarks/latency/cube.json) | A100 | 25-command plan | 2,655,791 | 10.13 | 7.51 | 11.75 |
 | [Cube · LeWM](benchmarks/latency/cube.json) | A100 | 25-command plan | 18,034,628 | 68.80 | 562.15 | 567.36 |
+| [PushT · Fiber Covered](benchmarks/performance/covered.json) | A100 | 25-command plan | 1,869,742 | 7.13 | 572.12 | 608.91 |
+| [PushT · LeWM repeat](benchmarks/performance/covered.json) | A100 | 25-command plan | 18,034,478 | 68.80 | 555.71 | 560.34 |
 
 [Results by model and device](benchmarks/performance/README.md) · [Download timing summary](benchmarks/performance/calls.csv)
 
-The Cube comparison uses the standard 25-command planner on an A100. Tempo and Contour return a feedback command on the indicated hardware. A plan time cannot be divided by its length to estimate feedback latency.
+Unified, Shared and E5 return a 25-command plan and reobserve after five commands. Graph times exclude setup. Covered and the LeWM repeat are a separate standard PushT comparison. Tempo and Contour return a single command. A plan time cannot be divided by its length to estimate feedback latency.
 <!-- size-latency:end -->
 
 ## Standard visual control

@@ -1,0 +1,1963 @@
+{
+  "task": "cube",
+  "policy": {
+    "model": "Fiber-JEPA Unified",
+    "parameters": 3588993,
+    "device": "cuda",
+    "commit": 5,
+    "forecasts": 641,
+    "rule": {
+      "bends": 16,
+      "shapes": 0,
+      "via": 16,
+      "again": 0,
+      "projection": 0,
+      "strength": 1.0,
+      "effect": 1.0,
+      "image": 0.08,
+      "drift": 0.25,
+      "correct": 1.0,
+      "margin": 0.0,
+      "rescue": true,
+      "memory": true,
+      "fade": true,
+      "earliest": 0,
+      "horizons": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "span": 5,
+      "approach": 80,
+      "reuse": true,
+      "keep_angle": 1.8,
+      "local_bias": 0.1,
+      "robust": 0.0,
+      "free": false,
+      "persistence": 3.0,
+      "after": 45,
+      "agreement": 1.0,
+      "stalled": true,
+      "focus": false,
+      "feedback": 1.2,
+      "start": 35
+    },
+    "ckpt": "9e610cb415f973419f9af9fb8e7f628c0c17df72e5641f6c8b9609cd08dab98e",
+    "seed": 0,
+    "variant": "tracker",
+    "source": {
+      "shared_full_0.pt": "62f51be3e1b5c7386880b728e7347ffce81cd35062ddfe635cd2259955c12e7d",
+      "roles_0.pt": "6e891f085a4cceeea7db078b52ae569aab28d06e1b44e07dbb690ff65611d8a1",
+      "local_0.pt": "b93ff0d4e4d1056c264a179caa56507b95c71f5f1afffe7b733a13948b06b033"
+    },
+    "updates": 76000,
+    "calibration": {
+      "seed": 0,
+      "samples": 8192,
+      "windows": {
+        "tworoom": {
+          "rows": "9d15deed463efea01b8d3a54887563e323cc5c2d810a3fa03a177a4bb907eba2",
+          "pixels": "dd71a9f55bf0751cb5e1e9cad37bc6b3f9e3197f1439d2a72ff098fceb0be6f1"
+        },
+        "reacher": {
+          "rows": "884b1da8a8c5f412e4ed075a9bfd81e9d86aa38e71d45532103b612e323c1131",
+          "pixels": "f4014d4dfc651ffdc67c577736eccf29d0dd314df85303985f6edbc256b65f21"
+        },
+        "cube": {
+          "rows": "83b57b1099fa44a9e2327c6d4f22164fd8d304bb143d05a0c913445cef0b1932",
+          "pixels": "d80a856e092175b8cd0d1a564bb96abbd2bb1412cc292cc73d7c272a4c28de06"
+        },
+        "pusht": {
+          "rows": "5fa8162ce1ae964ee7565b168b62f6680ddac89f816f6ed7922a4db5a468a31a",
+          "pixels": "46fa3cf82677e0b197a8d6fdd25ebc1419482aab44f7dbdbb0830fe9361d5e7c"
+        }
+      },
+      "parent": "313af52d274c955c236e0fc6eb41fcd54a16e40471e5ec0f1e4af9b1f5f024a2",
+      "source": "11cd052d7d4931d94381489cdd9cebba092c0df3d743d861d310e2bcb1cc1a91",
+      "palette": "1136865f4eca897e36d7ac515603bff80945dc6f9c5ba793ec28d75f9292eebc"
+    },
+    "prior_spec": {
+      "seed": 0,
+      "steps": 18000,
+      "bs": 1536,
+      "parameters": 580340,
+      "shapes": {
+        "tworoom": {
+          "sha": "06055539826d2f030b9a85ba49806528e7b7ae315accf1a72df6081b7bc7424b",
+          "frames": 699785,
+          "windows": {
+            "10": 470525,
+            "15": 470525,
+            "20": 470525,
+            "25": 470525,
+            "30": 432331,
+            "40": 356181,
+            "50": 281461,
+            "60": 209688,
+            "75": 111485
+          },
+          "mean_reliability": 0.004256077576428652
+        },
+        "reacher": {
+          "sha": "1f2726b805dbc54531116abe257df4e929949cb90976c95e22e2a5c774f2a930",
+          "frames": 51054,
+          "windows": {
+            "10": 43434,
+            "15": 43434,
+            "20": 43434,
+            "25": 43434,
+            "30": 42164,
+            "40": 39624,
+            "50": 37084,
+            "60": 34544,
+            "75": 30734
+          },
+          "mean_reliability": 9.501173963144538e-07
+        },
+        "cube": {
+          "sha": "02da123f6589c08808884d7a997a8906c4e455d5a2992f2e4cab46c1d6ac82b8",
+          "frames": 223914,
+          "windows": {
+            "10": 190494,
+            "15": 190494,
+            "20": 190494,
+            "25": 190494,
+            "30": 184924,
+            "40": 173784,
+            "50": 162644,
+            "60": 151504,
+            "75": 134794
+          },
+          "mean_reliability": 2.0489869712037034e-05
+        },
+        "pusht": {
+          "sha": "dd141a16e25b6b3ff265dea3abb22dec3ff4542ae8004a19da530d98ffdd3338",
+          "frames": 362873,
+          "windows": {
+            "10": 273383,
+            "15": 273383,
+            "20": 273383,
+            "25": 273383,
+            "30": 258468,
+            "40": 228638,
+            "50": 198808,
+            "60": 168978,
+            "75": 126243
+          },
+          "mean_reliability": 0.9602338075637817
+        }
+      },
+      "parent": "7a4e3e49f7a2a6554b4696cd3e7c7f0d2076c51abb7f0f85d5154637add3a5ff",
+      "training": "a5c5a25695c127f79efcce1824d136ff8ff60d98edd12e9f09be52c3b50cd85e",
+      "network": "b4946fce587c802ddbdd8ebb5b045826dc9dbda67b345eb8ab36877ba051fe39",
+      "lengths": [
+        10,
+        15,
+        20,
+        25,
+        30,
+        40,
+        50,
+        60,
+        75
+      ],
+      "loss": [
+        [
+          500,
+          1.650455322265625
+        ],
+        [
+          1000,
+          1.26001708984375
+        ],
+        [
+          1500,
+          1.171199951171875
+        ],
+        [
+          2000,
+          1.107162353515625
+        ],
+        [
+          2500,
+          1.053807861328125
+        ],
+        [
+          3000,
+          1.0209598388671874
+        ],
+        [
+          3500,
+          0.9926151123046875
+        ],
+        [
+          4000,
+          0.9647073364257812
+        ],
+        [
+          4500,
+          0.9438651123046875
+        ],
+        [
+          5000,
+          0.926656494140625
+        ],
+        [
+          5500,
+          0.9095387573242187
+        ],
+        [
+          6000,
+          0.8896519165039063
+        ],
+        [
+          6500,
+          0.8758554077148437
+        ],
+        [
+          7000,
+          0.8668358764648437
+        ],
+        [
+          7500,
+          0.847716796875
+        ],
+        [
+          8000,
+          0.8400855102539062
+        ],
+        [
+          8500,
+          0.8260402221679688
+        ],
+        [
+          9000,
+          0.817954345703125
+        ],
+        [
+          9500,
+          0.8060703735351562
+        ],
+        [
+          10000,
+          0.7954896850585937
+        ],
+        [
+          10500,
+          0.7895820922851563
+        ],
+        [
+          11000,
+          0.7746239624023438
+        ],
+        [
+          11500,
+          0.7697001953125
+        ],
+        [
+          12000,
+          0.763920654296875
+        ],
+        [
+          12500,
+          0.7526324462890625
+        ],
+        [
+          13000,
+          0.7491721801757812
+        ],
+        [
+          13500,
+          0.7404486694335938
+        ],
+        [
+          14000,
+          0.738143798828125
+        ],
+        [
+          14500,
+          0.732774658203125
+        ],
+        [
+          15000,
+          0.726954833984375
+        ],
+        [
+          15500,
+          0.7214215087890625
+        ],
+        [
+          16000,
+          0.7197034301757812
+        ],
+        [
+          16500,
+          0.722121337890625
+        ],
+        [
+          17000,
+          0.7164486083984375
+        ],
+        [
+          17500,
+          0.7201563720703125
+        ],
+        [
+          18000,
+          0.7148430786132812
+        ]
+      ],
+      "config": {
+        "k": 10,
+        "width": 256,
+        "depth": 4
+      }
+    },
+    "extension": {
+      "start": 0,
+      "routes": 80,
+      "rounds": 4,
+      "width": 128,
+      "elite": 12,
+      "drift": 0.25,
+      "image": 0.08,
+      "angle": 1.8,
+      "bias": 0.1,
+      "amplitude": 0.28,
+      "schedule": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "initial": {
+      "bends": 16,
+      "shapes": 0,
+      "via": 16,
+      "again": 12,
+      "projection": 0,
+      "strength": 1.0,
+      "effect": 1.0,
+      "image": 0.15,
+      "drift": 1.0,
+      "correct": 1.0,
+      "margin": 0.0,
+      "rescue": true,
+      "memory": true,
+      "fade": true,
+      "earliest": 0,
+      "horizons": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "span": 5,
+      "approach": 80,
+      "reuse": true,
+      "keep_angle": 1.0,
+      "local_bias": 0.2,
+      "robust": 0.0,
+      "free": false,
+      "persistence": 3.0,
+      "after": 45,
+      "agreement": 1.0,
+      "stalled": true,
+      "focus": false,
+      "feedback": 1.2,
+      "start": 35
+    },
+    "initial_forecasts": 225,
+    "map_settings": {
+      "start": 0,
+      "margin": 1.35,
+      "speed": 0.87,
+      "rate": 0.7,
+      "memory": true,
+      "straight": false
+    },
+    "calibration_values": 1464,
+    "sampling": {
+      "recipe": "medium",
+      "samples": 64,
+      "temperature": 0.65,
+      "steps": 6,
+      "lower": 0.7,
+      "upper": 3.0,
+      "delayed": false
+    },
+    "retry": {
+      "after": 50,
+      "extra": 3,
+      "spread": 1.0,
+      "lower": 0.7,
+      "rotate": true,
+      "reset": false
+    }
+  },
+  "batch": 1,
+  "torch": "2.7.1+cu126",
+  "python": "3.11.16",
+  "precision": "highest",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "threads": 2,
+  "opencv": 1,
+  "warmup": 5,
+  "records": [
+    {
+      "index": 0,
+      "pixels": "29e8509ea644879b65645a673c0691ab9ee7862c7ca708adbbb93494b1c0e984",
+      "goal": "eeef3cfe355218f838b8496c23c2bf9fa0f4f6a213e113dbce9581257be051cf",
+      "calls": {
+        "unified": {
+          "ms": 194.673251,
+          "action": "4578d00a399af679b0f832820f08d90223ae12c2918413ef55f6dcc1b061cf8d",
+          "block": "b52d9edbed2259d6a83c2d7d6c0af1b97aafcc2cfd408e20a21b0b75af14144e",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 351.03963999999996,
+          "action": "4578d00a399af679b0f832820f08d90223ae12c2918413ef55f6dcc1b061cf8d",
+          "block": "927bb94bde99aa9e1d5ed9b1c3240095e3512651beb21337ecca0d376d0fbbd0",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.280592,
+          "action": "4578d00a399af679b0f832820f08d90223ae12c2918413ef55f6dcc1b061cf8d",
+          "block": "b52d9edbed2259d6a83c2d7d6c0af1b97aafcc2cfd408e20a21b0b75af14144e",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.024243,
+          "action": "4578d00a399af679b0f832820f08d90223ae12c2918413ef55f6dcc1b061cf8d",
+          "block": "927bb94bde99aa9e1d5ed9b1c3240095e3512651beb21337ecca0d376d0fbbd0",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 1,
+      "pixels": "4d6581cabf08bc8d5e8be944aa1fd1517e24768b799dce3262ff25acb1281034",
+      "goal": "f0cde5e7baecc6ed41b4dc03cc3a95f12346fad5d851c5cb8c3f64d52d0fae7c",
+      "calls": {
+        "held_frame": {
+          "ms": 349.436539,
+          "action": "059e0a24d9c4fcbe7eefe9583af22d1d74002626ec26a57f3cd9d2d63ff44321",
+          "block": "ba0720ccbde6cd736c14325bba8b0149a268285ad2272039c150467da73b7317",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.238681,
+          "action": "059e0a24d9c4fcbe7eefe9583af22d1d74002626ec26a57f3cd9d2d63ff44321",
+          "block": "58e954c0555cd24a160cb0dc02c5e2ab2a190788defae9c1d58f96a29fe0c609",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.248151,
+          "action": "059e0a24d9c4fcbe7eefe9583af22d1d74002626ec26a57f3cd9d2d63ff44321",
+          "block": "ba0720ccbde6cd736c14325bba8b0149a268285ad2272039c150467da73b7317",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 189.385119,
+          "action": "059e0a24d9c4fcbe7eefe9583af22d1d74002626ec26a57f3cd9d2d63ff44321",
+          "block": "58e954c0555cd24a160cb0dc02c5e2ab2a190788defae9c1d58f96a29fe0c609",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 2,
+      "pixels": "05c2f641ce8f4bc26eec1478fc32f2c39bcdbf1b962887fbdac7702edef6386f",
+      "goal": "a19399022e54457500c8f74a8321e08ae3dcbc6e83f614eb0ef8889db3107602",
+      "calls": {
+        "graph": {
+          "ms": 48.448553999999994,
+          "action": "a7d8dffdaf0890c2b237a3dea841e32cc4614278ac86e1a0c1b93457436b6573",
+          "block": "24f0ab1c84805abc4ddd8551aa805e87cf7d3af400bdacf1a0158a1d301c9928",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 92.550146,
+          "action": "a7d8dffdaf0890c2b237a3dea841e32cc4614278ac86e1a0c1b93457436b6573",
+          "block": "3c2193701a8635733c386511b0e8a7c551c94923ffdbeb4717d8fa8ea0c67d83",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 187.860603,
+          "action": "a7d8dffdaf0890c2b237a3dea841e32cc4614278ac86e1a0c1b93457436b6573",
+          "block": "24f0ab1c84805abc4ddd8551aa805e87cf7d3af400bdacf1a0158a1d301c9928",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 346.71041099999997,
+          "action": "a7d8dffdaf0890c2b237a3dea841e32cc4614278ac86e1a0c1b93457436b6573",
+          "block": "3c2193701a8635733c386511b0e8a7c551c94923ffdbeb4717d8fa8ea0c67d83",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 3,
+      "pixels": "dfebf7d7e9fcec4512264001bc7b537537a833d1279c2a7076f8acd5e443b139",
+      "goal": "a0e93f5b0b6f21e68c59d7ad22a2b2ac5396d1ae30d05f34fdf8a10501928371",
+      "calls": {
+        "held_graph": {
+          "ms": 89.708266,
+          "action": "cb24040760530bdf4c21a8ec5db7aad78f947e2e149e5cdd556a4544c5dcdd43",
+          "block": "f3da27cae4a57a59eb2e4a2f4ec68ff31e9843967d198956d7cc788f023b7bd2",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 190.93566199999998,
+          "action": "cb24040760530bdf4c21a8ec5db7aad78f947e2e149e5cdd556a4544c5dcdd43",
+          "block": "9f4de90ab1a338e5e29ff55fad99e39e318e8e005d5418fada8c637269f831df",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 351.43715299999997,
+          "action": "cb24040760530bdf4c21a8ec5db7aad78f947e2e149e5cdd556a4544c5dcdd43",
+          "block": "f3da27cae4a57a59eb2e4a2f4ec68ff31e9843967d198956d7cc788f023b7bd2",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.763154,
+          "action": "cb24040760530bdf4c21a8ec5db7aad78f947e2e149e5cdd556a4544c5dcdd43",
+          "block": "9f4de90ab1a338e5e29ff55fad99e39e318e8e005d5418fada8c637269f831df",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 4,
+      "pixels": "a3999aeb238a69c46635ecfa6482c5331b7ff778465d2c61c3baedac99a1a0e6",
+      "goal": "277011a1cf8291a8b008734af5b5f19eee8a52cf3a6e100694d09bbc7418bd3f",
+      "calls": {
+        "unified": {
+          "ms": 191.776993,
+          "action": "231eeef4b6722c1a00931c692a45252ced7daaf50d0417af4d66093c1459f7f1",
+          "block": "e2da524080c9f91d189dce278baefc7b7c40c42c7bd5bfef337bf9dd3088ffc8",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 354.43408999999997,
+          "action": "231eeef4b6722c1a00931c692a45252ced7daaf50d0417af4d66093c1459f7f1",
+          "block": "acc9aafb3c26a1cd9a9a8739ae48fb659ec8f6c383b13cfab6f4d328578851bb",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.602005999999996,
+          "action": "231eeef4b6722c1a00931c692a45252ced7daaf50d0417af4d66093c1459f7f1",
+          "block": "e2da524080c9f91d189dce278baefc7b7c40c42c7bd5bfef337bf9dd3088ffc8",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.81698,
+          "action": "231eeef4b6722c1a00931c692a45252ced7daaf50d0417af4d66093c1459f7f1",
+          "block": "acc9aafb3c26a1cd9a9a8739ae48fb659ec8f6c383b13cfab6f4d328578851bb",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 5,
+      "pixels": "f6c34bfb652850338d38ebd458aeb963b390b29bd53e42a22c43771575b0f224",
+      "goal": "dcb4eba0502584081fde91f97eaf9302d01f0e1a724d36ad300017deef1d4c4f",
+      "calls": {
+        "held_frame": {
+          "ms": 357.30231499999996,
+          "action": "978d37e3055da1f358e09fdc6c19781d1c2a5e08a5f099223ef872303ac52348",
+          "block": "74aaf3c3792e9ea7a5e8c9854b77367bd29fa88796eed4291d2f89113d0d4fd1",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.574216,
+          "action": "978d37e3055da1f358e09fdc6c19781d1c2a5e08a5f099223ef872303ac52348",
+          "block": "e37321664b7b0ab00ff780dc5bbfc9b678ada78985b49bb3895e7a01bf4a0e4a",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.977049,
+          "action": "978d37e3055da1f358e09fdc6c19781d1c2a5e08a5f099223ef872303ac52348",
+          "block": "74aaf3c3792e9ea7a5e8c9854b77367bd29fa88796eed4291d2f89113d0d4fd1",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 201.07370899999998,
+          "action": "978d37e3055da1f358e09fdc6c19781d1c2a5e08a5f099223ef872303ac52348",
+          "block": "e37321664b7b0ab00ff780dc5bbfc9b678ada78985b49bb3895e7a01bf4a0e4a",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 6,
+      "pixels": "d21843fe52e72071fef88dbcbcc97afccf073589cd204d9687a8667eefb82c74",
+      "goal": "d380ed5bc2e15fd8a06930e97171f05f855e95d856cdac7f358567cd8041f55c",
+      "calls": {
+        "graph": {
+          "ms": 49.620127,
+          "action": "1f481464890d21bff369b592cbf07f7eb5f17cbb70dadc6451b3d840591fb565",
+          "block": "f4a21e10525fbae010b0f86d64c18a5fe2d7b1652a77f613dba24438cd8a6109",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 90.62668699999999,
+          "action": "1f481464890d21bff369b592cbf07f7eb5f17cbb70dadc6451b3d840591fb565",
+          "block": "a6bade0d2acba6fddb156e5d0975d8e20784602ae7d261810a227a54ef16eb54",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 191.581776,
+          "action": "1f481464890d21bff369b592cbf07f7eb5f17cbb70dadc6451b3d840591fb565",
+          "block": "f4a21e10525fbae010b0f86d64c18a5fe2d7b1652a77f613dba24438cd8a6109",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 351.492083,
+          "action": "1f481464890d21bff369b592cbf07f7eb5f17cbb70dadc6451b3d840591fb565",
+          "block": "a6bade0d2acba6fddb156e5d0975d8e20784602ae7d261810a227a54ef16eb54",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 7,
+      "pixels": "a059c1ebf469cd8a99be0adf90a0aba988c0ed20540e8cb03878388583457c8b",
+      "goal": "0b32207b138cd442da56f443a89b7548cbe9385d3764697d7813a22aa372be5b",
+      "calls": {
+        "held_graph": {
+          "ms": 89.488252,
+          "action": "2d1282874b45f9a76e47cbe6df6d536c653fe637e83e45eca8bdbe2dd79bce6f",
+          "block": "1896547c10ef4c0a2193a642e09f25912970f36a93d57f3070e99b03c3e114ae",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 190.99774299999999,
+          "action": "2d1282874b45f9a76e47cbe6df6d536c653fe637e83e45eca8bdbe2dd79bce6f",
+          "block": "832d1352e238b4eb2ef7bb953e639daca6c5a5d7fa73d70d2ff56a5f3d13921d",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 350.40905599999996,
+          "action": "2d1282874b45f9a76e47cbe6df6d536c653fe637e83e45eca8bdbe2dd79bce6f",
+          "block": "1896547c10ef4c0a2193a642e09f25912970f36a93d57f3070e99b03c3e114ae",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.543385,
+          "action": "2d1282874b45f9a76e47cbe6df6d536c653fe637e83e45eca8bdbe2dd79bce6f",
+          "block": "832d1352e238b4eb2ef7bb953e639daca6c5a5d7fa73d70d2ff56a5f3d13921d",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 8,
+      "pixels": "b14ea2756874954ed13ae23ec351a81323ffc54e327e671b4e4bb07009f26824",
+      "goal": "4dc5cb94a416a798083503326cdcb7cb22f51649aa01a9dbbf1190e87b0cd33b",
+      "calls": {
+        "unified": {
+          "ms": 188.0977,
+          "action": "3391c81b4dcf9e216e2222599cc59985306496e37f6f2a34defe8d87bcd78416",
+          "block": "d599562e0a211b1df019c02cce064edbb62d8e8a708765e729027f1b2139e706",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 349.76651499999997,
+          "action": "3391c81b4dcf9e216e2222599cc59985306496e37f6f2a34defe8d87bcd78416",
+          "block": "503688d438133fd0311ef71c3e8634963644f488f9403c73766e707c58e45316",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.863423,
+          "action": "3391c81b4dcf9e216e2222599cc59985306496e37f6f2a34defe8d87bcd78416",
+          "block": "d599562e0a211b1df019c02cce064edbb62d8e8a708765e729027f1b2139e706",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 90.39023399999999,
+          "action": "3391c81b4dcf9e216e2222599cc59985306496e37f6f2a34defe8d87bcd78416",
+          "block": "503688d438133fd0311ef71c3e8634963644f488f9403c73766e707c58e45316",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 9,
+      "pixels": "3b64fd91619e837a428eb46ab066067b98c9d0c14e15800adee8a3a0058d17e7",
+      "goal": "017e6678da88c221a4b26d3f5f88768af0e7e4da8622e3c1bd12354cf3a8ee57",
+      "calls": {
+        "held_frame": {
+          "ms": 355.33507199999997,
+          "action": "8973bc0a0e23bc114ecc521a810e3896f155110d39d60c394c6c7f0ef2267907",
+          "block": "84bf044cf93d3991b2011775e9572a69c729cba2f906501d875bcf6d45c7c7f9",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 51.111903,
+          "action": "8973bc0a0e23bc114ecc521a810e3896f155110d39d60c394c6c7f0ef2267907",
+          "block": "65c9359267295d6e59ae13743b2804379e5ee62663fb8ac7b10d4ba7e36c9c1f",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 92.554417,
+          "action": "8973bc0a0e23bc114ecc521a810e3896f155110d39d60c394c6c7f0ef2267907",
+          "block": "84bf044cf93d3991b2011775e9572a69c729cba2f906501d875bcf6d45c7c7f9",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 194.615284,
+          "action": "8973bc0a0e23bc114ecc521a810e3896f155110d39d60c394c6c7f0ef2267907",
+          "block": "65c9359267295d6e59ae13743b2804379e5ee62663fb8ac7b10d4ba7e36c9c1f",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 10,
+      "pixels": "793c192ea33cc93516b0bfb06088257429c2b0f3a85158c27aa28f99d4f7e901",
+      "goal": "3b5844ae98159fc8f7280865658e976790d107bfb685bdb9448b8e24bdda2d42",
+      "calls": {
+        "graph": {
+          "ms": 48.850474999999996,
+          "action": "382bf8e2629093e14f3d3acac68cd70730fddf3e75a6ddea0acf5eb2179b1fc7",
+          "block": "bfb89651a2c9e0762867e1d99a257c856a60a1f61c589b5a9e63975e3a17cb46",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 90.345835,
+          "action": "382bf8e2629093e14f3d3acac68cd70730fddf3e75a6ddea0acf5eb2179b1fc7",
+          "block": "77596489e00755a64ced4feddead9d6c664a922757841852f8cb3d973b6cea2f",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 195.831181,
+          "action": "382bf8e2629093e14f3d3acac68cd70730fddf3e75a6ddea0acf5eb2179b1fc7",
+          "block": "bfb89651a2c9e0762867e1d99a257c856a60a1f61c589b5a9e63975e3a17cb46",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 364.781679,
+          "action": "382bf8e2629093e14f3d3acac68cd70730fddf3e75a6ddea0acf5eb2179b1fc7",
+          "block": "77596489e00755a64ced4feddead9d6c664a922757841852f8cb3d973b6cea2f",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 11,
+      "pixels": "8fd286499168909ea3398203d4d0aa0aa43cbf14902d78170f94e4096347c03c",
+      "goal": "d64d8458bf14fefd3059cc54e41ed2bdb9d5807320b743191c9f72395cc91b4b",
+      "calls": {
+        "held_graph": {
+          "ms": 89.83849099999999,
+          "action": "799c21e23f4bf59cff7e4a2aab8cdde7dffb5d2d6c1970a66b0d59591b4f16dd",
+          "block": "20b284aacb92bc3b8fdf7838bf34d52e1bc06420a291acf8fa2c8c8b345649a6",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 200.583891,
+          "action": "799c21e23f4bf59cff7e4a2aab8cdde7dffb5d2d6c1970a66b0d59591b4f16dd",
+          "block": "97aa95c53b46ebcbceb2b1cabd7ba28b2e1d6052979969a46552496d112908fd",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 354.31731099999996,
+          "action": "799c21e23f4bf59cff7e4a2aab8cdde7dffb5d2d6c1970a66b0d59591b4f16dd",
+          "block": "20b284aacb92bc3b8fdf7838bf34d52e1bc06420a291acf8fa2c8c8b345649a6",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.532053999999995,
+          "action": "799c21e23f4bf59cff7e4a2aab8cdde7dffb5d2d6c1970a66b0d59591b4f16dd",
+          "block": "97aa95c53b46ebcbceb2b1cabd7ba28b2e1d6052979969a46552496d112908fd",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 12,
+      "pixels": "810e12e0815bb3eabf134f8efca4c048308b4546354becc2793df123be1ba662",
+      "goal": "14aa1213ec88e1c34d5e488e78a244a26ad2d76a00f647716b1d4a5240574e31",
+      "calls": {
+        "unified": {
+          "ms": 191.757488,
+          "action": "2b0dc1eaa2cb7e2377fe1965f43077a4f7706d6ef01292e3f87a79f1b2385891",
+          "block": "68acba0882945d0ad37a10172d465af5709d8864e368be251b106d80b698c762",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 345.426409,
+          "action": "2b0dc1eaa2cb7e2377fe1965f43077a4f7706d6ef01292e3f87a79f1b2385891",
+          "block": "05c97c5927956acd1368bbbe64d67f7277a636a0736ab032813273346a9cbafc",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.674501,
+          "action": "2b0dc1eaa2cb7e2377fe1965f43077a4f7706d6ef01292e3f87a79f1b2385891",
+          "block": "68acba0882945d0ad37a10172d465af5709d8864e368be251b106d80b698c762",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 88.938401,
+          "action": "2b0dc1eaa2cb7e2377fe1965f43077a4f7706d6ef01292e3f87a79f1b2385891",
+          "block": "05c97c5927956acd1368bbbe64d67f7277a636a0736ab032813273346a9cbafc",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 13,
+      "pixels": "9fc224cdbf125f42f55fa75a712f4eb0eab513a2423bb2f2a4157f5ccc84115f",
+      "goal": "80f1f49c2d7a637910fa902595cc056c2aa10d4d4b2fa144299fd08a37cc6551",
+      "calls": {
+        "held_frame": {
+          "ms": 345.574071,
+          "action": "431595a5fa31199539b941341b93a78c24532fd846bfd37e91c8088a6b7ac84f",
+          "block": "9245b0fe644b010c1f5c2c6be832d4e5853205e5433c04594b58be980f9ce18c",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.318121,
+          "action": "431595a5fa31199539b941341b93a78c24532fd846bfd37e91c8088a6b7ac84f",
+          "block": "8b84aa1dd3dd9e9fcee8cf024a988eca15706725dfe70d6e8624657a40879c33",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.32599599999999,
+          "action": "431595a5fa31199539b941341b93a78c24532fd846bfd37e91c8088a6b7ac84f",
+          "block": "9245b0fe644b010c1f5c2c6be832d4e5853205e5433c04594b58be980f9ce18c",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 187.216194,
+          "action": "431595a5fa31199539b941341b93a78c24532fd846bfd37e91c8088a6b7ac84f",
+          "block": "8b84aa1dd3dd9e9fcee8cf024a988eca15706725dfe70d6e8624657a40879c33",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 14,
+      "pixels": "2546c8d07794ef0952d17085379ba4c3a2437e4cc4ac1e8ebd6d394206d2e2c3",
+      "goal": "43e711e5296a5459fa15e577def729db2a7f67c365e965a63f415261fe3f634c",
+      "calls": {
+        "graph": {
+          "ms": 48.239346999999995,
+          "action": "0f627989891cc1c8b3e137d8fe21efab079d6276c6e37be038603ccc3a899f95",
+          "block": "19a10248fad1f95bce40b87d7133a66975a2807bbfe7c11370f08b25de969990",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 88.922491,
+          "action": "0f627989891cc1c8b3e137d8fe21efab079d6276c6e37be038603ccc3a899f95",
+          "block": "5c3f65f3794744d7c3f5f88cc53ab4c2ee9d7845b2c4ae11718d472f32d798db",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 187.72069299999998,
+          "action": "0f627989891cc1c8b3e137d8fe21efab079d6276c6e37be038603ccc3a899f95",
+          "block": "19a10248fad1f95bce40b87d7133a66975a2807bbfe7c11370f08b25de969990",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 349.648278,
+          "action": "0f627989891cc1c8b3e137d8fe21efab079d6276c6e37be038603ccc3a899f95",
+          "block": "5c3f65f3794744d7c3f5f88cc53ab4c2ee9d7845b2c4ae11718d472f32d798db",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 15,
+      "pixels": "8c843001019be0331f129dc3a73bb74811034e13c453f9890be2085b2892f06c",
+      "goal": "e5f7ec46f9db395d50d669d78f4fe0f4e3e36bfa1f699277071cae4d4963e555",
+      "calls": {
+        "held_graph": {
+          "ms": 89.832297,
+          "action": "dc80bf935dd3f254d4b72fceab4f5ef24fa9d473e4f47e9bbde3ca1263a39fa7",
+          "block": "e26ad89a09e9ec3ff727542b1deca38a00942c6cb5b10aa5f4eaa33af99bc1f9",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 187.59557099999998,
+          "action": "dc80bf935dd3f254d4b72fceab4f5ef24fa9d473e4f47e9bbde3ca1263a39fa7",
+          "block": "75672131d5fdff4d39c374c50e65734f9cf5216f0552814367955e6202890ef9",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 345.511932,
+          "action": "dc80bf935dd3f254d4b72fceab4f5ef24fa9d473e4f47e9bbde3ca1263a39fa7",
+          "block": "e26ad89a09e9ec3ff727542b1deca38a00942c6cb5b10aa5f4eaa33af99bc1f9",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.324101,
+          "action": "dc80bf935dd3f254d4b72fceab4f5ef24fa9d473e4f47e9bbde3ca1263a39fa7",
+          "block": "75672131d5fdff4d39c374c50e65734f9cf5216f0552814367955e6202890ef9",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 16,
+      "pixels": "b4c93c1c37b15923584cf57e18dd0fdde8b2a9477fe4ba375672dd2f6e8c3a3e",
+      "goal": "2f66549d5cf9f4d384127a94a22046d1c76c7c974d897b0138c63d11ce7627a7",
+      "calls": {
+        "unified": {
+          "ms": 189.583601,
+          "action": "72cc229e3f94407ca8a0aa344b417d177a8a86cc142e11ec6aa95d19d6bcaf3d",
+          "block": "fe2ac38619e25fa691acdc7a4f1b44785ad34d674a84003db40a9cc865c7a1c1",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 354.93312499999996,
+          "action": "72cc229e3f94407ca8a0aa344b417d177a8a86cc142e11ec6aa95d19d6bcaf3d",
+          "block": "cb241a8461f58dd70f63c6e27c4b2df9746ba69b1b0650c443c21100d003be01",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 49.854116,
+          "action": "72cc229e3f94407ca8a0aa344b417d177a8a86cc142e11ec6aa95d19d6bcaf3d",
+          "block": "fe2ac38619e25fa691acdc7a4f1b44785ad34d674a84003db40a9cc865c7a1c1",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 90.81857199999999,
+          "action": "72cc229e3f94407ca8a0aa344b417d177a8a86cc142e11ec6aa95d19d6bcaf3d",
+          "block": "cb241a8461f58dd70f63c6e27c4b2df9746ba69b1b0650c443c21100d003be01",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 17,
+      "pixels": "851a87ccb93d3f9a6da58e84f0c74b634e30d29bbd796518b731ec5206862912",
+      "goal": "1f9ad8994155f58ce57646a8f3b5434be037f78f8b77f263ce02bdbe34ad8d3d",
+      "calls": {
+        "held_frame": {
+          "ms": 353.045985,
+          "action": "40d6d957c75882de6b03bcd51668dbf0ef2be6e166498b14de8abe4944296a90",
+          "block": "8293f2cc791a9052c1a188a057db91d8ed4daa8172de5b13984ac5e4fcc1289f",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.319654,
+          "action": "40d6d957c75882de6b03bcd51668dbf0ef2be6e166498b14de8abe4944296a90",
+          "block": "f9c419030d36be3d7d28a6def40186a96f2787a3fd0e5945b31a3b979335a484",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.065962,
+          "action": "40d6d957c75882de6b03bcd51668dbf0ef2be6e166498b14de8abe4944296a90",
+          "block": "8293f2cc791a9052c1a188a057db91d8ed4daa8172de5b13984ac5e4fcc1289f",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 190.84695499999998,
+          "action": "40d6d957c75882de6b03bcd51668dbf0ef2be6e166498b14de8abe4944296a90",
+          "block": "f9c419030d36be3d7d28a6def40186a96f2787a3fd0e5945b31a3b979335a484",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 18,
+      "pixels": "37437eb9b799edb1ee41aeece9f6be9f6c6deee591807e319f10271270704f2c",
+      "goal": "dbdde4c151090379d10fe8633eddf43ddf330ea4557b81489649115a71bda212",
+      "calls": {
+        "graph": {
+          "ms": 48.408865,
+          "action": "80528ffd039ee1bc2669ee1508ad94b96241d0cb5a01c509fd545020e61b9131",
+          "block": "1f23ad97cd6d6ad019045ac1c96e1b01103d647a5c7bee7e28368fa828df5157",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.19720699999999,
+          "action": "80528ffd039ee1bc2669ee1508ad94b96241d0cb5a01c509fd545020e61b9131",
+          "block": "d1d0c76881403c6932b29daee449cd0113aeddc6772c4fcf811032b24c048b4c",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 189.428135,
+          "action": "80528ffd039ee1bc2669ee1508ad94b96241d0cb5a01c509fd545020e61b9131",
+          "block": "1f23ad97cd6d6ad019045ac1c96e1b01103d647a5c7bee7e28368fa828df5157",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 348.063858,
+          "action": "80528ffd039ee1bc2669ee1508ad94b96241d0cb5a01c509fd545020e61b9131",
+          "block": "d1d0c76881403c6932b29daee449cd0113aeddc6772c4fcf811032b24c048b4c",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 19,
+      "pixels": "44ff92ea5192278ad197bb1613f6135fde4205e8c33d065bc0497eddc1fd0bde",
+      "goal": "81ba743fc64ba534fda6cfec39d6d908a08d86243427609e43918a9bda14ddac",
+      "calls": {
+        "held_graph": {
+          "ms": 89.304797,
+          "action": "2e839748d42397f8422f6b72093d89543ce28e419440695c4c36616c6dd8fb36",
+          "block": "1a57e1cc1d0f3d84f3f8f8d799422c59c41e6a1b655db8b6d7ad100a4b72c3cb",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 188.43116899999998,
+          "action": "2e839748d42397f8422f6b72093d89543ce28e419440695c4c36616c6dd8fb36",
+          "block": "827bbdad53cb088172b8cd6b12dfd364c8f97e2bffedeb5397fbb6c424516068",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 345.127117,
+          "action": "2e839748d42397f8422f6b72093d89543ce28e419440695c4c36616c6dd8fb36",
+          "block": "1a57e1cc1d0f3d84f3f8f8d799422c59c41e6a1b655db8b6d7ad100a4b72c3cb",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.903175,
+          "action": "2e839748d42397f8422f6b72093d89543ce28e419440695c4c36616c6dd8fb36",
+          "block": "827bbdad53cb088172b8cd6b12dfd364c8f97e2bffedeb5397fbb6c424516068",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 20,
+      "pixels": "5c2e50a89cf068088f6b1bce8bdb8dab554c42aabd5f5dd1e5877e2af30badb1",
+      "goal": "4f0d4af0356b317817a60935708adf3c4de67fa7d417b32a4de4794756be93da",
+      "calls": {
+        "unified": {
+          "ms": 185.25356399999998,
+          "action": "f6b4a48b237f1ffcbf57453dd73512f1c5d16a7290f2ccd5ecd7a6bf98390a14",
+          "block": "893f613fe967663ce0fe1b116add01db4b9235697eaa22e784911d9fcc5dda6c",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 344.01065,
+          "action": "f6b4a48b237f1ffcbf57453dd73512f1c5d16a7290f2ccd5ecd7a6bf98390a14",
+          "block": "8d24aef847aefd1ccfbe2494da2f99b2196d11ae9740da20d8c1068dca2e037e",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.529139,
+          "action": "f6b4a48b237f1ffcbf57453dd73512f1c5d16a7290f2ccd5ecd7a6bf98390a14",
+          "block": "893f613fe967663ce0fe1b116add01db4b9235697eaa22e784911d9fcc5dda6c",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.679603,
+          "action": "f6b4a48b237f1ffcbf57453dd73512f1c5d16a7290f2ccd5ecd7a6bf98390a14",
+          "block": "8d24aef847aefd1ccfbe2494da2f99b2196d11ae9740da20d8c1068dca2e037e",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 21,
+      "pixels": "f0f78a97763af80e57df9a6f67c5b9af4834db91ef8b80bebc820905648ea37f",
+      "goal": "40bd72663a47901910642e44b41f7933fd89e25ea7dd91f8f697b03990adf6ef",
+      "calls": {
+        "held_frame": {
+          "ms": 345.533397,
+          "action": "be59b55f97bc9592e3eabca3a95b270e8327ae98f004dd11950e7999294cc82f",
+          "block": "51f4106c9d4298e94cda1566097afaad71ce606cc6ff2e37d666c6e1361785d8",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.579705999999995,
+          "action": "be59b55f97bc9592e3eabca3a95b270e8327ae98f004dd11950e7999294cc82f",
+          "block": "a2c1be6a6ebc71114aa2f6f51676c37e0c6323c1da3f48fc585fc3e6d9090f2e",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 90.43990699999999,
+          "action": "be59b55f97bc9592e3eabca3a95b270e8327ae98f004dd11950e7999294cc82f",
+          "block": "51f4106c9d4298e94cda1566097afaad71ce606cc6ff2e37d666c6e1361785d8",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 187.467145,
+          "action": "be59b55f97bc9592e3eabca3a95b270e8327ae98f004dd11950e7999294cc82f",
+          "block": "a2c1be6a6ebc71114aa2f6f51676c37e0c6323c1da3f48fc585fc3e6d9090f2e",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 22,
+      "pixels": "8868b085139d6f81655d88241b99ba28451120a67baff879ebf6d1ebf962e7d8",
+      "goal": "80663d4e5b8a4da4ec65a393744aee8171a3e8a07fddaecb1ceff03d9a737962",
+      "calls": {
+        "graph": {
+          "ms": 48.62593,
+          "action": "91a85f2c44b4240a4de675c8259eb0b1b60bf341ae75a976e4cbc20e1720fb69",
+          "block": "6805f404056c3bfc68af61b01aaf4a58e2061b50f0b046345a0699bdb7d68a68",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.795227,
+          "action": "91a85f2c44b4240a4de675c8259eb0b1b60bf341ae75a976e4cbc20e1720fb69",
+          "block": "35ddd930d832e33b58181a9939877ba2d45d96af3e69fbdcb5324a75d8c3825f",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 196.421908,
+          "action": "91a85f2c44b4240a4de675c8259eb0b1b60bf341ae75a976e4cbc20e1720fb69",
+          "block": "6805f404056c3bfc68af61b01aaf4a58e2061b50f0b046345a0699bdb7d68a68",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 353.281471,
+          "action": "91a85f2c44b4240a4de675c8259eb0b1b60bf341ae75a976e4cbc20e1720fb69",
+          "block": "35ddd930d832e33b58181a9939877ba2d45d96af3e69fbdcb5324a75d8c3825f",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 23,
+      "pixels": "e26b6bcd2d95b190a91675fb04cdecf04223be3b0872f96d194241700798c057",
+      "goal": "6284ca9573be9f13974e61499ee6a255601977df9c86dca0cc34100b557dec6b",
+      "calls": {
+        "held_graph": {
+          "ms": 90.228701,
+          "action": "06436713e3f9acb31dccf8cbdf35026ae659a79850fd8cfef48c5e518f671244",
+          "block": "dea1e04e9ef084f2ce6766244061eb4111fdb998ed3a37957eab00ecc241613b",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 188.358465,
+          "action": "06436713e3f9acb31dccf8cbdf35026ae659a79850fd8cfef48c5e518f671244",
+          "block": "cc0d842cc8f6ca64ea2af6cc23f7aaa3ff41c4d5f042016063f55f00d9ecc23a",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 346.4969,
+          "action": "06436713e3f9acb31dccf8cbdf35026ae659a79850fd8cfef48c5e518f671244",
+          "block": "dea1e04e9ef084f2ce6766244061eb4111fdb998ed3a37957eab00ecc241613b",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 49.137889,
+          "action": "06436713e3f9acb31dccf8cbdf35026ae659a79850fd8cfef48c5e518f671244",
+          "block": "cc0d842cc8f6ca64ea2af6cc23f7aaa3ff41c4d5f042016063f55f00d9ecc23a",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 24,
+      "pixels": "d9b683f64db2344d09ba6e28f785ecb9693d1cf60cde65d24e8cfb1ec313b130",
+      "goal": "8099827c401093bfdb8bd36c1c846b681960210aa0225221842c23f07a7fa8b7",
+      "calls": {
+        "unified": {
+          "ms": 189.593625,
+          "action": "a123acaadc6c4193061f8a102a8adfd0d6a4bfff925a69262e96f84cf075cea9",
+          "block": "0ccae596aa6d3bfa52a09f0da3adb8c2e657990610f05f9406009a0610bdaefc",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 345.86706499999997,
+          "action": "a123acaadc6c4193061f8a102a8adfd0d6a4bfff925a69262e96f84cf075cea9",
+          "block": "7780758209cac187d9372468ed0f63859de85940466f8639edb68396a0e52152",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 50.133894999999995,
+          "action": "a123acaadc6c4193061f8a102a8adfd0d6a4bfff925a69262e96f84cf075cea9",
+          "block": "0ccae596aa6d3bfa52a09f0da3adb8c2e657990610f05f9406009a0610bdaefc",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 91.134046,
+          "action": "a123acaadc6c4193061f8a102a8adfd0d6a4bfff925a69262e96f84cf075cea9",
+          "block": "7780758209cac187d9372468ed0f63859de85940466f8639edb68396a0e52152",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 25,
+      "pixels": "b712cb39c6dab52e17e33e368973b85327c66a2941f43ae227ea4ec6be5f590a",
+      "goal": "600a8ae2323b4b9f3767f4989d5e4650f30491b2e4e986d7f63c14d311843d87",
+      "calls": {
+        "held_frame": {
+          "ms": 345.901186,
+          "action": "cb6266b4a8f8987c0db745adf0258f58c0abf2358022cf34a1a888f1a47c89aa",
+          "block": "6f0268a8bacd953f39c0384fce38fd8e8e4367cc76eda255caf5da828c9f2561",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.456672,
+          "action": "cb6266b4a8f8987c0db745adf0258f58c0abf2358022cf34a1a888f1a47c89aa",
+          "block": "ab2929e35a87217a94f3c8f7c58a3cacfa48dfa9f7cf6c2ae4a7438e448bd896",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.703676,
+          "action": "cb6266b4a8f8987c0db745adf0258f58c0abf2358022cf34a1a888f1a47c89aa",
+          "block": "6f0268a8bacd953f39c0384fce38fd8e8e4367cc76eda255caf5da828c9f2561",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 188.52218499999998,
+          "action": "cb6266b4a8f8987c0db745adf0258f58c0abf2358022cf34a1a888f1a47c89aa",
+          "block": "ab2929e35a87217a94f3c8f7c58a3cacfa48dfa9f7cf6c2ae4a7438e448bd896",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 26,
+      "pixels": "12690eee39af36e74af34053520067a053baa60869fa66560d4e9abd06f5ed52",
+      "goal": "10de0aeec167d6089bd7cd35d677348465f4f2ed21c563ca3f7b98eac9025e50",
+      "calls": {
+        "graph": {
+          "ms": 48.996097999999996,
+          "action": "8b71e12c9fa3f5788044aaecc59329a91faa14e082599fc6ecd33382ac90d17c",
+          "block": "f44137c387556b0fcba61beb66a0a71a7b5c25718352e3e67191acd664da7117",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 90.42479,
+          "action": "8b71e12c9fa3f5788044aaecc59329a91faa14e082599fc6ecd33382ac90d17c",
+          "block": "311b545d4d64ff528f5e3321b908cd5dcd739432c1b342f90f1872d5b76e3a83",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 188.65962299999998,
+          "action": "8b71e12c9fa3f5788044aaecc59329a91faa14e082599fc6ecd33382ac90d17c",
+          "block": "f44137c387556b0fcba61beb66a0a71a7b5c25718352e3e67191acd664da7117",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 344.75505799999996,
+          "action": "8b71e12c9fa3f5788044aaecc59329a91faa14e082599fc6ecd33382ac90d17c",
+          "block": "311b545d4d64ff528f5e3321b908cd5dcd739432c1b342f90f1872d5b76e3a83",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 27,
+      "pixels": "1da4ce7fb3df625bc330f80f5d5f71403ffb70310c3f4e6eeab3a99d1af74276",
+      "goal": "3d773bdfe61546853b6f5ba7dd7b10fec57c70a99ca5490f1aa0cc1fd9c92e7e",
+      "calls": {
+        "held_graph": {
+          "ms": 89.94318,
+          "action": "6e9d551a93e013f3c8aa8db7bd50ba442dbfba8690dbba843631763113303d81",
+          "block": "3d5a9d7354ec27b5de678cd3439ffa79d4241784e537345188497a10ea18ab3f",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 188.24884899999998,
+          "action": "6e9d551a93e013f3c8aa8db7bd50ba442dbfba8690dbba843631763113303d81",
+          "block": "c140aa940ac108a8a0acb421106d9042438fd0fbc20273a4b05eb0d3ff364a65",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 354.037191,
+          "action": "6e9d551a93e013f3c8aa8db7bd50ba442dbfba8690dbba843631763113303d81",
+          "block": "3d5a9d7354ec27b5de678cd3439ffa79d4241784e537345188497a10ea18ab3f",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.640946,
+          "action": "6e9d551a93e013f3c8aa8db7bd50ba442dbfba8690dbba843631763113303d81",
+          "block": "c140aa940ac108a8a0acb421106d9042438fd0fbc20273a4b05eb0d3ff364a65",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 28,
+      "pixels": "131bb245832d818858633cd4cfeffcb50052d1cf8161b4f3441cb9e96a1844ad",
+      "goal": "be150e5e41c92ee400acc8eda595589bc285450559c14c3df905759481f6c0f9",
+      "calls": {
+        "unified": {
+          "ms": 196.28526399999998,
+          "action": "3a4af9206eb25a2f68ff3e444143d5b7abb81a3397c5480d7d175b9678348da8",
+          "block": "b6c84ea383b2aba5a7ee700096559ed178397a2fefdaed3e42b58a3e41bba73c",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 348.890876,
+          "action": "3a4af9206eb25a2f68ff3e444143d5b7abb81a3397c5480d7d175b9678348da8",
+          "block": "d18eb2598bd9cca5b56a2931e7095695c6834fc3ae8611653a0b55c7f86a75df",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.659594999999996,
+          "action": "3a4af9206eb25a2f68ff3e444143d5b7abb81a3397c5480d7d175b9678348da8",
+          "block": "b6c84ea383b2aba5a7ee700096559ed178397a2fefdaed3e42b58a3e41bba73c",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.92436699999999,
+          "action": "3a4af9206eb25a2f68ff3e444143d5b7abb81a3397c5480d7d175b9678348da8",
+          "block": "d18eb2598bd9cca5b56a2931e7095695c6834fc3ae8611653a0b55c7f86a75df",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 29,
+      "pixels": "c015d129ed786c43498255cac604e38d84fd8a43186923968c8158d157fbf38c",
+      "goal": "864dafd4a8a28ab93edc468ff32eecf4498436c7ba05af44791b7bfe7ea0a801",
+      "calls": {
+        "held_frame": {
+          "ms": 344.932733,
+          "action": "d9c89bed065e98e5d2668c53f7622134155ab2325dd6583f5a9b67404b47fb0e",
+          "block": "605d762e107cbd1436e0975f8a3b42d4f5d78bc23a973132343d7570ef2f10dc",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.530052,
+          "action": "d9c89bed065e98e5d2668c53f7622134155ab2325dd6583f5a9b67404b47fb0e",
+          "block": "9650750fe8f68a076c7003810f8f9a4cfbb4b24b0f17a2d8784b73a758d2a9e2",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.667653,
+          "action": "d9c89bed065e98e5d2668c53f7622134155ab2325dd6583f5a9b67404b47fb0e",
+          "block": "605d762e107cbd1436e0975f8a3b42d4f5d78bc23a973132343d7570ef2f10dc",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 187.748111,
+          "action": "d9c89bed065e98e5d2668c53f7622134155ab2325dd6583f5a9b67404b47fb0e",
+          "block": "9650750fe8f68a076c7003810f8f9a4cfbb4b24b0f17a2d8784b73a758d2a9e2",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 30,
+      "pixels": "5034f55db8c0c2920cf2cd7357acf7fea9d4aead321063126b5c9f8e9aa7e40d",
+      "goal": "46e27dab2ae4ea4b2b70654b88beb5b4d6313e2a49b0baabda0f2849814aec86",
+      "calls": {
+        "graph": {
+          "ms": 49.120675,
+          "action": "81abbb015c2ded6d3733e3a06fb95fa8fe96ffd9e5e0d755f0f5ddab0e3ab644",
+          "block": "5cc2177dca5aad62dc88610f10cb2e2a48e3695d7d502bcef3a7425720eadc19",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.975078,
+          "action": "81abbb015c2ded6d3733e3a06fb95fa8fe96ffd9e5e0d755f0f5ddab0e3ab644",
+          "block": "05d050be92f49b494d6ccb58c7a575a75feff9d6480440b5722020f9f8d46431",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 187.45807,
+          "action": "81abbb015c2ded6d3733e3a06fb95fa8fe96ffd9e5e0d755f0f5ddab0e3ab644",
+          "block": "5cc2177dca5aad62dc88610f10cb2e2a48e3695d7d502bcef3a7425720eadc19",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 343.84718499999997,
+          "action": "81abbb015c2ded6d3733e3a06fb95fa8fe96ffd9e5e0d755f0f5ddab0e3ab644",
+          "block": "05d050be92f49b494d6ccb58c7a575a75feff9d6480440b5722020f9f8d46431",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 31,
+      "pixels": "429020e79e054a4b92a80319135a418780a81130dbb728ae442422241533434a",
+      "goal": "b9585db4caf44642898b9f22bacba986fe73baa33b59899fccab831ef2edba40",
+      "calls": {
+        "held_graph": {
+          "ms": 89.44704899999999,
+          "action": "e17bf50337764207ce0c7b5149bbb672f3a288c9db145503da594e80c586d2b1",
+          "block": "2a58510e051b61ac7abd069f8131651858a997d2b7956bbfb872f09d15b74f36",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 186.677036,
+          "action": "e17bf50337764207ce0c7b5149bbb672f3a288c9db145503da594e80c586d2b1",
+          "block": "10c4e3feff6c810384585a14a7c875b9bfdc49c048b1545bb9ac29633c49cfb1",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 344.32295,
+          "action": "e17bf50337764207ce0c7b5149bbb672f3a288c9db145503da594e80c586d2b1",
+          "block": "2a58510e051b61ac7abd069f8131651858a997d2b7956bbfb872f09d15b74f36",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.453269999999996,
+          "action": "e17bf50337764207ce0c7b5149bbb672f3a288c9db145503da594e80c586d2b1",
+          "block": "10c4e3feff6c810384585a14a7c875b9bfdc49c048b1545bb9ac29633c49cfb1",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 32,
+      "pixels": "d97ec7837561c84f07fce36eabf15358ec7288a0aa4597d4d9c654b55dac27aa",
+      "goal": "2e45bbcb75e8ee767e2812594634dd8750df5421803b27cdae0101a59d34a1ed",
+      "calls": {
+        "unified": {
+          "ms": 188.167815,
+          "action": "9e603b66dad6278d8c3d3b96980c7ce572b89d958c9c39364fabe2143bc48ed1",
+          "block": "195093b520dc5acb3e769e54ab53579979541257c481b082d15cc55a2e476524",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 344.691175,
+          "action": "9e603b66dad6278d8c3d3b96980c7ce572b89d958c9c39364fabe2143bc48ed1",
+          "block": "5e5f54e9afddfb3ee48c51de62a7a318bcffe79be0aae58089637eb524dafc63",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.272631999999994,
+          "action": "9e603b66dad6278d8c3d3b96980c7ce572b89d958c9c39364fabe2143bc48ed1",
+          "block": "195093b520dc5acb3e769e54ab53579979541257c481b082d15cc55a2e476524",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 88.894668,
+          "action": "9e603b66dad6278d8c3d3b96980c7ce572b89d958c9c39364fabe2143bc48ed1",
+          "block": "5e5f54e9afddfb3ee48c51de62a7a318bcffe79be0aae58089637eb524dafc63",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 33,
+      "pixels": "00968d91be46388b119a07633cc0caed26dd935e8fecb7b5f40f687c00056f05",
+      "goal": "fd6c67019398e4129243410f1a78e10e56f32e900cf4e2fe997e1835539ee920",
+      "calls": {
+        "held_frame": {
+          "ms": 352.383834,
+          "action": "ae740ecd630af62d8868f15fd3926b9aea7bca22ba84c9f7da8cb1b2b037e7b4",
+          "block": "42166d2d52e8bcbf309d23be9b351676a8cdd50820de387c9b4fc07cbd494cf8",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.322302,
+          "action": "ae740ecd630af62d8868f15fd3926b9aea7bca22ba84c9f7da8cb1b2b037e7b4",
+          "block": "b0c8a5e06bf0327e6e19bd784fd6a9cdd2babfe82caf8af3e63ce95406447bab",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.30962799999999,
+          "action": "ae740ecd630af62d8868f15fd3926b9aea7bca22ba84c9f7da8cb1b2b037e7b4",
+          "block": "42166d2d52e8bcbf309d23be9b351676a8cdd50820de387c9b4fc07cbd494cf8",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 195.222704,
+          "action": "ae740ecd630af62d8868f15fd3926b9aea7bca22ba84c9f7da8cb1b2b037e7b4",
+          "block": "b0c8a5e06bf0327e6e19bd784fd6a9cdd2babfe82caf8af3e63ce95406447bab",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 34,
+      "pixels": "83bf207666fd501cd510b010a0ab6040f65dfeac1285f0d73af06777d5d587df",
+      "goal": "91ac6ca7ded6087c9a33b46dad80e9fee5b038f3e7771560bbf8a008e5b4fa2b",
+      "calls": {
+        "graph": {
+          "ms": 48.363063,
+          "action": "5b76edbf45826fb3faba1941961a9f315dedfa111d7a613c2d8ba8080c4442a5",
+          "block": "780656885e41774b7f3efc3a28569bab147e748b7dcd1f6f106beb6c4ecae048",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.02905,
+          "action": "5b76edbf45826fb3faba1941961a9f315dedfa111d7a613c2d8ba8080c4442a5",
+          "block": "6659976f9eff3442fc6a9cc77c5d7b914eade44db98dead03d325361bce50d33",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 187.256224,
+          "action": "5b76edbf45826fb3faba1941961a9f315dedfa111d7a613c2d8ba8080c4442a5",
+          "block": "780656885e41774b7f3efc3a28569bab147e748b7dcd1f6f106beb6c4ecae048",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 345.449616,
+          "action": "5b76edbf45826fb3faba1941961a9f315dedfa111d7a613c2d8ba8080c4442a5",
+          "block": "6659976f9eff3442fc6a9cc77c5d7b914eade44db98dead03d325361bce50d33",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 35,
+      "pixels": "3340bc1a300dc8076d4094a6e1d0cd220b9466ba30cc408940fa38a223af3ffa",
+      "goal": "088214fa1cb5357712104b3107f55a0fd88926c338e208b45ab319a14506374a",
+      "calls": {
+        "held_graph": {
+          "ms": 89.31326299999999,
+          "action": "06258ad2590c1e1fb759858a4ba864025c1934afc4557c4fc232aa26062d2eff",
+          "block": "19e5311fcb518cf814d08053257ca9d4e57db2fe355090b5342d69dc953c337d",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 188.656894,
+          "action": "06258ad2590c1e1fb759858a4ba864025c1934afc4557c4fc232aa26062d2eff",
+          "block": "ce4c5cb3f59f8b0d01434776087ed73bb9109545b2bd2d763ba240f50e51cd2d",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 349.858455,
+          "action": "06258ad2590c1e1fb759858a4ba864025c1934afc4557c4fc232aa26062d2eff",
+          "block": "19e5311fcb518cf814d08053257ca9d4e57db2fe355090b5342d69dc953c337d",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.290321,
+          "action": "06258ad2590c1e1fb759858a4ba864025c1934afc4557c4fc232aa26062d2eff",
+          "block": "ce4c5cb3f59f8b0d01434776087ed73bb9109545b2bd2d763ba240f50e51cd2d",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 36,
+      "pixels": "54d5e9d85eff13c122d42b9e7876bb213ce80900e876ba061c2c1992f6091f5a",
+      "goal": "8ed5cfe4232308aa5e9b980140091d1d2b1290b32da354f5c3aeef98619e450f",
+      "calls": {
+        "unified": {
+          "ms": 189.358936,
+          "action": "17757fd3770faff2bd976635baee146260661ea260bb9496089ab6e6926458ed",
+          "block": "7e04b369e3e43b18f7a284a2515b2027265b167abc0e87bf5995896c2456b3bc",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 344.116045,
+          "action": "17757fd3770faff2bd976635baee146260661ea260bb9496089ab6e6926458ed",
+          "block": "72a56b2a8c0f597e9117f5e4bd06624d07af896309ea5f9aa09b02973020a5c6",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.261824,
+          "action": "17757fd3770faff2bd976635baee146260661ea260bb9496089ab6e6926458ed",
+          "block": "7e04b369e3e43b18f7a284a2515b2027265b167abc0e87bf5995896c2456b3bc",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 88.95509299999999,
+          "action": "17757fd3770faff2bd976635baee146260661ea260bb9496089ab6e6926458ed",
+          "block": "72a56b2a8c0f597e9117f5e4bd06624d07af896309ea5f9aa09b02973020a5c6",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 37,
+      "pixels": "e6f84d5817d741b3f0ccf32f060b7ace9cc0463e07a959d0c8ca99dfc0b37969",
+      "goal": "bc86172527439d56809c0e5b0fc57469b021d7ef00fb6840b57421fbb5083fb9",
+      "calls": {
+        "held_frame": {
+          "ms": 342.562189,
+          "action": "9dafb369dd90c2822881529a4265300811b934fe83b607237af00ee5b60e0b42",
+          "block": "c9e899dbe31a31079d1056586380540cb14eeeab9030fe37f893b0850be74981",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.196706999999996,
+          "action": "9dafb369dd90c2822881529a4265300811b934fe83b607237af00ee5b60e0b42",
+          "block": "f329f3e99f359998259e1fbd7f3f99f2c8cb2b7bdff274572a4507e20538a2c3",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.10143099999999,
+          "action": "9dafb369dd90c2822881529a4265300811b934fe83b607237af00ee5b60e0b42",
+          "block": "c9e899dbe31a31079d1056586380540cb14eeeab9030fe37f893b0850be74981",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 186.718428,
+          "action": "9dafb369dd90c2822881529a4265300811b934fe83b607237af00ee5b60e0b42",
+          "block": "f329f3e99f359998259e1fbd7f3f99f2c8cb2b7bdff274572a4507e20538a2c3",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 38,
+      "pixels": "e652253ef6571813eabd1205158521ea87cfbf55e2eebdfb303db1484f90adb4",
+      "goal": "81b5e3149bdd9720803587b7251886d634d1b0c06ba837b00c637bcc18800d9d",
+      "calls": {
+        "graph": {
+          "ms": 48.159987,
+          "action": "a89900fd0c222cad2739f3fbaf34b41b75d26e31c1285e7c6cd0ff8c73a5ea49",
+          "block": "e4c5ad94fde87f9d1d7e737c24fe83d69daf154047d88e6eedb7b68c36e69f03",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 88.963456,
+          "action": "a89900fd0c222cad2739f3fbaf34b41b75d26e31c1285e7c6cd0ff8c73a5ea49",
+          "block": "a5571d6f12b4904a2444ecd153bfaded7214a753600c8401521a45b691f6d61c",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 187.946206,
+          "action": "a89900fd0c222cad2739f3fbaf34b41b75d26e31c1285e7c6cd0ff8c73a5ea49",
+          "block": "e4c5ad94fde87f9d1d7e737c24fe83d69daf154047d88e6eedb7b68c36e69f03",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 349.270474,
+          "action": "a89900fd0c222cad2739f3fbaf34b41b75d26e31c1285e7c6cd0ff8c73a5ea49",
+          "block": "a5571d6f12b4904a2444ecd153bfaded7214a753600c8401521a45b691f6d61c",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 39,
+      "pixels": "fea60ef668d3893480cd3581f5296a60f91abe81e3b5f6a76d4b60c94bb96973",
+      "goal": "30a45a397fb70d7319b12ab8db413f064df00617a4ae06e8ee20a7e478e68daf",
+      "calls": {
+        "held_graph": {
+          "ms": 89.431981,
+          "action": "55eeb7f09c2ea4c5b321b5e6347a32ab09c1680d34b80af1ac775f46a51a6916",
+          "block": "8164d9aff2772ec1371707df3cd75947de452e78ebc33baa360e453e56fa9085",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 196.79167099999998,
+          "action": "55eeb7f09c2ea4c5b321b5e6347a32ab09c1680d34b80af1ac775f46a51a6916",
+          "block": "3fb65686972726e704c7766acddadb947d6380e9c0be07dd62be2164e389c894",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 351.13877199999996,
+          "action": "55eeb7f09c2ea4c5b321b5e6347a32ab09c1680d34b80af1ac775f46a51a6916",
+          "block": "8164d9aff2772ec1371707df3cd75947de452e78ebc33baa360e453e56fa9085",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 49.270388999999994,
+          "action": "55eeb7f09c2ea4c5b321b5e6347a32ab09c1680d34b80af1ac775f46a51a6916",
+          "block": "3fb65686972726e704c7766acddadb947d6380e9c0be07dd62be2164e389c894",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 40,
+      "pixels": "5a6d6123b105161fafe782b9a6a0f239e60ac9f4aa88931784576a90ae51476b",
+      "goal": "338e9d0ccf8e4545900a7ec7894352cfdca41cd087b3eb6561c23076e9f0f45c",
+      "calls": {
+        "unified": {
+          "ms": 189.42947999999998,
+          "action": "a74f82c8aa8da6305743669a488e9504a9341f48a92ac58d910681aedefeb229",
+          "block": "915b4edf7a3b411b7a7270f9c009ff3901c3484162b1db1adfd88ebe9b0ca3f6",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 347.670804,
+          "action": "a74f82c8aa8da6305743669a488e9504a9341f48a92ac58d910681aedefeb229",
+          "block": "b0de88a6a5234f109364b90bf9549f1f5002e9a3fada1ac2bf829cc94c0ad56e",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.311916,
+          "action": "a74f82c8aa8da6305743669a488e9504a9341f48a92ac58d910681aedefeb229",
+          "block": "915b4edf7a3b411b7a7270f9c009ff3901c3484162b1db1adfd88ebe9b0ca3f6",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.141815,
+          "action": "a74f82c8aa8da6305743669a488e9504a9341f48a92ac58d910681aedefeb229",
+          "block": "b0de88a6a5234f109364b90bf9549f1f5002e9a3fada1ac2bf829cc94c0ad56e",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 41,
+      "pixels": "452b4726cb7d24c61d1854033053b78e1777f017c83134d6eb275520f673f65e",
+      "goal": "fb97d1f6f148abbe1ac34da4093f988146273d48884b8a446434b3ffc05434bb",
+      "calls": {
+        "held_frame": {
+          "ms": 345.80794399999996,
+          "action": "96b5e204c2f4f0b6e198c12a29002087b30e35bb70d3046068daa477c66cbaa8",
+          "block": "9926212b064d280a04080e21a4e997c34a2030d6361d76ad08d451b1b77f2117",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.289358,
+          "action": "96b5e204c2f4f0b6e198c12a29002087b30e35bb70d3046068daa477c66cbaa8",
+          "block": "9a41884b63faf2f4a1b7fdd7bce6ed8a779031d17f37438ab225888707ffc8f8",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.015016,
+          "action": "96b5e204c2f4f0b6e198c12a29002087b30e35bb70d3046068daa477c66cbaa8",
+          "block": "9926212b064d280a04080e21a4e997c34a2030d6361d76ad08d451b1b77f2117",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 186.57546299999998,
+          "action": "96b5e204c2f4f0b6e198c12a29002087b30e35bb70d3046068daa477c66cbaa8",
+          "block": "9a41884b63faf2f4a1b7fdd7bce6ed8a779031d17f37438ab225888707ffc8f8",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 42,
+      "pixels": "0151db4c74c1c0e7dac9be60fe211f31481478e8c48494dfa680345ea39b7c6b",
+      "goal": "7a57e4d60c475cb1bea00b77b84cece2a5a672e34445fc08598f7127ace222d4",
+      "calls": {
+        "graph": {
+          "ms": 48.459078999999996,
+          "action": "4fb936345b5455008501afbe59edeadaa611ffee33b88f68ecfe061c26c1f8e9",
+          "block": "f18930f8eed3e4f460a5607cb92187ba0cb3bcc8febfce2fe9e4a558ea0f077c",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.12719899999999,
+          "action": "4fb936345b5455008501afbe59edeadaa611ffee33b88f68ecfe061c26c1f8e9",
+          "block": "f88fdd26c28fd3baa1ce7ffb37b190c0adf1de15585953897898c46f5c9dd1c2",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 187.346148,
+          "action": "4fb936345b5455008501afbe59edeadaa611ffee33b88f68ecfe061c26c1f8e9",
+          "block": "f18930f8eed3e4f460a5607cb92187ba0cb3bcc8febfce2fe9e4a558ea0f077c",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 344.990798,
+          "action": "4fb936345b5455008501afbe59edeadaa611ffee33b88f68ecfe061c26c1f8e9",
+          "block": "f88fdd26c28fd3baa1ce7ffb37b190c0adf1de15585953897898c46f5c9dd1c2",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 43,
+      "pixels": "d72513b972e9fee753d9473454cd13c36551db97a5452e643d0cf96e1cc21df4",
+      "goal": "e6581e64c960c5869904a9f133600af096a80a2f294119ae176dbde65d205aef",
+      "calls": {
+        "held_graph": {
+          "ms": 89.38418399999999,
+          "action": "3f1dfc8491462d3f295d0447dc69777ba268bceb90f5a775ecd0abe255225eb3",
+          "block": "933ac5f0f1b37fd1fe0abeb50ac3bbb61ed57ba4a1173cffc3974d43f8fda9c2",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 187.622754,
+          "action": "3f1dfc8491462d3f295d0447dc69777ba268bceb90f5a775ecd0abe255225eb3",
+          "block": "a31b12e2d03fc11fde361b0af86b407fb0da6ed08fbb89d9dd7cb3229d035f00",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 344.033812,
+          "action": "3f1dfc8491462d3f295d0447dc69777ba268bceb90f5a775ecd0abe255225eb3",
+          "block": "933ac5f0f1b37fd1fe0abeb50ac3bbb61ed57ba4a1173cffc3974d43f8fda9c2",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.356753999999995,
+          "action": "3f1dfc8491462d3f295d0447dc69777ba268bceb90f5a775ecd0abe255225eb3",
+          "block": "a31b12e2d03fc11fde361b0af86b407fb0da6ed08fbb89d9dd7cb3229d035f00",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 44,
+      "pixels": "92175f7dc52146fa92334340f20ef431e281c1f60462abff9b60256a9cf30f26",
+      "goal": "20b294c64c4ea98216c5ea298fa92f4b9eb7841fe7d47a8d1e73c0a5a1338c26",
+      "calls": {
+        "unified": {
+          "ms": 187.845225,
+          "action": "892993cab7dca5d750528499ad2510c1aaba047e03b9ae9fe5fb5edba3877a1f",
+          "block": "d4a5ab3459daaee5b6f1d8c9ffcaae73d25184e148e656d4f5ca03d157aac308",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 358.61094199999997,
+          "action": "892993cab7dca5d750528499ad2510c1aaba047e03b9ae9fe5fb5edba3877a1f",
+          "block": "b913da4b598054efd545990ad278da38615335772e33d6658ef0532972ad8311",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.665746,
+          "action": "892993cab7dca5d750528499ad2510c1aaba047e03b9ae9fe5fb5edba3877a1f",
+          "block": "d4a5ab3459daaee5b6f1d8c9ffcaae73d25184e148e656d4f5ca03d157aac308",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.203306,
+          "action": "892993cab7dca5d750528499ad2510c1aaba047e03b9ae9fe5fb5edba3877a1f",
+          "block": "b913da4b598054efd545990ad278da38615335772e33d6658ef0532972ad8311",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 45,
+      "pixels": "e681c54f5fbc8e4d953b4e1ecfeefcca64e88ceb0921f75d350e5023201a75f1",
+      "goal": "b10c5b5805e62144bcc7a953415b94d80902723be017ca1069f61e27a6750d11",
+      "calls": {
+        "held_frame": {
+          "ms": 348.256667,
+          "action": "408ec4c66eefc6d4c4b883545a0ea59667b2ff92426045683caa445e5228a1c9",
+          "block": "5923da1130b200609301a77e4ca65e205712b62b45df3e238720b4fcde96b410",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.220312,
+          "action": "408ec4c66eefc6d4c4b883545a0ea59667b2ff92426045683caa445e5228a1c9",
+          "block": "964b32087246a5962e0969ba8af508f78b9c0a2143bd9d72d2e0fed058287eb3",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 89.053664,
+          "action": "408ec4c66eefc6d4c4b883545a0ea59667b2ff92426045683caa445e5228a1c9",
+          "block": "5923da1130b200609301a77e4ca65e205712b62b45df3e238720b4fcde96b410",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 185.55024899999998,
+          "action": "408ec4c66eefc6d4c4b883545a0ea59667b2ff92426045683caa445e5228a1c9",
+          "block": "964b32087246a5962e0969ba8af508f78b9c0a2143bd9d72d2e0fed058287eb3",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 46,
+      "pixels": "44db1ebc1d2196132425bc48f77c4cfab3df6e438374da385ec64388852ed68e",
+      "goal": "180a74e5510d5887da4429b310820bb39a44e62c0367a0ef999fd9f46bc38545",
+      "calls": {
+        "graph": {
+          "ms": 48.410288,
+          "action": "67391454cbbc239d6277ffce826522df8fa09c8f2beb8ea2cf5924db5798398b",
+          "block": "48ca06e9bb36fa244af19628d721ebf5cd280b65b667c2cb4a6996f2e3e6d1d1",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 88.995436,
+          "action": "67391454cbbc239d6277ffce826522df8fa09c8f2beb8ea2cf5924db5798398b",
+          "block": "3078fc6911dc6eac561a295087d09dab3d6c600cdc7e18c71b5c4301fda975b3",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 187.21048299999998,
+          "action": "67391454cbbc239d6277ffce826522df8fa09c8f2beb8ea2cf5924db5798398b",
+          "block": "48ca06e9bb36fa244af19628d721ebf5cd280b65b667c2cb4a6996f2e3e6d1d1",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 343.041288,
+          "action": "67391454cbbc239d6277ffce826522df8fa09c8f2beb8ea2cf5924db5798398b",
+          "block": "3078fc6911dc6eac561a295087d09dab3d6c600cdc7e18c71b5c4301fda975b3",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 47,
+      "pixels": "458c347a97b7980a52e0a5297d895d8fe17bfd5706b98ff5da0140106b77fbd5",
+      "goal": "64f955f8788636b0f758b6949d4bead11164f603184085ea99694352e21f3613",
+      "calls": {
+        "held_graph": {
+          "ms": 89.607834,
+          "action": "b1fa19c8fecf9b27cb54e4bd74bb53da3d3191d6ae87d12e9a6bcd1d04f7c1f7",
+          "block": "9d965f55ca77a4836609cbbd54d65319722673662dd5c0ebd0968b3b1bcb2b4a",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 186.568379,
+          "action": "b1fa19c8fecf9b27cb54e4bd74bb53da3d3191d6ae87d12e9a6bcd1d04f7c1f7",
+          "block": "bd0f0f9dbc45225f1c1a9dd7ca46b1a61358018b56bdc70f313ff1ed463e9d62",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 347.566867,
+          "action": "b1fa19c8fecf9b27cb54e4bd74bb53da3d3191d6ae87d12e9a6bcd1d04f7c1f7",
+          "block": "9d965f55ca77a4836609cbbd54d65319722673662dd5c0ebd0968b3b1bcb2b4a",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.592991,
+          "action": "b1fa19c8fecf9b27cb54e4bd74bb53da3d3191d6ae87d12e9a6bcd1d04f7c1f7",
+          "block": "bd0f0f9dbc45225f1c1a9dd7ca46b1a61358018b56bdc70f313ff1ed463e9d62",
+          "commit": 5
+        }
+      }
+    },
+    {
+      "index": 48,
+      "pixels": "3afd3f32cf21cb5bdf6492340a3bb731da19c5e53645b83f65a57274d41a830b",
+      "goal": "a9123c8ea4ece610101624ea6a2ef887ef778ef77e984c28e33291d14d40d26b",
+      "calls": {
+        "unified": {
+          "ms": 190.016818,
+          "action": "613dda4aa5dff073b25ccdec3c863e33e782f6fb2eb19778d4acf53179f09ae4",
+          "block": "6578abb4d9b9136bf5a5835c8fc8613023e0a8f10d86e059086956d05b59d243",
+          "commit": 5
+        },
+        "held_frame": {
+          "ms": 345.722891,
+          "action": "613dda4aa5dff073b25ccdec3c863e33e782f6fb2eb19778d4acf53179f09ae4",
+          "block": "792c261a0d8ba1baa32c804538313dea4e41744c910d0eede0c4a014d96eecab",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.620616,
+          "action": "613dda4aa5dff073b25ccdec3c863e33e782f6fb2eb19778d4acf53179f09ae4",
+          "block": "6578abb4d9b9136bf5a5835c8fc8613023e0a8f10d86e059086956d05b59d243",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 90.055751,
+          "action": "613dda4aa5dff073b25ccdec3c863e33e782f6fb2eb19778d4acf53179f09ae4",
+          "block": "792c261a0d8ba1baa32c804538313dea4e41744c910d0eede0c4a014d96eecab",
+          "commit": 10
+        }
+      }
+    },
+    {
+      "index": 49,
+      "pixels": "b2d31d01469ee7312f3f3b349b2c7d1f085f960495f2474399aaa08f3f9dc70f",
+      "goal": "3550c5970c3ebbc961db5976b31ace2f4f6641973c5057c05b6e08cdc1865b96",
+      "calls": {
+        "held_frame": {
+          "ms": 345.460777,
+          "action": "a2138a414dc0e426f6cc3be4e4393b01779aa697551389f2fe56c0dd1945b7bf",
+          "block": "41653c939b50f291a6618f6bcffaa2b6a96b4add72e1a524ef8bd9ff20974f20",
+          "commit": 10
+        },
+        "graph": {
+          "ms": 48.624216999999994,
+          "action": "a2138a414dc0e426f6cc3be4e4393b01779aa697551389f2fe56c0dd1945b7bf",
+          "block": "5d128046abd22737ff207de0abf124085310df28dbb1e2329f85e43b1beeefd8",
+          "commit": 5
+        },
+        "held_graph": {
+          "ms": 90.278657,
+          "action": "a2138a414dc0e426f6cc3be4e4393b01779aa697551389f2fe56c0dd1945b7bf",
+          "block": "41653c939b50f291a6618f6bcffaa2b6a96b4add72e1a524ef8bd9ff20974f20",
+          "commit": 10
+        },
+        "unified": {
+          "ms": 189.023449,
+          "action": "a2138a414dc0e426f6cc3be4e4393b01779aa697551389f2fe56c0dd1945b7bf",
+          "block": "5d128046abd22737ff207de0abf124085310df28dbb1e2329f85e43b1beeefd8",
+          "commit": 5
+        }
+      }
+    }
+  ]
+}
