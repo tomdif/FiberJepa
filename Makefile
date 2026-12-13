@@ -68,6 +68,8 @@ evidence:
 	$(PYTHON) -m experiments.tempo.extra_report fractional
 	$(PYTHON) -m experiments.tempo.extra_report swivel
 	$(PYTHON) -m experiments.tempo.target_fits swivel
+	$(PYTHON) -m experiments.tempo.extra_report lookahead
+	$(PYTHON) -m experiments.tempo.echo
 	$(PYTHON) -m experiments.tempo.corner_report --pilot
 	$(PYTHON) -m experiments.tempo.corner_report
 	$(PYTHON) -m experiments.tempo.corner_forks slide pry

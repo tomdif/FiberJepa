@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-66 ZIP archives contain **26,238 files** including **172 PyTorch checkpoints**. Downloading all of them takes 2,653.2 MB. The installed files occupy 3.73 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+67 ZIP archives contain **26,602 files** including **172 PyTorch checkpoints**. Downloading all of them takes 2,671.0 MB. The installed files occupy 3.75 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -81,6 +81,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [tempo-grace](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-grace.zip) | 15.1 | 312 | Post-deadline planning development trials at 40 commands | [SHA-256](tempo-grace.json) |
 | [tempo-impact](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-impact.zip) | 15.7 | 269 | Contact-aligned model, development paths and timing on original tasks for fit 0 | [SHA-256](tempo-impact.json) |
 | [tempo-latency](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-latency.zip) | 6.2 | 3 | Common RGB input streams for policy timing from 120 development episodes | [SHA-256](tempo-latency.json) |
+| [tempo-lookahead](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-lookahead.zip) | 17.8 | 364 | Timing forecasts at predicted movement events, on the same 384 candidate budget | [SHA-256](tempo-lookahead.json) |
 | [tempo-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-models.zip) | 14.2 | 21 | Twenty-one registered Tempo checkpoints, including contact predictors, time estimators, inverse flows and controls | [SHA-256](tempo-models.json) |
 | [tempo-opening](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-opening.zip) | 17.8 | 364 | Paired trajectories after replacing the first one or three decisions of Tempo | [SHA-256](tempo-opening.json) |
 | [tempo-pace](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-pace.zip) | 28.3 | 584 | Exploratory 40-command RGB pacing policies, two development draws with seed 0 | [SHA-256](tempo-pace.json) |
