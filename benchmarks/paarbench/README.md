@@ -20,7 +20,7 @@ On two changes of dynamics in the [point-maze study](maze/README.md), Fiber Tran
 
 ## A controller for known outlines
 
-[Orbit](orbit/README.md) took 199 of 200 regular development draws by 100 commands. Unlike Covered, it has a catalogue of all seven outlines and replans from the image at every command. The [separate registered test](orbit/protocol.md) asks if it helps to try more than one visually identical orientation when the angle grader can tell them apart.
+[Orbit](orbit/README.md) reached 89.11% on Shift and 99.06% on regular tasks over three fits. Trying visually identical angles improved Shift by 16.37 points [13.69, 19.04]. Dropping the future embedding loss scored 91.48% on Shift. This controller has a catalogue of all seven outlines, uses state supervision in training and replans from the image at every command.
 
 A [follow-up on rotation](turns/README.md) studies why a bar or square can be difficult to push. It separates the representation of the shape, the size of the predicted motion and the timing of a forced withdrawal. The new sources are separate from the original evaluation cohorts.
 

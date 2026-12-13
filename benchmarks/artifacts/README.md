@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-72 ZIP archives contain **27,790 files** including **176 PyTorch checkpoints**. Downloading all of them takes 2,774.8 MB. The installed files occupy 3.86 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+74 ZIP archives contain **28,510 files** including **176 PyTorch checkpoints**. Downloading all of them takes 2,856.9 MB. The installed files occupy 4.05 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -51,6 +51,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [orbit-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/orbit-controls.zip) | 0.6 | 3 | Orbit predictors without the next-embedding objective, matched seeds and fitting schedule | [SHA-256](orbit-controls.json) |
 | [orbit-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/orbit-models.zip) | 0.6 | 3 | Three contact predictors trained on four PAARBench shapes, with learned actuator coefficients | [SHA-256](orbit-models.json) |
 | [orbit-pilots](https://github.com/tomdif/FiberJepa/releases/download/research-v1/orbit-pilots.zip) | 4.9 | 28 | PAARBench controller development and quick checks on the regular selection draws with exact replay | [SHA-256](orbit-pilots.json) |
+| [orbit-test](https://github.com/tomdif/FiberJepa/releases/download/research-v1/orbit-test.zip) | 59.1 | 252 | Image-only Orbit and matched control trials with commands, frame hashes and regraded distances | [SHA-256](orbit-test.json) |
 | [paar-bridge](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-bridge.zip) | 1.3 | 51 | PAARBench Bridge test and selection with per-replan metrics | [SHA-256](paar-bridge.json) |
 | [paar-chart](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-chart.zip) | 0.8 | 30 | Fixed Fiber Chart evaluation on the three PAARBench pushing settings | [SHA-256](paar-chart.json) |
 | [paar-charts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-charts.zip) | 2.8 | 2 | PushObj and PushT visual correction networks fitted to the optional PAARBench training data | [SHA-256](paar-charts.json) |
@@ -78,6 +79,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [tempo-development](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-development.zip) | 154.5 | 3,576 | Tempo development, 143,040 attempts across 131 exploratory controller fits and draws | [SHA-256](tempo-development.json) |
 | [tempo-diagnostics](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-diagnostics.zip) | 23.2 | 462 | Development only, including extra time, simulator-assisted hindsight and corner probes | [SHA-256](tempo-diagnostics.json) |
 | [tempo-diversity](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-diversity.zip) | 22.9 | 468 | Using predicted contact codes, movement or actions to retain varied branches for the next search round | [SHA-256](tempo-diversity.json) |
+| [tempo-echo](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-echo.zip) | 23.0 | 468 | Using disagreement between the predicted contact code and the code of the predicted motion to rank planned pushes | [SHA-256](tempo-echo.json) |
 | [tempo-followup](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-followup.zip) | 42.2 | 836 | Pushing follow-ups on familiar development draws, all paths, timing models and inverse proposals | [SHA-256](tempo-followup.json) |
 | [tempo-fractional](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-fractional.zip) | 23.2 | 468 | Image measurement ablations with matching board transforms, outlines and 384 forecasts | [SHA-256](tempo-fractional.json) |
 | [tempo-gap](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-gap.zip) | 28.7 | 64 | Sixteen RGB recovery rules without the main planner on 64 familiar corner groups | [SHA-256](tempo-gap.json) |

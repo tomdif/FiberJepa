@@ -6,6 +6,27 @@ Orbit tries a likely orientation first. When an image suggests that both the obj
 
 [Registered comparison](protocol.md) · [Code and model digests](lock.json) · [Controller](../../../fiber/orbit/) · [Training](../../../experiments/orbit/fit.py) · [Orbit weights](https://github.com/tomdif/FiberJepa/releases/download/research-v1/orbit-models.zip) · [Control weights](https://github.com/tomdif/FiberJepa/releases/download/research-v1/orbit-controls.zip)
 
+## What changes when the object looks the same after a turn?
+
+[Every trial](test.csv) · [Scores and paired intervals](test.json) · [252 replay files](../../artifacts/orbit-test.json) · [Download actions, image digests and errors](https://github.com/tomdif/FiberJepa/releases/download/research-v1/orbit-test.zip)
+
+Orbit solved **1,203 of 1,350** runs on PushObj Shift. Trying the other equivalent angles after a likely hit won 221 trials and lost none against the same planner committed to one rotation. The preregistered difference at 100 commands is **+16.37 percentage points** with a 95% interval of **+13.69 to +19.04**. The square accounts for 187 of the gains, the bar for 34. The asymmetric small tee has no alternate angles and no differences. By move 25 the advantage was just 17 trials. Multiple visits take time.
+
+| Controller | Shift by 25 | By 100 | Shift rate | Regular by 25 | By 100 | Regular rate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Orbit | 941 | 1203 | 89.11% | 1662 | 1783 | 99.06% |
+| Fixed rotation | 924 | 982 | 72.74% | 1636 | 1645 | 91.39% |
+| No embedding prediction loss | 947 | 1235 | 91.48% | 1671 | 1783 | 99.06% |
+| Initial version | 944 | 1223 | 90.59% | 1651 | 1768 | 98.22% |
+
+Shift uses 450 scheduled draws and regular uses 600. Each appears under three fitted models. The 12,600 runs include all four arms. The Shift panel has 411 distinct source episodes across three shapes. We average the three fits per draw and resample source episodes 20,000 times within each shape. This accounts for repeated segments. The interval is conditional on these shapes, fits and planner seed. The original PAARBench cohort has been used in other studies here. Verification includes rerunning every sequence and checking observations and scores.
+
+**Which part helped?** Removing the loss on the future embedding while retaining motion supervision and representation regularization actually raised Shift success to **91.48%**. The descriptive difference for Orbit minus this control was −2.37 points [−4.30, −0.44]. Regular scores tied. There is evidence here for planning over ambiguous rotations. We cannot credit these results to the embedding loss. The comparison also uses a known shape catalogue, privileged motion supervision during training, and different planning and observation budgets from the [fixed PAARBench solver](../README.md). It does not establish a ranking against the published models.
+
+**Breakdown.** Orbit reached 350/450 for the bar, 450/450 for the small tee and 403/450 for the square. The three fits scored 399, 413 and 391 out of 450. On regular tasks they scored 590, 597 and 596 out of 600. Excluding regular draws sharing a source episode with selection leaves 1,679/1,695 (99.06%). The JSON lists the upstream reference rows and full curves by cohort, fit and shape.
+
+A [new panel](../turns/README.md) separates the later corrections on disjoint source episodes. A [repeat on known starts](../revisit/protocol.md) checks the final controller against the motion-only version again.
+
 ## What the model learns
 
 **Perception.** The [tracker](../../../fiber/orbit/vision.py) measures the center and complex moments of the gray pixels in two RGB images. It uses the second, third and fourth harmonics to match one of seven known silhouettes. It follows rotations over time, using the predicted effect of the last command to resolve ambiguities. The colored fingertip is tracked separately. The outline catalogue and conventions are taken from the public simulator. No instance identifier, object state or target trajectory is supplied at test time.
@@ -53,6 +74,9 @@ Use the project environment with the development dependencies. The simulator run
 ```bash
 python -m experiments.orbit.study check
 python -m experiments.orbit.audit development
+python -m experiments.orbit.audit test
+python tools/artifacts.py fetch orbit-test
+python -m experiments.orbit.audit test --root results/orbit
 python tools/artifacts.py fetch orbit-models orbit-controls orbit-pilots
 python -m experiments.orbit.checkpoints
 python -m experiments.orbit.checkpoints --control
