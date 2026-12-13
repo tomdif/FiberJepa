@@ -79,6 +79,27 @@ The original timings below used two PyTorch threads and one OpenCV thread. Each 
 
 These tests replay the exact same observations from [development](../development/README.md), draw 572923, pairs 0, 12 and 22, all 40 starts per pair. Each policy maintains its own history. Commands do not affect later input images in this test. Only closed-loop evaluation measures task success. The [earlier LeWM comparison](../../latency/README.md) times the production of a 25-command plan under a different protocol. It cannot establish a speed ratio against this controller.
 
+## GPU feedback
+
+On an RTX PRO 6000 Blackwell Server Edition, Tempo returned a single command in **19.98 ms** at the median. The slowest of the 3,000 calls took 24.13 ms. The same model returned 40 commands for 40 separate streams in 23.24 ms at the median. The latter is batch throughput, with a separate median goal reset of 115.92 ms. All figures include CPU camera processing from a host image, CUDA graph replay and the return to host memory. These calls exclude camera capture, model initialization, robot I/O and dynamics.
+
+| Method | Parameters | Batch | Reset median ms | Action median ms | 95th | Worst ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Aligned original](cuda_1_legacy.json) | 112,869 | 1 | 3.86 | 11.93 | 12.56 | 20.54 |
+| [Contour](cuda_1_contour.json) | 80,741 | 1 | 7.53 | 16.58 | 16.93 | 24.18 |
+| [Tempo](cuda_1_tempo.json) | 938,353 | 1 | 7.64 | 19.98 | 20.38 | 24.13 |
+| [Aligned original](cuda_40_legacy.json) | 112,869 | 40 | 78.23 | 12.77 | 14.92 | 15.40 |
+| [Contour](cuda_40_contour.json) | 80,741 | 40 | 119.11 | 18.49 | 18.80 | 19.48 |
+| [Tempo](cuda_40_tempo.json) | 938,353 | 40 | 115.92 | 23.24 | 23.62 | 25.69 |
+
+The GPU used PyTorch 2.8.0+cu128 on Linux with two CPU threads. All 9,900 timed calls used the same stream files as the CPU runs. We check input digests, graph use, action digest format, fallback counts and every timing summary. We do not assume bitwise equivalence across devices. This measures the Tempo pushing controller. The [multitask model](../../shared/policy.md) has its own planner and weight file.
+
+```bash
+python -m experiments.tempo.latency_audit --backend cuda
+python -m experiments.tempo.latency --device cuda --batch 1 --out results/local-gpu
+python -m experiments.tempo.latency --device cuda --batch 40 --out results/local-gpu
+```
+
 ## Reproduce
 
 Use Python 3.12.13, PyTorch 2.8.0, NumPy 2.2.6 and OpenCV 4.12. Run `python -m experiments.tempo.latency_audit` for the archived measurements. To run locally, direct results to new files. The paired commands below compare against the archived M3 Max records and will report a mismatch on a different device or if command bytes differ.

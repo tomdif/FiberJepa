@@ -81,6 +81,7 @@ evidence:
 	$(PYTHON) -m experiments.contour.analyze
 	$(PYTHON) -m experiments.tempo.analyze
 	$(PYTHON) -m experiments.tempo.latency_audit
+	$(PYTHON) -m experiments.tempo.latency_audit --backend cuda
 	$(PYTHON) -m experiments.tempo.development
 	$(PYTHON) -m experiments.tempo.travel
 	$(PYTHON) -m experiments.tempo.deadline_errors

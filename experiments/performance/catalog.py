@@ -21,6 +21,9 @@ DISPLAY = {
     "cpu_1_tempo": "Tempo, eager",
     "cpu_1_contour": "Contour",
     "cpu_1_legacy": "Aligned original",
+    "cuda_1_tempo": "Tempo, CUDA graph",
+    "cuda_1_contour": "Contour, CUDA graph",
+    "cuda_1_legacy": "Aligned original, CUDA graph",
 }
 BEGIN = "<!-- size-latency:start -->"
 END = "<!-- size-latency:end -->"
@@ -187,6 +190,7 @@ def digest_table(rows, prefix):
     for r in rows:
         if r["model"] not in (
             "Tempo, traced",
+            "Tempo, CUDA graph",
             "Tempo, traced with brake skips",
             "Contour",
             "Fiber",
@@ -202,7 +206,7 @@ def digest_table(rows, prefix):
         "",
         f"[Results by model and device]({prefix}performance/README.md) · [Download timing summary]({prefix}performance/calls.csv)",
         "",
-        "The Cube comparison uses the standard 25-command planner on an A100. Tempo and Contour run a feedback loop on an Apple M3 Max. A plan time cannot be divided by its length to estimate feedback latency.",
+        "The Cube comparison uses the standard 25-command planner on an A100. Tempo and Contour return a feedback command on the indicated hardware. A plan time cannot be divided by its length to estimate feedback latency.",
     ]
     return "\n".join(text)
 
@@ -217,15 +221,15 @@ def table(rows):
         "",
         "## One fresh image to one pushing command",
         "",
-        "The controller receives the goal at reset. Each timed call processes a new RGB frame, estimates the pose, decides how to move and returns one command. All rows use the same 120 streams on an Apple M3 Max, with two complete streams for warm-up. A skipped search still includes the observation and brake command. In the traced run 1,425 of 3,000 frames qualified for a skip.",
+        "The controller receives the goal at reset. Each timed call processes a new RGB frame, estimates the pose, decides how to move and returns one command. Each method gets the same 120 streams after two full streams for warm-up. CPU rows use an Apple M3 Max. CUDA graphs run on an RTX PRO 6000 Blackwell Server Edition. A skipped search still includes the observation and brake command. In the traced run 1,425 of 3,000 frames qualified for a skip.",
         "",
-        "| Controller | CPU threads | Parameters | FP32 MiB | Median ms | p95 ms | Calls |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Controller | Device | CPU threads | Parameters | FP32 MiB | Median ms | p95 ms | Calls |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for r in rows:
         if r["suite"] == "Transfer":
             text.append(
-                f"| [{r['model']}](../../{r['source']}) | {r['threads']} | {number(r)} | {r['calls']:,} |"
+                f"| [{r['model']}](../../{r['source']}) | {r['device']} | {r['threads']} | {number(r)} | {r['calls']:,} |"
             )
     text += [
         "",

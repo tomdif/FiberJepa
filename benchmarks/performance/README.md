@@ -6,16 +6,19 @@
 
 ## One fresh image to one pushing command
 
-The controller receives the goal at reset. Each timed call processes a new RGB frame, estimates the pose, decides how to move and returns one command. All rows use the same 120 streams on an Apple M3 Max, with two complete streams for warm-up. A skipped search still includes the observation and brake command. In the traced run 1,425 of 3,000 frames qualified for a skip.
+The controller receives the goal at reset. Each timed call processes a new RGB frame, estimates the pose, decides how to move and returns one command. Each method gets the same 120 streams after two full streams for warm-up. CPU rows use an Apple M3 Max. CUDA graphs run on an RTX PRO 6000 Blackwell Server Edition. A skipped search still includes the observation and brake command. In the traced run 1,425 of 3,000 frames qualified for a skip.
 
-| Controller | CPU threads | Parameters | FP32 MiB | Median ms | p95 ms | Calls |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Tempo, traced](../../benchmarks/tempo/latency/native.json) | 1 | 938,353 | 3.58 | 38.12 | 58.92 | 3,000 |
-| [Tempo, traced with brake skips](../../benchmarks/tempo/latency/brake_trace.json) | 1 | 938,353 | 3.58 | 28.94 | 51.76 | 3,000 |
-| [Tempo, eager with brake skips](../../benchmarks/tempo/latency/brake_eager.json) | 1 | 938,353 | 3.58 | 38.26 | 71.03 | 3,000 |
-| [Tempo, eager](../../benchmarks/tempo/latency/cpu_1_tempo.json) | 2 | 938,353 | 3.58 | 85.68 | 137.27 | 3,000 |
-| [Contour](../../benchmarks/tempo/latency/cpu_1_contour.json) | 2 | 80,741 | 0.31 | 46.76 | 69.64 | 3,000 |
-| [Aligned original](../../benchmarks/tempo/latency/cpu_1_legacy.json) | 2 | 112,869 | 0.43 | 62.25 | 115.85 | 3,000 |
+| Controller | Device | CPU threads | Parameters | FP32 MiB | Median ms | p95 ms | Calls |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Tempo, traced](../../benchmarks/tempo/latency/native.json) | Apple M3 Max | 1 | 938,353 | 3.58 | 38.12 | 58.92 | 3,000 |
+| [Tempo, traced with brake skips](../../benchmarks/tempo/latency/brake_trace.json) | Apple M3 Max | 1 | 938,353 | 3.58 | 28.94 | 51.76 | 3,000 |
+| [Tempo, eager with brake skips](../../benchmarks/tempo/latency/brake_eager.json) | Apple M3 Max | 1 | 938,353 | 3.58 | 38.26 | 71.03 | 3,000 |
+| [Tempo, eager](../../benchmarks/tempo/latency/cpu_1_tempo.json) | Apple M3 Max | 2 | 938,353 | 3.58 | 85.68 | 137.27 | 3,000 |
+| [Contour](../../benchmarks/tempo/latency/cpu_1_contour.json) | Apple M3 Max | 2 | 80,741 | 0.31 | 46.76 | 69.64 | 3,000 |
+| [Aligned original](../../benchmarks/tempo/latency/cpu_1_legacy.json) | Apple M3 Max | 2 | 112,869 | 0.43 | 62.25 | 115.85 | 3,000 |
+| [Tempo, CUDA graph](../../benchmarks/tempo/latency/cuda_1_tempo.json) | NVIDIA RTX PRO 6000 Blackwell Server Edition | 2 | 938,353 | 3.58 | 19.98 | 20.38 | 3,000 |
+| [Contour, CUDA graph](../../benchmarks/tempo/latency/cuda_1_contour.json) | NVIDIA RTX PRO 6000 Blackwell Server Edition | 2 | 80,741 | 0.31 | 16.58 | 16.93 | 3,000 |
+| [Aligned original, CUDA graph](../../benchmarks/tempo/latency/cuda_1_legacy.json) | NVIDIA RTX PRO 6000 Blackwell Server Edition | 2 | 112,869 | 0.43 | 11.93 | 12.56 | 3,000 |
 
 [Timing protocol, command parity and worst calls](../tempo/latency/README.md) · [Transfer success](../contour/README.md) · [Push-T Pro results](../tempo-pro/README.md)
 

@@ -143,6 +143,7 @@ Times are for one input at a time after warm-up. The 95th percentile (p95) shows
 | [Tempo, traced](benchmarks/tempo/latency/native.json) | Apple M3 Max | 1 command | 938,353 | 3.58 | 38.12 | 58.92 |
 | [Tempo, traced with brake skips](benchmarks/tempo/latency/brake_trace.json) | Apple M3 Max | 1 command | 938,353 | 3.58 | 28.94 | 51.76 |
 | [Contour](benchmarks/tempo/latency/cpu_1_contour.json) | Apple M3 Max | 1 command | 80,741 | 0.31 | 46.76 | 69.64 |
+| [Tempo, CUDA graph](benchmarks/tempo/latency/cuda_1_tempo.json) | NVIDIA RTX PRO 6000 Blackwell Server Edition | 1 command | 938,353 | 3.58 | 19.98 | 20.38 |
 | [TwoRoom · Fiber](benchmarks/latency/tworoom.json) | CPU on A100 host | 25-command plan | 30,428 | 0.12 | 4.74 | 7.41 |
 | [Reacher · Fiber](benchmarks/latency/reacher.json) | CPU on A100 host | 25-command plan | 22,110 | 0.08 | 4.45 | 5.22 |
 | [Cube · Fiber](benchmarks/latency/cube.json) | A100 | 25-command plan | 2,655,791 | 10.13 | 7.51 | 11.75 |
@@ -150,7 +151,7 @@ Times are for one input at a time after warm-up. The 95th percentile (p95) shows
 
 [Results by model and device](benchmarks/performance/README.md) · [Download timing summary](benchmarks/performance/calls.csv)
 
-The Cube comparison uses the standard 25-command planner on an A100. Tempo and Contour run a feedback loop on an Apple M3 Max. A plan time cannot be divided by its length to estimate feedback latency.
+The Cube comparison uses the standard 25-command planner on an A100. Tempo and Contour return a feedback command on the indicated hardware. A plan time cannot be divided by its length to estimate feedback latency.
 <!-- size-latency:end -->
 
 ## Standard visual control
