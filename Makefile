@@ -69,6 +69,10 @@ evidence:
 	$(PYTHON) -m experiments.shared.change_lock verify
 	$(PYTHON) -m experiments.shared.change_report
 	$(PYTHON) -m experiments.shared.combined_lock verify
+	$(PYTHON) -m experiments.shared.outline_cases audit
+	$(PYTHON) -m experiments.shared.outline_retain --offline
+	$(PYTHON) -m experiments.shared.outline_pilot verify
+	$(PYTHON) -m experiments.shared.reversal_cases verify
 	$(PYTHON) -m experiments.shared.candidate_report
 	$(PYTHON) -m experiments.shared.rare check
 	$(PYTHON) -m experiments.shared.turn_report
