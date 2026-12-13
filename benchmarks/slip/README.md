@@ -6,6 +6,8 @@ The [held-out forecast check](forecast.md) found grip information in memory afte
 
 On the [development test](pilot/README.md), visual memory raised changed-grip success from 80.51% to 84.96% relative to the same mixed practice without memory. Adding both impulse targets reached 85.08%. The small difference was inconclusive.
 
+[Waiting for motion](trust/README.md) before trusting the impulse predictor tied the best learned switch at 2,191 of 2,560 changed grips, 13 more than correcting from the outset. The interval includes zero.
+
 A [registered comparison](transfer/protocol.md) tests 18 trained models on 5,120 new puzzles and 256 new friction values. [The settings](transfer/settings.json), [grips](transfer/grip.json), [poses](transfer/cases.csv) and [hashes](transfer/lock.json) fix what each version sees. The six training conditions share a frozen Tempo backbone. Use the [first six fits](../artifacts/slip-fits.json) and [two additional seeds](../artifacts/slip-repeats.json) or repeat the training schedule below after building the [practice data](design.md).
 
 ```bash

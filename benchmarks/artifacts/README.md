@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-84 ZIP archives contain **33,440 files** including **194 PyTorch checkpoints**. Downloading all of them takes 3,193.1 MB. The installed files occupy 4.39 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+85 ZIP archives contain **33,922 files** including **196 PyTorch checkpoints**. Downloading all of them takes 3,211.8 MB. The installed files occupy 4.41 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -71,6 +71,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [slip-pilot](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-pilot.zip) | 25.1 | 640 | 25-command camera feedback on the same sixteen shape and camera groups at five grips, with eight controllers | [SHA-256](slip-pilot.json) |
 | [slip-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-practice.zip) | 103.0 | 322 | Paired RGB measurements and training-only impulses from replays at five friction settings. Commands and initial frames are in tempo-tournament | [SHA-256](slip-practice.json) |
 | [slip-repeats](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-repeats.zip) | 4.4 | 12 | Two additional seeds for each of the six matched memory and impulse predictors. Requires tempo-models | [SHA-256](slip-repeats.json) |
+| [slip-trust](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-trust.zip) | 18.7 | 482 | Learned interpolation between the nominal predictor and contact memory, including six development runs and two risk models | [SHA-256](slip-trust.json) |
 | [solver-droid](https://github.com/tomdif/FiberJepa/releases/download/research-v1/solver-droid.zip) | 0.5 | 24 | Upstream trajectory optimizers on the 16 curated DROID clips, action predictions and solver records | [SHA-256](solver-droid.json) |
 | [standard-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/standard-models.zip) | 53.7 | 29 | Four standard environments, contact controls and fitted priors | [SHA-256](standard-models.json) |
 | [standard-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/standard-runs.zip) | 49.7 | 645 | Local, native and prospective results, planner controls, diagnostic panels and timing records | [SHA-256](standard-runs.json) |
