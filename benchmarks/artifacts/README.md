@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-122 ZIP archives contain **92,252 files** including **263 PyTorch checkpoints**. Downloading all of them takes 8,076.0 MB. The installed files occupy 10.23 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+124 ZIP archives contain **92,386 files** including **269 PyTorch checkpoints**. Downloading all of them takes 8,166.9 MB. The installed files occupy 10.36 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -88,8 +88,10 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [shared-peer](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-peer.zip) | 2.4 | 48 | Re-evaluation of INTACT Direct shared-encoder E5 on the public draws. No upstream weights | [SHA-256](shared-peer.json) |
 | [shared-pilot](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-pilot.zip) | 12.2 | 65 | Four-task feasibility study with a single pooled policy, six schedules, specialist comparisons, every validation action and trained shared weights | [SHA-256](shared-pilot.json) |
 | [shared-policy](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-policy.zip) | 11.4 | 1 | Fiber-JEPA Shared, one 3,008,653-parameter RGB policy for four tasks. Seed 0 for inference with examples.shared | [SHA-256](shared-policy.json) |
+| [shared-proposals](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-proposals.zip) | 51.4 | 89 | Learned paths in the image frame. All three complete augmented policies, 46 search variants in the first long-push study and all four development panels with training repeats | [SHA-256](shared-proposals.json) |
 | [shared-public](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-public.zip) | 5.6 | 108 | Public reruns of the frozen Fiber-JEPA Shared seed 0, its earlier paths and open controls, and E5 Direct without recorded action history for all three released fits. See shared-feedback for E5 at original starts | [SHA-256](shared-public.json) |
 | [shared-replication](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-replication.zip) | 50.5 | 120 | Two replicate fits of the four-task shared controller. Both primary checkpoints, global and local training components, and the earlier and revised rules on the same public draws | [SHA-256](shared-replication.json) |
+| [shared-routes](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-routes.zip) | 39.5 | 45 | Development on time, route guidance and visibility. Long pushes, FourRoom and seven regression panels, three calibrated checkpoints and all 5,376 action traces | [SHA-256](shared-routes.json) |
 | [slip-calibration](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-calibration.zip) | 20.7 | 448 | A visual history from a different object. Paired calibration, reversed grip and reset controls on 16 development groups | [SHA-256](slip-calibration.json) |
 | [slip-compatible](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-compatible.zip) | 17.7 | 384 | Visual agreement across paired histories. Six memory conditions on 2,560 development attempts each | [SHA-256](slip-compatible.json) |
 | [slip-continuity](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-continuity.zip) | 322.1 | 7,168 | Previous-task memory on unseen contacts and object pairs. All first tasks, target tasks, reversed contacts and resets | [SHA-256](slip-continuity.json) |

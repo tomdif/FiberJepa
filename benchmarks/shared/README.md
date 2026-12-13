@@ -6,6 +6,8 @@ Across [three fits on familiar public starts](familiar.md), the same controller 
 
 On the [longer public goals](horizon.md), Shared solved 150 of 150 on Cube and 98 on PushT, but just seven in FourRoom. The report includes a reset correction and every original attempt.
 
+The [route and path experiments](routes/README.md) examine two follow-ups on development data. A learned distribution of detours reached 365 of 384 on long pushes, compared with 313 when switched off. Planning from an observed barrier map raised FourRoom success from 21 to 64 of 64 in a separate pilot.
+
 The [development audit](discovery.md) traces the PushT failures to contact prediction and shows how the new policy handles them. All variants and failed controls are included.
 
 The [confirmation protocol](confirmation/protocol.md) fixes 5,376 start and goal pairs, ten shared controller variants and a separate INTACT reference on generated scenes. [Draws and image hashes](confirmation/draws.csv) and the [replay procedure](confirmation/README.md) are public.

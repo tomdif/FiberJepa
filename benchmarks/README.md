@@ -29,6 +29,7 @@ The Cube comparison uses the standard 25-command planner on an A100. Tempo and C
 
 | Experiment | Inputs and task | Result | Records |
 | --- | --- | --- | --- |
+| [Learning detours and visible routes](shared/routes/README.md) | 18,304 development runs, including controls and failures | Learned proposals 365 / 384 vs 313 off on long pushes. Route guidance 64 / 64 vs 21 without a map | [Pushes](shared/routes/proposals.csv) · [Navigation and controls](shared/routes/routes.csv) |
 | [Long goals with the same shared policy](shared/horizon.md) | Three public H-JEPA panels, five-command feedback | Out of 150 per task, Cube 150, PushT 98, FourRoom 7 | [By start](shared/horizon.csv) · [Reset audit](shared/horizon.md#fourroom-correction) |
 | [Shared public comparison](shared/familiar.md) | Five-command feedback, 300 familiar draws per task repeated with three fits | Fiber-JEPA Shared 3,583 / 3,600, earlier planner 3,314, INTACT E5 Direct 3,226 | [All draws](shared/familiar.csv) · [Prior work](shared/peer.md) |
 | [One policy across four tasks](shared/README.md) | One checkpoint, same planner and no task ID, no initial actions | 247 / 256 validation starts. Separate specialists solved 254 | [Every first hit](shared/pilot.csv) · [Failures](shared/pilot-misses.json) |
