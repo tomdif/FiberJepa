@@ -63,6 +63,7 @@ evidence:
 	$(PYTHON) -m experiments.tempo.extension_report
 	$(PYTHON) -m experiments.slip.profile
 	$(PYTHON) -m experiments.slip.audit
+	$(PYTHON) -m experiments.slip.pilot_report
 	$(PYTHON) -m experiments.tempo.extra_report grace
 	$(PYTHON) -m experiments.tempo.extra_report brake
 	$(PYTHON) -m experiments.tempo.brake_report brake

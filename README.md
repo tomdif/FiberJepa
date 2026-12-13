@@ -109,7 +109,9 @@ The strongest evidence is for the complete controller. Curved contact paths beat
 
 [Tempo](benchmarks/tempo/README.md) predicts how many moves a push leaves for the rest of the job. On [development starts](benchmarks/tempo/development/README.md) its three fits completed 5,489 of 6,240 attempts in 25 commands. They struggled when the finger needed to cross the board, get behind the object and push it back. In a [paired diagnostic](benchmarks/tempo/opening/README.md) all 247 failures of fit 0 missed the entry deadline. None first arrived in time and then lost the hold.
 
-These starts guided development. The [registered comparison](benchmarks/tempo/protocol.md) uses 9,600 other starts. We report extra time separately because moving the limit from 25 to 30 increases the time available for entry from 16 commands to 21.
+In a separate [development test with changing grip](benchmarks/slip/pilot/README.md), a short memory of how the object moved raised success from 80.51% to 84.96% compared with the same practice without memory. Teaching it to predict contact impulses reached 85.08%. The model used images and command history at test time.
+
+The original fixed-grip starts guided development. The [registered comparison](benchmarks/tempo/protocol.md) uses 9,600 other starts. We report extra time separately because moving the limit from 25 to 30 increases the time available for entry from 16 commands to 21.
 
 A [separate test of six timing rules](benchmarks/tempo/extensions/README.md) used 5,120 new puzzles. With the same ten-frame hold, one rule reached **87.14% by 25**, **99.16% by 30** and **99.88% by 40** over three fits. That budget comparison is exploratory. The primary test of a braking change was inconclusive. On the strict controller, 1,959 of 1,976 misses never entered the target region in time.
 

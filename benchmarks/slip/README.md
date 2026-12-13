@@ -4,6 +4,8 @@
 
 The [held-out forecast check](forecast.md) found grip information in memory after a push. Adding tangential impulse supervision to the normal-only model raised R² from 0.866 to 0.887. Its advantage on future pose accuracy was much smaller.
 
+On the [development test](pilot/README.md), visual memory raised changed-grip success from 80.51% to 84.96% relative to the same mixed practice without memory. Adding both impulse targets reached 85.08%. The small difference was inconclusive.
+
 ## Can the effects of grip be seen?
 
 Yes. In the held-out practice groups, the same commands led to a mean final position difference of **36.15 image pixels** at the lowest grip and **39.83 pixels** at the highest, relative to the original setting. A target circle has a radius of 8.75 pixels after alignment. The 0.3 comparison is a replay check. Every measured pose in that replay was identical to its original.
