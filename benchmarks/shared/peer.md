@@ -57,3 +57,27 @@ bash research/INTACT-JEPA/scripts/download_paper_checkpoints.sh all "$PWD/scratc
 CUBLAS_WORKSPACE_CONFIG=:4096:8 python -m experiments.shared.peer --dest results/e5-new
 python -m experiments.shared.peer_size --root scratch/e5
 ```
+
+## What changes with five-command feedback?
+
+We changed the [local wrapper](../../experiments/shared/feedback.py) to call the same E5 actor after five commands. It asks for five, four, three, two and one blocks, then repeats once. The actor and normalization are unchanged. The first five commands (or every command on shorter successes) match the original run **exactly** across all 4,200 attempts. This is an adaptation for a matched comparison. The authors' original timing remains the main reference.
+
+| Task | Continuation, every 25 | Continuation, every 5 | Cold, every 25 | Cold, every 5 |
+| --- | ---: | ---: | ---: | ---: |
+| TwoRoom | 734 | 627 | 124 | 106 |
+| Reacher | 875 | 896 | 144 | 150 |
+| Cube | 900 | 900 | 125 | 127 |
+| PushT | 774 | 803 | 99 | 95 |
+| Total | 3,283 / 3,600 | 3,226 / 3,600 | 492 / 600 | 478 / 600 |
+
+More frequent feedback helped Reacher and reduced end-of-budget success on TwoRoom. Across continuation attempts there were 137 newly solved cases and 194 losses. The corresponding counts for the cold trials were 24 and 38. Under the five-command schedule 130 continuation attempts and 10 cold attempts had at least one raw command component above 1 in absolute value by more than 0.000001.
+
+[All first hits](feedback.csv) · [Changes by deadline and fit](feedback.json) · [Control records](../artifacts/shared-feedback.json)
+
+```bash
+python -m experiments.shared.cadence
+python tools/artifacts.py fetch shared-feedback shared-peer
+python -m experiments.shared.cadence --raw
+# With the same runtime setup as above, run new trials in a clean checkout.
+CUBLAS_WORKSPACE_CONFIG=:4096:8 python -m experiments.shared.feedback
+```

@@ -29,6 +29,7 @@ evidence:
 	$(PYTHON) -m experiments.shared.pilot
 	$(PYTHON) -m experiments.shared.published
 	$(PYTHON) -m experiments.shared.peer_size
+	$(PYTHON) -m experiments.shared.cadence
 	$(PYTHON) -m experiments.transfer.analyze
 	$(PYTHON) -m experiments.replication.analyze
 	$(PYTHON) -m experiments.decision.analysis
