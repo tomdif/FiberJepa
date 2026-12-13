@@ -46,6 +46,10 @@ evidence:
 	$(PYTHON) -m experiments.tempo.beam_report
 	$(PYTHON) -m experiments.tempo.pace_report
 	$(PYTHON) -m experiments.tempo.extra_report grace
+	$(PYTHON) -m experiments.tempo.extra_report brake
+	$(PYTHON) -m experiments.tempo.brake_report brake
+	$(PYTHON) -m experiments.tempo.extra_report backup
+	$(PYTHON) -m experiments.tempo.brake_report backup
 	$(PYTHON) -m experiments.tempo.extra_report impact
 	$(PYTHON) -m experiments.tempo.corner_report --pilot
 	$(PYTHON) -m experiments.tempo_pro.analyze
