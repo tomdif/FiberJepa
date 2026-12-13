@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-48 ZIP archives contain **20,981 files** including **156 PyTorch checkpoints**. Downloading all of them takes 1,793.6 MB. The installed files occupy 2.83 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+49 ZIP archives contain **21,397 files** including **156 PyTorch checkpoints**. Downloading all of them takes 1,813.8 MB. The installed files occupy 2.85 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -67,6 +67,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [tempo-additional](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-additional.zip) | 51.2 | 966 | Three further development-only sets from the Tempo teacher, excluded from registered training and evaluation | [SHA-256](tempo-additional.json) |
 | [tempo-beam](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-beam.zip) | 0.2 | 44 | Hindsight development searches with fresh branches for 96 cases, plus corner replays and perturbation counts | [SHA-256](tempo-beam.json) |
 | [tempo-boundary](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-boundary.zip) | 0.1 | 28 | Exact development replays of hindsight searches on 132 misses with 25 through 34 commands | [SHA-256](tempo-boundary.json) |
+| [tempo-brake](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-brake.zip) | 20.2 | 416 | Stopping rules on RGB-derived poses for both development draws at 40 commands | [SHA-256](tempo-brake.json) |
 | [tempo-development](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-development.zip) | 154.5 | 3,576 | Tempo development, 143,040 attempts across 131 exploratory controller fits and draws | [SHA-256](tempo-development.json) |
 | [tempo-diagnostics](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-diagnostics.zip) | 23.2 | 462 | Development only, including extra time, simulator-assisted hindsight and corner probes | [SHA-256](tempo-diagnostics.json) |
 | [tempo-followup](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-followup.zip) | 42.2 | 836 | Pushing follow-ups on familiar development draws, all paths, timing models and inverse proposals | [SHA-256](tempo-followup.json) |

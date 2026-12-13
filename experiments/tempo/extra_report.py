@@ -1,4 +1,4 @@
-"""Regrade two distinct development studies, one before and one after move 16."""
+"""Regrade development studies on the same starts, before or after move 16."""
 
 from __future__ import annotations
 
@@ -14,6 +14,8 @@ from experiments.contour.design import DEV
 from experiments.replication.design import COUNT
 from experiments.transfer.records import read, require, sha
 
+from .backup import CONDITIONS
+from .brake import RULES
 from .development import BASE, OUTPUT, inputs, load, pilot
 from .grace import AFTER, DRAWS
 from .pace_report import BASE as RECOVERY
@@ -26,6 +28,8 @@ OUT = OUTPUT.parent
 ART = OUT.parent / "artifacts"
 TAGS = {
     "grace": {draw: tuple(AFTER) for draw in DRAWS},
+    "brake": {draw: tuple(RULES) for draw in DRAWS},
+    "backup": {draw: tuple(CONDITIONS) for draw in DRAWS},
     "impact": {
         DRAWS[0]: ("tempo", "impact", "mix", "far", "ahead", "long", "fast"),
         DRAWS[1]: ("tempo", "mix", "long"),
@@ -160,7 +164,7 @@ def summarize(kind, text):
                         require(value == -1 or lo <= value <= hi, "Out of bounds")
                     require(np.isfinite(travel) and travel >= 0, "Travel")
                     require(h < 0 or (f > 0 and h >= f + 9), "Impossible hold")
-                    if kind == "grace":
+                    if kind in {"grace", "brake"}:
                         require(c < 0 or c > 16, "Prefix drift")
                     if c < 0:
                         require((h if h <= 25 else -1) == a, "Same commands, different result")

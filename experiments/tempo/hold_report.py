@@ -18,7 +18,7 @@ from .extra_report import OUT
 HERE = OUT / "grace"
 
 
-def trace(root):
+def trace(root, tag="five"):
     with (HERE / "cases.csv").open() as f:
         pairs = [
             r
@@ -48,7 +48,7 @@ def trace(root):
     )
     for r in pairs:
         draw, j, i = [int(r[k]) for k in ("draw", "pair", "start")]
-        d = load(root / pilot(draw, "five") / f"trial{j:02d}.npz")
+        d = load(root / pilot(draw, tag) / f"trial{j:02d}.npz")
         body, cases = inputs(draw)[j]
         dist, turn = errors(cases, body, d["pose"])
         z, g = d["observation"][i], d["goal"][i]
