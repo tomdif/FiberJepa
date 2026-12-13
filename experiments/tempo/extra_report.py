@@ -17,6 +17,7 @@ from experiments.transfer.records import read, require, sha
 from .backup import CONDITIONS
 from .brake import RULES
 from .development import BASE, OUTPUT, inputs, load, pilot
+from .diversity import TRIALS as DIVERSITY
 from .fractional_trial import TRIALS as FRACTIONAL
 from .grace import AFTER, DRAWS
 from .knot_trial import TRIALS as KNOTS
@@ -34,6 +35,7 @@ from .travel import distances
 OUT = OUTPUT.parent
 ART = OUT.parent / "artifacts"
 TAGS = {
+    "diversity": {draw: tuple(DIVERSITY) for draw in DRAWS},
     "lookahead": {draw: tuple(LOOKAHEAD) for draw in DRAWS},
     "knots": {draw: tuple(KNOTS) for draw in DRAWS},
     "fractional": {draw: tuple(FRACTIONAL) for draw in DRAWS},
@@ -199,6 +201,7 @@ def summarize(kind, text):
                         ("knots", "none"),
                         ("swivel", "zero"),
                         ("lookahead", "zero"),
+                        ("diversity", "zero"),
                         ("select", "parity"),
                         ("fractional", "baseline"),
                     }:

@@ -10,6 +10,8 @@ The [development analysis](development/README.md) shows where the 25 commands ru
 
 A [follow-up on late recovery](grace/README.md) kept 1,833 strict finishes and raised the 30-move count to 2,041 / 2,080 on development starts. Its two losses against Recovery both slipped out during a hold. A [direction-sensitive brake](brake/README.md) recovered both. A [conservative early switch](backup/README.md) raised the 30-move count to 2,051 with the same strict successes. A [registered replication](extensions/protocol.md) tests six rules on 128 fresh shape and camera pairs.
 
+A [check of image quality](fractional/README.md) cut mean orientation error from 0.614° to 0.169° over 3,000 frames. On 2,080 starts this change gained 13 finishes by move 25 and lost 16.
+
 The [corner study](corners/README.md) asks how to slide a wedged object far enough to get a fingertip underneath it. It has a different start distribution and reports several command limits. A [reproducibility note](recheck.md) covers a temporary working tree change and a fresh rerun of 3,440 corner and extension trials.
 
 [Learning from eight attempts on the same image](tournament/README.md) compares new proposal and ranking networks trained on 196,608 short practice attempts. The auxiliary losses improved prediction of future contact features, with little benefit for choosing a timely opening on validation starts.
