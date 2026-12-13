@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-97 ZIP archives contain **36,924 files** including **217 PyTorch checkpoints**. Downloading all of them takes 3,593.2 MB. The installed files occupy 5.06 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+100 ZIP archives contain **37,421 files** including **247 PyTorch checkpoints**. Downloading all of them takes 4,076.8 MB. The installed files occupy 5.55 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -40,6 +40,9 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [contour-pilots](https://github.com/tomdif/FiberJepa/releases/download/research-v1/contour-pilots.zip) | 78.1 | 1,576 | Development only, 76 exploratory settings with 54,880 recorded attempts, three swept models and their play data | [SHA-256](contour-pilots.json) |
 | [contour-play](https://github.com/tomdif/FiberJepa/releases/download/research-v1/contour-play.zip) | 22.7 | 402 | 40,000 synthetic episodes, measured outlines, RGB-derived states and actions for training and validation | [SHA-256](contour-play.json) |
 | [contour-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/contour-runs.zip) | 129.3 | 5,400 | 108,000 replayed attempts across 11 fresh and 4 repeated conditions including measured shapes and action traces | [SHA-256](contour-runs.json) |
+| [counter-dev](https://github.com/tomdif/FiberJepa/releases/download/research-v1/counter-dev.zip) | 314.0 | 145 | Development predictions for an observed path and a different course from the same reset. Seed 0 plus all six reference rules | [SHA-256](counter-dev.json) |
+| [counter-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/counter-models.zip) | 33.3 | 30 | Thirty fitted alternative-path predictors, each with its training history. Requires tempo-models and slip-fits | [SHA-256](counter-models.json) |
+| [counter-sectors](https://github.com/tomdif/FiberJepa/releases/download/research-v1/counter-sectors.zip) | 136.3 | 322 | Simulated practice contacts in eight angular sectors. Positions, impulses, moments and solver consistency checks for 6,451,200 commands | [SHA-256](counter-sectors.json) |
 | [cube-commands](https://github.com/tomdif/FiberJepa/releases/download/research-v1/cube-commands.zip) | 15.9 | 72 | Cube control study, 19,800 regenerated plans, deviations from demonstrated actions and action hashes | [SHA-256](cube-commands.json) |
 | [cube-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/cube-controls.zip) | 59.5 | 6 | Aligned and inverse-only Cube retraining controls | [SHA-256](cube-controls.json) |
 | [cube-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/cube-runs.zip) | 1.4 | 102 | Single Cube trials including all three control fits | [SHA-256](cube-runs.json) |

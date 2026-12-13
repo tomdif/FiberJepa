@@ -36,6 +36,10 @@ Each row contains 12,288 sequences of 21 commands, on 64 shape and camera pairs.
 
 We compare the final observation with the final observation at coefficient 0.3. These are accumulated changes of the observed pose along an open-loop sequence. They are neither task scores nor prediction errors. A planner allowed to change its later commands could correct the displacement.
 
+## Would a different push have worked?
+
+The [alternative-path study](counter/protocol.md) estimates the consequences of other commands after seeing one push. It tests whether correcting image predictions also improves the choice of a retry. See the [frozen comparison](counter/lock.json), [development scores](counter/development.json) and [30 trained models](../artifacts/counter-models.json).
+
 ## Audit
 
 The new archive stores 320 groups under `data/slip`. For each group `after` contains the next six visual coordinates for every command, `impulse` contains four training labels and `drift` contains the three worst differences between the original and instrumented solver states. Across all **6,451,200** transitions each difference was zero. Use the corresponding `tempo-tournament` file for the starting coordinates and command sequence. The [meter](../../experiments/slip/meter.py) checks the pinned upstream source before compiling a temporary copy. In the online controller the original RGB sensor supplies every new observation.

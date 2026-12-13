@@ -63,7 +63,7 @@ def check_manifest(name: str, record: dict) -> None:
             key,
         )
         slip = re.fullmatch(
-            r"data/slip/(?:index\.json|settings\.json|"
+            r"data/(?:slip|sector)/(?:index\.json|settings\.json|"
             r"set(?:0[01]\d{2}|02[0-4]\d|025[0-5]|09[6-9]\d|10[01]\d|102[0-3])\.npz)",
             key,
         )
