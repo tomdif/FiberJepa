@@ -7,7 +7,10 @@ effective inputs. The policy receives its own requests and ordinary images.
 from __future__ import annotations
 
 import argparse
+import math
 from contextlib import contextmanager
+from decimal import Context, Decimal
+from functools import lru_cache
 
 import numpy as np
 
@@ -29,26 +32,61 @@ def matrix(mode, i, t):
         return np.eye(2)
     if mode == "gain":
         return np.diag([1 + 0.2 * v, 1 - 0.2 * v])
-    angle = np.deg2rad(12 * v)
+    sign = v
     if mode == "shift":
         # One abrupt, unannounced coupling change in the middle of a trajectory.
         a = 1 if t < 40 else -1
-        angle *= a
+        sign *= a
         u = (1 if (i // 2) % 2 == 0 else -1) * a
         scale = np.diag([1 + 0.15 * u, 1 - 0.15 * u])
     else:
         scale = np.eye(2)
-    c, s = np.cos(angle), np.sin(angle)
+    # Pin the binary64 cosine and sine of 12 degrees used for the recordings.
+    c = float.fromhex("0x1.f4cfc327a0080p-1")
+    s = sign * float.fromhex("0x1.a9cd9ac4258f6p-3")
     return scale @ np.array([[c, s], [-s, c]])
 
 
-def apply(actions, mode, i):
-    return np.stack(
-        [
-            np.clip(np.asarray(u, dtype=float) @ matrix(mode, i, t), -1, 1)
-            for t, u in enumerate(actions)
-        ]
+@lru_cache(maxsize=16)
+def coefficients(mode, phase, switched):
+    # Index and time are evaluator-only. They have just 4 x 2 settings.
+    a, b = matrix(mode, phase, 40 if switched else 0)
+    return tuple(map(float, (*a, *b)))
+
+
+@lru_cache(maxsize=32)
+def exact(value):
+    return Decimal.from_float(value)
+
+
+def portable_fma(y, b, a):
+    """Exactly one rounding for y*b+a, for a bounded binary32 request y.
+
+    The simulation host's two-term BLAS dot product rounds the first
+    product, then fuses the second multiply and add. Some BLAS libraries
+    round both products first. The binary32 inputs and these binary64
+    coefficients need fewer than 256 decimal places for an exact sum.
+    """
+    return float(
+        Decimal.from_float(y).fma(exact(b), Decimal.from_float(a), context=Context(prec=256))
     )
+
+
+def transform(u, mode, i, t):
+    if not 0 <= t < BUDGET:
+        raise ValueError("Invalid action index")
+    a, b, c, d = coefficients(mode, i % 4, t >= 40)
+    x, y = map(float, u)
+    fma = getattr(math, "fma", portable_fma)
+    if mode in ("nominal", "gain"):
+        left, right = x * a + y * c, x * b + y * d
+    else:
+        left, right = fma(y, c, x * a), fma(y, d, x * b)
+    return np.array((min(max(left, -1.0), 1.0), min(max(right, -1.0), 1.0)), dtype=np.float64)
+
+
+def apply(actions, mode, i):
+    return np.stack([transform(u, mode, i, t) for t, u in enumerate(actions)])
 
 
 def effective(r, mode):
@@ -65,7 +103,7 @@ class Modified:
         return self.env.render()
 
     def step(self, u):
-        value = np.clip(np.asarray(u, dtype=float) @ matrix(self.mode, self.i, self.t), -1, 1)
+        value = transform(u, self.mode, self.i, self.t)
         self.t += 1
         return self.env.step(value)
 

@@ -56,6 +56,7 @@ evidence:
 	$(PYTHON) -m experiments.shared.uncertainty_report
 	$(PYTHON) -m experiments.shared.curves report
 	$(PYTHON) -m experiments.shared.change_cases verify
+	$(PYTHON) -m experiments.shared.response_report
 	$(PYTHON) -m experiments.shared.candidate_report
 	$(PYTHON) -m experiments.shared.rare check
 	$(PYTHON) -m experiments.shared.turn_report
