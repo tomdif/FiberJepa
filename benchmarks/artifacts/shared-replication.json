@@ -1,0 +1,546 @@
+{
+  "title": "Two replicate fits of the four-task shared controller. Both primary checkpoints, global and local training components, and the earlier and revised rules on the same public draws",
+  "tag": "research-v1",
+  "asset": "shared-replication.zip",
+  "sha256": "5b07288f598919a907939ca71bff90436539494e1fe274d30f697e5b1ecb1924",
+  "bytes": 50513400,
+  "expanded_bytes": 64878820,
+  "files": {
+    "models/shared/local_3072.pt": {
+      "sha256": "7ef5258a631fb1df38062b4b2590a20409cd41c75ba8a8f0c98c63db8206e596",
+      "bytes": 419637,
+      "fit": {
+        "seed": 3072,
+        "step": 19999,
+        "steps": 20000,
+        "variant": "local",
+        "bs": 320,
+        "lr": 0.0008
+      }
+    },
+    "models/shared/local_42.pt": {
+      "sha256": "6dbee4df08b6ee75f27be7d4ba294216ad55daaffa92ba4221088cf356344484",
+      "bytes": 419599,
+      "fit": {
+        "seed": 42,
+        "step": 19999,
+        "steps": 20000,
+        "variant": "local",
+        "bs": 320,
+        "lr": 0.0008
+      }
+    },
+    "models/shared/roles_3072.pt": {
+      "sha256": "f2c4d0e9fe154f19225a7ce7b09e6f5b78c5bcdad58117bb977257dfc5362005",
+      "bytes": 188853,
+      "fit": {
+        "seed": 3072,
+        "step": 5999,
+        "steps": 6000,
+        "variant": "roles"
+      }
+    },
+    "models/shared/roles_42.pt": {
+      "sha256": "843f05b0aece8b70382f6ea3549f938c98e6e0fd73a554306f1d71b930138699",
+      "bytes": 188799,
+      "fit": {
+        "seed": 42,
+        "step": 5999,
+        "steps": 6000,
+        "variant": "roles"
+      }
+    },
+    "models/shared/shared_full_3072.pt": {
+      "sha256": "c5c692f2d038adfacf9867a3904ed8420444a5894ee1daa4eccf49a7d0cb2d17",
+      "bytes": 11531657,
+      "fit": {
+        "seed": 3072,
+        "step": 31999,
+        "steps": 32000,
+        "variant": "full",
+        "bs": 128,
+        "lr": 0.0015
+      }
+    },
+    "models/shared/shared_full_42.pt": {
+      "sha256": "f4af679c1decd56ed59b822750509d956747c474bdf99e7b86a7f925131704c3",
+      "bytes": 11531365,
+      "fit": {
+        "seed": 42,
+        "step": 31999,
+        "steps": 32000,
+        "variant": "full",
+        "bs": 128,
+        "lr": 0.0015
+      }
+    },
+    "models/shared/tracker_shared_full_3072_local.pt": {
+      "sha256": "6c7da4b31afe0d00a8ca3275be50b5f9d31ea0622693742305c8d14ec95fca26",
+      "bytes": 12528121,
+      "fit": {
+        "seed": 3072,
+        "step": 57999,
+        "steps": 58000,
+        "variant": "tracker"
+      }
+    },
+    "models/shared/tracker_shared_full_42_local.pt": {
+      "sha256": "ffdf3d35a56ee430c95dd22ad04a89e7eb597f31799f557fdbe7b66acde1f70f",
+      "bytes": 12527757,
+      "fit": {
+        "seed": 42,
+        "step": 57999,
+        "steps": 58000,
+        "variant": "tracker"
+      }
+    },
+    "results/shared/public/shared_full_3072/paths/cube/cold_42.json": {
+      "sha256": "7fa4214419414be334f74c22e37c97610a434b03ff49ce839015839880817675",
+      "bytes": 89875
+    },
+    "results/shared/public/shared_full_3072/paths/cube/official_0.json": {
+      "sha256": "75947c4b13434eb3c530a3b1117b07128c083704cb9d0419afa40af25c85ed5c",
+      "bytes": 164427
+    },
+    "results/shared/public/shared_full_3072/paths/cube/official_1.json": {
+      "sha256": "2c8788de55e1fbdcc6774120c194312b6a7dab4a6961cc97ebfe080e60ef9b8b",
+      "bytes": 185151
+    },
+    "results/shared/public/shared_full_3072/paths/cube/official_42.json": {
+      "sha256": "fa19bdcd417ebc72fa82ff4775d6b97165f36b66cb4ee23e2ba008108553d50c",
+      "bytes": 177235
+    },
+    "results/shared/public/shared_full_3072/paths/cube/unseen_history_0.json": {
+      "sha256": "62d2d1c249e03f9884b59f44f5f8af6c0c84b9aa27393e4ab180e81206451828",
+      "bytes": 163231
+    },
+    "results/shared/public/shared_full_3072/paths/cube/unseen_history_1.json": {
+      "sha256": "0f4c353492c902a4611e5169e209e754b1d2fa15a167b36e31758796387582a4",
+      "bytes": 187039
+    },
+    "results/shared/public/shared_full_3072/paths/cube/unseen_history_42.json": {
+      "sha256": "78fea4807f8ee032c5c3319bd53ca326de5ee7daa6386f57d195fd44fd6fadcc",
+      "bytes": 178534
+    },
+    "results/shared/public/shared_full_3072/paths/pusht/cold_42.json": {
+      "sha256": "baaf246fe265dccbc045ab0676db9200716a415d47dff4cecbc685fabaaea2d2",
+      "bytes": 124377
+    },
+    "results/shared/public/shared_full_3072/paths/pusht/official_0.json": {
+      "sha256": "9f234708103ee45f56cf769bd4d1442d1c564d544692e6e7b3f1d1b15a402205",
+      "bytes": 216962
+    },
+    "results/shared/public/shared_full_3072/paths/pusht/official_1.json": {
+      "sha256": "c212965019b97282a0c68fc6f30157d04ddf453fd336d67088b9288ecb575383",
+      "bytes": 224466
+    },
+    "results/shared/public/shared_full_3072/paths/pusht/official_42.json": {
+      "sha256": "42307c5c277889f9b79c2fd9d35feec9238a8dc75b2ba90f5b79464d9a93c35a",
+      "bytes": 234810
+    },
+    "results/shared/public/shared_full_3072/paths/pusht/unseen_history_0.json": {
+      "sha256": "376d0ab7dd44f862fbafa4c9fec968e5582ce04dcae43feb4c2c65b8c37589ed",
+      "bytes": 223206
+    },
+    "results/shared/public/shared_full_3072/paths/pusht/unseen_history_1.json": {
+      "sha256": "56c425de4a869d5b817bceed403fff6ae1bec2ff79d88bb45a17933167d4505c",
+      "bytes": 228312
+    },
+    "results/shared/public/shared_full_3072/paths/pusht/unseen_history_42.json": {
+      "sha256": "4d752cdb4fe96a2a156580413017944d4453b26ec79dd22c9589fbbbcb770203",
+      "bytes": 231836
+    },
+    "results/shared/public/shared_full_3072/paths/reacher/cold_42.json": {
+      "sha256": "780265f3458c3d32683305ea49894afc21de3bcc8916b26e39a4014b25324f0d",
+      "bytes": 80610
+    },
+    "results/shared/public/shared_full_3072/paths/reacher/official_0.json": {
+      "sha256": "8f0ae3bed9e325a4035d0a7d647e3b1515dd0ec9ad01164e1a73dc71ab37bf8d",
+      "bytes": 160283
+    },
+    "results/shared/public/shared_full_3072/paths/reacher/official_1.json": {
+      "sha256": "048b910e8e79887b76f05358978467a0eb190fc63b9a3bd90d9b8f40c4a6c5b9",
+      "bytes": 151635
+    },
+    "results/shared/public/shared_full_3072/paths/reacher/official_42.json": {
+      "sha256": "1e9cf187f8e162fd68eea6933a1684dc28840541b0cd3779ab88d0d4aa8efcb3",
+      "bytes": 159565
+    },
+    "results/shared/public/shared_full_3072/paths/reacher/unseen_history_0.json": {
+      "sha256": "0ffeaf14e0b15d885a73ea937d6f7e7410b66782179540cc2fbc57b78898b65d",
+      "bytes": 159607
+    },
+    "results/shared/public/shared_full_3072/paths/reacher/unseen_history_1.json": {
+      "sha256": "e1d449be7ecba35d3becaa0ebdb31772a052e79338b66aff704ec420fc63a9c8",
+      "bytes": 152491
+    },
+    "results/shared/public/shared_full_3072/paths/reacher/unseen_history_42.json": {
+      "sha256": "5d5071cbfce11e0579a1e8bca03045b88e51f75ec13d3e4700e7dca1d1a5ac42",
+      "bytes": 164127
+    },
+    "results/shared/public/shared_full_3072/paths/tworoom/cold_42.json": {
+      "sha256": "75f922af1c390bd75079e96bb040a1c6dad0b6cb57f30732c8d21f4602eff280",
+      "bytes": 32848
+    },
+    "results/shared/public/shared_full_3072/paths/tworoom/official_0.json": {
+      "sha256": "dfab3fbc6ac2fdb7b846c24f9b0a492d7cd810d10cd27f3a20b711e592bf14e6",
+      "bytes": 68892
+    },
+    "results/shared/public/shared_full_3072/paths/tworoom/official_1.json": {
+      "sha256": "ed9fab436ec9ee78138eef82ed5c18fd5b66832b682c5bdc31b966710af281b6",
+      "bytes": 69342
+    },
+    "results/shared/public/shared_full_3072/paths/tworoom/official_42.json": {
+      "sha256": "0f8dde80b527c5572a8bacac3613aa31b9b99ce330f76e8f489ed4ed99e5226f",
+      "bytes": 67030
+    },
+    "results/shared/public/shared_full_3072/paths/tworoom/unseen_history_0.json": {
+      "sha256": "05020e016c7eac6044dfd7cb24266f0677413984ef5d8e318b664f8494bb2852",
+      "bytes": 69357
+    },
+    "results/shared/public/shared_full_3072/paths/tworoom/unseen_history_1.json": {
+      "sha256": "88c98e0e081ddeff9925008b801da1fd8cd73612336fa391fc5d40e01a6f18b4",
+      "bytes": 69487
+    },
+    "results/shared/public/shared_full_3072/paths/tworoom/unseen_history_42.json": {
+      "sha256": "8ccfc83ebeb5e98a8c449d1dcaab48dce0d154745b1c15e91128e90d6803be67",
+      "bytes": 67156
+    },
+    "results/shared/public/shared_full_42/paths/cube/cold_42.json": {
+      "sha256": "4379a1e179fb1badb171ccb8724cb68c8b40c726d0a34faf576dfe2b4b8d5d46",
+      "bytes": 96479
+    },
+    "results/shared/public/shared_full_42/paths/cube/official_0.json": {
+      "sha256": "dce7313d657246fe33a88322ea0b0df40db4f6f77b268fb514dcd68f1f0173f0",
+      "bytes": 162787
+    },
+    "results/shared/public/shared_full_42/paths/cube/official_1.json": {
+      "sha256": "747b94f39de88108204edfec1b2dd2e68e97eddd6097e500452a25eb8f27f2ca",
+      "bytes": 181368
+    },
+    "results/shared/public/shared_full_42/paths/cube/official_42.json": {
+      "sha256": "18014c161756261ec9ed77ad8b4d51c1031a3387c11963934a96aaa46fac63b2",
+      "bytes": 178285
+    },
+    "results/shared/public/shared_full_42/paths/cube/unseen_history_0.json": {
+      "sha256": "6bc0ebaced1f35a9b01d4c467292cfea7df030d30deead63a994fc11b10f8503",
+      "bytes": 161838
+    },
+    "results/shared/public/shared_full_42/paths/cube/unseen_history_1.json": {
+      "sha256": "c8c01354a1949bc670a8f2b88ea6a1667390fbd3b5497c581550786fad7ca1b4",
+      "bytes": 181995
+    },
+    "results/shared/public/shared_full_42/paths/cube/unseen_history_42.json": {
+      "sha256": "7bfd615720a4d68e347dffbbb296792a26a6d32d6d0d67c68aa8b4ebeff37bef",
+      "bytes": 181364
+    },
+    "results/shared/public/shared_full_42/paths/pusht/cold_42.json": {
+      "sha256": "a41b514559a196bfa3c3242a277aca33ac25abc3ab2dcb6ab54806e16d23d12a",
+      "bytes": 117334
+    },
+    "results/shared/public/shared_full_42/paths/pusht/official_0.json": {
+      "sha256": "96f81ff4df4857f6139fbfdb4207515cff55e051ed2ec77262188748e113c419",
+      "bytes": 214971
+    },
+    "results/shared/public/shared_full_42/paths/pusht/official_1.json": {
+      "sha256": "3c33e671055074cd2fbb2c78d72509a869c211c08038eaedde57ec888563216f",
+      "bytes": 217012
+    },
+    "results/shared/public/shared_full_42/paths/pusht/official_42.json": {
+      "sha256": "821455a773227bfa7e6df3f35af8e234ac44620553ce5a70ccdb3083db44e23a",
+      "bytes": 232043
+    },
+    "results/shared/public/shared_full_42/paths/pusht/unseen_history_0.json": {
+      "sha256": "090c8598ba006ac30bb592887bbb47433eecf8a82ca9fef5583d5e7a9faf2f25",
+      "bytes": 223965
+    },
+    "results/shared/public/shared_full_42/paths/pusht/unseen_history_1.json": {
+      "sha256": "7f68a10876dc026ab55e93f38093453b90a59746f166ee8ee439c5d9d92a7e5d",
+      "bytes": 213779
+    },
+    "results/shared/public/shared_full_42/paths/pusht/unseen_history_42.json": {
+      "sha256": "5e07331d135802f521ed2f9af3d7e9217a14f5ef6ee3f870d25e3f7db8dca72d",
+      "bytes": 231499
+    },
+    "results/shared/public/shared_full_42/paths/reacher/cold_42.json": {
+      "sha256": "8664a9084ab7cda96d94d4bd8b8b61934228121d43b6564bb3249bcb80e9aa22",
+      "bytes": 78880
+    },
+    "results/shared/public/shared_full_42/paths/reacher/official_0.json": {
+      "sha256": "b8d2a0820af13663f7566b33a5a4de7879b0caad4793afe78623050044137d94",
+      "bytes": 157826
+    },
+    "results/shared/public/shared_full_42/paths/reacher/official_1.json": {
+      "sha256": "37320237ab91a1238188dc7010f4add9c903d042d4af8987c0ab9cf8d8f63330",
+      "bytes": 153495
+    },
+    "results/shared/public/shared_full_42/paths/reacher/official_42.json": {
+      "sha256": "7e9d2b3a9bab0e664ae8dec8998e7fff048ffbb13c1d87be0926fac62254c33a",
+      "bytes": 161019
+    },
+    "results/shared/public/shared_full_42/paths/reacher/unseen_history_0.json": {
+      "sha256": "9ca757bcd5054574df4ce272f01a4f0dde423ed4ef084cb4ad5495a56b46a404",
+      "bytes": 153028
+    },
+    "results/shared/public/shared_full_42/paths/reacher/unseen_history_1.json": {
+      "sha256": "44b5b2d7f025c662660727cefa55f170c115d0946b6017645c93052a8be8fae1",
+      "bytes": 151890
+    },
+    "results/shared/public/shared_full_42/paths/reacher/unseen_history_42.json": {
+      "sha256": "2bdd7a7ab1fd717799c5ecbc60f29f00e77186406ce59f871cd6a830290649b7",
+      "bytes": 157947
+    },
+    "results/shared/public/shared_full_42/paths/tworoom/cold_42.json": {
+      "sha256": "c5dd3bd8f46b9ea6f9884980c80c4390f47414f4b74491abd71db2fab040b139",
+      "bytes": 32590
+    },
+    "results/shared/public/shared_full_42/paths/tworoom/official_0.json": {
+      "sha256": "cefea364874fc2559ba498cbf7a9ca582a6eea31c6cc6aeed81f7c03b9c26a36",
+      "bytes": 69225
+    },
+    "results/shared/public/shared_full_42/paths/tworoom/official_1.json": {
+      "sha256": "828ba715dc9df0e54a20fad4838dc76c3a57ffcea1e79914dc7506bbe3c3ecb5",
+      "bytes": 68298
+    },
+    "results/shared/public/shared_full_42/paths/tworoom/official_42.json": {
+      "sha256": "f4614da33b91677024b53f5edfd83c0176856958025812c70f22563ef957ca4d",
+      "bytes": 66659
+    },
+    "results/shared/public/shared_full_42/paths/tworoom/unseen_history_0.json": {
+      "sha256": "97a9f6499ed32e5f67b5cffb81efac3b767f188c40827a301af685843f5f18ff",
+      "bytes": 69086
+    },
+    "results/shared/public/shared_full_42/paths/tworoom/unseen_history_1.json": {
+      "sha256": "919ecb1cb450dbab00d54924748ae804ef3b572614aef2fb8097d01495aafd13",
+      "bytes": 68572
+    },
+    "results/shared/public/shared_full_42/paths/tworoom/unseen_history_42.json": {
+      "sha256": "dd65ba3e3d9add4377df088c99ad5019a38f367e648f24e60268d317066a9a75",
+      "bytes": 66730
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/cube/cold_42.json": {
+      "sha256": "a7f4cfc62f3fb923ad917ce238e082d13f5042aeb1f2203ba189ba49327a8a74",
+      "bytes": 91042
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/cube/official_0.json": {
+      "sha256": "03e8e99bb5e899be50250c1202412b801c359c8a07a38cf19ed4a13291e7812c",
+      "bytes": 162337
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/cube/official_1.json": {
+      "sha256": "d71ef04eea99c8715a0d5586cac6262336f031a44477ca917c42254d9ae07a1b",
+      "bytes": 180402
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/cube/official_42.json": {
+      "sha256": "aba52f9065a688f75b1a003f2346a45b40989dcb9f534287a1ca3f64fef1c1cc",
+      "bytes": 178758
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/cube/unseen_history_0.json": {
+      "sha256": "d77a258b2651eeb4d8719f9fd6e95266bfae8e8a940964c1ca9105b49ccec1fa",
+      "bytes": 163740
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/cube/unseen_history_1.json": {
+      "sha256": "5b4065d258f9c6eaae18737e0f8015fba7652396735bb137a6a11e7819a0c175",
+      "bytes": 181637
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/cube/unseen_history_42.json": {
+      "sha256": "f8fccfeadc9bbcd7ad5e832f1f191e37925d1035aa46965b3f2b8e9b741b236d",
+      "bytes": 180055
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/pusht/cold_42.json": {
+      "sha256": "edbd94ca44552fb466bcd5c07fc1b88b0228004c88908113588ff328ee8deb07",
+      "bytes": 82442
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/pusht/official_0.json": {
+      "sha256": "b9d35df5b2ba92c0a3e3a652b01b0441761e2209b407394638d5916eab9ee495",
+      "bytes": 165488
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/pusht/official_1.json": {
+      "sha256": "e05f1488084ef21032cdff840decdb704c209af2be9fb1dead724df6eb83041a",
+      "bytes": 173781
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/pusht/official_42.json": {
+      "sha256": "119c631018dc9a0f7923273e21862d4f8584a99c896ab1fa7b22ec7582120dc6",
+      "bytes": 165295
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/pusht/unseen_history_0.json": {
+      "sha256": "2f4336b78d574699f50774f197b588d9831def2ee0db569c0f9ce1dd05334569",
+      "bytes": 166760
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/pusht/unseen_history_1.json": {
+      "sha256": "f88e022c0f9fc74a7ea98bb968ebb33bc573046b6bfe0cd4f52c090eb5a7d177",
+      "bytes": 170783
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/pusht/unseen_history_42.json": {
+      "sha256": "5f595efb41fad90937d16daf59ade2c6a44e05143ef531fcc6dbe9d9cf1c21e1",
+      "bytes": 165719
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/reacher/cold_42.json": {
+      "sha256": "98616de8f53a5ab2a0526ad897a98f2da859c010105f6778aff36f5fc9b1c833",
+      "bytes": 79219
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/reacher/official_0.json": {
+      "sha256": "885a1f970d5a9353cdc21eb8fca170186b8c3342d488a2b9f00f35bef16d286e",
+      "bytes": 156272
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/reacher/official_1.json": {
+      "sha256": "c153ffda8d3095204eb688ba9d77dea3318c2f6a88f15dcf904337db13369c24",
+      "bytes": 152556
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/reacher/official_42.json": {
+      "sha256": "247d5b6e5b5274ced7e6f53a477c0384310b3b2bc447cc6c8579b227a274daa5",
+      "bytes": 160380
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/reacher/unseen_history_0.json": {
+      "sha256": "6407152ff185c9c9c6a3592cb23bd22e7db8b72fd3ad6f2e781fa7844123c2fb",
+      "bytes": 159862
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/reacher/unseen_history_1.json": {
+      "sha256": "9913d94eb937159d65b56171bc71eb76cd33e641752048f6dce96d80b31d85bc",
+      "bytes": 151097
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/reacher/unseen_history_42.json": {
+      "sha256": "f7edd0a09bb5e465ec10024fe9dabd63f46a0583a4d5ede4611444ed8afe50ae",
+      "bytes": 161402
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/tworoom/cold_42.json": {
+      "sha256": "62e6f1159475968f6e2628aa55ed67387753eefe7088f3d051901db883155d6c",
+      "bytes": 33308
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/tworoom/official_0.json": {
+      "sha256": "6edfb532f564a420e457629959dbc47ce988222df144c1cb4100ac7630e5ab8d",
+      "bytes": 69480
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/tworoom/official_1.json": {
+      "sha256": "1db3779ac2b8a844755d871a918fb7e37940126056577f9731cda6ca5d6c5937",
+      "bytes": 69988
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/tworoom/official_42.json": {
+      "sha256": "d380f93a9163894f07b26af4742058a93613b4fa3c655dcfeb96811eb94c8e11",
+      "bytes": 67531
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/tworoom/unseen_history_0.json": {
+      "sha256": "1e78b4af3dfbfe1061a531c3edb210fe50e38d48f9abe385c19036b53304dbe9",
+      "bytes": 69520
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/tworoom/unseen_history_1.json": {
+      "sha256": "8989e1dd9421cc86e72aa13e90dab37414e0935af5afbda702dd4dbd693d2cea",
+      "bytes": 70319
+    },
+    "results/shared/public/tracker_shared_full_3072_local/primary/tworoom/unseen_history_42.json": {
+      "sha256": "f5ed5452863ebb2bdd006617af71edf5f2038adb61f1ed8ac680b0c41d35067c",
+      "bytes": 67679
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/cube/cold_42.json": {
+      "sha256": "98a873d7314d41321dede1c8a11a0de43f7e6248ac86949922920038778799c2",
+      "bytes": 90979
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/cube/official_0.json": {
+      "sha256": "d0186d85ba6570647e107ce33bd115d473b8ee2cd58687640b66c033590f59f5",
+      "bytes": 161768
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/cube/official_1.json": {
+      "sha256": "c609c03c5ff842fe9378820decc3c6a369c6603ae6d7faadabb0b0731a54864b",
+      "bytes": 181319
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/cube/official_42.json": {
+      "sha256": "6ecd8cfa2a5fb848321e2f1366973293f464a803ac1b19555955f3cb1f5b1d29",
+      "bytes": 179081
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/cube/unseen_history_0.json": {
+      "sha256": "756ef082cdb05eaf9c4bfbe8062a87661893e87d5f81b703802427f8593ed5dd",
+      "bytes": 163700
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/cube/unseen_history_1.json": {
+      "sha256": "b69422d4a4375aafd7b44f5449a1a4e719b0c77ec06ad1a42d3f9593a7d1af16",
+      "bytes": 181829
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/cube/unseen_history_42.json": {
+      "sha256": "da1af99ad2caddd7f8b4d7b88a67d2db33bbc7b5ef8de9e55bed191399ffbeb8",
+      "bytes": 179720
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/pusht/cold_42.json": {
+      "sha256": "147b23dd8a38cbe0845f5f82ff4a3aa7ceff0c76e86b328ca0285ddebcd989e8",
+      "bytes": 83716
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/pusht/official_0.json": {
+      "sha256": "ccd66f620006684ecc2e46794a065836967b472e55166687fe4cbd2642a3a38c",
+      "bytes": 164292
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/pusht/official_1.json": {
+      "sha256": "4dee7ab09cec54ebd1d2aea9de0acc4ed9203a40de098e205fec1b0f665f93f2",
+      "bytes": 170111
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/pusht/official_42.json": {
+      "sha256": "421ebdc098d3d5409b7b91048afbab4a24de6f16a3f368ca09d316d74e403552",
+      "bytes": 168117
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/pusht/unseen_history_0.json": {
+      "sha256": "50bfe1bac6ba6bc21be2192a601095c275b31fedbaef36975c2fb19100361144",
+      "bytes": 166431
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/pusht/unseen_history_1.json": {
+      "sha256": "1b06f6cdd872204d47de673080e2f9a20e26043e680950f28a4ae45d277f51d6",
+      "bytes": 172815
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/pusht/unseen_history_42.json": {
+      "sha256": "bfa18b03de6571d8040ff617ba7c8eb62baae35cc634c61fdef2544459763128",
+      "bytes": 169046
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/reacher/cold_42.json": {
+      "sha256": "e1b8615d3c690de3d577693adea4d58401389594c940ec63d0de9eb5ccf022f5",
+      "bytes": 79096
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/reacher/official_0.json": {
+      "sha256": "bbf1e5d1399a2566ce1d73a44878d8d99e8b2d84a095d0b936a7b6e032558397",
+      "bytes": 157569
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/reacher/official_1.json": {
+      "sha256": "79590cc63c3f4f577a586af9ac5705e9408abd89d1a0fdf3a2d97dc39bdbef2b",
+      "bytes": 153876
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/reacher/official_42.json": {
+      "sha256": "43bb0edf93d7b562c6dd9ed4cda518ae95741469f2b2f8ca5072e8d676cc94a5",
+      "bytes": 157403
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/reacher/unseen_history_0.json": {
+      "sha256": "6bd6315599ad49cf1d9f9c8761d8bd56b8f3f0e98a24f13351bd004361b7f2f0",
+      "bytes": 159460
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/reacher/unseen_history_1.json": {
+      "sha256": "944f49442eb1763f887ae96b2371cf3ff1018f3a2da54da75b1b5d7e4a40c0f6",
+      "bytes": 149801
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/reacher/unseen_history_42.json": {
+      "sha256": "a0dfce4702d314d0bc7fbd0e90ccc8645eb7960065cef352fb250837c6d5624f",
+      "bytes": 159577
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/tworoom/cold_42.json": {
+      "sha256": "62732f937fbcfa2772d718b1c7293d23007d01e6ab147b02fb8ea2a1f53440c7",
+      "bytes": 33038
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/tworoom/official_0.json": {
+      "sha256": "c07edd930dc0c2dbd8499eb3f75b67d7d6981610ff5b3efbe308d8b79bab34dd",
+      "bytes": 69890
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/tworoom/official_1.json": {
+      "sha256": "857836a5cc9ce74a7ba7f5da7cae6ff92bd0a08698ba0c546c2868f07cdd33dc",
+      "bytes": 69110
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/tworoom/official_42.json": {
+      "sha256": "3380de0101fe900bf9bd15c5033094da100be1f8feb017a31b5e40da98306bb3",
+      "bytes": 66577
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/tworoom/unseen_history_0.json": {
+      "sha256": "9f26322a43fc70abf7bcf9b37457923e943b99b5855dfdfd5d03e657671f472e",
+      "bytes": 69942
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/tworoom/unseen_history_1.json": {
+      "sha256": "ec7029fc1cd140e79fd50e9e66f83867aa794aff0f12bfc4d1b0a2c00a23badc",
+      "bytes": 69185
+    },
+    "results/shared/public/tracker_shared_full_42_local/primary/tworoom/unseen_history_42.json": {
+      "sha256": "ddd1e87b5df8c44c52872b915eb9c98025f37b9659d8286dec0dd345ca15abe1",
+      "bytes": 66877
+    }
+  }
+}

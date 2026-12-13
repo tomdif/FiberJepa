@@ -4,6 +4,8 @@
 
 [Download seed 0](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-policy.zip) · [SHA-256 manifest](../artifacts/shared-policy.json) · [Inference code](../../fiber/shared/policy.py) · [Search](../../fiber/shared/passage.py) · [Example](../../examples/shared.py) · [Unit tests](../../tests/test_shared_tracker.py)
 
+[Public comparison across three fits](familiar.md) · [First report](familiar-first.md) · [Independent check](confirmation/README.md)
+
 ## Try the model
 
 Run from the repository root with Python 3.11 or later. The example needs no archive data or simulator.

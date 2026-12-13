@@ -23,6 +23,18 @@ The example above holds the predicted endpoint fixed. Push-T Pro leaves the push
 
 We also tested what happens when another group supplies the plans. On [D-JEPA’s independent PushT choices](benchmarks/decision/README.md), a supervised Fiber selector picked **246 / 256** successful pushes against **223 / 256** for the released relational checkpoint. A direct predictor and a command-only selector both picked **245**. The result supports the selector in this setting. It leaves open whether our extra training target helps or whether the gain carries over to online control.
 
+## One model across four tasks
+
+[Fiber-JEPA Shared](benchmarks/shared/policy.md) uses one 3.01M-parameter checkpoint for navigation, reaching, cube manipulation and pushing. It receives RGB images and a short action history. Its planner has the same settings across tasks and receives no task ID.
+
+On [familiar public starts](benchmarks/shared/familiar.md) Shared solved **3,583 of 3,600 attempts** across three training seeds. PushT improved from 631 to 886 solves out of 900. INTACT E5 Direct solved 803 of those pushes with the same feedback cadence. These totals repeat 300 draws per task. The [new evaluation protocol](benchmarks/shared/confirmation/README.md) sets aside other episodes and generated scenes.
+
+```bash
+python -m pip install -e ".[contour]"
+python tools/artifacts.py fetch shared-policy
+python -m examples.shared
+```
+
 ## Try it on CPU
 
 Use Python 3.11 or 3.12. This example fits a delayed response to 2,048 simulated transitions and constructs two plans. It needs no GPU, checkpoint, simulator or dataset.
