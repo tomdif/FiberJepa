@@ -46,9 +46,9 @@ def prefix(p, k, s, c):
     return (p, k, s, c["index"], c["row"], c["episode"], c["start"], c["kind"])
 
 
-def extract(raw):
+def extract(raw, *, settings=TRIALS, bundle="unified-placement", base=OUT, expected=None):
     reg, _ = lock()
-    manifest = inventory("unified-placement")
+    manifest = inventory(bundle)
     seen = set()
     text = io.StringIO()
     w = csv.writer(text, lineterminator="\n")
@@ -56,18 +56,21 @@ def extract(raw):
     data = sources()
     for p in PANELS:
         tasks, digest = data[p]
-        for k, setting in TRIALS.items():
+        for k, setting in settings.items():
             for s in FITS:
                 rel = Path(p) / str(s) / (k + ".json")
-                address = str(OUT / rel)
+                address = str(base / rel)
                 seen.add(address)
                 check(sha((raw / rel).read_bytes()) == manifest[address]["sha256"], "Release")
                 doc = read(raw / rel)
-                cfg = reg["panels"][PUSH].copy()
-                who = reg["policies"][str(s)]["unified"].copy()
-                if k != "original":
-                    who.update(placement=asdict(setting))
-                cfg.update(panel=p, source=digest, policy=who, lock="development", variant=k)
+                if expected is not None:
+                    cfg = expected(reg, p, digest, s, k, setting)
+                else:
+                    cfg = reg["panels"][PUSH].copy()
+                    who = reg["policies"][str(s)]["unified"].copy()
+                    if k != "original":
+                        who.update(placement=asdict(setting))
+                    cfg.update(panel=p, source=digest, policy=who, lock="development", variant=k)
                 check(doc["config"] == cfg, "Policy or source")
                 for r, c in zip(doc["records"], tasks, strict=True):
                     check(all(r[t] == c[t] for t in ("row", "episode", "start")), "Task")
@@ -76,7 +79,7 @@ def extract(raw):
     return text.getvalue()
 
 
-def decode(text):
+def decode(text, settings=TRIALS):
     source = csv.reader(io.StringIO(text))
     check(tuple(next(source)) == HEAD, "Header")
     data = sources()
@@ -85,7 +88,7 @@ def decode(text):
     for p in PANELS:
         tasks, _ = data[p]
         out[p] = {}
-        for k in TRIALS:
+        for k in settings:
             a = np.empty((len(tasks), 3), int)
             for j, s in enumerate(FITS):
                 for i, c in enumerate(tasks):
@@ -107,10 +110,10 @@ def rank(out):
     return min(out, key=lambda k: (-out[k]["points"], out[k]["cost"], k))
 
 
-def compare(text):
-    data = decode(text)
+def compare(text, settings=TRIALS, baseline="original"):
+    data = decode(text, settings)
     result = {}
-    for k in TRIALS:
+    for k in settings:
         trial_score = cost = 0
         item = {}
         for p, table in data.items():
@@ -121,7 +124,7 @@ def compare(text):
             cost += w * c
             item[p] = dict(
                 **describe(a, 90),
-                versus={str(t): pair(a, table["original"], t) for t in (25, 50, 75, 90)},
+                versus={str(t): pair(a, table[baseline], t) for t in (25, 50, 75, 90)},
             )
             if p == "composed":
                 item[p]["strata"] = {
