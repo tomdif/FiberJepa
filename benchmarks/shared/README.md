@@ -1,0 +1,76 @@
+# Can one Fiber policy handle four different tasks?
+
+**One 2.66M-parameter model solved 247 of 256 validation cases from a standing start.** With the same controller and the same settings in all four simulators, it matched the specialists on three tasks and trailed by seven on PushT. This first experiment selected a rule on validation cases. The separate [matched training design](design.md) sets aside new episodes before comparing the next models.
+
+[Inputs and protocol](design.md) · [Every validation result](pilot.csv) · [Policy configurations and scores](pilot.json) · [Failure replays](pilot-misses.json) · [Download weights and every action](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-pilot.zip) · [Checksums](../artifacts/shared-pilot.json)
+
+## What is shared?
+
+A single CNN reads the current scene and desired scene. It predicts a plan from the difference between their learned representations and five previous commands. A recurrent model predicts future representations under these moves. The first three visual coordinates are trained to follow the first three control coordinates. Every task uses one set of weights, including the proposal and prediction heads. No model input specifies the simulator or requested number of outputs. A thin [adapter](../../fiber/shared/interface.py) resizes images to 112 × 112, appends zeros to short action histories and discards unused outputs.
+
+The [initial pooled model](../../experiments/shared/plain.py) learned from 1,477,421 training frames. It saw 24,000 equal-mix batches of 128 windows. One fit uses 2,655,791 parameters for all four tasks. The old separate neural policies have four independent checkpoints. The specialists also vary their image processing, training and planning by environment. These comparisons measure whole systems at different training and search costs. All four environments were represented in training.
+
+## Starting without past actions
+
+Each row uses the same 64 validation episodes per task. A start and an image 25 commands later define each goal. Each method gets up to 50 commands in the simulator. The last column charges 50 for a miss. The first two rows can change the model by task. Every other row uses the identical pooled checkpoint. Only the planning rule changes between rows.
+
+| Control rule | TwoRoom | Reacher | Cube | PushT | By 25 | By 50 | Mean commands |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Separate neural weights | 64 | 43 | 64 | 58 | 197 | 229 | 20.70 |
+| Specialists | 64 | 63 | 64 | 63 | 223 | 254 | 18.73 |
+| Commit 25, correct endpoint | 64 | 53 | 64 | 56 | 201 | 237 | 20.03 |
+| Commit 25 without correction | 64 | 55 | 64 | 56 | 203 | 239 | 19.79 |
+| Shorten the remaining plan every five moves, correct endpoint | 64 | 62 | 64 | 56 | 244 | 246 | 16.58 |
+| Always look 25 moves ahead | 62 | 31 | 46 | 18 | 112 | 157 | 29.18 |
+| Start with a 15-move plan | 64 | 62 | 58 | 45 | 228 | 229 | 14.02 |
+| **Shorten the plan every five moves, no correction** | **64** | **63** | **64** | **56** | **247** | **247** | **16.31** |
+
+The last rule, `bare`, plans 25, 20, 15, 10 and 5 moves as it approaches a deadline. It executes five moves, then observes the actual scene again. If needed, it repeats this schedule once. Replanning with a fixed 25-step lookahead instead lost 90 successes. Asking the model to finish soon appears important. Final endpoint correction had little benefit on this panel.
+
+When the controller could read the preceding five recorded actions, `bare` solved 249 of 256. The specialists solved 255 and separate neural policies solved 238. All variants, including unsuccessful ones, appear in the [score file](pilot.json). The 4,096 trials reuse the same 256 starts. They are exploratory and do not measure uncertainty across training seeds.
+
+## What went wrong?
+
+We [replayed](../../experiments/shared/misses.py) every failure from the last row after scoring. The analysis alone reads simulation state. The specialists missed the same one Reacher and one PushT case. The arm came within 0.0685 radians on its worse joint against a required 0.05. The missed PushT start had no detectable blue fingertip in the initial image. It never made contact.
+
+On **all seven extra PushT misses**, by step 25 the fingertip was within 10 units of its target. The simulator requires combined fingertip and block position error below 20 and rotation error below 20° at the same time. The controller got the fingertip back but displaced the block incorrectly. Four of these blocks never met both block tolerances. Three did so for 5, 7 and 11 commands respectively, always with the fingertip too far away. The second 25 commands recovered none.
+
+| Index | Source / start | Finger error at 25 | Block error at 25 | Angle error at 25 | Steps with block alone correct |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 7 | 4006 / 89 | 4.5 | 120.9 | 72.8° | 0 |
+| 25 | 1615 / 75 | 327.5 | 0.0 | 0.0° | 50 |
+| 32 | 2609 / 37 | 6.8 | 49.4 | 23.1° | 0 |
+| 46 | 3986 / 50 | 2.3 | 29.1 | 0.5° | 0 |
+| 50 | 2679 / 40 | 1.0 | 36.2 | 20.9° | 5 |
+| 52 | 2500 / 49 | 1.7 | 11.7 | 25.1° | 7 |
+| 53 | 2017 / 66 | 10.0 | 28.7 | 2.9° | 11 |
+| 59 | 3430 / 45 | 4.5 | 63.6 | 43.9° | 0 |
+
+The raw PushT trace columns are fingertip error, block position error, wrapped degrees, combined position error and the larger of the two normalized grading errors. Reacher columns are the two raw absolute joint errors and their wrapped equivalents. The first two are graded.
+
+## Reproduce
+
+For the pilot, no download is required to recount the compact tables. The next two commands verify the model and action archive and check all 4,096 trajectories against it.
+
+```bash
+python -m experiments.shared.pilot
+python tools/artifacts.py fetch shared-pilot
+python -m experiments.shared.pilot --raw
+```
+
+To run the simulators, prepare the [standard environment and data](../../docs/standard.md#environment-and-data). The validation sampler reads the restricted split files from `clear-models`. The separate baseline weights are in `development-models` and `standard-models`. For a fresh run use another checkout without the archived output files. The first run used [this source revision of the data loader](https://github.com/tomdif/FiberJepa/blob/088c6eb/experiments/shared/data.py). The newer loader takes the original training set by default.
+
+```bash
+source scripts/env.sh
+python tools/artifacts.py fetch clear-models development-models standard-models
+for task in tworoom reacher cube pusht
+do
+    python -m scripts.small_rgb "$task"
+done
+python -m experiments.shared.plain
+python -m experiments.shared.develop --history both
+python -m experiments.shared.specialists
+python -m experiments.shared.misses --output results/shared/my-replays.json
+```
+
+For the next [joint training study](design.md), `python -m experiments.shared.fit` trains the extended policy on a smaller, restricted pool. The control uses `--variant plain` with the same examples and update budget. These fits use a separate output path and held-out split.

@@ -75,7 +75,7 @@ python tools/artifacts.py fetch standard-models multi-models
 - **Predict interactions.** A [shared encoder and action-conditioned predictor](fiber/pro/model.py) learn future embeddings alongside explicit motion targets. Hand-designed visual features, task geometry and search contribute to the result.
 - **Execute and observe.** The [Push-T Pro controller](fiber/pro/policy.py) executes one action and replans from the next RGB observation. Other tasks use their own control intervals.
 
-This repository contains task-specific systems. Their sensing, supervision and planners differ. A single set of weights does not solve all the tasks.
+The published benchmark systems use task-specific weights and planning rules. A separate [shared model experiment](benchmarks/shared/README.md) asks how much survives without those choices. One set of weights, no task ID and one fixed schedule solved **247 of 256 validation starts** across TwoRoom, Reacher, Cube and PushT. The specialists solved 254. All seven additional misses were on PushT. The [replays](benchmarks/shared/pilot-misses.json) show why reaching the fingertip target alone is insufficient.
 
 ## Push-T Pro
 

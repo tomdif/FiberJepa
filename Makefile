@@ -26,6 +26,7 @@ evidence:
 	$(PYTHON) tools/check_ablations.py
 	$(PYTHON) tools/check_standard.py
 	$(PYTHON) -m experiments.performance.catalog
+	$(PYTHON) -m experiments.shared.pilot
 	$(PYTHON) -m experiments.transfer.analyze
 	$(PYTHON) -m experiments.replication.analyze
 	$(PYTHON) -m experiments.decision.analysis
