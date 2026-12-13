@@ -21,13 +21,17 @@ from .analyze_adapters import METHODS, STORE, panels, read, text
 from .maze_audit import CONTROL, METHOD, PANELS, SHIFTS, TEST
 from .references import COHORTS, HERE, ROOT, verify
 from .registry import check, sha
+from .slope_report import METHODS as OBJECTIVES
+from .slope_report import SETTINGS as CONFIGS
 
 PIN = {"numpy": "1.26.4", "pandas": "2.3.3", "scipy": "1.13.1"}
-CATEGORIES = {**METHODS, "transport": METHOD, "off": CONTROL}
+CATEGORIES = {**METHODS, **OBJECTIVES, "transport": METHOD, "off": CONTROL}
 TARGET = HERE / "frontier"
 
 
 def settings(kind):
+    if kind in CONFIGS:
+        return CONFIGS[kind]
     if kind == "transport":
         return PANELS
     if kind == "off":
@@ -73,6 +77,8 @@ def arrange(kind, root, traces, directory):
     """Restore the upstream folder layout without copying any evaluation data."""
     method = CATEGORIES[kind]
     name = "maze" if kind in ("transport", "off") else kind
+    if kind in OBJECTIVES:
+        name = "slope"
     manifest = read(HERE.parent / "artifacts" / f"paar-{name}.json")["files"]
     for panel in settings(kind):
         for tag in ("frozen", "adajepa_v2"):
