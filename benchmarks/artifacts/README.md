@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-154 ZIP archives contain **95,851 files** including **311 PyTorch checkpoints**. Downloading all of them takes 9,242.2 MB. The installed files occupy 12.49 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+155 ZIP archives contain **95,971 files** including **311 PyTorch checkpoints**. Downloading all of them takes 9,251.9 MB. The installed files occupy 12.52 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -178,6 +178,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [unified-response](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-response.zip) | 19.9 | 144 | RGB response calibration on 256 practice scenes, three actuator settings, eight policies and three fits. All 18,432 sequences, effective command digests and replay receipts | [SHA-256](unified-response.json) |
 | [unified-retries](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-retries.zip) | 5.1 | 48 | All 6,144 action traces for 16 registered alternative partitions of the retry window on development episodes | [SHA-256](unified-retries.json) |
 | [unified-rollout-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-rollout-models.zip) | 162.7 | 12 | Twelve continuous or restarted training checkpoints for the local motion comparison. Four conditions across three fits | [SHA-256](unified-rollout-models.json) |
+| [unified-rollout](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-rollout.zip) | 9.7 | 120 | 11,520 practice attempts under five training conditions with independent replay receipts and complete requests | [SHA-256](unified-rollout.json) |
 | [unified-secants](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-secants.zip) | 16.4 | 192 | All 18,432 search comparisons using three matched fits and two camera intervals with action logs and native replay receipts | [SHA-256](unified-secants.json) |
 | [unified-short](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-short.zip) | 9.9 | 48 | Full actions and replay receipts for 16,128 supplementary Unified attempts on the earlier short case list | [SHA-256](unified-short.json) |
 | [unified-spans](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-spans.zip) | 19.6 | 96 | Sixteen ten-command camera schedules across 384 practice tasks and three fits. Every command of all 18,432 trials | [SHA-256](unified-spans.json) |
