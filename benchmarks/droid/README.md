@@ -2,6 +2,8 @@
 
 [Scores](summary.json) · [Every window](windows.csv) · [Pre-evaluation registry](lock.json) · [Weights](https://github.com/tomdif/FiberJepa/releases/download/research-v1/droid-models.zip) · [Actions and checks](https://github.com/tomdif/FiberJepa/releases/download/research-v1/droid-runs.zip)
 
+[Full comparison with released optimizers](references.md) · [Per-clip head-to-head data](reference-clips.csv)
+
 ## Results
 
 On the 16 curated clips the three full fits have mean Fréchet skills **0.5586, 0.4953 and 0.5391**. Their average is **0.5310**. All 48 fit-by-clip scores are positive. Averaging fits per clip before comparing, the full prediction beats its straight-path control on 14 clips and loses on two. It beats the separately trained aligned control on nine and loses on seven. The sample is small, deliberately selected and public.

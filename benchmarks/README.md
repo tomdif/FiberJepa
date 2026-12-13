@@ -49,7 +49,7 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 - [Space](paarbench/turns/protocol.md) tests whether contact modeling and recovery transfer to 1,350 further source episodes.
 
 - The [Orbit protocol](paarbench/orbit/protocol.md) covers the image-only controller, its rotation control and the training objective ablation.
-- [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The completed Fiber rows above do not imply a completed head-to-head comparison.
+- [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The [DROID comparison](droid/references.md) covers all 16 clips, three released checkpoint families and a separate learning rate check. The four simulator comparisons are tracked separately.
 
 ## Verify the results
 
