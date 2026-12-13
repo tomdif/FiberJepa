@@ -16,6 +16,16 @@ Each fit measures the same 131,072 new rollouts. Qualification uses a visual tur
 
 There are 33,218 generated training pairs at 25 commands. Multiple paths share starts and source episodes. These frequencies describe the generated training data. Performance needs a separate evaluation.
 
+## Trained models
+
+[All six new checkpoints](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-hindsight.zip) · [Original three checkpoints](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-proposals.zip) · [Pairing, initialization and fit records](fits.json)
+
+Each checkpoint has 3,588,993 parameters and can run alone. The [audit](../../../experiments/shared/loop_bench.py) checks the archive hashes, every retained weight, the batch schedule and the common initialization of the six new learners within each seed. Run the following after restoring the weights.
+
+```bash
+python -m experiments.shared.loop_bench weights
+```
+
 ## Reproduction
 
 Use the [restricted training split](../design.md), training archives, original component fits, [palette](../palette.json), [feature caches](../../../experiments/shared/parts_cache.py) and [Unified fits](../unified.md). The generated RGB and archived reset vectors stay local. Keep the same simulator and rendering backend. The [initial check](design.md) explains why both images come from the new trajectory.
