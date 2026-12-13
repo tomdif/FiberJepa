@@ -20,7 +20,7 @@ On two changes of dynamics in the [point-maze study](maze/README.md), Fiber Tran
 
 ## A controller for known outlines
 
-[Space](revisit/README.md) changed how the controller predicts motion and recovers on bars and squares. On the familiar Shift draws this raised success from 89.11% to **98.96%** by command 100. The matched motion control scored **99.41%**. Both received an image after every action. The [Branch design](branch/protocol.md) separately tests learned choices with only one observation every five commands.
+[Space](revisit/README.md) changed how the controller predicts motion and recovers on bars and squares. On the familiar Shift draws this raised success from 89.11% to **98.96%** by command 100. The matched motion control scored **99.41%**. Both received an image after every action. In a separate [Branch test](branch/README.md), the controller saw one image every five commands. Predicting possible follow-ups gained 1.81 points by ten on 1,600 fresh regular starts. By 25 the gain was 0.08 points.
 
 [Orbit](orbit/README.md) reached 89.11% on Shift and 99.06% on regular tasks over three fits. Trying visually identical angles improved Shift by 16.37 points [13.69, 19.04]. Dropping the future embedding loss scored 91.48% on Shift. This controller has a catalogue of all seven outlines, uses state supervision in training and replans from the image at every command.
 

@@ -27,13 +27,15 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-103 ZIP archives contain **38,034 files** including **247 PyTorch checkpoints**. Downloading all of them takes 5,771.4 MB. The installed files occupy 7.24 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+105 ZIP archives contain **39,392 files** including **247 PyTorch checkpoints**. Downloading all of them takes 6,131.2 MB. The installed files occupy 8.15 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
+| [branch-fresh](https://github.com/tomdif/FiberJepa/releases/download/research-v1/branch-fresh.zip) | 286.3 | 1,085 | Five-command replanning on the fresh PushObj population with action sequences, checkpoint errors, frame digests and proposal receipts | [SHA-256](branch-fresh.json) |
 | [branch-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/branch-models.zip) | 17.5 | 36 | Five ways of learning the consequences of each first push, three training seeds and matched decision-tree validation. Requires orbit-controls | [SHA-256](branch-models.json) |
 | [branch-pilot](https://github.com/tomdif/FiberJepa/releases/download/research-v1/branch-pilot.zip) | 18.5 | 66 | Five-command replanning on the pilot PushObj population with action sequences, checkpoint errors, frame digests and proposal receipts | [SHA-256](branch-pilot.json) |
 | [branch-points](https://github.com/tomdif/FiberJepa/releases/download/research-v1/branch-points.zip) | 6.6 | 12 | Six Branch score controls with either a single endpoint target or three follow-up quantities at the nominal pose | [SHA-256](branch-points.json) |
+| [branch-public](https://github.com/tomdif/FiberJepa/releases/download/research-v1/branch-public.zip) | 73.6 | 273 | Five-command replanning on the public PushObj population with action sequences, checkpoint errors, frame digests and proposal receipts | [SHA-256](branch-public.json) |
 | [clear-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/clear-models.zip) | 51.5 | 46 | Restricted retraining, episode lists and model digests for transfer experiments | [SHA-256](clear-models.json) |
 | [clear-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/clear-runs.zip) | 5.1 | 76 | CLEAR-LeWM strict and moderate task outcomes, control streams and protocol audits | [SHA-256](clear-runs.json) |
 | [contour-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/contour-models.zip) | 3.7 | 12 | Twelve contact-frame checkpoints, including the T-only and representation-loss controls | [SHA-256](contour-models.json) |

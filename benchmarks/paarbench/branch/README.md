@@ -4,6 +4,8 @@ Imagine two ways to move a block. The first gets very close to the goal but trap
 
 [Live test protocol](protocol.md) · [Registration](registration.json) · [Networks](../../../fiber/branch/) · [Training and evaluation](../../../experiments/branch/) · [Original motion forecasts](../orbit/README.md)
 
+**Result.** On 1,600 fresh regular starts the new opening choice improved success by command 10 from **79.13% to 80.94%**. The gain of 1.81 percentage points fell short of our 2-point target. The difference was near zero by command 25. [See the simulator results](#fresh-simulator-results).
+
 ## How the prediction works
 
 1. **Propose paths.** The original Fiber construction turns a desired pusher path into actuator commands using a fitted response. A single frozen motion model predicts ten steps. Two rounds of 192 paths leave eight diverse options. Only the first five commands commit the robot.
@@ -56,6 +58,55 @@ These are **development** scores on 200 regular and 100 shifted draws (50 bars a
 
 Repeated embedding choices reached 202/300 by ten but finished at 280/300. Using them for the opening alone reached 201 and 288 respectively. The bank scored 189 and 289. The final gap is a warning against assuming that a short-horizon estimator will recover from a long history of mistakes. The [fresh study](protocol.md) uses different source episodes and also evaluates the original public draws separately.
 
+## Fresh simulator results
+
+[54,250 trials](fresh.csv) · [Candidate hashes](fresh-receipts.json) · [Curves and paired comparisons](fresh.json) · [Actions, image hashes and grade records](../../artifacts/branch-fresh.json)
+
+We used every registered source and method. The regular panel has 400 new episodes from each of T, L, Z and +. Shift has 50 each of the bar, small tee and square. All versions start from the same images with identical first proposals. The bank chooses from the original predictions. Each trained rule uses three selector fits and the same frozen motion model. A rule beginning with `open_` selects only the first five actions. The bank chooses the remaining actions. Each test continues to 100 and counts the first joint success at five-command intervals. Tables average each fit equally. Repeats of the same start count as a single unit of evidence.
+
+| Selection rule | Regular by 10 | By 25 | By 100 | Shift by 10 | By 25 | By 100 |
+|---|---:|---:|---:|---:|---:|---:|
+| `bank` | 79.13% | 90.19% | 98.19% | 50.67% | 68.67% | 96.67% |
+| `open_embed` | 80.94% | 90.27% | 98.10% | 51.56% | 69.33% | 95.56% |
+| `open_point` | 79.04% | 89.54% | 97.92% | 50.00% | 67.78% | 94.44% |
+| `open_direct` | 78.96% | 89.77% | 97.77% | 52.67% | 70.22% | 96.22% |
+| `embed` | 81.04% | 89.90% | 97.27% | 51.56% | 66.89% | 90.22% |
+| `open_single` | 79.31% | 90.08% | 98.00% | 50.44% | 69.33% | 95.56% |
+| `open_motion` | 75.44% | 88.21% | 97.67% | 46.22% | 65.78% | 94.22% |
+| `open_instant` | 72.42% | 87.33% | 97.73% | 43.33% | 63.78% | 93.11% |
+| `open_branch` | 80.42% | 90.33% | 97.92% | 52.00% | 69.33% | 95.56% |
+| `point` | 79.42% | 88.98% | 96.71% | 50.67% | 67.78% | 88.00% |
+| `direct` | 79.02% | 89.56% | 97.83% | 52.00% | 70.44% | 94.00% |
+
+### Did the forecast help?
+
+The opening embedding reached 3,885 hits in 4,800 attempts by command 10. The bank hit on 1,266 of 1,600 starts. We reuse its one outcome for each fit of the learned selector. Gains and losses count paired attempts. The intervals resample the 1,600 whole sources within shapes, with 98⅓% coverage per comparison.
+
+| Opening embedding against | Gains | Losses | Net by fit (0, 42, 3072) | Gain in points | Adjusted interval |
+| --- | ---: | ---: | --- | ---: | --- |
+| Bank | 248 | 161 | 26, 34, 27 | +1.81 | +0.25 to +3.40 |
+| Direct outcome ranker | 229 | 134 | 40, 36, 19 | +1.98 | +0.88 to +3.10 |
+| Nominal target only | 215 | 124 | 32, 42, 17 | +1.90 | +0.88 to +2.96 |
+
+All three intervals exclude zero. **The registered decision was negative** because the bank comparison also required a point estimate of at least +2.00. The comparison with the nominal target changes both the target neighborhood and compression. It does not distinguish their contributions.
+
+By 25, the opening rule had 77 gains and 73 losses against the bank, +0.08 points [−0.67, +0.85]. By 100, the difference was −0.08 [−0.60, +0.44]. On Shift the gain by ten was +0.89 [−4.44, +6.44]. All three are descriptive 95% intervals. Using the embedding repeatedly **lost** 0.92 points by 100 on regular shapes and 6.44 on Shift. Predicting which opening leaves a good second move is useful for a short deadline. It did not reliably improve recovery later in the episode.
+
+## Original public draws
+
+[13,650 trials and archived reference](public.csv) · [Candidate hashes](public-receipts.json) · [Full analysis](public.json) · [Run archives](../../artifacts/branch-public.json)
+
+The public study reused 600 regular draws from 548 sources and 450 Shift draws from 411 sources. We matched the upstream reference to the same starts. All public results are descriptive. The [published AdaJEPA v2 records](../upstream.csv) involve different training, sensors, planning, supervision and compute. Our selector comparisons use a fitted motion predictor with supervised labels and a known shape catalog. This is an independent evaluation and carries no official leaderboard rank.
+
+| Selection rule | Regular by 10 | By 25 | By 100 | Shift by 10 | By 25 | By 100 |
+|---|---:|---:|---:|---:|---:|---:|
+| `bank` | 78.83% | 88.50% | 97.67% | 46.67% | 68.67% | 94.67% |
+| `open_embed` | 80.22% | 89.28% | 98.17% | 48.44% | 69.41% | 94.37% |
+| `open_point` | 79.72% | 89.00% | 97.56% | 48.44% | 68.89% | 93.48% |
+| `open_direct` | 78.94% | 89.50% | 98.39% | 47.63% | 69.04% | 92.44% |
+| `embed` | 80.44% | 88.72% | 97.44% | 48.96% | 68.89% | 90.89% |
+| `adajepa_v2` | 10.67% | 51.17% | 69.67% | 6.00% | 26.89% | 40.89% |
+
 ## Reproduce
 
 The following verification uses the compact evidence already in the repository.
@@ -65,6 +116,8 @@ python -m experiments.branch.audit
 python -m experiments.branch.validation
 python -m experiments.branch.study check
 python -m experiments.branch.results pilot
+python -m experiments.branch.results fresh
+python -m experiments.branch.results public
 ```
 
 For independent controller runs follow [Orbit's simulator setup](../orbit/README.md). We used the pinned PAARBench version with its Python 3.9 environment alongside a separate PyTorch 2.8 environment for the controller. The two exchange pixels and commands. A policy cannot read outcomes from the connection. Fetch the motion checkpoint and the 21 selector weights with the archive tool.
@@ -74,6 +127,9 @@ python tools/artifacts.py fetch orbit-controls branch-models branch-points branc
 python -m experiments.branch.study check --weights
 python -m experiments.branch.validation --root results/branch/validation
 python -m experiments.branch.results pilot --root results/branch
+python tools/artifacts.py fetch branch-fresh branch-public
+python -m experiments.branch.results fresh --root results/branch
+python -m experiments.branch.results public --root results/branch
 python -m experiments.branch.study collect --study fresh --out runs/branch
 python -m experiments.branch.study collect --study public --out runs/branch
 ```
