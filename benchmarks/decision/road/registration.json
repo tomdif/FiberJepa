@@ -1,0 +1,236 @@
+{
+  "utc": "2026-12-13T13:05:09.710277+00:00",
+  "design": {
+    "files": {
+      "experiments/road/cache.py": "4fd5c4431ac13a2d4fd20f888758c57556e36f592993bc88445248b3a468b761",
+      "experiments/road/paths.py": "65326a701b135cf47d45a8ba86cd1db9d190ecde560353fe730e7b6352562d53",
+      "experiments/road/model.py": "1b7e18685a71a56a4e2fd30a5fe9459a3aecc05180b51000089c4bdd79609a50",
+      "experiments/road/reference.py": "8065403dd8d148861bf1173c5bd3ee057f151be00fabeffbae2db600f2840982",
+      "experiments/road/fitting.py": "2c8c54dd1a0fbf6509507006d8beb757861755b16e5e38b2989563af32e0d2cb",
+      "experiments/road/study.py": "15d2d2298d81919774102785726c1acdd4ae13802ff50d940a5bd607f836b7c3",
+      "experiments/road/report.py": "c1037ed24cab211999b72fc5c0e4d49196185ce6655df3e9e9444cf402d16f9b",
+      "experiments/decision/source.py": "9329409665f05e56a274423aa498ebe745fa87ffa84a4d2f90b339f5bae25c42",
+      "experiments/decision/study.py": "9fd117b1bc385838429173b52997044e6faa4657ad076c3733db676f2829a792",
+      "experiments/transfer/records.py": "5d24568c34217878776ef907f339ebe2f24660927eb26225e90a1f4730605a01",
+      "benchmarks/decision/road/protocol.md": "d96f67f438154f94b1ff7224793d6541da6cf476ed87ceb7c60eb4d8a7a85dd2",
+      "benchmarks/decision/road/development.json": "21db3226958f78c5fe5a5335f04b336785828b2b4dab3d051e4e925ab7e05a93"
+    },
+    "archive": "de2ade9b6c48e974f7f05681ae233c874244c702e239320b284ca2f9e73abb74",
+    "source": "d08304942e98542d7fc1d3c0da2f0c68f439114a0dfe9125ed0802a18f64699b",
+    "draws": {
+      "fit": 200,
+      "calibration": 50,
+      "test": 200
+    },
+    "methods": [
+      "native",
+      "fusion",
+      "mlp",
+      "relation",
+      "boundary_only",
+      "risk_relative",
+      "center",
+      "direct",
+      "point",
+      "field",
+      "direct_alone",
+      "point_alone",
+      "field_alone",
+      "field_12"
+    ],
+    "seeds": [
+      420883,
+      42,
+      3072
+    ],
+    "shuffle": 1529857,
+    "pairs": [
+      [
+        "field",
+        "native"
+      ],
+      [
+        "field",
+        "fusion"
+      ],
+      [
+        "field",
+        "mlp"
+      ],
+      [
+        "field",
+        "relation"
+      ],
+      [
+        "field",
+        "boundary_only"
+      ],
+      [
+        "field",
+        "risk_relative"
+      ],
+      [
+        "field",
+        "center"
+      ],
+      [
+        "field",
+        "direct"
+      ],
+      [
+        "field",
+        "point"
+      ],
+      [
+        "field",
+        "direct_alone"
+      ],
+      [
+        "field",
+        "point_alone"
+      ],
+      [
+        "field",
+        "field_alone"
+      ],
+      [
+        "field",
+        "field_12"
+      ],
+      [
+        "center",
+        "native"
+      ],
+      [
+        "direct",
+        "center"
+      ],
+      [
+        "point",
+        "center"
+      ],
+      [
+        "field_alone",
+        "native"
+      ],
+      [
+        "field_alone",
+        "direct_alone"
+      ],
+      [
+        "fusion",
+        "native"
+      ],
+      [
+        "mlp",
+        "native"
+      ],
+      [
+        "relation",
+        "native"
+      ],
+      [
+        "boundary_only",
+        "native"
+      ],
+      [
+        "risk_relative",
+        "native"
+      ]
+    ],
+    "epochs": [
+      6,
+      12,
+      24
+    ],
+    "margin": 0.005,
+    "center": 1.5,
+    "weight": 0.125
+  },
+  "training": {
+    "models": {
+      "relation": "e1f13b7990e5542045b30ee183341b813acbf98782426b1c580514f2b2aaf3e8",
+      "boundary_only": "25806c0a57338758310b29b72ca3ea2e7e66e19b0859704f18653da1d7053c23",
+      "risk_relative": "297ac30284d549ef2a6d8edc85cba1d8bb360c11c8f96c94a33a7882c6e0fc2f",
+      "direct_420883": "b6e6cadc87a4bb19f2216c06eb06b03f74200d56747b390be5879bd7ef87d170",
+      "point_420883": "1f762c45dd63ae71c54d55914c844a44998ecef6c0e303104a865af60cbe0415",
+      "field_420883": "147ea6148b234723a40b2c5e143208f1b0740071b1bddc24ee7c45af388095b7",
+      "direct_42": "a7cc404773e23a2e826b842554a2f13b310682916b24e9544b7bb9599fb13d2c",
+      "point_42": "748e13442939c03cfd49f29ba4ee7e52d1d1a6f7ac6a2c061084a9e43ab8380b",
+      "field_42": "6faf7e956af28c20ca26b2484e9e4f463b81926ed9a0268c710a0cd1d26a417b",
+      "direct_3072": "5c7b2a2c0e79dafd96b4497978427d86240d7e9670a65e20d3ba6f084c2acf68",
+      "point_3072": "c565f1c809260671d432e1ae7a5588fe32374c965b4044bcfa8cc1b6efbcecc3",
+      "field_3072": "a499e879ca7ed7742c4480845ad9b1c2222a05087ae38f4786303b40dc8cb613"
+    },
+    "parameters": {
+      "direct": 17164,
+      "point": 17164,
+      "field": 17164
+    },
+    "scores": {
+      "fusion": {
+        "epoch": 1,
+        "alpha": 1.0,
+        "calibration_PDMS_0_to_1": 0.8613373041152954
+      },
+      "mlp": {
+        "epoch": 19,
+        "alpha": 1.0,
+        "calibration_PDMS_0_to_1": 0.888245701789856
+      },
+      "relation": {
+        "epoch": 14,
+        "alpha": 1.0,
+        "calibration_PDMS_0_to_1": 0.8862666487693787
+      }
+    },
+    "switches": {
+      "boundary_only": {
+        "epoch": 16,
+        "alpha": 0.25,
+        "risk_weight": 0.0,
+        "margin": 0.02,
+        "OOF_metrics": {
+          "N": 250,
+          "PDMS": 93.89986419677734,
+          "delta_PDMS": 0.09363920241594315,
+          "NC": 100.0,
+          "TTC": 98.79999542236328,
+          "gain": 3,
+          "loss": 0,
+          "tie": 247,
+          "switched": 5,
+          "new_NC_failures": 0,
+          "new_TTC_failures": 0,
+          "mean_downside": 0.0,
+          "worst_log_delta": 0.0,
+          "log_delta_std": 0.0022912364716498198
+        },
+        "utility": 0.0007072683769944495
+      },
+      "risk_relative": {
+        "epoch": 8,
+        "alpha": 0.25,
+        "risk_weight": 0.0,
+        "margin": 0.005,
+        "OOF_metrics": {
+          "N": 250,
+          "PDMS": 93.97731018066406,
+          "delta_PDMS": 0.17108476161956787,
+          "NC": 100.0,
+          "TTC": 98.79999542236328,
+          "gain": 11,
+          "loss": 0,
+          "tie": 239,
+          "switched": 37,
+          "new_NC_failures": 0,
+          "new_TTC_failures": 0,
+          "mean_downside": 0.0,
+          "worst_log_delta": 0.013770839723292738,
+          "log_delta_std": 0.0020545085752680012
+        },
+        "utility": 0.0015053967586688786
+      }
+    }
+  }
+}
