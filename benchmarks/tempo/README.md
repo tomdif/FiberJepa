@@ -24,6 +24,8 @@ A [check of image quality](fractional/README.md) cut mean orientation error from
 
 [Alternative aim points](goalset/README.md) gave the proposal network a choice of closer, farther or sideways targets. A mixture broke even with 16 wins and 16 losses by move 25.
 
+[Local corrections](secant/README.md) use the first forecast round to fit a steering rule for the second. The version using the contact code gained 11 starts and lost 13.
+
 The [corner study](corners/README.md) asks how to slide a wedged object far enough to get a fingertip underneath it. On fresh L-shaped pieces against two walls, immediate Sweep finished 97.36% by move 80 compared with 82.45% for Ratchet. It finished just 1.20% by move 25. [Replay all 40,000 paths](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-corners.html), including 1,600 development paths. A [reproducibility note](recheck.md) covers a temporary working tree change and a fresh rerun of 3,440 corner and extension trials.
 
 [Learning from eight attempts on the same image](tournament/README.md) compares new proposal and ranking networks trained on 196,608 short practice attempts. The auxiliary losses improved prediction of future contact features, with little benefit for choosing a timely opening on validation starts.

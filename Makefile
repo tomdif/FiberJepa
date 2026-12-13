@@ -84,6 +84,7 @@ evidence:
 	$(PYTHON) -m experiments.tempo.handover verify
 	$(PYTHON) -m experiments.tempo.extra_report echo
 	$(PYTHON) -m experiments.tempo.extra_report goalset
+	$(PYTHON) -m experiments.tempo.extra_report secant
 	$(PYTHON) -m experiments.tempo.corner_report --pilot
 	$(PYTHON) -m experiments.tempo.corner_report
 	$(PYTHON) -m experiments.tempo.corner_forks slide pry
