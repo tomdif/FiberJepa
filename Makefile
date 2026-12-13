@@ -25,6 +25,8 @@ evidence:
 	$(PYTHON) -m experiments.transfer.analyze
 	$(PYTHON) -m experiments.replication.analyze
 	$(PYTHON) -m experiments.paarbench.analyze_frozen
+	$(PYTHON) -m experiments.orbit.study check
+	$(PYTHON) -m experiments.orbit.audit development
 	$(PYTHON) -m experiments.paarbench.analyze_adapters response
 	$(PYTHON) -m experiments.paarbench.analyze_adapters bridge
 	$(PYTHON) -m experiments.paarbench.frontier response bridge

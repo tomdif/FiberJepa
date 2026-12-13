@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-42 ZIP archives contain **20,621 files** including **149 PyTorch checkpoints**. Downloading all of them takes 1,769.9 MB. The installed files occupy 2.79 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+45 ZIP archives contain **20,655 files** including **155 PyTorch checkpoints**. Downloading all of them takes 1,775.9 MB. The installed files occupy 2.80 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -48,6 +48,9 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [long-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/long-runs.zip) | 3.3 | 42 | Fiber on H-JEPA tasks, auxiliary comparisons and episode audits | [SHA-256](long-runs.json) |
 | [multi-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multi-models.zip) | 31.8 | 17 | Multi-cube sensing, arm and grip models, state-only controls and calibration | [SHA-256](multi-models.json) |
 | [multi-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multi-runs.zip) | 144.2 | 76 | OGBench two, three, four and eight cubes, RGB controls and development runs | [SHA-256](multi-runs.json) |
+| [orbit-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/orbit-controls.zip) | 0.6 | 3 | Orbit predictors without the next-embedding objective, matched seeds and fitting schedule | [SHA-256](orbit-controls.json) |
+| [orbit-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/orbit-models.zip) | 0.6 | 3 | Three contact predictors trained on four PAARBench shapes, with learned actuator coefficients | [SHA-256](orbit-models.json) |
+| [orbit-pilots](https://github.com/tomdif/FiberJepa/releases/download/research-v1/orbit-pilots.zip) | 4.9 | 28 | PAARBench controller development and quick checks on the regular selection draws with exact replay | [SHA-256](orbit-pilots.json) |
 | [paar-bridge](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-bridge.zip) | 1.3 | 51 | PAARBench Bridge test and selection with per-replan metrics | [SHA-256](paar-bridge.json) |
 | [paar-charts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-charts.zip) | 2.8 | 2 | PushObj and PushT visual correction networks fitted to the optional PAARBench training data | [SHA-256](paar-charts.json) |
 | [paar-frozen](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-frozen.zip) | 8.7 | 63 | PAARBench PushObj and PushObj Shift, 3,150 replayed controller trials, commands and errors | [SHA-256](paar-frozen.json) |

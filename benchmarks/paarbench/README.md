@@ -10,6 +10,10 @@ There are two distinct experiments. The [controller protocol](frozen-protocol.md
 
 [Fiber Bridge](bridge.md) increased the Shift count to **181 / 450 (40.22%)** and reached **229 / 450 (50.89%)** on PushT. It solved more tasks than Frozen but had a larger median final error on joint failures. We include the [full benchmark metrics](frontier/bridge.json).
 
+## A controller for known outlines
+
+[Orbit](orbit/README.md) took 199 of 200 regular development draws by 100 commands. Unlike Covered, it has a catalogue of all seven outlines and replans from the image at every command. The [separate registered test](orbit/protocol.md) asks if it helps to try more than one visually identical orientation when the angle grader can tell them apart.
+
 ## Frozen controller
 
 [Registered source, weights and targets](frozen-lock.json) · [Per-draw first hits](frozen-first.csv) · [Full statistics](frozen-results.json) · [Commands and checkpoint errors](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-frozen.zip)
