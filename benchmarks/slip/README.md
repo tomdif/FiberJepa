@@ -6,6 +6,14 @@ The [held-out forecast check](forecast.md) found grip information in memory afte
 
 On the [development test](pilot/README.md), visual memory raised changed-grip success from 80.51% to 84.96% relative to the same mixed practice without memory. Adding both impulse targets reached 85.08%. The small difference was inconclusive.
 
+A [registered comparison](transfer/protocol.md) tests 18 trained models on 5,120 new puzzles and 256 new friction values. [The settings](transfer/settings.json), [grips](transfer/grip.json), [poses](transfer/cases.csv) and [hashes](transfer/lock.json) fix what each version sees. The six training conditions share a frozen Tempo backbone. Use the [first six fits](../artifacts/slip-fits.json) and [two additional seeds](../artifacts/slip-repeats.json) or repeat the training schedule below after building the [practice data](design.md).
+
+```bash
+for seed in 42 3072; do
+    python -m experiments.slip.fit static visual pressure shear motion label --seed "$seed" --out models/slip-repeats
+done
+```
+
 ## Can the effects of grip be seen?
 
 Yes. In the held-out practice groups, the same commands led to a mean final position difference of **36.15 image pixels** at the lowest grip and **39.83 pixels** at the highest, relative to the original setting. A target circle has a radius of 8.75 pixels after alignment. The 0.3 comparison is a replay check. Every measured pose in that replay was identical to its original.
