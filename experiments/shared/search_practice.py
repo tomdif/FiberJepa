@@ -95,7 +95,9 @@ def run(module, methods, seeds, steps, panels, raw, verify):
 def identity(module):
     check("ordinary" in module.TRIALS and module.TRIALS["ordinary"] is None, "No ordinary arm")
     name = module.EXPERIMENT
-    return ROOT / name, DOCS / name, "unified-" + name
+    # The shorter hindsight asset name belongs to the six fitted checkpoints.
+    suffix = "hindsight-practice" if name == "hindsight" else name
+    return ROOT / name, DOCS / name, "unified-" + suffix
 
 
 def tasks(module):

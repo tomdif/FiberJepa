@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-145 ZIP archives contain **94,594 files** including **290 PyTorch checkpoints**. Downloading all of them takes 8,776.5 MB. The installed files occupy 11.66 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+146 ZIP archives contain **94,666 files** including **290 PyTorch checkpoints**. Downloading all of them takes 8,782.9 MB. The installed files occupy 11.68 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -163,6 +163,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [unified-curves](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-curves.zip) | 25.8 | 288 | All 27,648 practice attempts, controllers, actuator requests and replay receipts for curved approaches at both image rates | [SHA-256](unified-curves.json) |
 | [unified-deadlines](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-deadlines.zip) | 10.8 | 36 | Reserve study of 834 long pushes and 856 additional routes, three controllers and three fits, with full actions and replay checks | [SHA-256](unified-deadlines.json) |
 | [unified-errors](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-errors.zip) | 3.8 | 18 | Independent native PushT replay. Per-command fingertip, block, orientation and contact diagnostics for 4,272 long and short trials | [SHA-256](unified-errors.json) |
+| [unified-hindsight-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-hindsight-practice.zip) | 6.3 | 72 | Two image rates, three path training conditions, three fits and 384 development starts. All 6,912 requests and physical replay receipts | [SHA-256](unified-hindsight-practice.json) |
 | [unified-hindsight](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-hindsight.zip) | 81.4 | 6 | Six complete 3,588,993-parameter fits using either rebalanced demonstrations or additional simulated outcomes. Three original fits remain available in shared-proposals | [SHA-256](unified-hindsight.json) |
 | [unified-interval](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-interval.zip) | 7.7 | 84 | Development of ten-command observations on PushT and FourRoom. All 8,064 sequences across 12 candidates and two controls | [SHA-256](unified-interval.json) |
 | [unified-options](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-options.zip) | 108.5 | 144 | Every path in the first search on 256 practice starts for all three fits. All 492,288 command arrays, model scores, predicted outcomes and native simulator grades | [SHA-256](unified-options.json) |
