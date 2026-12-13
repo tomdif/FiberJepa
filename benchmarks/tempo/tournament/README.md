@@ -6,6 +6,8 @@ This study creates new **practice data**. It does not score the [registered tran
 
 [Practice counts](practice.json) · [All seven training histories](fits.json) · [Data manifest](../../artifacts/tempo-tournament.json) · [Checkpoint manifest](../../artifacts/tempo-tournament-fits.json) · [Download practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-tournament.zip) · [Download seven networks](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-tournament-fits.zip)
 
+The [proposal](../rally/README.md) and [opening](../opening/README.md) follow-ups measure physical outcomes after closing the feedback loop on separate development tasks.
+
 ## How the practice was made
 
 The [generator](../../../experiments/tempo/tournament.py) draws 1,024 new shapes and views, 24 starts per pair and eight attempts per start. Six starts per group come from the normal generator. Eighteen are drawn from a larger pool using an approach-and-push distance heuristic. The filter uses initial placement only to choose practice problems. We recorded 196,608 attempts of 21 decisions each. The first 960 complete groups train the models. The last 64 are validation groups, with no sharing of attempts from the same group across the split.
