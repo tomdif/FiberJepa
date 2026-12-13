@@ -21,6 +21,7 @@ demo:
 evidence:
 	$(PYTHON) tools/jepa_index.py --check
 	$(PYTHON) tools/jepa_queries.py
+	$(PYTHON) tools/jepa_readmes.py
 	$(PYTHON) tools/check_pro.py
 	$(PYTHON) tools/check_ablations.py
 	$(PYTHON) tools/check_standard.py

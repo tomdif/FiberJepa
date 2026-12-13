@@ -1,6 +1,6 @@
 # What the other JEPAs optimize
 
-[Search 1,055 papers and inspect 72 projects](survey/README.md) for a broader view of JEPA designs, code and experiments. This page focuses on a smaller selection of releases and their terms.
+[Search 1,055 papers and inspect 89 projects](survey/README.md) for a broader view of JEPA designs, code and experiments. This page focuses on a smaller selection of releases and their terms.
 
 Different papers use the same family of prediction objectives for different purposes. Recognizing a scene, simulating the effect of an action and choosing the action are three distinct evaluations. Only a comparison with a matched observation interface, data regime, success condition and control budget can isolate a performance difference.
 

@@ -2,7 +2,7 @@
 
 **Give the same robot three possible pushes. Ask it which one leaves the easiest recovery if it slips.** That is the experiment we would prioritize. It links Fiber’s original idea, several ways to reach one endpoint, to a prediction a robot could use. A model can be excellent at forecasting motion and still choose the wrong push.
 
-[Search the index](#search-the-index) · [Papers](papers.jsonl) · [Code references](projects.jsonl) · [How we searched](coverage.md) · [Release terms](../related-work.md) · [Fiber design](../differences.md)
+[Search the index](#search-the-index) · [Seven experiments suggested by the code](alternatives.md) · [Papers](papers.jsonl) · [Code references](projects.jsonl) · [How we searched](coverage.md) · [Release terms](../related-work.md) · [Fiber design](../differences.md)
 
 ## Four decisions for the design
 
@@ -55,7 +55,7 @@ Fiber’s [history swap](../../benchmarks/slip/swap/) isolates one risk. On prev
 
 ## Search the index
 
-The two tools use the Python standard library. There are **1,055 paper records** and **72 selected repositories**. Topic labels come from simple keyword rules. A match means the topic appears in a title, abstract or README. The [coverage report](coverage.md) explains the difference between a keyword hit, a paper about a method and a verified experiment.
+The three tools use the Python standard library. There are **1,055 paper records** and **89 selected repositories**. Topic labels come from simple keyword rules. A match means the topic appears in a title, abstract or README. The [coverage report](coverage.md) explains the difference between a keyword hit, a paper about a method and a verified experiment.
 
 ```bash
 python tools/jepa_index.py --titles --topic planning
@@ -64,6 +64,8 @@ python tools/jepa_index.py --only code --topic sensing
 python tools/jepa_index.py 2609.24749
 python tools/jepa_index.py --check
 python tools/jepa_queries.py
+python tools/jepa_readmes.py --tag action --tag grip --tag model --tag jepa
+python tools/jepa_readmes.py --link 2606.13877
 ```
 
-The tools read local files unless asked to repeat the GitHub queries. Search returns paper links with versions and GitHub links with full commit IDs. Multiple topics narrow the result to their intersection. Free text searches the exported metadata. Use `--limit 0` to print every match.
+The README screen adds 2,443 readable records with [851 further citations](neighbors.jsonl) outside the primary bibliography. It uses its own tags. The tools work offline unless asked to repeat the GitHub queries or verify original Git objects. Search returns paper links with versions and GitHub links with full commit IDs. Multiple topics narrow the result to their intersection. Free text searches the exported metadata. Use `--limit 0` to print every match.

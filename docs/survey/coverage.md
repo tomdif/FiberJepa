@@ -28,22 +28,36 @@ Across queries, there were **13,808 distinct IDs**. These include 2,628 forks an
 
 ### How files were chosen
 
-We prioritized projects linked by the papers, official implementations, benchmark infrastructure and candidates with action, dynamics, robotics, control, prediction or contact terms in their metadata. We checked README and tree snapshots at **601 distinct public project names** after resolving redirects. Some additional requests failed or had no README. This was a relevance screen. Names alone frequently match unrelated software. The public [selection](projects.jsonl) includes 72 projects with full commit IDs, including the five community lists and project pages. For 64 repositories we also recorded 141 individual file pointers, including 125 Python files. Other pointers lead to configs, data descriptions, scripts and documentation. A file pointer records a retrieval for inspection. It does not mean every line was audited.
+We prioritized projects linked by the papers, official implementations, benchmark infrastructure and candidates with action, dynamics, robotics, control, prediction or contact terms in their metadata. We checked README and tree snapshots at **618 distinct public project names** after resolving redirects. Some additional requests failed or had no README. This was a relevance screen. Names alone frequently match unrelated software. The public [selection](projects.jsonl) includes 89 projects with full commit IDs, including the five community lists and project pages. For 81 repositories we also recorded 182 individual file pointers, including 166 Python files. Other pointers lead to configs, data descriptions, scripts and documentation. A file pointer records a retrieval for inspection. It does not mean every line was audited.
 
 - `name` and `commit` identify a particular public tree. `readme` is the upstream path. `files` contains selected paths in that tree. A few repositories only provided a project description or website.
 - `papers` connects arXiv IDs through README links, paper metadata or a specific paper and implementation pairing. Repositories often cite their baselines. A link alone does not establish official authorship. Reading-list links live separately in [links.json](links.json).
 - `topics` are nonexclusive keyword matches on title and abstract for papers and on the README for projects. The [rules](../../tools/jepa_index.py) are public. In particular, “memory” can refer to computing resources and “action” can describe recognition. Reading-list pages are excluded from topic tagging.
 - The paper index reproduces bibliographic fields and links. External abstracts, source files, datasets and model weights are not bundled by this survey. Their own terms apply. See the separate [license survey](../related-work.md).
 
+### Second pass through project descriptions
+
+We requested another 2,737 public README records from the search results. We prioritized repositories with JEPA family names or phrases in the project name, topics or description. We skipped forks, archived repositories, very small projects, projects already in the local checkout list and several unrelated subject filters. The two passes overlap because some projects were inspected in detail after the README screen. These filters can miss useful work.
+
+We retrieved **2,443** descriptions. Another 294 requests returned unavailable. The successful requests correspond to 2,304 distinct Git blobs. Identical copies are counted once per repository in keyword counts. Among readable projects, 2,288 matched JEPA keywords, 1,876 matched model terms, 963 matched action terms and 261 matched contact or sensor terms. An intersection of 183 matched all four. Terms include ambiguous words such as control and mass. GitHub has provided both 40 and 64 character object identifiers, so verification supports both.
+
+The [receipt](readmes.jsonl) contains repository IDs, Git blob hashes, sizes, matched tags and arXiv identifiers. The [summary](readmes.json) and [checker](../../tools/jepa_readmes.py) cover this second screen. The source inspection list and broad screen overlap on 18 readable repository names, including projects selected for further study. The larger set includes independent implementations, reading notes, forks not flagged as such, and false positives. Only the 89 individually selected entries above have a curated code or project link in the source index.
+
+We found **1,056** distinct modern arXiv IDs in these descriptions. 205 already appeared in the 1,055-record index. The remaining [851 background citations](neighbors.jsonl) all matched the same pinned metadata archive. This keeps the original search boundary intact. They do not count as additional JEPA papers. The [design notes](alternatives.md) explain how some of the results changed our experiments.
+
 ## Verify or repeat
 
-From the root on Python 3.11 or newer, verify both local receipts offline. To check all arXiv records independently, download the exact [version 316 ZIP](https://www.kaggle.com/datasets/Cornell-University/arxiv/versions/316) and provide its path. This processes the compressed file without extracting it. A changed or re-compressed archive is rejected.
+From the root on Python 3.11 or newer, verify all three local receipts offline. To check all arXiv records independently, download the exact [version 316 ZIP](https://www.kaggle.com/datasets/Cornell-University/arxiv/versions/316) and provide its path. This processes the compressed file without extracting it. A changed or re-compressed archive is rejected.
 
 ```bash
 python tools/jepa_index.py --check
 python tools/jepa_queries.py
+python tools/jepa_readmes.py
 python tools/jepa_index.py --rebuild /path/to/arxiv.zip
+python tools/jepa_readmes.py --rebuild /path/to/arxiv.zip
 ```
+
+The optional command `python tools/jepa_readmes.py --check-blob 1247987195 1367779382 1402811011 1478185173` fetches four exact GitHub objects and verifies their hashes, tags and scholarly links. We checked these four and both long object IDs against the live service. An inaccessible repository can prevent a future live check.
 
 To repeat the public GitHub queries with the GitHub CLI, use a separate cache. The tool pauses between requests, uses your normal GitHub rate limit and never loads third-party code. The output records the new query IDs. Expect different counts over time. An interval that grows beyond 1,000 results needs a new partition.
 
