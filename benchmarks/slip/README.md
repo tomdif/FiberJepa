@@ -4,6 +4,8 @@
 
 The [held-out forecast check](forecast.md) found grip information in memory after a push. Adding tangential impulse supervision to the normal-only model raised R² from 0.866 to 0.887. Its advantage on future pose accuracy was much smaller.
 
+In the [calibration swap](swap/README.md), the same visual model reached 2.02 error nine actions ahead with its own history and 2.12 with a history from another start at the same grip. Using a different grip raised the latter error to 5.90. The current image-derived pose and next nine commands were held fixed.
+
 On the [development test](pilot/README.md), visual memory raised changed-grip success from 80.51% to 84.96% relative to the same mixed practice without memory. Adding both impulse targets reached 85.08%. The small difference was inconclusive.
 
 [Waiting for motion](trust/README.md) before trusting the impulse predictor tied the best learned switch at 2,191 of 2,560 changed grips, 13 more than correcting from the outset. The interval includes zero.

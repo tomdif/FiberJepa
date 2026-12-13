@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-89 ZIP archives contain **34,162 files** including **217 PyTorch checkpoints**. Downloading all of them takes 3,284.2 MB. The installed files occupy 4.57 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+91 ZIP archives contain **35,618 files** including **217 PyTorch checkpoints**. Downloading all of them takes 3,451.1 MB. The installed files occupy 4.74 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -75,6 +75,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [slip-pilot](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-pilot.zip) | 25.1 | 640 | 25-command camera feedback on the same sixteen shape and camera groups at five grips, with eight controllers | [SHA-256](slip-pilot.json) |
 | [slip-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-practice.zip) | 103.0 | 322 | Paired RGB measurements and training-only impulses from replays at five friction settings. Commands and initial frames are in tempo-tournament | [SHA-256](slip-practice.json) |
 | [slip-repeats](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-repeats.zip) | 4.4 | 12 | Two additional seeds for each of the six matched memory and impulse predictors. Requires tempo-models | [SHA-256](slip-repeats.json) |
+| [slip-swap](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-swap.zip) | 97.2 | 16 | Fifteen trained grip memories on matched and exchanged calibration histories, forecast errors for 64 groups | [SHA-256](slip-swap.json) |
 | [slip-trust](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-trust.zip) | 18.7 | 482 | Learned interpolation between the nominal predictor and contact memory, including six development runs and two risk models | [SHA-256](slip-trust.json) |
 | [solver-droid](https://github.com/tomdif/FiberJepa/releases/download/research-v1/solver-droid.zip) | 0.5 | 24 | Upstream trajectory optimizers on the 16 curated DROID clips, action predictions and solver records | [SHA-256](solver-droid.json) |
 | [standard-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/standard-models.zip) | 53.7 | 29 | Four standard environments, contact controls and fitted priors | [SHA-256](standard-models.json) |
@@ -85,6 +86,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [tempo-beam](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-beam.zip) | 0.2 | 44 | Hindsight development searches with fresh branches for 96 cases, plus corner replays and perturbation counts | [SHA-256](tempo-beam.json) |
 | [tempo-boundary](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-boundary.zip) | 0.1 | 28 | Exact development replays of hindsight searches on 132 misses with 25 through 34 commands | [SHA-256](tempo-boundary.json) |
 | [tempo-brake](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-brake.zip) | 20.2 | 416 | Stopping rules on RGB-derived poses for both development draws at 40 commands | [SHA-256](tempo-brake.json) |
+| [tempo-clock](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-clock.zip) | 69.7 | 1,440 | Independent timing comparison on 6,400 previously unused starts, 160 shape and camera pairs and three fits | [SHA-256](tempo-clock.json) |
 | [tempo-corners](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-corners.zip) | 104.0 | 960 | Independent boundary challenge with five controllers on tucked starts, including paired command records | [SHA-256](tempo-corners.json) |
 | [tempo-development](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-development.zip) | 154.5 | 3,576 | Tempo development, 143,040 attempts across 131 exploratory controller fits and draws | [SHA-256](tempo-development.json) |
 | [tempo-diagnostics](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-diagnostics.zip) | 23.2 | 462 | Development only, including extra time, simulator-assisted hindsight and corner probes | [SHA-256](tempo-diagnostics.json) |

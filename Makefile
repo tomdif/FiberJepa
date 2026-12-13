@@ -67,6 +67,8 @@ evidence:
 	$(PYTHON) -m experiments.tempo.beam_report
 	$(PYTHON) -m experiments.tempo.pace_report
 	$(PYTHON) -m experiments.tempo.extension_report
+	$(PYTHON) -m experiments.tempo.clock_report
+	$(PYTHON) -m experiments.slip.swap_report
 	$(PYTHON) -m experiments.slip.profile
 	$(PYTHON) -m experiments.slip.audit
 	$(PYTHON) -m experiments.slip.pilot_report
