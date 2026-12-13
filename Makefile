@@ -33,6 +33,7 @@ evidence:
 	$(PYTHON) -m experiments.shared.cadence
 	$(PYTHON) -m experiments.shared.families --offline
 	$(PYTHON) -m experiments.shared.discovery
+	$(PYTHON) -m experiments.shared.sampling --offline
 	$(PYTHON) -m experiments.transfer.analyze
 	$(PYTHON) -m experiments.replication.analyze
 	$(PYTHON) -m experiments.decision.analysis

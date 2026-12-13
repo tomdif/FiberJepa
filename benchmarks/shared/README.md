@@ -4,6 +4,8 @@
 
 The [development audit](discovery.md) traces the PushT failures to contact prediction and shows how the new policy handles them. All variants and failed controls are included.
 
+The [confirmation protocol](confirmation/protocol.md) fixes 5,376 start and goal pairs, ten shared controller variants and a separate INTACT reference on generated scenes. [Draws and image hashes](confirmation/draws.csv) are public.
+
 ## First experiment
 
 **One 2.66M-parameter model solved 247 of 256 validation cases from a standing start.** With the same controller and the same settings in all four simulators, it matched the specialists on three tasks and trailed by seven on PushT. This first experiment selected a rule on validation cases. The separate [matched training design](design.md) sets aside new episodes before comparing the next models.
