@@ -4,6 +4,8 @@
 
 [Locked design](protocol.md) · [Registration and fit hashes](registration.json) · [Prediction hashes](predictions.json) · [All comparisons](confirmation.json) · [Anonymous paired outcomes](confirmation-counts.json) · [Implementation](../../experiments/decision/)
 
+[Transfer to Reacher](reaching/README.md) tests the exact same PushT weights on another task. The first terminal selector chose 113 successful reaches out of 128, close to 112 with a fixed rank blend.
+
 ## What was fixed
 
 Every method sees the same 63 possible 25-command pushes per episode. The authors recorded what happened when each was executed. Both primary Fiber versions receive the same 386 values per option as the D-JEPA relational model. Those include two sets of predicted goal differences and the cost rank in each model. The original method also uses its fusion scores and IDs to resolve ties. Our selector derives the fusion from the two ranks and gets no identifier. All three use the same underlying predictions. No policy receives a grade while choosing a push.
