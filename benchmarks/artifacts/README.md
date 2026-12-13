@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-93 ZIP archives contain **36,105 files** including **217 PyTorch checkpoints**. Downloading all of them takes 3,472.8 MB. The installed files occupy 4.77 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+94 ZIP archives contain **36,489 files** including **217 PyTorch checkpoints**. Downloading all of them takes 3,490.5 MB. The installed files occupy 4.79 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -73,6 +73,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [replication-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/replication-runs.zip) | 70.0 | 2,880 | 60 new shapes and cameras, 57,600 paired raw and rectified replays with all fitted matrices | [SHA-256](replication-runs.json) |
 | [revisit](https://github.com/tomdif/FiberJepa/releases/download/research-v1/revisit.zip) | 29.8 | 126 | Space controller and objective control on the original public PAARBench PushObj and Shift draws | [SHA-256](revisit.json) |
 | [slip-calibration](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-calibration.zip) | 20.7 | 448 | A visual history from a different object. Paired calibration, reversed grip and reset controls on 16 development groups | [SHA-256](slip-calibration.json) |
+| [slip-compatible](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-compatible.zip) | 17.7 | 384 | Visual agreement across paired histories. Six memory conditions on 2,560 development attempts each | [SHA-256](slip-compatible.json) |
 | [slip-fits](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-fits.zip) | 2.2 | 6 | Matched visual memory, impulse, material and control fits for contact transfer. Requires tempo-models | [SHA-256](slip-fits.json) |
 | [slip-pilot](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-pilot.zip) | 25.1 | 640 | 25-command camera feedback on the same sixteen shape and camera groups at five grips, with eight controllers | [SHA-256](slip-pilot.json) |
 | [slip-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-practice.zip) | 103.0 | 322 | Paired RGB measurements and training-only impulses from replays at five friction settings. Commands and initial frames are in tempo-tournament | [SHA-256](slip-practice.json) |

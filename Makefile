@@ -73,6 +73,7 @@ evidence:
 	$(PYTHON) -m experiments.tempo.clock_report
 	$(PYTHON) -m experiments.slip.swap_report
 	$(PYTHON) -m experiments.slip.reuse_report
+	$(PYTHON) -m experiments.slip.compatible_report
 	$(PYTHON) -m experiments.slip.profile
 	$(PYTHON) -m experiments.slip.audit
 	$(PYTHON) -m experiments.slip.pilot_report

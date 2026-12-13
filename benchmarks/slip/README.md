@@ -6,7 +6,7 @@ The [held-out forecast check](forecast.md) found grip information in memory afte
 
 In the [calibration swap](swap/README.md), the same visual model reached 2.02 error nine actions ahead with its own history and 2.12 with a history from another start at the same grip. Using a different grip raised the latter error to 5.90. The current image-derived pose and next nine commands were held fixed.
 
-In [a second task with a different shape and camera](calibration/README.md), carrying over visual evidence gained 43 successes at the same grip and lost 265 when grip changed. Fading the estimate as new motion arrived reduced this loss to 66.
+In [a second task with a different shape and camera](calibration/README.md), carrying over visual evidence gained 43 successes at the same grip and lost 265 when grip changed. Fading the estimate as new motion arrived reduced this loss to 66. [Checking agreement](compatible/README.md) reduced it to ten, with a smaller gain when grip stayed the same. The [fresh job pairs](continuity/protocol.md) test both outcomes under a fixed decision rule.
 
 On the [development test](pilot/README.md), visual memory raised changed-grip success from 80.51% to 84.96% relative to the same mixed practice without memory. Adding both impulse targets reached 85.08%. The small difference was inconclusive.
 
