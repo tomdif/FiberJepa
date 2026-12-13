@@ -111,10 +111,13 @@ def run(kinds, seeds, tasks, device, dest):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
-        "--kinds", choices=("shared", "paths", "e5"), nargs="+", default=["shared", "paths", "e5"]
+        "--kinds", choices=("shared", "paths", "e5"), nargs="+", default=["shared", "paths"]
     )
     p.add_argument("--seeds", type=int, choices=FITS, nargs="+", default=FITS)
     p.add_argument("--tasks", choices=TASKS, nargs="+", default=TASKS)
     p.add_argument("--device", default="cuda")
     p.add_argument("--dest", type=Path, default=ROOT / "public")
-    run(**vars(p.parse_args()))
+    args = p.parse_args()
+    if "e5" in args.kinds and len(args.kinds) > 1:
+        p.error("Use a separate --kinds e5 process so its deterministic runtime loads before CUDA")
+    run(**vars(args))

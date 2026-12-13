@@ -1,0 +1,818 @@
+{
+  "title": "Development of the shared RGB policy. All trials and controls for the smaller tracking model, training components and fixed-candidate diagnostic",
+  "tag": "research-v1",
+  "asset": "shared-discovery.zip",
+  "sha256": "cd32596f8220c2a3223a1148ca99f85b08c1a01d48a67d8ca6f957d55749f2a7",
+  "bytes": 33679305,
+  "expanded_bytes": 76375654,
+  "files": {
+    "models/shared/local_0.pt": {
+      "sha256": "b93ff0d4e4d1056c264a179caa56507b95c71f5f1afffe7b733a13948b06b033",
+      "bytes": 419068,
+      "fit": {
+        "seed": 0,
+        "step": 19999,
+        "steps": 20000,
+        "variant": "local",
+        "bs": 320,
+        "lr": 0.0008
+      }
+    },
+    "models/shared/roles_0.pt": {
+      "sha256": "6e891f085a4cceeea7db078b52ae569aab28d06e1b44e07dbb690ff65611d8a1",
+      "bytes": 188196,
+      "fit": {
+        "seed": 0,
+        "step": 5999,
+        "steps": 6000,
+        "variant": "roles"
+      }
+    },
+    "models/shared/tracker_shared_full_0_velocity.pt": {
+      "sha256": "08b08a820cffdea20abfe29f6338750c5be2d3b948a2f6c26165ca6e2ba1dbe0",
+      "bytes": 12528121,
+      "fit": {
+        "seed": 0,
+        "step": 57999,
+        "steps": 58000,
+        "variant": "tracker"
+      }
+    },
+    "models/shared/velocity_0.pt": {
+      "sha256": "82a6119684b028446a15da1c4a92c85de003ed48c90e3205902cff40db61bc05",
+      "bytes": 419637,
+      "fit": {
+        "seed": 0,
+        "step": 19999,
+        "steps": 20000,
+        "variant": "velocity",
+        "bs": 320,
+        "lr": 0.0008
+      }
+    },
+    "results/shared/arrangements/practice/e5/0.json": {
+      "sha256": "b2ebded0a25c5feb81129c523261f4e605d006f644f035dc641190f198955922",
+      "bytes": 876292
+    },
+    "results/shared/arrangements/practice/shared_full_0/paths.json": {
+      "sha256": "4e2abd7e50f6fe0e848be72770b53b02c98fd341cc33e608a3b2a0e5a16ccdc7",
+      "bytes": 784839
+    },
+    "results/shared/arrangements/practice/shared_full_0/recent.json": {
+      "sha256": "5a7ab45580fceb64a14c706aabc3ae94cad15877765538c9d59551a0d251dfbd",
+      "bytes": 823042
+    },
+    "results/shared/arrangements/practice/shared_plain_0/bare.json": {
+      "sha256": "0796c2a74f23ffa0f4ea87b74da0e4a97e3541b36a37d44dc7fafb8aae407ece",
+      "bytes": 851479
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/angle.json": {
+      "sha256": "aafaf99ac8762d7b4a0da40f979f475edf6aa92b90634d0eaa818f21475150a1",
+      "bytes": 473889
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/arc.json": {
+      "sha256": "92f8a4f66773b1679a770aa9668fa0913b5d5a2cbb509a883ea4b3c569e552bc",
+      "bytes": 467180
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/arc_compact.json": {
+      "sha256": "163c6a1e259b64f341753de12069a69391ea19ea683468b77a9b9ad15125afeb",
+      "bytes": 487839
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/arc_detour.json": {
+      "sha256": "0607ac96134e9478167b4886ff73716bffb643d4aa75a704e89c7b2c82ae1440",
+      "bytes": 483749
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/arc_early.json": {
+      "sha256": "8d05b2e4d0be1a9825f2324cda92092134ef703d5d7fde097c2c77d4ac05687c",
+      "bytes": 469999
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/arc_exact.json": {
+      "sha256": "61810d20bd0efc667d9b978ffaa61e5c69ee050cf8bfbd5aa30f78bb74ec08da",
+      "bytes": 472932
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/arc_hard.json": {
+      "sha256": "3603c61b49af20db96e17cc96c115d63713a0d696428ec76c8d1f6d12562c5d1",
+      "bytes": 468261
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/arc_light.json": {
+      "sha256": "b32a95d5597264bd085a26f019a049612246859a623394295559d409f08ea50e",
+      "bytes": 476923
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/arc_memoryless.json": {
+      "sha256": "7e215b12803237aa48719f5cb47d98fca3014700afc9f7b36f7f53df6174c5e1",
+      "bytes": 474196
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/arc_moves.json": {
+      "sha256": "a9ff403baef5cdaeac69e6cb99f6fee5433cc0fa39566deee3c5564fe1f0d3a3",
+      "bytes": 470055
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/arc_no_gain.json": {
+      "sha256": "1dac9cd2920eb107d9b3387419198433664ceca0a2dc8a99e9faba4f11383b6a",
+      "bytes": 471180
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/arc_refresh.json": {
+      "sha256": "52f91b845cfa39ff365c1d77a7d6e578e529798ed3c90d26d43b338ec33af43f",
+      "bytes": 468805
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/arc_smooth.json": {
+      "sha256": "246ebe3a56bc0e0f1fa21635425c0b5545541c53f637c5713e71e2c3d75c776e",
+      "bytes": 529628
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/arc_unfixed.json": {
+      "sha256": "abd4b34125da4a28a7a6f349b2c335c1a93b1410befc7a3af3c508b90931a75c",
+      "bytes": 470716
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/arc_without_local.json": {
+      "sha256": "dbdb59cd512eef7ca50c01b178bd43cbd96697fb335a65738a5cb5a5f4d96b20",
+      "bytes": 798914
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/arcwide.json": {
+      "sha256": "962c95e35d1f2ccdd1947835175843aaef69b831dd942b76cb456669fa26d3dc",
+      "bytes": 467250
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/bank.json": {
+      "sha256": "c642b5d77ab5d871678b3754fafcf8ea8969f1e5cfc5a58e9665b4d8fe732a21",
+      "bytes": 469271
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/braced.json": {
+      "sha256": "998b8ec3519efe4c105344ac626607175665f41fa3014e4be78d9c191946db6e",
+      "bytes": 467328
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/contact.json": {
+      "sha256": "cae5b19327d7cf976ac12bbc8ef279114667b2cd189b410511f9f4194699cd68",
+      "bytes": 523286
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/decay.json": {
+      "sha256": "1fbeefcd3ba71d7e115518a62c5c08eacaf601b17ada5153f69d729000c38cd1",
+      "bytes": 481401
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/double.json": {
+      "sha256": "6cd97e50b8a7d32a230b6cbc4baa2e52318c6d6221fe41945c105f41420d8a85",
+      "bytes": 467331
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/end.json": {
+      "sha256": "f0071c469b2df5b210ed7f3e7d4bd0684ffed958368ed873dc1b59ad368f7002",
+      "bytes": 467204
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/final.json": {
+      "sha256": "2cf3a8941721a84218d26c6a6ebce1b08ac15e72c438b1679138c2c5bf80887c",
+      "bytes": 467330
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/high.json": {
+      "sha256": "9ac1d4e4f8adc31731dee70cf0c23cea507482a1bf38f8ac301d11c6d31bdfca",
+      "bytes": 509165
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/image_only.json": {
+      "sha256": "04206a471b09f394cbe0c2ed0d04d3358f533837407d29ff27317be3048ffdc1",
+      "bytes": 797860
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/large.json": {
+      "sha256": "40255d33c45548c99731569dc5181c6009f04f6b1953800d87367d45e626c2df",
+      "bytes": 490776
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/no_prior.json": {
+      "sha256": "a5596e56b4fbaac1f2e320de248ace87b89f3e06cfda83d6daeafbed4c38ba7e",
+      "bytes": 513403
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/no_reuse.json": {
+      "sha256": "eb0ee93c0809a4cee632438942979d285fbe97a1c7d062e9d165fecf3ec5fe35",
+      "bytes": 475419
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/offset.json": {
+      "sha256": "ac1656bc63e1bcb304bb5a84b18e6a516f9f356a84357ae92f73a93f5c344e7f",
+      "bytes": 467336
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/quiet.json": {
+      "sha256": "2cebafdd3f2925152a11ddac33826b4918a496be964509f5f6cb603be61dfd5c",
+      "bytes": 511849
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/return.json": {
+      "sha256": "fddb7a7f15a4e4bf7bc71976b9c5a155f6ea6b86f35fa772eca34124bbd85725",
+      "bytes": 465542
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/second.json": {
+      "sha256": "19f47f76c3ffe0d3c66e0dbd7c1ea555ba240b07c02a9dc5be8526f074b80cd6",
+      "bytes": 510061
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/servo.json": {
+      "sha256": "c58685c60a05533db5676141d93abaf737149444009fd86f48d12bf1341732d9",
+      "bytes": 467327
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/smooth.json": {
+      "sha256": "2b6d4c7290d7b6261d2915ca435d99037f432a094df5bcc1c0700f1ea2f1dab8",
+      "bytes": 527428
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/stretch.json": {
+      "sha256": "fb11f2d8c8669b40379beb8701d251f214bfb662cd1f88eb497a96cc05631d89",
+      "bytes": 467191
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/via.json": {
+      "sha256": "d76bac1fc6b559c18e507ae373ba0466c99ee8164de5c0382bc5596258e4161e",
+      "bytes": 510556
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_local/wider.json": {
+      "sha256": "7541ba54d0b91ec432e5c1e1cd3aa323d119a943a28bc83766cc2bdd43d631c6",
+      "bytes": 504761
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_velocity/second.json": {
+      "sha256": "89e6d06665f8db48335c9a1a5d38fd8221e59a8316f9d31d2c348b0afc07876d",
+      "bytes": 510389
+    },
+    "results/shared/arrangements/practice/tracker_shared_full_0_velocity/smooth.json": {
+      "sha256": "2bbd5aea8ffec8fd3161a9927f1089b049ba3c3217fd196bb7bd91c2df143483",
+      "bytes": 529814
+    },
+    "results/shared/development/tracker_shared_full_0_local/arc/cold/cube.json": {
+      "sha256": "6e232c463040679a123ebe4a7d5e8859b2496b6258e92d7d5697d32ce38bc3ad",
+      "bytes": 115369
+    },
+    "results/shared/development/tracker_shared_full_0_local/arc/cold/pusht.json": {
+      "sha256": "849c6b308f96bad10319c5dd203f6d5c3928b36bd5b16f384b35df2e3591886b",
+      "bytes": 107258
+    },
+    "results/shared/development/tracker_shared_full_0_local/arc/cold/reacher.json": {
+      "sha256": "c595b5ce52ddda8950f3a4a9b1748f6a0fad6b80d59e1e04d8f0d0f19124d474",
+      "bytes": 103425
+    },
+    "results/shared/development/tracker_shared_full_0_local/arc/cold/tworoom.json": {
+      "sha256": "989b66fc8ebca663c74c0f6290344f431b4216ef0b3cb42fe94695e43f54ba0a",
+      "bytes": 44012
+    },
+    "results/shared/development/tracker_shared_full_0_local/arcwide/cold/cube.json": {
+      "sha256": "e2e794c9641568f02a89057098bc3ebc83c08a17916b07f7d369cfa3859ec409",
+      "bytes": 115341
+    },
+    "results/shared/development/tracker_shared_full_0_local/arcwide/cold/pusht.json": {
+      "sha256": "9db57eaf992e31dd0ec3690ea17631f701018801873e8abce325343337250ec6",
+      "bytes": 108722
+    },
+    "results/shared/development/tracker_shared_full_0_local/arcwide/cold/reacher.json": {
+      "sha256": "e72a3f6d01243a712c5541e6a2122c64b2c4c7a20cb00e4c51b8cea423e02dc5",
+      "bytes": 103453
+    },
+    "results/shared/development/tracker_shared_full_0_local/arcwide/cold/tworoom.json": {
+      "sha256": "09ee902c994dd3e63d122d9144208548f6f8785e6dd156798518925c9f779140",
+      "bytes": 44039
+    },
+    "results/shared/development/tracker_shared_full_0_local/braced/cold/cube.json": {
+      "sha256": "b6698b412078384fde17d718620acb406fdca46cac0f7a691ac8dd4b2db9b90b",
+      "bytes": 115441
+    },
+    "results/shared/development/tracker_shared_full_0_local/braced/cold/pusht.json": {
+      "sha256": "916cc61b48610fe25863103e47fe8cc0b154a678438566a5e7167843cad83c4b",
+      "bytes": 107365
+    },
+    "results/shared/development/tracker_shared_full_0_local/braced/cold/reacher.json": {
+      "sha256": "1c492a1bd3c256c7edaa7d54f49ec37cc47a126aa183e5b816eac8834f8b8d54",
+      "bytes": 103368
+    },
+    "results/shared/development/tracker_shared_full_0_local/braced/cold/tworoom.json": {
+      "sha256": "fc4ee0f5d875f40c0a465423cddff7d8b8670f168cba5543dde71ef1b8fddffd",
+      "bytes": 44119
+    },
+    "results/shared/development/tracker_shared_full_0_local/contact/cold/cube.json": {
+      "sha256": "11efb28deec947766d2b026df52ad33f962257c97bf1c74affb6b68012e16a72",
+      "bytes": 114897
+    },
+    "results/shared/development/tracker_shared_full_0_local/contact/cold/pusht.json": {
+      "sha256": "85550532fab0c4678f7fc8e437454465aa9647915d172d7ee32a24c0d134b8bb",
+      "bytes": 107432
+    },
+    "results/shared/development/tracker_shared_full_0_local/contact/cold/reacher.json": {
+      "sha256": "62b64c53f33a90ef9f7fe0cb6ea11cf5a2178d5cf4895a70b4de61037d883e12",
+      "bytes": 103297
+    },
+    "results/shared/development/tracker_shared_full_0_local/contact/cold/tworoom.json": {
+      "sha256": "7118ef53cbf25cb80a56bb6dc91c49f69d084415fc6f7744764306704998421d",
+      "bytes": 43921
+    },
+    "results/shared/development/tracker_shared_full_0_local/double/cold/cube.json": {
+      "sha256": "d21b0a595066228b8558db2a6f9e4995e6519a064cf0dea38fea52f501ed7b1d",
+      "bytes": 115659
+    },
+    "results/shared/development/tracker_shared_full_0_local/double/cold/pusht.json": {
+      "sha256": "b048e420a4eb0af840ba35dc875ee5e1709e2cc53de47c4bf0bfc6c94f366fc6",
+      "bytes": 107403
+    },
+    "results/shared/development/tracker_shared_full_0_local/double/cold/reacher.json": {
+      "sha256": "b1af300e47a6959d870b1ffb2554f09ff784468d354e3c65889ae446113cc5ce",
+      "bytes": 103136
+    },
+    "results/shared/development/tracker_shared_full_0_local/double/cold/tworoom.json": {
+      "sha256": "6bd07cde3542ec450f5d6284c5060134db94a3361810484f3caf6bb1cee224f8",
+      "bytes": 44157
+    },
+    "results/shared/development/tracker_shared_full_0_local/end/cold/cube.json": {
+      "sha256": "1ec4cbc4b0691d28fce8eabec61790c64e3f09805b133f5f31703d2bbc07764d",
+      "bytes": 115465
+    },
+    "results/shared/development/tracker_shared_full_0_local/end/cold/pusht.json": {
+      "sha256": "c0ac159c5c5c44143b599e74697f5e446a0de1cb89b0ebdf0d3f74e4c1c3b5c3",
+      "bytes": 107321
+    },
+    "results/shared/development/tracker_shared_full_0_local/end/cold/reacher.json": {
+      "sha256": "5b6547ed88e2ab855bd709cc09c1e36d1d8aee8f5a8c05ae20376b418c82ac7e",
+      "bytes": 103328
+    },
+    "results/shared/development/tracker_shared_full_0_local/end/cold/tworoom.json": {
+      "sha256": "5e4605abe2a63370a26d7807f9f46a4352386f44992fc21e8281477a276a6014",
+      "bytes": 44075
+    },
+    "results/shared/development/tracker_shared_full_0_local/focus/cold/cube.json": {
+      "sha256": "0c00f7f5b8f79e5ac7fc3d31d0c105f7c10a67fb8fb1b58de994d342f19e172e",
+      "bytes": 115463
+    },
+    "results/shared/development/tracker_shared_full_0_local/focus/cold/pusht.json": {
+      "sha256": "c10bd47b2e43b48cb65de149f9cba87f552152c9b5345d61e5f99237f95a7308",
+      "bytes": 107363
+    },
+    "results/shared/development/tracker_shared_full_0_local/focus/cold/reacher.json": {
+      "sha256": "34760716a230cc88d811c0a7083868b383adab1779c97e774d7a0f2bd2fcea94",
+      "bytes": 103414
+    },
+    "results/shared/development/tracker_shared_full_0_local/focus/cold/tworoom.json": {
+      "sha256": "01921b5c96800fedf439821bd01afecaadee324220a78829d7b35874398764b5",
+      "bytes": 44117
+    },
+    "results/shared/development/tracker_shared_full_0_local/focuswide/cold/cube.json": {
+      "sha256": "9abfb4f7e84ff9a1146069f97a168569f78f6fab8f5bf11d76234d05f2304ab8",
+      "bytes": 115494
+    },
+    "results/shared/development/tracker_shared_full_0_local/focuswide/cold/pusht.json": {
+      "sha256": "6c0da3eb26ba02ed68eca0458c4ed5bdd0408f33c45c79bc48b3adbea946bdca",
+      "bytes": 108830
+    },
+    "results/shared/development/tracker_shared_full_0_local/focuswide/cold/reacher.json": {
+      "sha256": "766a972cd414444adde99827308e0dc25ca4d23174276bac7a082d0098934dc5",
+      "bytes": 103398
+    },
+    "results/shared/development/tracker_shared_full_0_local/focuswide/cold/tworoom.json": {
+      "sha256": "5494469e61db9e66536a7a0bc5c1e9395b65ab58f50f5874aac6677516407ec1",
+      "bytes": 44144
+    },
+    "results/shared/development/tracker_shared_full_0_local/guided/cold/cube.json": {
+      "sha256": "ae3d277a297acb50a01e4d1381dd451afa135787d3c4e069c0eab0af51a2c704",
+      "bytes": 114908
+    },
+    "results/shared/development/tracker_shared_full_0_local/guided/cold/pusht.json": {
+      "sha256": "726de59608c8856cb5e359d9878a36dd83a04c9537305e01f0525e40bac0be9e",
+      "bytes": 108143
+    },
+    "results/shared/development/tracker_shared_full_0_local/guided/cold/reacher.json": {
+      "sha256": "074af672b077d5fe7d0835477cfd8251ec85eea2ecd21eeb65545f0632cb532f",
+      "bytes": 103296
+    },
+    "results/shared/development/tracker_shared_full_0_local/guided/cold/tworoom.json": {
+      "sha256": "99c8cf68f00800d108271eb95786979b390437925f22ea7ecf9bb0487ba2d141",
+      "bytes": 43903
+    },
+    "results/shared/development/tracker_shared_full_0_local/joint/cold/cube.json": {
+      "sha256": "1cf1d68a8d06585aa42f75e9058ba8f4ecc846d8737a80fa991805feadc65dfe",
+      "bytes": 114120
+    },
+    "results/shared/development/tracker_shared_full_0_local/joint/cold/pusht.json": {
+      "sha256": "5ffd28ddcc081157b5b258c482734ed2c313010a00a803e627c1230a4af022e9",
+      "bytes": 109857
+    },
+    "results/shared/development/tracker_shared_full_0_local/joint/cold/reacher.json": {
+      "sha256": "f8878c66169c2957d2b20e1400251516ce6762eefd6acc435fadc14d765dfbc6",
+      "bytes": 103343
+    },
+    "results/shared/development/tracker_shared_full_0_local/joint/cold/tworoom.json": {
+      "sha256": "ea9f8a231912f8cbedf1cbb218108ec28c833d3033705a2a093d4b79c511e27b",
+      "bytes": 43895
+    },
+    "results/shared/development/tracker_shared_full_0_local/last/cold/cube.json": {
+      "sha256": "de5fc16f4d0484029cbdb14b9ddc12aca7419d70b7277cdc12b4660cbc7439e4",
+      "bytes": 115495
+    },
+    "results/shared/development/tracker_shared_full_0_local/last/cold/pusht.json": {
+      "sha256": "f89e101710d89f5e6caf87e8134651281e971759fa87b30cd49c269e70f89c55",
+      "bytes": 107401
+    },
+    "results/shared/development/tracker_shared_full_0_local/last/cold/reacher.json": {
+      "sha256": "660b34a79b2a8e3ac4a94647c7bc5256ec83265c5952f13cace7430461f9cfbc",
+      "bytes": 103243
+    },
+    "results/shared/development/tracker_shared_full_0_local/last/cold/tworoom.json": {
+      "sha256": "41293811b68c15fac4c779b54c5fa322cbcfda3e594f208ecef96cc2e93fa84e",
+      "bytes": 44155
+    },
+    "results/shared/development/tracker_shared_full_0_local/no_reuse/cold/cube.json": {
+      "sha256": "de39425763b071f63ee532d89b7f3fd77f2b3e8e302393741a63efbb9827d0bd",
+      "bytes": 115365
+    },
+    "results/shared/development/tracker_shared_full_0_local/no_reuse/cold/pusht.json": {
+      "sha256": "8c415571389888ceb8ec4f7a540031172c3a50c8d1bde141d71246379d91c61e",
+      "bytes": 106838
+    },
+    "results/shared/development/tracker_shared_full_0_local/no_reuse/cold/reacher.json": {
+      "sha256": "14a6f27d54b6b02f5dfcf8522d06a741ffeaecb6b3c9c2f53fa4b1cba79c9593",
+      "bytes": 103452
+    },
+    "results/shared/development/tracker_shared_full_0_local/no_reuse/cold/tworoom.json": {
+      "sha256": "eba1ab4d58d392fc51e5e2af7baec87ce3b3616c08be47446b43fdc45eda2800",
+      "bytes": 44017
+    },
+    "results/shared/development/tracker_shared_full_0_local/offset/cold/cube.json": {
+      "sha256": "ac4ae1ed55d689c0ea550fcf16746c995467cdb443d8de6b887d21aa836596df",
+      "bytes": 115506
+    },
+    "results/shared/development/tracker_shared_full_0_local/offset/cold/pusht.json": {
+      "sha256": "aeb2ee969760097cb5616677ee24c43f779a570bdc4b7b47751b6b7a232a09f1",
+      "bytes": 107403
+    },
+    "results/shared/development/tracker_shared_full_0_local/offset/cold/reacher.json": {
+      "sha256": "24ead9c26d5f3a907d157f66a0a999c67f74baa0d070764bc07f6367efca6e5f",
+      "bytes": 103065
+    },
+    "results/shared/development/tracker_shared_full_0_local/offset/cold/tworoom.json": {
+      "sha256": "d1de8f3080068ca71c7c7bd500d7821326eb0a9d727c5d14887308d37d420e34",
+      "bytes": 44157
+    },
+    "results/shared/development/tracker_shared_full_0_local/ranked/cold/cube.json": {
+      "sha256": "db45adc9da9d7ae3e993f64f26602e1dc4c16f1cba3ad1ad380030684ed3f360",
+      "bytes": 114207
+    },
+    "results/shared/development/tracker_shared_full_0_local/ranked/cold/pusht.json": {
+      "sha256": "69ac420d6f4c798b1074044bc74fad0ace6995301708540d7d9e113c20974de0",
+      "bytes": 109411
+    },
+    "results/shared/development/tracker_shared_full_0_local/ranked/cold/reacher.json": {
+      "sha256": "4bed503cab19df164d89993763afc60e6f94b80b2b595e5744f2f9789e272c25",
+      "bytes": 103308
+    },
+    "results/shared/development/tracker_shared_full_0_local/ranked/cold/tworoom.json": {
+      "sha256": "2d619a75eeabba23798643f658cd5d698d6824f229f1eb7000ea81d306604643",
+      "bytes": 43905
+    },
+    "results/shared/development/tracker_shared_full_0_local/recover/cold/cube.json": {
+      "sha256": "18babef2063d6b2e46bfbb5487335fd4b4103a98c3532438e5da6b1608b6a095",
+      "bytes": 114139
+    },
+    "results/shared/development/tracker_shared_full_0_local/recover/cold/pusht.json": {
+      "sha256": "1f678159536973064f52d341d7fe9f5621a03f1f206a43daa635012d315d2f21",
+      "bytes": 123664
+    },
+    "results/shared/development/tracker_shared_full_0_local/recover/cold/reacher.json": {
+      "sha256": "cccb50e3871de2fc662b0462a079363237a3fbbc5eeca515bb6428cc34d37b0c",
+      "bytes": 103341
+    },
+    "results/shared/development/tracker_shared_full_0_local/recover/cold/tworoom.json": {
+      "sha256": "301c2fabd9c7774165f7775399102427bd68efd8070dbd1e2fcced3c2d72a864",
+      "bytes": 43901
+    },
+    "results/shared/development/tracker_shared_full_0_local/second/cold/cube.json": {
+      "sha256": "679b71d759f83864020e68313669c6edd93aeecd71e12fa93e6160e5f78e6a94",
+      "bytes": 115266
+    },
+    "results/shared/development/tracker_shared_full_0_local/second/cold/pusht.json": {
+      "sha256": "d509823146dceb8a8c35245dbe2e8cc60e6c42f53e8d3a1372d9cfcdb005aa4e",
+      "bytes": 106939
+    },
+    "results/shared/development/tracker_shared_full_0_local/second/cold/reacher.json": {
+      "sha256": "102ae569387b9788e71996f30afe339fb99fbd6221b0c6a83fbcd0eb7285777f",
+      "bytes": 103343
+    },
+    "results/shared/development/tracker_shared_full_0_local/second/cold/tworoom.json": {
+      "sha256": "8f3ea25cedb3209b1980f210d880e2fa81c070dd7e51112c61ea9449ab10a4d9",
+      "bytes": 43907
+    },
+    "results/shared/development/tracker_shared_full_0_local/smooth/cold/cube.json": {
+      "sha256": "e8e878958f7987727374e58f196dc245c12b8ef6054da1f2e6221960eccbd2c9",
+      "bytes": 115191
+    },
+    "results/shared/development/tracker_shared_full_0_local/smooth/cold/pusht.json": {
+      "sha256": "752971b1285ac17804c69ac06e8d5a03b0c5db7d15466302ffe1e39c04410978",
+      "bytes": 107011
+    },
+    "results/shared/development/tracker_shared_full_0_local/smooth/cold/reacher.json": {
+      "sha256": "f96e42a08a7fc2dd2d585735beeba5498f026075284d50e4cd9002efd819eeba",
+      "bytes": 103315
+    },
+    "results/shared/development/tracker_shared_full_0_local/smooth/cold/tworoom.json": {
+      "sha256": "be71163fc41aa9b67a6e73eed80ee3f839c4e40e1e92f0c7b242e06a2ca30612",
+      "bytes": 43906
+    },
+    "results/shared/development/tracker_shared_full_0_local/stretch/cold/cube.json": {
+      "sha256": "0794716ca729bbc57eff29fb88e3a46ef62d44847bbd8aaac88a327273124fb0",
+      "bytes": 115313
+    },
+    "results/shared/development/tracker_shared_full_0_local/stretch/cold/pusht.json": {
+      "sha256": "e3d2af374ab94619dbf886f7b68ab3004fd7ac92f7dd079f73ff5bf098b26d30",
+      "bytes": 107325
+    },
+    "results/shared/development/tracker_shared_full_0_local/stretch/cold/reacher.json": {
+      "sha256": "51114ab364b12b5493ea8be111e9858014c635e6c535bb90082fdb017f9b6ee6",
+      "bytes": 103308
+    },
+    "results/shared/development/tracker_shared_full_0_local/stretch/cold/tworoom.json": {
+      "sha256": "05e24fb9cbe74b4ec21013f8c134c4be0be12f4d987eb411f1dec24d2ebc87f4",
+      "bytes": 44079
+    },
+    "results/shared/development/tracker_shared_full_0_local/untouched/cold/cube.json": {
+      "sha256": "b2c4fe590769879a80615d2f1c468266fc70b5746070d68ff866830efa9f0a46",
+      "bytes": 114021
+    },
+    "results/shared/development/tracker_shared_full_0_local/untouched/cold/pusht.json": {
+      "sha256": "4e2cf348ab8dc909f0555bc186fc712f22a7d89984f0fb0c8603b0792061c875",
+      "bytes": 123896
+    },
+    "results/shared/development/tracker_shared_full_0_local/untouched/cold/reacher.json": {
+      "sha256": "6a223a8378b53b13ca9f1a80c6d38703635842bb6491084ac4f6ad386cc9ebc6",
+      "bytes": 103333
+    },
+    "results/shared/development/tracker_shared_full_0_local/untouched/cold/tworoom.json": {
+      "sha256": "65148accdeaadc60485d6aeecada6a42cc423b0dbf6831490cededcd5cd99ce3",
+      "bytes": 43896
+    },
+    "results/shared/extension/shared_full_0/paths/cold/pusht.json": {
+      "sha256": "ef94e72ec0b903fb04c7022d1ecd266ae5faf6d17c20892fc06ba53dcb31dffd",
+      "bytes": 575025
+    },
+    "results/shared/extension/shared_full_0/paths/past/pusht.json": {
+      "sha256": "46137160f678b8a79954e09845ba5e554f776c2fc243eb21fff60b8b9d37cbd8",
+      "bytes": 577580
+    },
+    "results/shared/extension/shared_full_0/recent/cold/pusht.json": {
+      "sha256": "266bcc60c1cf9535b8a06f6f29f5fbf280d1840b73d03a7c39c2126b02f44323",
+      "bytes": 563181
+    },
+    "results/shared/extension/shared_full_0/recent/past/pusht.json": {
+      "sha256": "e80777c99f6af0f12113209a1615bc4ff006064ca9209b8684bd7cb735794ae5",
+      "bytes": 566817
+    },
+    "results/shared/extension/shared_plain_0/bare/cold/pusht.json": {
+      "sha256": "6a584a507bf58fb3b39ac26def8a74d813cab22e8337ac05751816dae5410492",
+      "bytes": 598417
+    },
+    "results/shared/extension/shared_plain_0/bare/past/pusht.json": {
+      "sha256": "baf339f7f57f654a01e07484721cde8698ade88f49f8861c22a94e5c768bb3a1",
+      "bytes": 601532
+    },
+    "results/shared/extension/tracker_shared_full_0_local/arc/cold/pusht.json": {
+      "sha256": "cde210c34c4ed737dbe7e687be4114259592ba4798d36ebf456a20cbb416d932",
+      "bytes": 423262
+    },
+    "results/shared/extension/tracker_shared_full_0_local/arc_compact/cold/pusht.json": {
+      "sha256": "a34e82ee295ee899f2bd631edfaa63c2bcf80992897b635f33d2cd54bea166d8",
+      "bytes": 431269
+    },
+    "results/shared/extension/tracker_shared_full_0_local/arc_detour/cold/pusht.json": {
+      "sha256": "fb98c87ade8bbc8463fcba3755342626beb8aa5ec28858231e2b82255a516c3e",
+      "bytes": 422030
+    },
+    "results/shared/extension/tracker_shared_full_0_local/arc_early/cold/pusht.json": {
+      "sha256": "212d841b5f47dfbcefa27fef84729b4f36b4aa8534471a1ebf02a80d05076623",
+      "bytes": 422225
+    },
+    "results/shared/extension/tracker_shared_full_0_local/arc_exact/cold/pusht.json": {
+      "sha256": "792cafd110fc58cbad4eff8f8a3b391ee1524e27807eab5974a38f1a5216c5e4",
+      "bytes": 420656
+    },
+    "results/shared/extension/tracker_shared_full_0_local/arc_hard/cold/pusht.json": {
+      "sha256": "83fb12ab25593505837bec773dde0feae670bf1fdb30ce9f02594a4cfc4e82db",
+      "bytes": 423044
+    },
+    "results/shared/extension/tracker_shared_full_0_local/arc_light/cold/pusht.json": {
+      "sha256": "108d77f6b0ab1a2d529c9e4342cbc7086f977c4452e7db512d7a270569b764c4",
+      "bytes": 425554
+    },
+    "results/shared/extension/tracker_shared_full_0_local/arc_memoryless/cold/pusht.json": {
+      "sha256": "2c60b43889e633742b10cdf42ca163a22432a30a5c6d1996dd16b63f6afccdbf",
+      "bytes": 429518
+    },
+    "results/shared/extension/tracker_shared_full_0_local/arc_moves/cold/pusht.json": {
+      "sha256": "6e5d3348216bb45e43c0ed26b1857a6f97557f6bf001e0c22c9a5ee99e7a35f0",
+      "bytes": 426131
+    },
+    "results/shared/extension/tracker_shared_full_0_local/arc_no_gain/cold/pusht.json": {
+      "sha256": "8bb576fcb4ee9f8a2e233f7b827f991abe0064ab2a7db42d5ec38dd3d4d39a32",
+      "bytes": 428124
+    },
+    "results/shared/extension/tracker_shared_full_0_local/arc_refresh/cold/pusht.json": {
+      "sha256": "85cda9d43cce48e8cc7ec4ccaaccd8ccfc28acc48147cbf8e6b62219be1b4e35",
+      "bytes": 424933
+    },
+    "results/shared/extension/tracker_shared_full_0_local/arc_smooth/cold/pusht.json": {
+      "sha256": "466440d43680d9a0f273157b135822a6f5640c786bd51cf11e7626c55faf1dcd",
+      "bytes": 421163
+    },
+    "results/shared/extension/tracker_shared_full_0_local/arc_unfixed/cold/pusht.json": {
+      "sha256": "4f4d3e8863d9de940b42fc586958c233f8f7456fb8c69c3f23eecab4ab6cbb5c",
+      "bytes": 421783
+    },
+    "results/shared/extension/tracker_shared_full_0_local/arc_without_local/cold/pusht.json": {
+      "sha256": "6e12281e022dda2d84bd8cfd2b4929c0daa44654ec1ab0911b651ea2deeb4820",
+      "bytes": 561554
+    },
+    "results/shared/extension/tracker_shared_full_0_local/arcwide/cold/pusht.json": {
+      "sha256": "431ebcf532cdc992ecc0da6488ede4cac269a3ddcf1766c421364a7971295204",
+      "bytes": 420235
+    },
+    "results/shared/extension/tracker_shared_full_0_local/bank/cold/pusht.json": {
+      "sha256": "0227856c3c156ec1892a6af7d5a1c555c5d49c597429d4b130bfd450883143b5",
+      "bytes": 424257
+    },
+    "results/shared/extension/tracker_shared_full_0_local/braced/cold/pusht.json": {
+      "sha256": "9a2945c149df75affd6e18f24b8f7ef2cf7f3484c5615ce4fdefdcba7d5da27a",
+      "bytes": 423407
+    },
+    "results/shared/extension/tracker_shared_full_0_local/contact/cold/pusht.json": {
+      "sha256": "02f00c567d4e35f10b2252c84324b50ce45b4aade7943a5e0b6217f708092c7e",
+      "bytes": 429326
+    },
+    "results/shared/extension/tracker_shared_full_0_local/decay/cold/pusht.json": {
+      "sha256": "528cd1ad6a67634665b598175fbed248f483cfe786c8dbe448fc3a408b269488",
+      "bytes": 418318
+    },
+    "results/shared/extension/tracker_shared_full_0_local/double/cold/pusht.json": {
+      "sha256": "8dc98619c67be99dddb4ac943255fdeed2682f8e3cdf100b0b23212b08e239a0",
+      "bytes": 423477
+    },
+    "results/shared/extension/tracker_shared_full_0_local/end/cold/pusht.json": {
+      "sha256": "4cbd80029ff753e537cd078688c5dd0f7f8ac3c8c595f553cc7b1678dcd2f095",
+      "bytes": 423292
+    },
+    "results/shared/extension/tracker_shared_full_0_local/final/cold/pusht.json": {
+      "sha256": "c2f7b5f5f02f818d0b0e8bbffbfde2bf519739706fd6872e1c3060ac9d846c42",
+      "bytes": 423401
+    },
+    "results/shared/extension/tracker_shared_full_0_local/guided/cold/pusht.json": {
+      "sha256": "c812d1fa81faf2887bc46df7c88df5855df57e3dba9620001f45716fa539f42c",
+      "bytes": 445161
+    },
+    "results/shared/extension/tracker_shared_full_0_local/no_reuse/cold/pusht.json": {
+      "sha256": "deee8b4285f7b2d3ff4371e5fa4424baa60a22fa994bd51b59cdb6ba97c97cca",
+      "bytes": 425862
+    },
+    "results/shared/extension/tracker_shared_full_0_local/offset/cold/pusht.json": {
+      "sha256": "b0e69461c8fa32e0e4b60a761ee31715a3169025d1fe4f0d0ba229a296b81353",
+      "bytes": 423478
+    },
+    "results/shared/extension/tracker_shared_full_0_local/ranked/cold/pusht.json": {
+      "sha256": "2510a2e15b273d337cdb3afa54f86b8945fc2680db112c6d4cedb4d08b9df408",
+      "bytes": 443445
+    },
+    "results/shared/extension/tracker_shared_full_0_local/recover/cold/pusht.json": {
+      "sha256": "2fd16eae4cdde68475c868aec8f726675092d0eee2422eb4435e5833a5cdbbfa",
+      "bytes": 560203
+    },
+    "results/shared/extension/tracker_shared_full_0_local/return/cold/pusht.json": {
+      "sha256": "05cca4a4dc0b2ebcf2d75f784013ebcc09b28997700670b93790f6b696edd8c7",
+      "bytes": 420144
+    },
+    "results/shared/extension/tracker_shared_full_0_local/second/cold/pusht.json": {
+      "sha256": "907665bab7bde9750789784d054a11153915b73fdbb8c064ab9d2703a52ef014",
+      "bytes": 421206
+    },
+    "results/shared/extension/tracker_shared_full_0_local/second/past/pusht.json": {
+      "sha256": "6869f002bea78d3484e43f76dd3ff211276a6b076ebffb7a533d70907d887a1c",
+      "bytes": 419385
+    },
+    "results/shared/extension/tracker_shared_full_0_local/servo/cold/pusht.json": {
+      "sha256": "e2a7ca3f3f17215f67e42f2a33c203c07df50257ffe08e3ad0c135cb011cbee7",
+      "bytes": 423426
+    },
+    "results/shared/extension/tracker_shared_full_0_local/smooth/cold/pusht.json": {
+      "sha256": "432b2470c8e07083c3d833040b766a6c0eef756fea92cf1cc7fff4a04658ad9b",
+      "bytes": 416780
+    },
+    "results/shared/extension/tracker_shared_full_0_local/smooth/past/pusht.json": {
+      "sha256": "94164171137385735c6a614da29fa8d50780d0d4b3a27fe27d8a4365675d13f7",
+      "bytes": 417362
+    },
+    "results/shared/extension/tracker_shared_full_0_local/stretch/cold/pusht.json": {
+      "sha256": "9a6401485a44b5a4e12f6925ab45c59fd867ec69dd7d50ba8b458e2c63edcde8",
+      "bytes": 423083
+    },
+    "results/shared/extension/tracker_shared_full_0_velocity/second/cold/pusht.json": {
+      "sha256": "887dfe5cad6b407c0c79e907c49db6ba941332397b87a99e5d1af228ebce1ee1",
+      "bytes": 422477
+    },
+    "results/shared/extension/tracker_shared_full_0_velocity/smooth/cold/pusht.json": {
+      "sha256": "8c33bdc716d3098f4167b6ed795e396b879ca295208efc1344fe71a258588ea1",
+      "bytes": 425634
+    },
+    "results/shared/routes/shared_full_0/paths.npz": {
+      "sha256": "22aea0a680db3415b6bc14b10b8036c4e2ef02b9df0113f0168fbd8923c22af9",
+      "bytes": 1403720
+    },
+    "results/shared/routes/tracker_shared_full_0_local/rank.npz": {
+      "sha256": "2c342783d2ecc2ca99bd7567ef33d1b10ff97e3890781e7d05d7e7c65b9568d4",
+      "bytes": 87046
+    },
+    "results/shared/routes/tracker_shared_full_0_velocity/rank.npz": {
+      "sha256": "a4684977fb628d236c6de215e09f95dc7c287c9ab29b1ad602720a3f0b7ba98b",
+      "bytes": 87046
+    },
+    "results/shared/strain/shared_full_0/paths.json": {
+      "sha256": "512dfdb9e5c86dd1cba97d75ecdf43abfa8b8d74dc8898a1d534bbcf3932895e",
+      "bytes": 452047
+    },
+    "results/shared/strain/shared_plain_0/bare.json": {
+      "sha256": "cbe0db5ee33ace3d0b19d2964d0d93022a8b34c53a4756e8ec7cfa36cfd80244",
+      "bytes": 489808
+    },
+    "results/shared/strain/tracker_shared_full_0_local/always.json": {
+      "sha256": "c0a9fcac6626070c1063ecd5898c6f539ae06070bae1e74e82082109562985a2",
+      "bytes": 383734
+    },
+    "results/shared/strain/tracker_shared_full_0_local/arc.json": {
+      "sha256": "46af0ae9ab8b9d5e93518138fa6bae5dc08142be8964ab5fb1cf653f0a3ad678",
+      "bytes": 464560
+    },
+    "results/shared/strain/tracker_shared_full_0_local/boost.json": {
+      "sha256": "6744bb1939c7f56f5260e0e95c1d4957c1c812cf9ae15eff8022c57e542fdd37",
+      "bytes": 457398
+    },
+    "results/shared/strain/tracker_shared_full_0_local/braced.json": {
+      "sha256": "0f3f16b593375ebfe35c9c88b95f23fa7313aae26564239b9aa9f7644f9f14fc",
+      "bytes": 458892
+    },
+    "results/shared/strain/tracker_shared_full_0_local/damped.json": {
+      "sha256": "f903aad572e17475d7670267d8c99ceced0363b521518051baea1ba1f0d79046",
+      "bytes": 461473
+    },
+    "results/shared/strain/tracker_shared_full_0_local/directed.json": {
+      "sha256": "4c9d5d246043bff668a9ab642cb414940273b94a8428fefcd1e9777fde1165b2",
+      "bytes": 464703
+    },
+    "results/shared/strain/tracker_shared_full_0_local/directlate.json": {
+      "sha256": "3423c00f41f51b617c4be025830b5a5e910859121b30528fa820cbe98ded995c",
+      "bytes": 462863
+    },
+    "results/shared/strain/tracker_shared_full_0_local/double.json": {
+      "sha256": "cdb43190f93f340222aaad0b8d57bb0921077b05b4090869f7938c7ad80f94d6",
+      "bytes": 457924
+    },
+    "results/shared/strain/tracker_shared_full_0_local/earlier.json": {
+      "sha256": "4e7a995d9c07e9cbdb4c658d33c60ce3641c6b7d773b21fe07bfabe647c3ad57",
+      "bytes": 458067
+    },
+    "results/shared/strain/tracker_shared_full_0_local/end.json": {
+      "sha256": "395c717f55cd557b6761f1dbd70affffe82d6f377629dbc4195aa5e221df2131",
+      "bytes": 459271
+    },
+    "results/shared/strain/tracker_shared_full_0_local/final.json": {
+      "sha256": "17fefab596048897bb21aaf6797ae1101655b7d3c705a0f8cbb4b644bdf45ce9",
+      "bytes": 458422
+    },
+    "results/shared/strain/tracker_shared_full_0_local/focal.json": {
+      "sha256": "ff919a4e4d1a4c1953763930022c3c177644228a78ac7ccf8e21780b28dc3606",
+      "bytes": 458317
+    },
+    "results/shared/strain/tracker_shared_full_0_local/focus.json": {
+      "sha256": "f2883a9c5f3738caf3a33a2d486640788b3afa9322c5a8bb01f851d1f1442a76",
+      "bytes": 458887
+    },
+    "results/shared/strain/tracker_shared_full_0_local/grip.json": {
+      "sha256": "298c813b87d84fddc87b421b582bcc594af29c309fd7bc1b23bb419b7a2e7917",
+      "bytes": 414546
+    },
+    "results/shared/strain/tracker_shared_full_0_local/last.json": {
+      "sha256": "4cbbc113c9d4426a4b9e1b366e514693ba0ae2407bba1e057e9a37e1466463c1",
+      "bytes": 457706
+    },
+    "results/shared/strain/tracker_shared_full_0_local/lasttwo.json": {
+      "sha256": "0a484db030671ea4d1965eaa64692413c761830aabd8b2f9d4dc38d21e13421d",
+      "bytes": 456635
+    },
+    "results/shared/strain/tracker_shared_full_0_local/offset.json": {
+      "sha256": "5341cfadbb0032ab169e0d87e581aac796f8a6e30875f25319e5637882bcb56b",
+      "bytes": 456622
+    },
+    "results/shared/strain/tracker_shared_full_0_local/once.json": {
+      "sha256": "c02893e1f8c479a0ef287c8a9a1aec749a1ced9e13314579349309cc232a84f7",
+      "bytes": 457217
+    },
+    "results/shared/strain/tracker_shared_full_0_local/servo.json": {
+      "sha256": "37c67058c27576b1688edbb1eb59ae5cfc7e44ba54ebe2edf812a3c8213ec9e9",
+      "bytes": 458409
+    },
+    "results/shared/strain/tracker_shared_full_0_local/small.json": {
+      "sha256": "5b3e8554946322419439f00b2fd1ae700e30f7e5deeed2bf5d66eb6a9ca3f580",
+      "bytes": 457724
+    },
+    "results/shared/strain/tracker_shared_full_0_local/soft.json": {
+      "sha256": "bc50750fd5723c7684a216d03b7e735d99f7f3907714a168304f7352e23371d9",
+      "bytes": 457748
+    },
+    "results/shared/strain/tracker_shared_full_0_local/stretch.json": {
+      "sha256": "be36bc28840e590cfe55e68bfef04bfbf951e384b5e3e4271471f2373ceb11a2",
+      "bytes": 457531
+    },
+    "results/shared/strain/tracker_shared_full_0_local/strong.json": {
+      "sha256": "a9704043c81ab47d2064eba1571fc2152515a0d73221251e884efffdfe9c762c",
+      "bytes": 458389
+    },
+    "results/shared/strain/tracker_shared_full_0_local/sustain.json": {
+      "sha256": "4fbe9bef73f7c36b9231fbfb6acf10e16c4e25c2736caa35e9185e5a3f6e99b7",
+      "bytes": 459287
+    },
+    "results/shared/strain/tracker_shared_full_0_local/swift.json": {
+      "sha256": "497b4d6a8a7b66356468b2311238be605f5085b1452540e8096711d5d5da1bfb",
+      "bytes": 412574
+    }
+  }
+}

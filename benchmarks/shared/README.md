@@ -2,6 +2,8 @@
 
 **[Fiber-JEPA Shared](policy.md)** combines two visual predictions in one 3.01M-parameter checkpoint. [Download the policy](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-policy.zip) and [run the CPU example](../../examples/shared.py). The first feasibility experiment below used a smaller model.
 
+The [development audit](discovery.md) traces the PushT failures to contact prediction and shows how the new policy handles them. All variants and failed controls are included.
+
 ## First experiment
 
 **One 2.66M-parameter model solved 247 of 256 validation cases from a standing start.** With the same controller and the same settings in all four simulators, it matched the specialists on three tasks and trailed by seven on PushT. This first experiment selected a rule on validation cases. The separate [matched training design](design.md) sets aside new episodes before comparing the next models.
