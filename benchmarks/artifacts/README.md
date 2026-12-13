@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-91 ZIP archives contain **35,618 files** including **217 PyTorch checkpoints**. Downloading all of them takes 3,451.1 MB. The installed files occupy 4.74 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+93 ZIP archives contain **36,105 files** including **217 PyTorch checkpoints**. Downloading all of them takes 3,472.8 MB. The installed files occupy 4.77 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -64,6 +64,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [paar-frozen](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-frozen.zip) | 8.7 | 63 | PAARBench PushObj and PushObj Shift, 3,150 replayed controller trials, commands and errors | [SHA-256](paar-frozen.json) |
 | [paar-maze](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-maze.zip) | 0.5 | 22 | Four PAARBench maze settings with Transport, standard selection and two matched ablations | [SHA-256](paar-maze.json) |
 | [paar-response](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-response.zip) | 1.4 | 51 | PAARBench Response test and selection with per-replan metrics | [SHA-256](paar-response.json) |
+| [paar-slope](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-slope.zip) | 1.0 | 39 | Fiber Slope and matched continuation under the PAARBench planner | [SHA-256](paar-slope.json) |
 | [paar-slopes](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-slopes.zip) | 7.4 | 4 | Directional training and equal-duration controls on the visual correction for PushObj and PushT. Requires paar-charts and paar-deltas | [SHA-256](paar-slopes.json) |
 | [paired-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paired-runs.zip) | 113.5 | 16 | Matched eight-cube runs, including action arrays, call times, goal and initial hashes | [SHA-256](paired-runs.json) |
 | [pro-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/pro-controls.zip) | 33.7 | 51 | Development-only Push-T Pro training controls and all proposal traces | [SHA-256](pro-controls.json) |
@@ -71,6 +72,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [radio-public](https://github.com/tomdif/FiberJepa/releases/download/research-v1/radio-public.zip) | 1.6 | 48 | Thirty BEHAVIOR-1K radio evaluations with raw scores, commands, initial observation hashes and run receipts | [SHA-256](radio-public.json) |
 | [replication-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/replication-runs.zip) | 70.0 | 2,880 | 60 new shapes and cameras, 57,600 paired raw and rectified replays with all fitted matrices | [SHA-256](replication-runs.json) |
 | [revisit](https://github.com/tomdif/FiberJepa/releases/download/research-v1/revisit.zip) | 29.8 | 126 | Space controller and objective control on the original public PAARBench PushObj and Shift draws | [SHA-256](revisit.json) |
+| [slip-calibration](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-calibration.zip) | 20.7 | 448 | A visual history from a different object. Paired calibration, reversed grip and reset controls on 16 development groups | [SHA-256](slip-calibration.json) |
 | [slip-fits](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-fits.zip) | 2.2 | 6 | Matched visual memory, impulse, material and control fits for contact transfer. Requires tempo-models | [SHA-256](slip-fits.json) |
 | [slip-pilot](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-pilot.zip) | 25.1 | 640 | 25-command camera feedback on the same sixteen shape and camera groups at five grips, with eight controllers | [SHA-256](slip-pilot.json) |
 | [slip-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-practice.zip) | 103.0 | 322 | Paired RGB measurements and training-only impulses from replays at five friction settings. Commands and initial frames are in tempo-tournament | [SHA-256](slip-practice.json) |

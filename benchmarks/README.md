@@ -11,6 +11,7 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 | [Push-T Pro controls](pusht-pro/controls/README.md) | Five systems on 500 shared development tasks | 1,500 / 1,500 per arm. Contact paths saved 2.94 commands over smooth random paths. | [Intervals](pusht-pro/controls/summary.json) · [Receipts](pusht-pro/controls/dev) |
 | [Early switch confirmation](tempo/clock/README.md) | 6,400 fresh puzzles, three fitted models and three timing rules | Early switch 88.14% by 25, 99.20% by 30 and 99.92% by 40. +0.67 points over the matched rule by 30. | [57,600 attempts](tempo/clock/attempts.csv) · [Intervals](tempo/clock/summary.json) |
 | [Extra planning time](tempo/extensions/README.md) | Six rules, 5,120 new puzzles at three budgets | Early switch 87.14% by 25, 99.16% by 30, 99.88% by 40. Inconclusive brake comparison | [92,160 trials](tempo/extensions/attempts.csv) |
+| [Prior task memory](slip/calibration/README.md) | Carry evidence across a different shape and camera | A quickly fading estimate solved 2,224 / 2,560 with the same grip and 2,109 when grip changed. Reset solved 2,175. | [Paired pilot](slip/calibration/summary.json) |
 | [Changing the calibration history](slip/swap/README.md) | 61,440 trajectories at five grips, with 16 history assignments | Error at nine commands with visual memory from another start was 2.12 at matched grip vs 5.90 at a different grip | [Paired contrasts](slip/swap/summary.json) |
 | [Learning from contact impulses](slip/README.md) | RGB, unknown grip at the fingertip and walls | [25,600 development attempts](slip/pilot/README.md). Visual memory 84.96% vs 80.51% without history at changed grips | [Source](../experiments/slip/) |
 | [Shape and camera transfer](transfer/README.md) | Four matched planners, 25 commands including the hold | New shapes and views together. Fiber 125 / 4,320, Smooth 86, Chord 58, Static 110. | [Paired analysis](transfer/summary.json) · [Replays](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-transfer.html) |
@@ -23,6 +24,8 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 | [PAARBench adaptation](paarbench/response.md) | Frozen predictor corrected online with the episode’s measured command response | Shift 153 / 450 (34.00%), up 4.00 points on Frozen and 6.89 behind AdaJEPA v2 | [Trials](paarbench/response-first.csv) · [Paired intervals](paarbench/response-results.json) |
 | [PAARBench Bridge](paarbench/bridge.md) | Online motion feedback plus row-specific predictor updates | Shift 181 / 450 (40.22%), PushObj 420 / 600 (70.00%), PushT 229 / 450 (50.89%) | [First hits](paarbench/bridge-first.csv) · [Additional metrics](paarbench/frontier/bridge.json) |
 | [PAARBench Chart](paarbench/chart.md) | Bridge plus visual corrections fitted on optional training videos | Shift 192 / 450 (42.67%), regular 417 / 600, PushT 199 / 450. Transfer to PushT was weaker than Bridge. | [Adaptation records](paarbench/chart-panels.json) · [By shape](paarbench/chart-switches.csv) |
+| [PAARBench Delta](paarbench/delta.md) | Match visual changes along the path | Shift 194 / 450, regular 429 / 600, PushT 245 / 450 | [Scores](paarbench/delta-results.json) |
+| [PAARBench Slope](paarbench/slope.md) | Add an ordering loss with equal continued training | Shift 193 / 450 vs 200 without the term, −1.56 points [−4.07, +0.90] | [Paired by shape and budget](paarbench/slope-switches.csv) |
 | [PAARBench point mazes](paarbench/maze/README.md) | Same planner with and without action correction | 246 / 300 vs 232 / 300 on changed dynamics. On diverse layouts, 92 / 150 vs 109 for AdaJEPA v2. | [Paired outcomes](paarbench/maze/paired.json) · [All settings](paarbench/maze/results.json) |
 | [PAARBench controller](paarbench/README.md) | PushObj and held-out PushObj Shift, joint pose and pusher target by 100 | Shift 338 / 1,350 (25.04%), regular 991 / 1,800 (55.06%) | [First hits](paarbench/frozen-first.csv) · [Upstream records](paarbench/upstream.csv) |
 | [Standard public draws](standard/README.md) | TwoRoom, Reacher, Cube and PushT. Up to five prior actions for Fiber and INTACT. | Fiber 3,600 / 3,600, INTACT 3,437 / 3,600. Familiar public tasks. | [First hits](standard/official.csv) · [Splits](standard/split.json) |
@@ -51,12 +54,9 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 ## Evaluation still in progress
 
 - [Tempo transfer](tempo/protocol.md) covers 240 fresh outline and camera pairs, 40 starts each and three fixed fits.
-- [Recovery](tempo/extensions/protocol.md) and [corners](tempo/corners/protocol.md) have separate registrations. See the [3,440-trial replay check](tempo/recheck.md).
-- [Delta](paarbench/delta-protocol.md) tests a change to the visual forecast in the PAARBench planner.
+- [Handover](tempo/corners/handover/protocol.md) compares recovery rules for goals near corners. See the [monitoring note](tempo/corners/handover/monitoring.md) and the earlier [3,440-trial replay check](tempo/recheck.md).
+- [Learning contact dynamics](slip/transfer/protocol.md) compares 18 matched fits on 5,120 further starts and 256 new grip coefficients.
 - [Space](paarbench/turns/protocol.md) tests whether contact modeling and recovery transfer to 1,350 further source episodes.
-
-- The [public Space follow-up](paarbench/revisit/protocol.md) brings the same frozen controller back to the familiar test draws, separate from the new source episodes.
-- The [Orbit protocol](paarbench/orbit/protocol.md) covers the image-only controller, its rotation control and the training objective ablation.
 - [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The [DROID comparison](droid/references.md) covers all 16 clips, three released checkpoint families and a separate learning rate check. The four simulator comparisons are tracked separately.
 
 ## Verify the results

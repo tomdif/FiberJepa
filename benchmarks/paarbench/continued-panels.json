@@ -1,0 +1,163 @@
+{
+  "pushobj_shift": {
+    "sha256": "2998478dbcf2d8898ed0c7167a4e1508915ae738314317358ba80c661fda9915",
+    "params": {
+      "pred_lr": 0.002,
+      "mix": 0.8,
+      "steps": 5,
+      "horizon": 5,
+      "memory": 6,
+      "training_rule": "continued"
+    },
+    "success": 0.4444444444444445,
+    "columns": {
+      "test100": {
+        "complete": true,
+        "setting": "pushobj_shift",
+        "cohort": "test100",
+        "seed": 100,
+        "tag": "slope_continued",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6,
+          "training_rule": "continued"
+        },
+        "success_by_shape": {
+          "I": 0.3,
+          "small_tee": 0.56,
+          "square": 0.38
+        },
+        "success": 0.4133333333333334,
+        "failures": [],
+        "wall_seconds": 1244.8,
+        "sha256": "f696969f1b874ba1df5d5d889dbe5794ae7e3b17b674720691a039dbe73a99ab",
+        "traces": {
+          "I": {
+            "sha256": "acec318c7f985642246b73c427d3f2613214dbc5fd86518fdc65ee2863bfbbbf",
+            "replans": 1000,
+            "batch_planner_s": 342.003022,
+            "batch_adapt_s": 18.464975,
+            "peak_mb": 877.784668
+          },
+          "small_tee": {
+            "sha256": "eea52012850af39e1a88b2d925a3bc23bc7e5c911325d62571af02624e5fbf34",
+            "replans": 1000,
+            "batch_planner_s": 343.560456,
+            "batch_adapt_s": 18.998381,
+            "peak_mb": 877.784668
+          },
+          "square": {
+            "sha256": "9e55dba8bc267080690b704f22487b3c480d9a015f926979c0863af1c817c8a4",
+            "replans": 1000,
+            "batch_planner_s": 338.376191,
+            "batch_adapt_s": 18.439109,
+            "peak_mb": 877.784668
+          }
+        }
+      },
+      "test200": {
+        "complete": true,
+        "setting": "pushobj_shift",
+        "cohort": "test200",
+        "seed": 200,
+        "tag": "slope_continued",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6,
+          "training_rule": "continued"
+        },
+        "success_by_shape": {
+          "I": 0.34,
+          "small_tee": 0.58,
+          "square": 0.42
+        },
+        "success": 0.4466666666666666,
+        "failures": [],
+        "wall_seconds": 1271.2,
+        "sha256": "3651321e41b4e87734672d41ff5f4075be33700f8d1f9b1391b712259209278d",
+        "traces": {
+          "I": {
+            "sha256": "bff9b96771af708d118b1c337c33f2f70fba21d0a7ccdf35fb649093b81b376a",
+            "replans": 1000,
+            "batch_planner_s": 346.18015,
+            "batch_adapt_s": 18.652489,
+            "peak_mb": 877.784668
+          },
+          "small_tee": {
+            "sha256": "f3096f74abc114593d3719781bdcb103f9d61499d49add2c8856a73840785197",
+            "replans": 1000,
+            "batch_planner_s": 342.531758,
+            "batch_adapt_s": 18.623618,
+            "peak_mb": 877.784668
+          },
+          "square": {
+            "sha256": "96500617a7b320dc0816cb521be3bf5afb2e444493137843323d2a8bdc81a19a",
+            "replans": 1000,
+            "batch_planner_s": 344.305649,
+            "batch_adapt_s": 18.99892,
+            "peak_mb": 877.784668
+          }
+        }
+      },
+      "test300": {
+        "complete": true,
+        "setting": "pushobj_shift",
+        "cohort": "test300",
+        "seed": 300,
+        "tag": "slope_continued",
+        "n_evals": 50,
+        "n": 150,
+        "params": {
+          "pred_lr": 0.002,
+          "mix": 0.8,
+          "steps": 5,
+          "horizon": 5,
+          "memory": 6,
+          "training_rule": "continued"
+        },
+        "success_by_shape": {
+          "I": 0.46,
+          "small_tee": 0.62,
+          "square": 0.34
+        },
+        "success": 0.4733333333333334,
+        "failures": [],
+        "wall_seconds": 1156.2,
+        "sha256": "403ea15c533fadb5c9c9f0e69378c507e8fc33b545cdefad3ba371f3f660e22f",
+        "traces": {
+          "I": {
+            "sha256": "b5d878dcd785f76acc97a8ef1dee87141f02a0202a420f6ec9fb1189acd02137",
+            "replans": 1000,
+            "batch_planner_s": 345.952368,
+            "batch_adapt_s": 19.420983,
+            "peak_mb": 877.784668
+          },
+          "small_tee": {
+            "sha256": "b3adb44d5b7202e4106fc39aff31595aec876161ac5c0c4f614929aec818bfaf",
+            "replans": 1000,
+            "batch_planner_s": 324.550088,
+            "batch_adapt_s": 17.6849,
+            "peak_mb": 877.784668
+          },
+          "square": {
+            "sha256": "746950b9645b707446d9c86d4c728f71c4e55b57ee4caa8f8a11c3bb1007ce3a",
+            "replans": 1000,
+            "batch_planner_s": 273.734731,
+            "batch_adapt_s": 14.704113,
+            "peak_mb": 877.784668
+          }
+        }
+      }
+    }
+  }
+}

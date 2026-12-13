@@ -47,9 +47,10 @@ evidence:
 	$(PYTHON) -m experiments.paarbench.analyze_adapters delta
 	$(PYTHON) -m experiments.paarbench.switches delta
 	$(PYTHON) -m experiments.paarbench.slope_audit
+	$(PYTHON) -m experiments.paarbench.slope_report
 	$(PYTHON) -m experiments.paarbench.maze_audit
 	$(PYTHON) -m experiments.paarbench.maze_effects
-	$(PYTHON) -m experiments.paarbench.frontier response bridge control chart delta transport off
+	$(PYTHON) -m experiments.paarbench.frontier response bridge control chart delta transport off slope continued
 	$(PYTHON) -m experiments.behavior.records training
 	$(PYTHON) -m experiments.behavior.records public
 	$(PYTHON) -m experiments.behavior.reach_pairs
@@ -71,6 +72,7 @@ evidence:
 	$(PYTHON) -m experiments.tempo.extension_report
 	$(PYTHON) -m experiments.tempo.clock_report
 	$(PYTHON) -m experiments.slip.swap_report
+	$(PYTHON) -m experiments.slip.reuse_report
 	$(PYTHON) -m experiments.slip.profile
 	$(PYTHON) -m experiments.slip.audit
 	$(PYTHON) -m experiments.slip.pilot_report
