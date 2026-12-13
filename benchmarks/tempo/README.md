@@ -8,6 +8,8 @@ The [development analysis](development/README.md) shows where the 25 commands ru
 
 [Fresh searches](boundary/beam.md) found two more legal paths at 25 commands and showed how fragile a corner escape could be. A [timing study](pacing/README.md) compares preserving the 25-command target with easing it on the fly when the time model predicts trouble.
 
+The [corner study](corners/README.md) asks how to slide a wedged object far enough to get a fingertip underneath it. It has a different start distribution and reports several command limits.
+
 ## Plan a push on CPU
 
 After [installation](../../README.md#try-it-on-cpu), try the trained controller with the same two images used by [Contour](../contour/README.md). The goal and start are RGB images in the repository. This example needs no simulator.

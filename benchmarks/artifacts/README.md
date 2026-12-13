@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-39 ZIP archives contain **20,040 files** including **149 PyTorch checkpoints**. Downloading all of them takes 1,708.3 MB. The installed files occupy 2.71 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+40 ZIP archives contain **20,258 files** including **149 PyTorch checkpoints**. Downloading all of them takes 1,753.4 MB. The installed files occupy 2.76 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -66,6 +66,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [tempo-followup](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-followup.zip) | 42.2 | 836 | Pushing follow-ups on familiar development draws, all paths, timing models and inverse proposals | [SHA-256](tempo-followup.json) |
 | [tempo-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-models.zip) | 14.2 | 21 | Twenty-one registered Tempo checkpoints, including contact predictors, time estimators, inverse flows and controls | [SHA-256](tempo-models.json) |
 | [tempo-pace](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-pace.zip) | 28.3 | 584 | Exploratory 40-command RGB pacing policies, two development draws with seed 0 | [SHA-256](tempo-pace.json) |
+| [tempo-pin](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-pin.zip) | 45.2 | 218 | Tucked corner development trials with commands and separate sliding and wedging probes | [SHA-256](tempo-pin.json) |
 | [tempo-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-practice.zip) | 80.5 | 1,489 | 20,000 play and 153,600 practice episodes, including validation groups, generated from simulated RGB and commands | [SHA-256](tempo-practice.json) |
 | [tempo-pro](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-pro.zip) | 71.8 | 96 | Public Push-T Pro grading, RGB measurements and physical replay for four controllers | [SHA-256](tempo-pro.json) |
 | [tempo-teachers](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-teachers.zip) | 17.2 | 12 | Six earlier time and action models including the practice teachers, with six additional development checkpoints | [SHA-256](tempo-teachers.json) |
