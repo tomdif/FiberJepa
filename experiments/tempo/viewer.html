@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Fiber-JEPA · Tempo trajectory explorer</title>
+<style>
+:root{color-scheme:light;--paper:#f4f5f2;--ink:#15272a;--sub:#506269;--edge:#d6dfdc;--teal:#056b64;--am:#a64f1b;--mint:#d6ece6;--rose:#fae5d7;--blue:#3266a6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1240px;padding:22px clamp(14px,3vw,40px) 35px}
+b,strong{color:var(--ink)}
+h1,h2,p{margin:0}h1{font-weight:650;letter-spacing:-.045em;font-size:clamp(25px,3.6vw,42px);line-height:1.15}
+h2{font-weight:660;font-size:19px;letter-spacing:-.02em}
+header,.line,.row,nav,.slider,.legend,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.line,header,nav{justify-content:space-between}
+header{padding-bottom:17px}
+.label{font:bold 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}
+.topmark{color:var(--teal);display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.topmark svg{width:42px;height:15px}
+p,footer,label,small,.legend{color:var(--sub)}p{line-height:1.55}
+small,label,.legend,footer{font-size:13px}
+p.lead{max-width:500px}
+button,select,input{accent-color:var(--teal);font:inherit;color:var(--ink);cursor:pointer;min-width:0}
+button,select{border-radius:7px;border:1px solid #bdceca;padding:7px 10px;min-height:37px;background:white}
+button{font-weight:590}button:disabled{opacity:.45;cursor:auto}
+button:hover:not(:disabled),select:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #2990ad;outline-offset:3px}
+label{display:grid;gap:4px;min-width:0}
+label select{font-weight:540;font-size:14px;width:100%}
+label.flag{display:flex;gap:5px;align-items:center;cursor:pointer}
+input[type=checkbox]{width:16px;height:16px}
+nav{border-block:1px solid var(--edge);padding:12px 0;gap:9px}
+.tabs{gap:0;background:#e2e9e6;border-radius:9px;padding:3px}
+.tabs button{border:0;background:none;color:var(--sub);padding:6px 16px;font-size:14px;min-height:32px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:white}
+#population{font-size:13px;color:var(--sub)}
+#example{padding:10px;color:white;background:#9c481a;text-align:center}
+#summary{font-size:15px;color:var(--sub);margin:12px 0}
+#summary strong{color:var(--teal)}
+.grid,.filters,.readout,.bottom{display:grid;gap:15px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card,.panel,.player{background:#fff;border:1px solid var(--edge);border-radius:12px}
+.card{padding:13px 16px;--color:var(--teal);--wash:var(--mint);min-width:0}
+.card.b{--color:var(--am);--wash:var(--rose)}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;margin-bottom:4px}
+.cap .label{color:var(--color);font-size:11px}
+.cap select{font-size:16px;font-weight:650}
+.rate{font-size:25px;font-weight:690;color:var(--color);letter-spacing:-.034em;text-align:right;line-height:1.05}
+.rate small{font-weight:480;letter-spacing:0;font-size:12px;margin-top:5px;display:block}
+.fig{position:relative;display:flex;justify-content:center;background:#f6f8f7;border-radius:7px;margin:11px 0}
+canvas.board{width:min(100%,386px);height:auto;display:block;aspect-ratio:1}
+.state{color:var(--color);background:var(--wash);border-radius:5px;padding:3px 8px;font-weight:640;font-size:13px}
+.readout{grid-template-columns:1fr .9fr 1.15fr .95fr;gap:5px;margin-top:10px;border-top:1px solid var(--edge);padding-top:8px}
+.readout small,.readout b{display:block}.readout b{font-size:16px}
+.ticks{display:flex;gap:2px;height:11px;position:relative;margin-top:10px}
+.ticks i{flex:1;border-radius:2px;background:#e3e9e8;min-width:0}
+.ticks i.good{background:var(--color)}
+.ticks i.done{background:var(--color);box-shadow:inset 0 -4px #15272a}
+.ticks i.off{opacity:.45}
+.ticks i.now{outline:1.5px solid #1a2e32;outline-offset:1px}
+.ticks i.cut{border-right:2px solid #536466}
+.ticks.long{gap:1px}
+.player{padding:10px 16px 12px;margin-top:12px}
+.slider{flex-wrap:nowrap;gap:9px}
+.slider input{flex:1;width:0;margin-inline:3px}
+.slider button{padding-inline:11px}
+.slider output{font:600 14px/1.4 ui-monospace,monospace;min-width:69px;text-align:right}
+.main{background:var(--ink);color:white;border-color:var(--ink);min-width:92px}
+.legend{gap:16px;margin-top:8px}
+.legend span{display:flex;align-items:center;gap:6px}
+i.tip,i.goal,i.obj{display:inline-block;width:11px;height:11px;background:var(--blue);border-radius:50%}
+i.goal{background:transparent;border:1.5px dashed var(--teal);border-radius:2px}
+i.obj{background:var(--ink);border-radius:2px}
+.filters{grid-template-columns:1.16fr 1.1fr .88fr .74fr auto;align-items:end;gap:12px;margin:12px 0}
+.actions{display:flex;gap:5px}.actions button{font-size:14px}
+#meta{margin:10px 0 12px;gap:5px;color:var(--sub);font-size:13px}
+.bottom{margin-top:18px;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.panel{padding:17px 19px}
+#curve{display:block;width:100%;height:auto;margin-top:7px;overflow:visible}
+#fields{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin:13px 0}
+#fields button{padding:0;min-height:0;width:100%;aspect-ratio:1;border-radius:3px;border:1px solid #183e3e14}
+#fields .selected{outline:2px solid var(--ink);outline-offset:1px}
+#fields button:hover{outline:2px solid var(--blue);outline-offset:0}
+.strongA{color:var(--teal)}.strongB{color:var(--am)}
+#tip{min-height:38px}
+.notes{padding:13px 0}
+.notes p{font-size:14px}
+#status{color:#854300;font-weight:620}
+footer{padding-top:14px;border-top:1px solid var(--edge);margin-top:14px}
+a{color:var(--teal)}
+kbd{font-family:inherit;border:1px solid #ced8d5;background:white;border-radius:3px;padding:0 4px}
+@media(max-width:930px){.filters{grid-template-columns:repeat(4,minmax(0,1fr))}.actions{grid-column:1/-1}.actions button{flex:1}.bottom{grid-template-columns:1fr}.readout{grid-template-columns:repeat(2,minmax(0,1fr))}.cap{grid-template-columns:1fr}.cap .rate{text-align:left;font-size:21px}.cap small{display:inline;margin-left:6px}}
+@media(max-width:640px){main{padding-top:13px}.filters{grid-template-columns:1fr 1fr;gap:7px}.grid{gap:7px}.card{padding:10px 8px}.cap{gap:6px}.cap select{font-size:13px;padding-inline:4px}.cap .label{font-size:10px}.cap .rate{font-size:18px}.cap .rate small{display:block;margin:3px 0 0;font-size:11px}.fig{margin:8px 0}.readout small,.line small{font-size:11px}.state{font-size:11px}.readout b{font-size:13px}.ticks{gap:1px;height:8px}.ticks.long{gap:0}.slider{gap:5px;flex-wrap:wrap}.slider input{order:5;min-width:100%;margin:8px 0 0}.slider output{margin-left:auto}.tabs{flex:1 0 100%;flex-wrap:nowrap}.tabs button{padding-inline:4px;flex:1;white-space:nowrap;font-size:13px}.slider button{padding-inline:7px}.slider output{font-size:12px}nav .row{gap:7px}.legend{font-size:12px;gap:10px}.panel{padding:14px}#fields{grid-template-columns:repeat(16,1fr)}#summary{font-size:14px}.card .line{gap:5px}.player{padding-inline:9px}.card{border-radius:9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="example" hidden>Development fixture · Playback check only</div>
+<main>
+<header>
+  <div><div class="label topmark"><svg aria-hidden="true" viewBox="0 0 44 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8C12 -6 28 20 42 8 M2 8Q21 -6 42 8 M2 8Q20 22 42 8"/><circle cx="2" cy="8" r="2" fill="currentColor"/><circle cx="42" cy="8" r="2" fill="currentColor"/></svg> Fiber-JEPA &nbsp;/&nbsp; Tempo</div>
+  <h1 id="title">Can it settle in 25 moves?</h1></div>
+  <p class="lead" id="intro">Push the part into the outline and hold it there for ten steps. With 25 commands, the last possible start of the hold is move 16.</p>
+</header>
+<nav aria-label="Evaluation duration">
+  <div class="tabs"><button id="short" aria-pressed="true">25 commands</button><button id="long" aria-pressed="false">100 commands</button></div>
+  <div class="row"><label class="flag"><input id="camera" type="checkbox" checked>Camera view</label>
+  <label class="flag"><input id="trails" type="checkbox" checked>Motion trails</label></div>
+  <span id="population"></span>
+</nav>
+<div class="filters">
+  <label>Show starts<select id="filter">
+    <option value="all">Every outcome</option><option value="a">Only A solves</option><option value="b">Only B solves</option>
+    <option value="both">Both solve</option><option value="neither">Both miss</option>
+    <option value="lapse">An entry slips away</option><option value="late">First entry too late</option>
+  </select></label>
+  <label>Shape and view<select id="pair"></select></label>
+  <label>Start<select id="start"></select></label>
+  <label>Training fit<select id="fit"></select></label>
+  <div class="actions"><button id="prev" aria-label="Previous matching start">← Prev</button><button id="next" aria-label="Next matching start">Next →</button><button id="mix">Random</button></div>
+</div>
+<div id="meta" class="line"><span id="where"></span><span id="available"></span></div>
+<div id="status" role="status"></div>
+<div id="cards" class="grid"></div>
+<section class="player" aria-label="Playback">
+<div class="slider">
+  <button id="play" class="main">▶ Play</button>
+  <button id="minus" aria-label="One command back">−1</button>
+  <button id="plus" aria-label="One command forward">+1</button>
+  <input id="scrub" type="range" min="0" max="25" value="16" aria-label="Command number">
+  <button id="deadline">Move 16</button>
+  <output id="time" for="scrub"></output>
+</div>
+<div class="line">
+ <div class="legend"><span><i class="tip"></i>Fingertip</span><span><i class="obj"></i>Part</span><span><i class="goal"></i>Target</span><span>Colored ticks meet both tolerances</span></div>
+ <div class="row"><label class="flag">Speed <select id="speed" aria-label="Playback speed"><option value="0.25">¼×</option><option value="0.5" selected>½×</option><option value="1">1×</option><option value="2">2×</option></select></label></div>
+</div>
+</section>
+<div class="line"><p id="summary"></p><small>All starts and all fits</small></div>
+<section class="bottom">
+  <article class="panel">
+    <h2>Holds completed by each move</h2>
+    <p><small id="curveCaption"></small></p>
+    <svg viewBox="0 0 558 218" id="curve" role="img" aria-label="Cumulative success rate by command on the full panel"></svg>
+    <div class="line"><span class="strongA" id="atA"></span><span class="strongB" id="atB"></span></div>
+  </article>
+  <article class="panel">
+    <h2>Where did each planner do better?</h2>
+    <p><small>Each square is one shape and camera pair across 40 starts and three fits. Choose a square to see it.</small></p>
+    <div id="fields" role="group" aria-label="Success difference by shape and view"></div>
+    <div class="line"><small class="strongA">A leads</small><small>Gray means tied</small><small class="strongB">B leads</small></div>
+    <p id="tip"><small></small></p>
+  </article>
+</section>
+<section class="grid notes"><p id="noteA"></p><p id="noteB"></p></section>
+<footer>
+These are geometric reconstructions from simulation logs, drawn in table coordinates or through the recorded camera projection. The controller saw RGB images. The goal ignores the fingertip. A tick counts if the center error is at most 20 board units and the angle error is at most 20°. Positions and angles are rounded only for drawing. The first completed hold determines success. A move takes 0.1 simulated seconds. The filters change playback only. Use <kbd>←</kbd> and <kbd>→</kbd> to step, or <kbd>Space</kbd> to play and pause. The file works offline in a modern desktop browser.
+<a href="https://github.com/tomdif/FiberJepa/tree/main/benchmarks/tempo">Study, methods and full-precision data</a>
+</footer>
+</main>
+<script type="application/json" id="config">__CONFIG__</script>
+__REPLAYS__
+<script type="application/octet-stream" id="events">__EVENTS__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const cfg=JSON.parse($("config").textContent);
+const labels={
+ legacy:["Earlier aligned Fiber","Uses the earlier T-based model and contact routes with edge alignment."],
+ contour:["Contour","Estimates the outline and predicts how the part will move in a frame attached to the contact."],
+ direct:["Direct","Uses the new contact predictor without intermediate routes, learned time estimates or the inverse flow."],
+ routes:["Routes","Adds proposed intermediate poses and continuations after predicted contact to Direct."],
+ clock:["Time estimate","Adds the learned time estimate to Direct."],
+ inverse:["Inverse flow","Adds learned action proposals to Direct."],
+ routes_clock:["Routes + time","Keeps intermediate routes and the time estimate. All proposals are geometric."],
+ routes_inverse:["Routes + flow","Keeps intermediate routes and learned actions. The score omits the time network."],
+ clock_inverse:["No routes","Uses the time estimate and learned proposals without explicit waypoints or continuations."],
+ tempo:["Tempo","Proposes paths through intermediate poses, predicts contact and estimates the time needed to finish."],
+ waypoints:["Waypoints only","Keeps intermediate waypoints and disables branches from predicted poses."],
+ branch:["Branches only","Keeps branches from predicted poses and omits explicit intermediate waypoints."],
+ geometric_suffix:["Geometric branches","Uses geometric continuations in place of the learned continuations."],
+ static:["Static conversion","Converts geometric paths with a steady gain, ignoring the delayed command response."],
+ chord:["Straightened","Flattens prefix commands while preserving the free endpoint and the last two commands."],
+ smooth:["Smooth","Searches smooth random commands with the same predictor, scorer and forecast count."],
+ contour_weights:["Tempo + Contour model","Uses Tempo scoring and proposals with Contour’s earlier contact predictor."],
+ saturated:["Fast play","Uses a contact model trained on high-speed play, before the additional practice fit."],
+ refit:["Refitted dynamics","Refits the fast-play predictor on practice with embedding and pose targets."],
+ pose_only:["Pose only","Fits the contact predictor without either embedding loss or the spread penalty. Other learned components share Tempo’s teachers."],
+ contour_resume:["Contour resumed","Continues the complete 25-command Contour opening with a rolling horizon."],
+ tempo_resume:["Tempo resumed","Keeps all 25 strict Tempo commands, then resumes with a rolling horizon."],
+ renew:["Renew","Keeps the first 16 Tempo commands and reopens the planning horizon on move 17."],
+ recovery:["Recovery","Keeps the first 16 Tempo commands and reopens the horizon on move 17. A separate routine can help in a corner."]
+};
+const sides=["A","B"],colors={A:"#056b64",B:"#a64f1b"};
+const fmt=x=>x.toLocaleString("en-US"), pct=(x,n=2)=>(x*100).toFixed(n)+"%";
+const pad=(i,k=2)=>String(i+1).padStart(k,"0");
+const G=cfg.boards.length,N=cfg.count,F=cfg.seeds.length,M=cfg.arms.length,T=G*N*F;
+const lengthSum=cfg.lengths.reduce((v,x)=>v+x,0);
+const binary=el=>Uint8Array.from(atob(el.textContent.trim()),c=>c.charCodeAt(0));
+const events=binary($("events"));
+const arm=id=>Number($(id).value);
+const method=id=>cfg.arms[arm(id)];
+const offset=(j,m,k)=>2*(((Math.floor(j/N)*M+m)*N+j%N)*F+k);
+const hit=(j,m,k)=>events[offset(j,m,k)+1];
+const entry=(j,m,k)=>events[offset(j,m,k)];
+const opt=(name,value)=>new Option(name,String(value));
+let cap=25,current=16,caseId=0,fit=0,request=0,active=-1,data=null,cache=new Map();
+let matches=[],curves={},brief=[],timer=null,valid=true;
+for(const id of sides){
+ const card=document.createElement("article");
+ card.className="card "+id.toLowerCase();
+ card.innerHTML='<div class="cap"><label><span class="label">Planner '+id+'</span><select id="'+id+'"></select></label><div class="rate" id="rate'+id+'"></div></div>'+
+ '<div class="fig"><canvas id="plot'+id+'" class="board" width="880" height="880" role="img" aria-label="Simulated motion for planner '+id+'"></canvas></div>'+
+ '<div class="line"><span class="state" id="state'+id+'"></span><small id="hold'+id+'"></small></div>'+
+ '<div class="ticks" id="ticks'+id+'" aria-hidden="true"></div>'+
+ '<div class="readout">'+[["pos","Center gap"],["yaw","Angle"],["first","First entry"],["finish","Solved"]].map(([key,title])=>'<div><small>'+title+'</small><b id="'+key+id+'"></b></div>').join("")+'</div>';
+ $("cards").appendChild(card);
+}
+function frameBlock(view,m,start,seed){
+ const n=cfg.lengths[m],slot=start*F+seed;
+ const base=N*F*11*cfg.lengths.slice(0,m).reduce((v,x)=>v+x,0);
+ const flags=base+N*F*10*n+slot*n;
+ const seq=Array.from({length:n},()=>new Array(5));
+ for(let channel=0;channel<5;channel++){
+  let sum=0;
+  for(let t=0;t<n;t++){
+   sum=(sum+view.getUint16(base+((slot*5+channel)*n+t)*2,true))&65535;
+   seq[t][channel]=channel===4?sum/10000:sum/100-32;
+  }
+ }
+ const mask=Array.from({length:n},(_,t)=>view.getUint8(flags+t));
+ return {seq,mask};
+}
+async function unpack(j){
+ if(cache.has(j))return cache.get(j);
+ if(!window.DecompressionStream)throw Error("Open this file in a browser with DecompressionStream support.");
+ const compressed=binary($("pair-"+j));
+ const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate"));
+ const raw=await new Response(stream).arrayBuffer();
+ if(raw.byteLength!==N*F*lengthSum*11)throw Error("Invalid frame block.");
+ const view=new DataView(raw);
+ if(cache.size>3) cache.delete(cache.keys().next().value);
+ cache.set(j,view);return view;
+}
+function rects(b,x,y,a){
+ const c=Math.cos(a),s=Math.sin(a);
+ return b.boxes.map(([u,v,h,w])=>[[-h,-w],[h,-w],[h,w],[-h,w]].map(([du,dv])=>{
+  const l=u+du-b.com[0],m=v+dv-b.com[1];return [x+c*l-s*m,y+s*l+c*m];
+ }));
+}
+function chart(id){
+ const b=cfg.boards[active], item=caseId%N, goal=b.cases[item][1];
+ const {seq,mask}=data[id],m=arm(id),e=entry(caseId,m,fit),win=hit(caseId,m,fit);
+ const reached=win&&win<=current;
+ const t=reached?win:current;
+ const trajectory=[b.cases[item][0],...seq.slice(0,t)];
+ const p=trajectory[t],last=t?mask[t-1]:0,tint=colors[id];
+ const canvas=$("plot"+id),ctx=canvas.getContext("2d");
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,880,880);
+ const camera=$("camera").checked, mat=b.matrix;
+ const xy=([x,y])=>{
+  if(!camera)return [x,y];
+  const a=mat.map(r=>r[0]*x+r[1]*y+r[2]);return [a[0]/a[2],a[1]/a[2]];
+ };
+ const corners=[[4,4],[508,4],[508,508],[4,508]];
+ const world=corners.map(xy),xs=world.map(v=>v[0]),ys=world.map(v=>v[1]);
+ const size=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));
+ const scale=816/size;
+ ctx.setTransform(scale,0,0,scale,440-(Math.min(...xs)+Math.max(...xs))*scale/2,440-(Math.min(...ys)+Math.max(...ys))*scale/2);
+ ctx.lineJoin="round";ctx.lineCap="round";
+ function path(v,stroke,width,fill=null,dash=[],close=false){
+  ctx.beginPath();v.map(xy).forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  if(close)ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])}
+ }
+ function circle(x,y,r,fill,stroke,w){
+  const v=Array.from({length:40},(_,j)=>[x+r*Math.cos(j*Math.PI/20),y+r*Math.sin(j*Math.PI/20)]);
+  path(v,stroke,w,fill,[],true);
+ }
+ function indicate(q,c){
+  const [,,x,y,a]=q;
+  path([[x,y],[x+18*Math.cos(a),y+18*Math.sin(a)]],c,2.8);
+  circle(x,y,3.1,c,null,0);
+ }
+ path(corners,"#879995",3.5,"#fcfdfd",[],true);
+ for(let i=64;i<512;i+=64){
+  path([[i,7],[i,505]],"#e7eceb",1.3);
+  path([[7,i],[505,i]],"#e7eceb",1.3);
+ }
+ const target=rects(b,...goal.slice(2)),obj=rects(b,...p.slice(2));
+ for(const v of target)path(v,null,0,id==="A"?"#c9eae0":"#f5d7c3",[],true);
+ if($("trails").checked){
+  path(trajectory.map(v=>v.slice(0,2)),"#5684b7",2.5,null,[4,6]);
+  path(trajectory.map(v=>v.slice(2,4)),tint,3.0);
+  trajectory.slice(0,-1).forEach((v,k)=>{if(k%2===0)circle(v[0],v[1],2.5,"#5684b7",null,0)});
+ }
+ for(const v of obj)path(v,"#253c40",1.4,"#253c40",[],true);
+ for(const v of target)path(v,tint,3.2,null,[7,5],true);
+ indicate(goal,tint);indicate(p,"#f6faf9");
+ circle(p[0],p[1],15,"#3266a6","#fff",2.5);
+ let held=0;
+ for(let j=t-1;j>=0&&(mask[j]&1);j--)held++;
+ const gap=Math.hypot(p[2]-goal[2],p[3]-goal[3]),angle=Math.abs(Math.atan2(Math.sin(p[4]-goal[4]),Math.cos(p[4]-goal[4])));
+ $("pos"+id).textContent=gap.toFixed(1);
+ $("yaw"+id).textContent=(angle*180/Math.PI).toFixed(1)+"°";
+ $("first"+id).textContent=e?"Move "+e:"—";
+ $("finish"+id).textContent=win?"Move "+win:"—";
+ $("hold"+id).textContent=held+" / 10 in a row";
+ let status="Moving";
+ if(!t)status="Start";
+ else if(reached)status="Solved at "+win;
+ else if(t===cap)status="Out of time";
+ else if(t-held+1>cap-cfg.needed+1)status="Too late to hold";
+ else if(held)status="In range";
+ else if(last&4)status="Corner recovery";
+ else if(last&2)status="Braking";
+ $("state"+id).textContent=status;
+ const ticks=$("ticks"+id);
+ if(ticks.childElementCount!==cap)ticks.innerHTML="<i></i>".repeat(cap);
+ ticks.classList.toggle("long",cap>25);
+ for(let i=0;i<cap;i++){
+  const after=win&&i>=win;
+  ticks.children[i].className=[!after&&(mask[i]&1)?"good":"",after?"off":"",win&&i===win-1?"done":"",i+1===t?"now":"",i===cap-cfg.needed?"cut":""].join(" ");
+ }
+ canvas.setAttribute("aria-label",labels[method(id)][0]+", move "+t+", "+status+", "+held+" consecutive samples.");
+}
+
+function pause(){if(timer!==null)clearInterval(timer);timer=null;$("play").textContent="▶ Play"}
+function draw(){
+ $("time").value=current+" / "+cap;
+ $("scrub").value=current;
+ if(data&&valid)for(const id of sides)chart(id);
+ const x=44+504*current/cap;
+ if($("cursor"))$("cursor").setAttribute("d","M "+x+" 12 V 185");
+ for(const id of sides)if(curves[id]){
+  $("at"+id).textContent=id+" by "+current+" · "+pct(curves[id][current]/T);
+  if($("point"+id)){
+   $("point"+id).setAttribute("cx",x);
+   $("point"+id).setAttribute("cy",185-173*curves[id][current]/T);
+  }
+ }
+}
+function set(t){current=Math.min(cap,Math.max(0,t));draw()}
+function play(){
+ if(!valid||!data)return;
+ if(timer!==null){pause();return}
+ if(current===cap)set(0);
+ $("play").textContent="Ⅱ Pause";
+ timer=setInterval(()=>{set(current+1);if(current>=cap)pause()},100/Number($("speed").value));
+}
+function filter(j){
+ const m=arm("A"),n=arm("B"),a=hit(j,m,fit),b=hit(j,n,fit);
+ const e=entry(j,m,fit),f=entry(j,n,fit),d=cap-cfg.needed+1;
+ switch($("filter").value){
+ case "a":return a&&!b;
+ case "b":return b&&!a;
+ case "both":return a&&b;
+ case "neither":return !a&&!b;
+ case "late":return e>d||f>d;
+ case "lapse":return (e&&e<=d&&(!a||e+cfg.needed-1!==a))||(f&&f<=d&&(!b||f+cfg.needed-1!==b));
+ default:return true;
+ }
+}
+function deck(){
+ const subset=Number($("pair").value);
+ matches=[];
+ for(let j=0;j<G*N;j++)if((subset<0||Math.floor(j/N)===subset)&&filter(j))matches.push(j);
+ return matches.length>0;
+}
+function selectCase(force=false){
+ pause();fit=Number($("fit").value);
+ if(!deck()){
+  $("pair").value="-1";
+  if(!deck()){
+   $("filter").value="all";deck();
+   $("status").textContent="No match for this comparison and fit. Showing all starts.";
+  }else $("status").textContent="No such start in this pair. Showing matches across all pairs.";
+ }else $("status").textContent="";
+ if(force||!matches.includes(caseId))caseId=matches[0];
+ choose(caseId);
+}
+async function choose(j){
+ pause();caseId=j;
+ const group=Math.floor(j/N);
+ const board=cfg.boards[group];
+ const i=matches.indexOf(j);
+ const which=++request;
+ valid=false;data=null;
+ $("where").textContent="Pair "+pad(group,3)+" · Start "+pad(j%N)+" · Fit "+cfg.seeds[fit]+"   /   Tilt "+board.tilt.toFixed(1)+"° · Roll "+board.roll.toFixed(1)+"°";
+ $("available").textContent=fmt(i+1)+" of "+fmt(matches.length)+" matching starts";
+ const local=matches.filter(k=>Math.floor(k/N)===group);
+ $("start").replaceChildren(...local.map(k=>opt("Start "+pad(k%N),k)));
+ $("start").value=String(j);
+ $("pair").options[0].textContent="All · "+pad(group,3);
+ for(const name of ["prev","next","mix"])$(name).disabled=matches.length<2;
+ for(const cell of $("fields").children)cell.classList.toggle("selected",Number(cell.dataset.pair)===group);
+ $("tip").firstElementChild.textContent=brief[group];
+ $("cards").style.opacity=".5";
+ try{
+  const raw=await unpack(group);
+  if(which!==request)return;
+  active=group;data={};
+  for(const id of sides)data[id]=frameBlock(raw,arm(id),j%N,fit);
+  valid=true;$("cards").style.opacity="1";draw();
+ }catch(err){
+  if(which===request)$("status").textContent="Could not load the trace. "+err.message;
+ }
+}
+function move(dir){
+ if(!matches.length)return;
+ const next=(matches.indexOf(caseId)+dir+matches.length)%matches.length;
+ choose(matches[next]);
+}
+function overall(){
+ const a=arm("A"),b=arm("B");
+ let wins=0,losses=0,both=0,miss=0;
+ const selected=[];
+ for(const id of sides)curves[id]=new Int32Array(cap+1);
+ for(let g=0;g<G;g++){
+  let x=0,y=0;
+  for(let j=g*N;j<g*N+N;j++)for(let k=0;k<F;k++){
+   const u=hit(j,a,k),v=hit(j,b,k);
+   if(u){x++;curves.A[u]++}if(v){y++;curves.B[v]++}
+   if(u&&!v)wins++;else if(!u&&v)losses++;else if(u&&v)both++;else miss++;
+  }
+  selected.push([x,y]);
+ }
+ for(const id of sides){
+  const v=curves[id];
+  for(let t=1;t<=cap;t++)v[t]+=v[t-1];
+  $("rate"+id).innerHTML=pct(v[cap]/T)+"<small>"+fmt(v[cap])+" / "+fmt(T)+"</small>";
+  const text=labels[method(id)];
+  $("note"+id).innerHTML="<b class='strong"+id+"'>"+id+" · "+text[0]+"</b><br>"+text[1];
+ }
+ $("summary").innerHTML="<strong>"+fmt(wins)+" only A</strong> &nbsp;·&nbsp; <b class='strongB'>"+fmt(losses)+" only B</b> &nbsp;·&nbsp; "+fmt(both)+" both &nbsp;·&nbsp; "+fmt(miss)+" neither";
+ $("curveCaption").textContent="Success across "+fmt(T)+" attempts per planner. Each start appears once in each of "+F+" fits.";
+ $("fields").replaceChildren();
+ brief=selected.map(([x,y],g)=>{
+  const d=x-y,s="Pair "+pad(g,3)+" · A "+x+" / "+N*F+" · B "+y+" / "+N*F+" · "+(d>0?"+":"")+(100*d/(N*F)).toFixed(1)+" points";
+  const btn=document.createElement("button");
+  btn.title=s;btn.setAttribute("aria-label",s);btn.dataset.pair=g;
+  if(!d)btn.style.background="#dce3e1";
+  else btn.style.background="rgba("+(d>0?"5,107,100,":"166,79,27,")+Math.min(1,.18+.8*Math.sqrt(Math.abs(d)/(N*F*.45)))+")";
+  btn.onclick=()=>{$("filter").value="all";$("pair").value=String(g);selectCase(true)};
+  btn.onmouseenter=btn.onfocus=()=>{$("tip").firstElementChild.textContent=s};
+  btn.onmouseleave=btn.onblur=()=>{$("tip").firstElementChild.textContent=brief[Math.floor(caseId/N)]};
+  $("fields").appendChild(btn);return s;
+ });
+ const X=t=>44+504*t/cap;
+ const Y=n=>185-173*n/T;
+ let content="";
+ for(let p=0;p<=100;p+=25){
+  const y=Y(T*p/100);
+  content+='<path d="M44 '+y+' H548" stroke="#dce6e3"/><text text-anchor="end" x="38" y="'+(y+4)+'" font-size="12" fill="#536563">'+p+'%</text>';
+ }
+ const marks=cap===25?[0,5,10,15,20,25]:[0,10,20,30,40,50,60,70,80,90,100];
+ for(const t of marks)content+='<text text-anchor="middle" x="'+X(t)+'" y="205" font-size="12" fill="#536563">'+t+'</text>';
+ for(const id of ["B","A"]){
+  let path="M44 185";
+  for(let t=1;t<=cap;t++)path+=" H"+X(t)+" V"+Y(curves[id][t]);
+  content+='<path d="'+path+'" fill="none" stroke="'+colors[id]+'" stroke-width="'+(id==="B"?4.2:2.5)+'" '+(id==="A"?'stroke-dasharray="7 2"':'')+' stroke-linejoin="round"/>';
+ }
+ content+='<path id="cursor" stroke="#1d3537" stroke-width="1.5" stroke-dasharray="3 3"/>';
+ for(const id of ["B","A"])content+='<circle id="point'+id+'" fill="'+colors[id]+'" stroke="white" r="'+(id==="B"?6:4)+'"/>';
+ $("curve").innerHTML=content;
+}
+function duration(n){
+ pause();cap=n;const short=n===25;
+ $("short").setAttribute("aria-pressed",String(short));$("long").setAttribute("aria-pressed",String(!short));
+ $("title").textContent=short?"Can it settle in 25 moves?":"How much does extra time help?";
+ $("intro").textContent=short?"Push the part into the outline and hold it there for ten steps. With 25 commands, the last possible start of the hold is move 16.":"Resumed policies keep the first 25 moves. Renew and Recovery keep the first 16, then plan with more time. All four get up to 100 commands.";
+ $("deadline").textContent=short?"Move 16":"Move 25";
+ $("scrub").max=n;
+ current=short?16:25;
+ $("filter").value="all";
+ for(const id of sides){
+  $(id).replaceChildren();
+  cfg.arms.forEach((name,m)=>{if(cfg.lengths[m]===cap)$(id).add(opt(labels[name][0],m))});
+  const name=short?(id==="A"?"tempo":"contour"):(id==="A"?"recovery":"tempo_resume");
+  $(id).value=String(cfg.arms.indexOf(name));
+ }
+ overall();selectCase();
+}
+$("population").textContent=fmt(G*N)+" starts × "+F+" fits";
+$("example").hidden=!cfg.example;
+$("pair").add(opt("All pairs",-1));
+for(let g=0;g<G;g++)$("pair").add(opt("Pair "+pad(g,3),g));
+cfg.seeds.forEach((s,k)=>$("fit").add(opt("Fit "+s,k)));
+$("short").onclick=()=>duration(25);
+$("long").onclick=()=>duration(100);
+for(const id of sides)$(id).onchange=()=>{overall();selectCase()};
+for(const id of ["camera","trails"])$(id).onchange=draw;
+for(const id of ["filter","pair","fit"])$(id).onchange=()=>selectCase(id==="pair");
+$("start").onchange=()=>choose(Number($("start").value));
+$("play").onclick=play;
+$("minus").onclick=()=>{pause();set(current-1)};
+$("plus").onclick=()=>{pause();set(current+1)};
+$("prev").onclick=()=>move(-1);
+$("next").onclick=()=>move(1);
+$("mix").onclick=()=>move(1+Math.floor(Math.random()*(matches.length-1)));
+$("deadline").onclick=()=>{pause();set(cap===25?16:25)};
+$("scrub").oninput=()=>{pause();set(Number($("scrub").value))};
+$("speed").onchange=()=>{if(timer!==null){pause();play()}};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+document.addEventListener("keydown",e=>{
+ if(e.target.matches("button,input,select,a")||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.code==="Space"){e.preventDefault();play()}
+ else if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();pause();set(current+(e.key==="ArrowLeft"?-1:1))}
+});
+duration(25);
+</script>
+</body>
+</html>
