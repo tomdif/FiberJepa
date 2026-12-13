@@ -8,7 +8,7 @@ The [isolated recovery test](gap/README.md) shows what happens if no planner fol
 
 The [pressure and slide comparison](rescue/README.md) follows the full planner on 640 selected starts. It also checks why most of the remaining time can go to repeated attempts.
 
-The [new handoff protocol](handover/protocol.md) reserves 5,120 fresh corner starts to compare one intervention with repeated attempts. [Schedule and source digests](handover/lock.json).
+On [5,120 fresh corner starts](handover/README.md), handing control back to the planner after one maneuver raised success at 80 from 96.23% to 97.27%. [Schedule and source digests](handover/lock.json).
 
 [Suppressing a second maneuver](reclaim/README.md) gave the ordinary planner more time and improved 598/640 to 617/640 on the selected development starts.
 

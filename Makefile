@@ -120,7 +120,7 @@ evidence:
 	$(PYTHON) -m experiments.tempo.reclaim_report
 	$(PYTHON) -m experiments.tempo.gap_report
 	$(PYTHON) -m experiments.tempo.extra_report diversity
-	$(PYTHON) -m experiments.tempo.handover verify
+	$(PYTHON) -m experiments.tempo.handover_audit
 	$(PYTHON) -m experiments.tempo.extra_report echo
 	$(PYTHON) -m experiments.tempo.extra_report goalset
 	$(PYTHON) -m experiments.tempo.extra_report secant
