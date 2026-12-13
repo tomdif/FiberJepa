@@ -2,7 +2,7 @@
 
 **Fiber solved all 600 attempts by the published deadlines.** Running the released hierarchical models locally gave 392 successes and LeWM gave 188. These are 200 fixed tasks, each repeated with three sets of weights per method. A tighter deadline reverses the result on Cube. With only 15 actions H-JEPA succeeded 79 times and Fiber succeeded four times.
 
-[Every first hit](reference-first.csv) · [Success at every deadline](reference-summary.json) · [Checkpoint and solver records](reference-runs.json) · [Checksums](../artifacts/solver-simulator.json) · [DROID](../droid/references.md)
+[Reproduce Cube on CPU](cpu/README.md) · [Every first hit](reference-first.csv) · [Success at every deadline](reference-summary.json) · [Checkpoint and solver records](reference-runs.json) · [Checksums](../artifacts/solver-simulator.json) · [DROID](../droid/references.md)
 
 ## What we compared
 

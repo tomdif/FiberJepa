@@ -39,6 +39,16 @@ python tools/check_pro.py
 
 The demo's two paths separate by about 4.83 units at the midpoint. Both end within 0.00001 units of the target. The offline checker verifies the published results and frozen source files using the Python standard library.
 
+### Reproduce a simulator score on CPU
+
+From a clean checkout with Git, [uv](https://docs.astral.sh/uv/) and a working MuJoCo renderer, run the 50 published single-cube pickup trials in the H-JEPA evaluator. The script fetches a pinned checkout, the task file and the trained Fiber weights. On a headless Linux system install OSMesa first.
+
+```bash
+uv run --python 3.11 tools/reproduce_cube.py
+```
+
+On an M3 Max, all 50 final grades matched our A100 run for each of three fits. Twenty of 150 first-hit times differed by one command. [Setup details and CPU traces](benchmarks/hjepa/cpu/README.md)
+
 ## Run the trained model
 
 The [Push-T Pro release](https://github.com/tomdif/FiberJepa/releases/tag/pusht-pro-v1) includes three checkpoints and replay traces. Downloads work without a GitHub account.
