@@ -38,7 +38,7 @@ We compare the final observation with the final observation at coefficient 0.3. 
 
 ## Would a different push have worked?
 
-The [alternative-path study](counter/protocol.md) estimates the consequences of other commands after seeing one push. It tests whether correcting image predictions also improves the choice of a retry. See the [frozen comparison](counter/lock.json), [development scores](counter/development.json) and [30 trained models](../artifacts/counter-models.json).
+After seeing one push, a [learned correction](counter/README.md) reduced error on other paths by 25.98%. Its choice of path succeeded 44.73% of the time against 44.13% with visual memory alone. The motion-only control scored 44.74%. See the [frozen comparison](counter/lock.json), [development scores](counter/development.json) and [30 trained models](../artifacts/counter-models.json).
 
 ## Audit
 
