@@ -4,6 +4,8 @@
 
 Across [three fits on familiar public starts](familiar.md), the same controller solved 3,583 of 3,600 attempts with earlier commands available and 3,588 when they were withheld. PushT rose from 631 to 886 solves in 900 attempts. The [first fit](familiar-first.md) remains available separately.
 
+On the [longer public goals](horizon.md), Shared solved 150 of 150 on Cube and 98 on PushT, but just seven in FourRoom. The report includes a reset correction and every original attempt.
+
 The [development audit](discovery.md) traces the PushT failures to contact prediction and shows how the new policy handles them. All variants and failed controls are included.
 
 The [confirmation protocol](confirmation/protocol.md) fixes 5,376 start and goal pairs, ten shared controller variants and a separate INTACT reference on generated scenes. [Draws and image hashes](confirmation/draws.csv) and the [replay procedure](confirmation/README.md) are public.

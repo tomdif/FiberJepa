@@ -27,7 +27,7 @@ We also tested what happens when another group supplies the plans. On [D-JEPA’
 
 [Fiber-JEPA Shared](benchmarks/shared/policy.md) uses one 3.01M-parameter checkpoint for navigation, reaching, cube manipulation and pushing. It receives RGB images and a short action history. Its planner has the same settings across tasks and receives no task ID.
 
-On [familiar public starts](benchmarks/shared/familiar.md) Shared solved **3,583 of 3,600 attempts** across three training seeds. PushT improved from 631 to 886 solves out of 900. INTACT E5 Direct solved 803 of those pushes with the same feedback cadence. These totals repeat 300 draws per task. The [new evaluation protocol](benchmarks/shared/confirmation/README.md) sets aside other episodes and generated scenes.
+On [familiar public starts](benchmarks/shared/familiar.md) Shared solved **3,583 of 3,600 attempts** across three training seeds. PushT improved from 631 to 886 solves out of 900. INTACT E5 Direct solved 803 of those pushes with the same feedback cadence. These totals repeat 300 draws per task. On the [longer H-JEPA goals](benchmarks/shared/horizon.md), the same weights reached 150 of 150 on Cube, 98 on PushT and only 7 on FourRoom. The [new evaluation protocol](benchmarks/shared/confirmation/README.md) sets aside other episodes and generated scenes.
 
 ```bash
 python -m pip install -e ".[contour]"

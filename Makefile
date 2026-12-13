@@ -36,6 +36,7 @@ evidence:
 	$(PYTHON) -m experiments.shared.sampling --offline
 	$(PYTHON) -m experiments.shared.familiar
 	$(PYTHON) -m experiments.shared.familiar --repeats
+	$(PYTHON) -m experiments.shared.horizon_report
 	$(PYTHON) -m experiments.transfer.analyze
 	$(PYTHON) -m experiments.replication.analyze
 	$(PYTHON) -m experiments.decision.analysis
