@@ -4,6 +4,8 @@
 
 [Public data manifest](radio.json) · [Fitted geometry](response.json) · [Prediction errors](errors.json) · [Weights](https://github.com/tomdif/FiberJepa/releases/download/research-v1/radio-models.zip) · [Checksums](../artifacts/radio-models.json)
 
+**Live result.** On [ten public radio instances](public.md), Fiber, Linear and Direct each achieved 10 / 10. Their arm paths differed. All reached the switch on the first approach. See the [simulator setup and verification guide](environment.md) for this unofficial compatibility run.
+
 ## Can we predict the hand's position?
 
 The predictor receives the measured joints and a proposed sequence of commands. On held-out demonstrations the commands are the human operator's actions. We measure Euclidean error between the predicted and measured end effector in the robot's coordinate frame. Smaller is better. A base moving through the room can keep both hands fixed in this frame.

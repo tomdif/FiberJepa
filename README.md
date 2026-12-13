@@ -113,6 +113,10 @@ On [PAARBench PushObj Shift](benchmarks/paarbench/README.md), the unchanged stan
 
 The [benchmark index](benchmarks/README.md) also covers the four H-JEPA environments, up to eight simultaneous cube placements, a simulated precision test and batch-one latency. On the matched eight-cube experiment, all four controllers solved every task. A fitted affine response used slightly fewer commands than the neural controller.
 
+## A mobile robot in a simulated home
+
+On Stanford’s [BEHAVIOR-1K radio task](benchmarks/behavior/public.md), the R1Pro found and turned on the radio in **10 of 10 public instances** using its head RGB-D camera and robot measurements. Both simpler reach controls also scored 10 / 10. Almost all variation in the mean number of steps occurred before the controller selected an arm path. This was an unofficial Isaac Sim 6.2 pilot on one task.
+
 ## Research code
 
 | Area | Entry points |

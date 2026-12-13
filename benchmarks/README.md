@@ -28,11 +28,11 @@ These are local research runs. A row is a particular evaluation contract. Repeat
 | [Image-only execution](multi/README.md#what-changes-with-just-the-images) | Current and goal RGB without live arm measurements or goal coordinates | 747 / 750 with two cubes, 746 / 750 with three | [RGB breakdown](multi/rgb.json) |
 | [Eight-cube controls](multi/README.md) | Same 250 independent resets and target coordinates | Four systems tied at 750 / 750. The affine controller used the fewest actions. | [Paired results](multi/paired.json) |
 | [Simulated fixture](multi/README.md) | Withdraw and settle within 10 mm under prescribed disturbances | Four cubes 500 / 500, eight cubes 200 / 200 | [Development and confirmation](multi/fixture.json) |
+| [BEHAVIOR-1K radio](behavior/public.md) | Public simulation, head RGB-D and proprioception, unofficial Isaac Sim 6.2 run | 10 / 10 for each of Fiber, Linear and Direct | [Every trial](behavior/public.csv) · [Selected paths](behavior/reach-pairs.csv) |
 | [Latency](latency/README.md) | One image pair to 25 actions | 50 timed examples after five warm-ups per model | [Raw timings](latency) |
 
 ## Evaluation still in progress
 
-- [BEHAVIOR-1K](behavior/README.md) tests a single household task. Recorded-action forecasts and live task success are different measurements.
 - The [Orbit protocol](paarbench/orbit/protocol.md) covers the image-only controller, its rotation control and the training objective ablation.
 - The [Fiber Bridge control](paarbench/bridge-protocol.md) tests how much pusher feedback contributes.
 - [H-JEPA reference runs](../scripts/reference_h.py) rerun upstream checkpoints. The completed Fiber rows above do not imply a completed head-to-head comparison.

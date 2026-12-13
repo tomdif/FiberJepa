@@ -31,6 +31,8 @@ evidence:
 	$(PYTHON) -m experiments.paarbench.analyze_adapters bridge
 	$(PYTHON) -m experiments.paarbench.frontier response bridge
 	$(PYTHON) -m experiments.behavior.records training
+	$(PYTHON) -m experiments.behavior.records public
+	$(PYTHON) -m experiments.behavior.reach_pairs
 	$(PYTHON) -m experiments.droid.analyze
 	$(PYTHON) -m experiments.clear.analyze
 	$(PYTHON) -m experiments.cube.analyze
