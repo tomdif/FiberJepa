@@ -244,7 +244,10 @@ def perception(settings, tasks, z, geo, h, ok):
         boxes = b.boxes.copy()
         boxes[:, :2] -= b.com
         truth.append(boxes * (224 / 512))
-    diff = geo[..., 2:10].astype(float).reshape(GROUPS, COUNT, 2, 4) - np.array(truth)[:, None]
+    # This post-score diagnostic serves both 60- and 240-pair studies.
+    panel = (len(settings), COUNT)
+    require(geo.shape[:2] == tasks.shape[:2] == panel, "Geometry panel dimensions")
+    diff = geo[..., 2:10].astype(float).reshape(*panel, 2, 4) - np.array(truth)[:, None]
     axis = np.arctan2(geo[..., 1].astype(float), geo[..., 0].astype(float))
     turn = np.degrees(np.abs(wrap(axis - tasks[:, :, 1, 4])))
     res.update(

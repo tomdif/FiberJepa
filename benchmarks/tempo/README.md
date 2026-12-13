@@ -1,6 +1,6 @@
 # Fiber-JEPA Tempo
 
-Can a robot learn which pushes leave enough time for the next one? The [registered protocol](protocol.md) tests that question on 9,600 new simulated puzzles. The strict limit gives the fingertip 16 moves to get the part into place and nine more to stay there.
+On [9,600 new simulated puzzles](results.md) with three fits, Tempo finished **25,217 of 28,800 attempts (87.56%)** by command 25. Contour finished 74.57%. The [registered protocol](protocol.md) gives the fingertip 16 moves to get the part into place and nine more to stay there. [Replay the runs offline](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-tempo.html).
 
 [Controller](../../fiber/tempo/controller.py) · [Training and evaluation](../../experiments/tempo/) · [Model and code hashes](lock.json) · [Geometry and cameras](settings.json) · [Starts and goals](cases.csv)
 

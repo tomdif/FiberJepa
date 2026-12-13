@@ -123,7 +123,7 @@ The strongest evidence is for the complete controller. Curved contact paths beat
 
 In a separate [development test with changing grip](benchmarks/slip/pilot/README.md), a short memory of how the object moved raised success from 80.51% to 84.96% compared with the same practice without memory. Teaching it to predict contact impulses reached 85.08%. The model used images and command history at test time.
 
-The original fixed-grip starts guided development. The [registered comparison](benchmarks/tempo/protocol.md) uses 9,600 other starts. We report extra time separately because moving the limit from 25 to 30 increases the time available for entry from 16 commands to 21.
+On [9,600 fresh starts](benchmarks/tempo/results.md) with three fits, **Tempo reached 87.56% by 25** and Contour reached 74.57%. Tempo improved on all 240 outline and camera pairs. A pose-only motion fit reached 87.55%. With a longer horizon and a separate recovery rule, 28,799 of 28,800 attempts succeeded by 100. [Watch any of the 691,200 attempts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-tempo.html).
 
 A [separate test of six timing rules](benchmarks/tempo/extensions/README.md) used 5,120 new puzzles. With the same ten-frame hold, one rule reached **87.14% by 25**, **99.16% by 30** and **99.88% by 40** over three fits. That budget comparison is exploratory. The primary test of a braking change was inconclusive. On the strict controller, 1,959 of 1,976 misses never entered the target region in time.
 
