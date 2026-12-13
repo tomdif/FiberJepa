@@ -32,7 +32,7 @@ These are parameter counts for a single fitted controller on the named task. The
 | Visual AntMaze | 2,117,869 | 34,758,834 | 12,349,210 |
 | FourRoom | 7,909 | 21,664,134 | 14,714,170 |
 
-[Model records](native.json) · [Reference checkpoints](reference-runs.json) · [Registered timing intervention on Cube](stride/protocol.md)
+[Model records](native.json) · [Reference checkpoints](reference-runs.json) · [Faster Cube pickup on 100 reserved tasks](stride/README.md)
 
 ## When the answer changes
 
@@ -45,7 +45,7 @@ The half-budget check below is exploratory. It uses first success during the ori
 | Visual AntMaze | 175 | 148 | 5 | 4 | 112.66 / 296.40 / 327.20 |
 | FourRoom | 105 | 150 | 0 | 0 | 84.43 / 178.25 / 191.78 |
 
-Cube exposes the most useful weakness. H-JEPA already had 79 of its eventual 82 successes halfway through the budget. Fiber usually arrived later, passing 143 by command 25 and reaching 150 by 27. A short approach that keeps Fiber's recovery ability is a stronger target than repeating the final score.
+Cube exposes the most useful weakness. H-JEPA already had 79 of its eventual 82 successes halfway through the budget. Fiber usually arrived later, passing 143 by command 25 and reaching 150 by 27. The [timing follow-up](stride/README.md) kept these Cube weights and reached 300/300 by command 15 on 100 reserved pickups, compared with 139/300 for H-JEPA L4. A simpler inverse model with the new clock also reached 300/300 by 15. By 10 the full model led it by four percentage points.
 
 ## Observations and overlap
 

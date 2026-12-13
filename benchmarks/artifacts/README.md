@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-107 ZIP archives contain **39,505 files** including **248 PyTorch checkpoints**. Downloading all of them takes 6,145.8 MB. The installed files occupy 8.17 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+108 ZIP archives contain **39,591 files** including **248 PyTorch checkpoints**. Downloading all of them takes 6,147.5 MB. The installed files occupy 8.17 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -95,6 +95,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [solver-simulator](https://github.com/tomdif/FiberJepa/releases/download/research-v1/solver-simulator.zip) | 1.1 | 24 | Released H-JEPA and LeWM controllers on 200 public tasks, 24 sets of solver and first-hit records | [SHA-256](solver-simulator.json) |
 | [standard-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/standard-models.zip) | 53.7 | 29 | Four standard environments, contact controls and fitted priors | [SHA-256](standard-models.json) |
 | [standard-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/standard-runs.zip) | 49.7 | 645 | Local, native and prospective results, planner controls, diagnostic panels and timing records | [SHA-256](standard-runs.json) |
+| [stride](https://github.com/tomdif/FiberJepa/releases/download/research-v1/stride.zip) | 1.7 | 86 | Cube pickup timing study, 16 development rules, two checks and two solver pilots, all public Fiber reruns and reserved cases including released solvers | [SHA-256](stride.json) |
 | [superseded](https://github.com/tomdif/FiberJepa/releases/download/research-v1/superseded.zip) | 0.1 | 7 | Excluded FourRoom fits with training overlap, retained only for provenance | [SHA-256](superseded.json) |
 | [tempo-additional](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-additional.zip) | 51.2 | 966 | Three further development-only sets from the Tempo teacher, excluded from registered training and evaluation | [SHA-256](tempo-additional.json) |
 | [tempo-backup](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-backup.zip) | 15.1 | 312 | Timing decisions and a direction-aware brake on two familiar development draws | [SHA-256](tempo-backup.json) |
