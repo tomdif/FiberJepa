@@ -37,6 +37,25 @@ On the released PushT task, the planner starts with the stored first frame. The 
 
 In a [fixed-action sensitivity check](reset.json), each of the 1,200 public pushes above was replayed six times. The initial reset reproduced all 1,157 successes. With different preliminary seeds, **1,121 to 1,142** traces still succeeded. Using a direct reset gave 1,144. The archived commands stop at the original hit or move 90, so the policy cannot recover after a perturbation. These numbers describe the sensitivity of the recorded trajectories. They are not additional closed-loop grades.
 
+## When the controller can react
+
+We also let each controller see new images during execution under the six start conditions. The first column uses the original seed. The next four use different preliminary seeds. Direct supplies the archived pose during reset. The last column counts fit and goal pairs solved on **every** reset. All columns share the same original 150 fit and goal pairs.
+
+| Controller | Original | 8182623 | 1849 | 375171 | 11193475 | Direct | All six |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Unified | 146 | 147 | 148 | 147 | 145 | 147 | 142 |
+| Boundary cost | 148 | 149 | 149 | 148 | 149 | 149 | 146 |
+| Rolling | 138 | 136 | 133 | 135 | 133 | 134 | 131 |
+| Late | 145 | 145 | 145 | 144 | 145 | 147 | 142 |
+| Late with cost | 147 | 146 | 146 | 143 | 145 | 146 | 142 |
+| Rolling with last look | 140 | 136 | 135 | 136 | 134 | 136 | 131 |
+| Late with last look | 145 | 144 | 144 | 143 | 144 | 147 | 142 |
+| Late, cost and last look | 148 | 147 | 147 | 144 | 147 | 147 | 144 |
+
+With the original seed, all 1,200 first-hit times reproduced exactly. With the five-move boundary cost, each of the 150 pairs was solved at least once and 146 were solved every time. This gives a more useful picture of repeatability than treating all 7,200 attempts as independent. The first observation is the public image. Subsequent images come from the running simulator.
+
+[All repeats](repeat.csv) · [Paired outcomes](repeat.json) · [Requests and replay receipts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-resets.zip) · [Replan on each reset](../../../experiments/shared/turn_repeat.py)
+
 ## Reproduce
 
 Fetch `unified-clock` and the [two solver archives](../../artifacts/README.md) from the release. From the project root, `python -m experiments.shared.ticks` checks the reference horizons. Run `python -m experiments.shared.turn_public_report --raw results/shared/turn-public` to verify action digests, replay receipts, identities and timing comparisons. With [the upstream simulator installed](../../hjepa/README.md), source `scripts/hjepa_env.sh` and run `python -m experiments.shared.turn_public --verify` for physical replay and `python -m experiments.shared.turn_reset` for the reset sensitivity check. A new evaluation requires the three Unified fits and a fresh output directory.
