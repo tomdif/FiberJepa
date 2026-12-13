@@ -14,3 +14,6 @@ Read the [first hits and action digests](native.csv) and [model and protocol det
 The first FourRoom training pool overlapped the published validation data. Those fits are excluded. The reported rerun used source episodes 150 through 949. The [audit](../../scripts/audit_splits.py) compares short state sequences at three points per evaluation task with the local training source and found zero matches to trained episodes after exclusions. This check can miss approximate or transformed duplicates.
 
 These are results for Fiber on the benchmark. The [upstream paper](https://arxiv.org/abs/2610.06805) studies a hierarchical world model under a different training and computation regime. Keep its published numbers separate from local [checkpoint replications](../../scripts/reference_h.py).
+
+
+[PushT replay audit](replay.md) documents an overlap between two LeWM workers. All four rechecked tasks matched on outcomes and non-timing solver records.

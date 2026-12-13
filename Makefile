@@ -45,6 +45,7 @@ evidence:
 	$(PYTHON) -m experiments.behavior.reach_pairs
 	$(PYTHON) -m experiments.droid.analyze
 	$(PYTHON) -m experiments.references.analyze droid
+	$(PYTHON) -m experiments.references.recheck
 	$(PYTHON) -m experiments.clear.analyze
 	$(PYTHON) -m experiments.cube.analyze
 	$(PYTHON) -m experiments.contour.pilots.audit
