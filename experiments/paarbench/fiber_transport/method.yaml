@@ -1,0 +1,24 @@
+name: fiber_transport
+display_name: "Fiber Transport"
+description: >
+  Estimate free motion using robust regression on individual commands.
+  For each candidate, map its displacement and exit speed into the original
+  model's action coordinates with a minimum-norm correction. Fit a small
+  residual predictor update from the current episode only.
+reference: https://github.com/tomdif/FiberJepa/tree/main/experiments/paarbench/fiber_transport
+adapter: adapter:FiberTransport
+settings: [maze_medium, maze_medium_low_density, maze_medium_high_damping, maze_diverse]
+requires_episode_isolation: false
+params:
+  pred_lr: 0.002
+  mix: 0.0
+  strength: 0.8
+  steps: 5
+  horizon: 5
+  memory: 6
+tunable:
+  objective: success
+  axes:
+    pred_lr:
+      initial: [0.0005, 0.002, 0.008]
+      scale: log
