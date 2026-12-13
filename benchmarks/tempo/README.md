@@ -4,6 +4,8 @@ Can a robot learn which pushes leave enough time for the next one? The [register
 
 [Controller](../../fiber/tempo/controller.py) · [Training and evaluation](../../experiments/tempo/) · [Model and code hashes](lock.json) · [Geometry and cameras](settings.json) · [Starts and goals](cases.csv)
 
+The [development analysis](development/README.md) shows where the 25 commands run out, which missed starts admit a hindsight repair and how extra time changes the outcome. We used those puzzles to choose the system.
+
 ## Plan a push on CPU
 
 After [installation](../../README.md#try-it-on-cpu), try the trained controller with the same two images used by [Contour](../contour/README.md). The goal and start are RGB images in the repository. This example needs no simulator.

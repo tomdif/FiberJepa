@@ -31,6 +31,8 @@ evidence:
 	$(PYTHON) -m experiments.cube.analyze
 	$(PYTHON) -m experiments.contour.pilots.audit
 	$(PYTHON) -m experiments.contour.analyze
+	$(PYTHON) -m experiments.tempo.development
+	$(PYTHON) -m experiments.tempo.travel
 	$(PYTHON) tools/check_inventory.py
 	$(PYTHON) tools/check_docs.py
 
