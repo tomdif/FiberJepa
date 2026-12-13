@@ -10,6 +10,12 @@ Sample the T origin uniformly in the central square from 176 to 336, its angle a
 
 These are conditional samples. They overrepresent difficult but feasible rotations, especially fast rotations on which the fingertip must return. The four direction changes and their parameter choices belong to the evaluator. The planner cannot retrieve a known solution. Parameters and acceptance rules were tested with a separate generator-only pilot. No accepted pilot case is eligible.
 
+## An unseen control response
+
+Repeat the same short pushes under a fixed [coupling between axes](../../../experiments/shared/combined_map.py). With row-vector commands the matrix before saturation is `[[21, ±3], [±1, 20]] / 16` or its version with both axes exchanged. Use the same sign in both entries and cycle these four cases in draw order within each group. Both axes now respond more strongly than requested. The changes differ from the previous tests of a pure rotation, gain and reversing controls. The controller is told none of them. Record the actual request and a digest of the resulting double-precision actions after bounding.
+
+The inverse map sends every bounded nominal command into the interior of the allowed box. Verify this bound analytically using the absolute column sums. Apply the inverse to every nominal solution, round the request to float32 and replay it. Publish the first hit under that map, including any change due to rounding, and retain every case independent of that check. Only the evaluator uses this inverse. The online controller must estimate its own correction from images and the history of what it asked for.
+
 ## Routes without source recordings
 
 The previous procedure exhausted eligible FourRoom source episodes. TwoRoom has no unused eligible episodes after the training prefix. [Generate](../../../experiments/shared/combined_rooms.py) 512 new cases for each task. Render both frames from the simulator and keep the actual endpoint image after executing the route, including any moving distractors. Run the entire solution twice. Verify both image hashes, the native first success and the final marker position. Every reset receives the recorded seed. A separate pilot uses different seeds and two cases per group.
