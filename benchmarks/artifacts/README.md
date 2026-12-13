@@ -27,10 +27,12 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-85 ZIP archives contain **33,922 files** including **196 PyTorch checkpoints**. Downloading all of them takes 3,211.8 MB. The installed files occupy 4.41 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+88 ZIP archives contain **34,096 files** including **217 PyTorch checkpoints**. Downloading all of them takes 3,265.7 MB. The installed files occupy 4.52 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
+| [branch-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/branch-models.zip) | 17.5 | 36 | Five ways of learning the consequences of each first push, three training seeds and matched decision-tree validation. Requires orbit-controls | [SHA-256](branch-models.json) |
+| [branch-points](https://github.com/tomdif/FiberJepa/releases/download/research-v1/branch-points.zip) | 6.6 | 12 | Six Branch score controls with either a single endpoint target or three follow-up quantities at the nominal pose | [SHA-256](branch-points.json) |
 | [clear-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/clear-models.zip) | 51.5 | 46 | Restricted retraining, episode lists and model digests for transfer experiments | [SHA-256](clear-models.json) |
 | [clear-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/clear-runs.zip) | 5.1 | 76 | CLEAR-LeWM strict and moderate task outcomes, control streams and protocol audits | [SHA-256](clear-runs.json) |
 | [contour-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/contour-models.zip) | 3.7 | 12 | Twelve contact-frame checkpoints, including the T-only and representation-loss controls | [SHA-256](contour-models.json) |
@@ -67,6 +69,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [radio-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/radio-models.zip) | 0.1 | 2 | R1Pro arm prediction, fitted link geometry and two residual networks trained on public demonstrations | [SHA-256](radio-models.json) |
 | [radio-public](https://github.com/tomdif/FiberJepa/releases/download/research-v1/radio-public.zip) | 1.6 | 48 | Thirty BEHAVIOR-1K radio evaluations with raw scores, commands, initial observation hashes and run receipts | [SHA-256](radio-public.json) |
 | [replication-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/replication-runs.zip) | 70.0 | 2,880 | 60 new shapes and cameras, 57,600 paired raw and rectified replays with all fitted matrices | [SHA-256](replication-runs.json) |
+| [revisit](https://github.com/tomdif/FiberJepa/releases/download/research-v1/revisit.zip) | 29.8 | 126 | Space controller and objective control on the original public PAARBench PushObj and Shift draws | [SHA-256](revisit.json) |
 | [slip-fits](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-fits.zip) | 2.2 | 6 | Matched visual memory, impulse, material and control fits for contact transfer. Requires tempo-models | [SHA-256](slip-fits.json) |
 | [slip-pilot](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-pilot.zip) | 25.1 | 640 | 25-command camera feedback on the same sixteen shape and camera groups at five grips, with eight controllers | [SHA-256](slip-pilot.json) |
 | [slip-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/slip-practice.zip) | 103.0 | 322 | Paired RGB measurements and training-only impulses from replays at five friction settings. Commands and initial frames are in tempo-tournament | [SHA-256](slip-practice.json) |
