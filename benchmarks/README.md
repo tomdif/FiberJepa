@@ -28,6 +28,7 @@ The Cube comparison uses the standard 25-command planner on an A100. Tempo and C
 
 | Experiment | Inputs and task | Result | Records |
 | --- | --- | --- | --- |
+| [Shared public comparison](shared/familiar-first.md) | Five-command feedback, seed 0, 300 draws per task | Fiber-JEPA Shared 1,195 / 1,200, earlier planner 1,110, INTACT E5 Direct 1,084 | [All draws](shared/familiar-first.csv) · [Prior work](shared/peer.md) |
 | [One policy across four tasks](shared/README.md) | One checkpoint, same planner and no task ID, no initial actions | 247 / 256 validation starts. Separate specialists solved 254 | [Every first hit](shared/pilot.csv) · [Failures](shared/pilot-misses.json) |
 | [Push-T Pro](pusht-pro/README.md) | RGB, replan every action, 10-step hold | 500 / 500 for each of three fits | [Registry](pusht-pro/lock.json) · [Test](pusht-pro/test) · [Models and traces](https://github.com/tomdif/FiberJepa/releases/tag/pusht-pro-v1) |
 | [Tempo on Push-T Pro](tempo-pro/README.md) | Familiar T, 500 tasks per split, official 300-command evaluation | Four controllers tied at 100%. Test holds by 25 averaged 87.53% for Tempo and 74.73% for Contour. | [Every first hold](tempo-pro/first.csv) · [Comparisons](tempo-pro/summary.json) · [Grader output](tempo-pro/runs.json) |
