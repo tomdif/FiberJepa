@@ -1,0 +1,15 @@
+# Can a measured pusher response improve an adapted predictor?
+
+This is a second method registration for the [pinned PAARBench pushing evaluation](adapter-protocol.md). We know the upstream scores and the earlier Fiber Response results on regular and shifted PushObj. Development checks of Bridge used synthetic inputs, including a 50-row gradient check with the public checkpoint. No scored rollout of Bridge precedes this plan. The same benchmark has been used for a prior method, so the test is prospective for this code and does not constitute a blind challenge.
+
+## Intervention
+
+[Bridge](../../experiments/paarbench/fiber_bridge/README.md) combines a response fitted to the most recent episode's measured motion with a low-rank online update inspired by [AdaJEPA v2](https://github.com/ThomasWalker1/PAARBench/tree/0695d8e0649575ecc025a802a4ba0c9de0da4824/methods/adajepa_v2). Each top-level batch row has separate parameters, moments, clipping, brakes, histories and response. Only that row's executed commands, RGB and proprioception train it. Reset restores all base weights and discards these variables. Neither the planner nor the evaluation goal provides training targets.
+
+For the three public pushing settings, retain the original benchmark commit, data hashes, planner, action budgets, grading, target cohorts and within-shape bootstrap in the [original protocol](adapter-protocol.md). Select the learning rate on the PushObj selection seed with the standard rule and the [declared grid](../../experiments/paarbench/fiber_bridge/method.yaml), including boundary expansion. Inherit this choice on PushObj Shift. PushT gets its own standard selection. The new rate is the sole tunable axis. Report the selection expense on each. No additional training data.
+
+## Primary comparison
+
+What does the estimated motion contribute? Use the [same code with mixing disabled](../../experiments/paarbench/bridge_control.py) for all 450 scheduled PushObj Shift cases, retaining the rate selected for the full method. Use the original column runner, planner, optimizer, batch size, seeds and model. Disable the proprioceptive feedback in both the online training windows and the planning rollout. The control answers a conditional ablation question. It is not tuned separately. For each shape average the paired success differences, then average over the three shapes. Use 20,000 within-shape source-episode resamples with PCG64 seed 492317. A two-sided 95% interval wholly above zero supports this contribution on these shapes at the selected rate.
+
+Also report the comparisons to the frozen model, Fiber Response and the published AdaJEPA v2 for all three settings. Treat them as descriptive, including shape-level outcomes, run times and the sensitivity excluding source episodes shared with selection. AdaJEPA v2 was run with episode isolation, a different optimizer implementation, a different memory length and more selection cells. An aggregate gain alone cannot establish a better architecture. All records here are local runs and public references. No external submission.

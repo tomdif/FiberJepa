@@ -1,0 +1,23 @@
+name: fiber_bridge
+display_name: "Fiber Bridge"
+description: >
+  Estimate the episode's response to commands from the substeps of each observed
+  chunk. Inject the resulting proprioceptive embedding into future predictor
+  inputs. Fit per-episode low-rank visual and proprioceptive corrections over
+  multi-step windows, following the PAARBench AdaJEPA v2 brake.
+reference: https://github.com/tomdif/FiberJepa/tree/main/experiments/paarbench/fiber_bridge
+adapter: adapter:FiberBridge
+settings: [pushobj, pushobj_shift, pusht]
+requires_episode_isolation: false
+params:
+  pred_lr: 0.002
+  mix: 0.8
+  steps: 5
+  horizon: 5
+  memory: 6
+tunable:
+  objective: success
+  axes:
+    pred_lr:
+      initial: [0.0005, 0.002, 0.008]
+      scale: log
