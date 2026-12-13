@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-26 ZIP archives contain **11,873 files** including **110 PyTorch checkpoints**. Downloading all of them takes 1,220.5 MB. The installed files occupy 2.20 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+30 ZIP archives contain **14,361 files** including **143 PyTorch checkpoints**. Downloading all of them takes 1,383.7 MB. The installed files occupy 2.37 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -56,6 +56,10 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [standard-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/standard-models.zip) | 53.7 | 29 | Four standard environments, contact controls and fitted priors | [SHA-256](standard-models.json) |
 | [standard-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/standard-runs.zip) | 49.7 | 645 | Local, native and prospective results, planner controls, diagnostic panels and timing records | [SHA-256](standard-runs.json) |
 | [superseded](https://github.com/tomdif/FiberJepa/releases/download/research-v1/superseded.zip) | 0.1 | 7 | Excluded FourRoom fits with training overlap, retained only for provenance | [SHA-256](superseded.json) |
+| [tempo-additional](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-additional.zip) | 51.2 | 966 | Three further development-only sets from the Tempo teacher, excluded from registered training and evaluation | [SHA-256](tempo-additional.json) |
+| [tempo-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-models.zip) | 14.2 | 21 | Twenty-one registered Tempo checkpoints, including contact predictors, time estimators, inverse flows and controls | [SHA-256](tempo-models.json) |
+| [tempo-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-practice.zip) | 80.5 | 1,489 | 20,000 play and 153,600 practice episodes, including validation groups, generated from simulated RGB and commands | [SHA-256](tempo-practice.json) |
+| [tempo-teachers](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-teachers.zip) | 17.2 | 12 | Six earlier time and action models including the practice teachers, with six additional development checkpoints | [SHA-256](tempo-teachers.json) |
 | [transfer-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/transfer-runs.zip) | 39.7 | 288 | Shape and camera transfer, 34,560 replayed trials with all actions, poses, measurements and receipts | [SHA-256](transfer-runs.json) |
 <!-- end inventory -->
 

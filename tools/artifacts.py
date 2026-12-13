@@ -49,11 +49,16 @@ def check_manifest(name: str, record: dict) -> None:
     for key, item in record["files"].items():
         parts = PurePosixPath(key).parts
         play = re.fullmatch(
-            r"data/contour/(?:fixed|varied|continuous)/(?:play\.json|group[01][0-9]{2}\.npz)",
+            r"data/contour/(?:fixed|varied|continuous|saturated)/(?:play\.json|group[01][0-9]{2}\.npz)",
+            key,
+        )
+        practice = re.fullmatch(
+            r"data/tempo/(?:practice|round[123]|edge|sprint|stretch)/"
+            r"(?:settings\.json|practice\.json|group(?:[0-2]\d\d|3[01]\d)\.npz)",
             key,
         )
         require(
-            (len(parts) >= 2 and parts[0] in VALID_TOP) or play is not None,
+            (len(parts) >= 2 and parts[0] in VALID_TOP) or play is not None or practice is not None,
             f"Invalid destination: {key}",
         )
         require(

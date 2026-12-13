@@ -4,16 +4,63 @@ Can a robot learn which pushes leave enough time for the next one? The [register
 
 [Controller](../../fiber/tempo/controller.py) · [Training and evaluation](../../experiments/tempo/) · [Model and code hashes](lock.json) · [Geometry and cameras](settings.json) · [Starts and goals](cases.csv)
 
-The strict experiment compares twenty arms with three model fits each. Separate continuations measure recovery when time is extended. Scores in the development directory are exploratory. The test below checks the portable RGB interface and the locked benchmark against earlier engineering cases only.
+## Plan a push on CPU
+
+After [installation](../../README.md#try-it-on-cpu), try the trained controller with the same two images used by [Contour](../contour/README.md). The goal and start are RGB images in the repository. This example needs no simulator.
+
+```bash
+python -m pip install -e '.[contour]'
+python tools/artifacts.py fetch tempo-models
+python -m examples.tempo
+```
+
+For this example, fit 0 returns a relative command of about (−1.00, +0.27). The controller expects one image per scene in a fixed batch order. Call `reset` once with the goals and `act` with the latest observation after every move. Supply RGB bytes of shape `[batch,224,224,3]`. Only the first action of a proposed sequence goes to the robot.
+
+## Run the comparison
+
+The strict experiment compares twenty arms with three model fits each. Separate continuations measure recovery when time is extended. The preflight checks the portable RGB interface and the locked benchmark against earlier engineering cases only.
+
+Use the [Linux simulation environment](../../docs/push-t-pro.md#2-prepare-a-linux-environment). The [21 models](../artifacts/tempo-models.json), [teacher weights](../artifacts/tempo-teachers.json) and [practice data](../artifacts/tempo-practice.json) have individual file hashes. The three [additional collections](../artifacts/tempo-additional.json) are exploratory and excluded from the registered study.
 
 ```bash
 source scripts/pro_env.sh
+python -m pip install -r requirements/contour.txt
+python tools/fetch_pro.py
+python tools/artifacts.py fetch contour-models contour-play tempo-models tempo-teachers tempo-practice
 python -m experiments.tempo.preflight
+python -m experiments.tempo.run run --root results/my-tempo
+python -m experiments.tempo.run replay --root results/my-tempo
 ```
 
-After installing the environment and fetching the registered weights, practice collections and inherited study assets, run the following commands from the repository root. Use an empty local results directory for a new run. The second command also works with the published numeric records once downloaded.
+Use a fresh directory for a new run. A restart verifies completed records and resumes the remaining cells. Replay checks every simulated state exactly. Device and library changes can affect numerical agreement.
+
+## Train from practice
+
+Use a separate checkout with the simulation environment active. Fetch the practice records and fit all 21 models with the following commands. Keep the original evaluation checkout separate because the registered evaluator requires the released SHA-256 digests. Repeated training can give different weights.
 
 ```bash
-python -m experiments.tempo.run run
-python -m experiments.tempo.run replay
+python tools/artifacts.py fetch tempo-practice
+mkdir -p models/school
+for seed in 0 42 3072
+do
+  python -m experiments.contour.train --name saturated --mixed saturated --seed "$seed"
+  python -m experiments.contour.train --name nocode --mixed saturated --no-match --seed "$seed"
+  python -m experiments.tempo.learn time --seed "$seed" --steps 9200 --shards round1 edge round2 --out models/school
+  python -m experiments.tempo.learn inverse --seed "$seed" --steps 24000 --shards round1 edge round2 --out models/school
+  python -m experiments.tempo.adapt aimed --seed "$seed" --weight 0.65
+  python -m experiments.tempo.adapt refit --seed "$seed"
+  python -m experiments.tempo.adapt poseonly --seed "$seed" --no-match
+done
+```
+
+To regenerate practice instead of downloading it, substitute the following block for `fetch tempo-practice`. It starts with the [Contour teacher](../contour/README.md), then uses two first-generation networks and the seed 0 fast-play model to collect three more sets of pushes. Skip the second training of `saturated` for seed 0. The replay grades and the hindsight repairs described in the protocol supply no training targets.
+
+```bash
+python tools/artifacts.py fetch contour-models
+python -m experiments.tempo.play
+python -m experiments.contour.train --name saturated --mixed saturated --seed 0
+python -m experiments.tempo.practice
+python -m experiments.tempo.learn time
+python -m experiments.tempo.learn inverse
+python -m experiments.tempo.curriculum round1 edge round2
 ```
