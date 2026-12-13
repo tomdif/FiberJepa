@@ -1,0 +1,42 @@
+"""Run Fiber-JEPA Unified with two RGB images and a single weight file."""
+
+import argparse
+from pathlib import Path
+
+import cv2
+import torch
+
+from fiber.unified import Session, controller
+
+BASE = Path(__file__).resolve().parents[1]
+PAIR = BASE / "benchmarks/shared/arrangements"
+
+
+def image(path):
+    frame = cv2.imread(str(path))
+    if frame is None:
+        raise ValueError(f"Cannot read {path}")
+    return cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+
+
+def demo(weights, device, current, goal, actuators, accelerate):
+    torch.set_num_threads(2)
+    cv2.setNumThreads(1)
+    model = controller(weights, device, accelerate=accelerate)
+    episode = Session(model, image(goal), actuators)
+    commands = episode.advance(image(current))
+    print(f"{model.meta['parameters']:,} parameters | {model.meta['forecasts']} candidate paths")
+    print(commands)
+    print("Call episode.advance again after executing these five simulated commands.")
+    return commands
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--weights", type=Path, default=BASE / "models/shared/prior_0.pt")
+    p.add_argument("--device", default="cpu")
+    p.add_argument("--accelerate", action="store_true")
+    p.add_argument("--current", type=Path, default=PAIR / "first.png")
+    p.add_argument("--goal", type=Path, default=PAIR / "last.png")
+    p.add_argument("--actuators", type=int, default=2)
+    demo(**vars(p.parse_args()))

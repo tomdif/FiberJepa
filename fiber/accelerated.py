@@ -38,12 +38,19 @@ class Captured:
         self.guided = hasattr(agent, "field")
         if self.device.type != "cuda":
             raise ValueError("CUDA graph replay requires a CUDA controller")
+        self.limit = None
         if self.guided:
+            from .learned_paths import TRIALS
             from .mobility import Guided, Settings
             from .receding import CONFIGS
+            from .retry import DEFAULT, Flexible
 
+            if type(agent) is Flexible:
+                if agent.update != DEFAULT or agent.sampling != TRIALS["prior_focus"]:
+                    raise ValueError("Unsupported retry schedule")
+                self.limit = agent.update.after
             if (
-                type(agent) is not Guided
+                type(agent) not in (Guided, Flexible)
                 or agent.recipe != CONFIGS["medium"]
                 or agent.field.settings != Settings()
             ):
@@ -86,6 +93,8 @@ class Captured:
 
     @torch.inference_mode()
     def prepare(self, elapsed):
+        if self.limit is not None and elapsed >= self.limit:
+            raise ValueError("Long retries use eager inference")
         k = phase(elapsed)
         if k in self.graphs:
             return
@@ -123,6 +132,10 @@ class Captured:
             raise ValueError("Batch one only")
         m = memory[0]
         t = m[0] if m is not None else 0
+        # The longer retry changes both the plan length and the proposal
+        # noise. Keep its full clock and unmodified state in eager mode.
+        if self.limit is not None and t >= self.limit:
+            return self.agent.recurrent(obs, memory)
         k = phase(t)
         if bool(t) != obs.replan:
             raise ValueError("Incorrect reset or clock")

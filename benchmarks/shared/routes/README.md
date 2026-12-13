@@ -1,5 +1,7 @@
 # Learning how to get there
 
+See [Fiber-JEPA Unified](../unified.md) for the selected controller, its 1,920 retry trials and a runnable example.
+
 **A learned library of possible paths improved long pushes.** On 128 development cases across 16 starting layouts, the same 641-candidate search solved 365 of 384 attempts with learned proposals and 313 without them. In a second experiment, learning which surfaces the robot could travel across let it go around a wall in an unfamiliar four-room maze. These are development measurements. The choices here benefited from inspecting other runs on these cases.
 
 [All 12,928 proposal attempts](proposals.csv) · [Detailed counts and model settings](proposals.json) · [Three complete fitted checkpoints and actions](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-proposals.zip) · [Manifest](../../artifacts/shared-proposals.json) · [5,376 earlier route trials](routes.csv) · [Earlier results](routes.json) · [Route weights and actions](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-routes.zip) · [Manifest](../../artifacts/shared-routes.json)

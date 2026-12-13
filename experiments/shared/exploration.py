@@ -28,7 +28,7 @@ FIELDS = (
     "family",
     "first",
 )
-SOURCES = {"routes": "shared-routes", "proposals": "shared-proposals"}
+SOURCES = {"routes": "shared-routes", "proposals": "shared-proposals", "retry": "shared-retry"}
 CLOCKS = {"distance": (75, 90, 585681513, 128), "breadth": (75, 210, 42, 64)}
 STEPS = (25, 50, 75, 90, 105, 150, 210)
 
@@ -53,6 +53,7 @@ def load_runs(name, root):
         "shared-policy",
         "shared-replication",
         "shared-routes",
+        "shared-proposals",
         SOURCES[name],
     ):
         fits.update(
@@ -85,7 +86,7 @@ def load_runs(name, root):
             panel = c["panel"]
             check(local == Path(roster) / str(seed) / variant / (panel + ".json"), "Balance file")
         else:
-            check(roster == "portable", "Unrecognized source")
+            check(roster in ("portable", "renew"), "Unrecognized source")
             panel = c["panel"]
             check(local == Path(roster) / panel / str(seed) / (variant + ".json"), "Mobile file")
         offset, budget, draw, count = CLOCKS.get(
@@ -186,6 +187,7 @@ def calculate(text, methods, name):
                 if n != k
                 and n
                 in (
+                    "same",
                     "shared",
                     "unmapped",
                     "straight",
@@ -198,6 +200,8 @@ def calculate(text, methods, name):
             }
         report[key] = dict(n=len(records), budget=budget, table=table)
         print(key, len(records), {k: m["solved"] for k, m in table.items()})
+    if name == "retry":
+        check(trials == 1920 and len(results) == 3 and len(methods) == 15, "Retry grid")
     if name == "routes":
         check(trials == 5376 and len(results) == 9 and len(methods) == 30, "Original exploration")
     return dict(ledger=sha(text.encode()), trials=trials, panels=report, methods=methods)

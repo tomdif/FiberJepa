@@ -207,3 +207,29 @@ def test_learned_deviations_do_not_change_net_response():
     loss = net.objective(torch.randn(8, 12), torch.randn(8, 10, 2), torch.ones(8, 1))
     loss.backward()
     assert all(q.grad is not None and torch.isfinite(q.grad).all() for q in net.parameters())
+
+
+@torch.inference_mode()
+def test_unified_clock_and_memory_at_retry_boundaries():
+    from fiber.retry import TRIALS, Flexible
+    from fiber.unified import Session
+
+    net = Tracker(CENTERS, flow=False).eval()
+    latent = PathPrior()
+    info = {"updates": 58_000, "prior_spec": {"steps": 18_000}}
+    wider, same = [
+        Flexible(net, "cpu", info, table(), latent, TRIALS[rule]) for rule in ("widen", "same")
+    ]
+    x, g = np.random.default_rng(8).integers(0, 256, size=(2, 112, 112, 3), dtype=np.uint8)
+    short, full = [Session(agent, g, 2) for agent in [same, wider]]
+    for t in range(0, 100, 5):
+        a = full.advance(x)
+        assert a.shape == (5, 2) and np.abs(a).max() <= 1.000001
+        assert full.memory[0] == t + 5
+        horizon = 25 - t % 25 if t < 50 else 40 - (t - 50) % 40
+        assert full.memory[2].shape == (horizon - 5, 5)
+        if t < 50:
+            np.testing.assert_array_equal(a, short.advance(x))
+    fresh = Session(wider, g, 5)
+    assert fresh.advance(x).shape == (5, 5)
+    assert fresh.memory[0] == 5 and full.memory[0] == 100
