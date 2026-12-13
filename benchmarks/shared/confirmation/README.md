@@ -1,0 +1,52 @@
+# Independent checks of the shared controller
+
+[Protocol](protocol.md) · [Fixed image pairs and IDs](draws.csv) · [Sampling](../../../experiments/shared/sampling.py) · [Eight model controls plus two baselines](../../../experiments/shared/controls.py) · [Input checks](../../../experiments/shared/challenge.py) · [Run and replay](../../../experiments/shared/confirm.py) · [Analysis](../../../experiments/shared/confirm_report.py)
+
+The public comparisons use familiar draws. This study reserves different episodes before fitting, and includes later archive episodes and new reachable PushT scenes. Read the [reset audit](../families.md) when interpreting results. There are 5,376 cases and three training fits per arm. All ten Fiber variants run on all eight panels. The external E5 reference also runs on the 1,024 generated cases, bringing the planned total to 164,352 trials.
+
+The control policy receives RGB and its own history. The runner initializes the simulator separately, and verifies each start and goal frame against [the drawing record](draws.csv). After finishing a file it initializes fresh simulators, replays each recorded action without querying a model and checks the native success command. Each file has a companion replay receipt. An interrupted run can reuse a completed file only after replaying it. The programs do not choose models from intermediate scores.
+
+## Reproducibility
+
+The [public policy](../policy.md) describes the environment and the three training stages. Install the four full archives and the [reference runtime](../peer.md), then prepare the case files using the [scene generator](../arrangements/README.md). The offline checks require no simulation.
+
+```bash
+python -m experiments.shared.sampling --offline
+python -m pytest -q tests/test_shared_controls.py tests/test_shared_confirmation.py
+```
+
+With the simulation dependencies installed, use practice-only cases to exercise all four environments and the generated scene wrapper. No practice run writes to the confirmation directory. Run Fiber and the E5 reference in separate processes.
+
+```bash
+source scripts/env.sh
+python -m experiments.shared.sampling
+python -m experiments.shared.confirm smoke --seeds 0 --rules shared
+python -m experiments.shared.confirm smoke --seeds 0 --panels generated --rules e5
+```
+
+Train the matching global and local controls with the caches used by the primary fit. Use the same seed at each stage. The `actions` fit removes explicit global prediction targets. The `velocity` fit omits the local future-code objective and variance penalty. The `plain` fit is the earlier direct action baseline. These controls still use visual supervision derived from the demonstrations and their actions.
+
+```bash
+for seed in 0 42 3072
+do
+    python -m experiments.shared.fit --seed "$seed" --variant actions
+    python -m experiments.shared.fit --seed "$seed" --variant plain
+    python -m experiments.shared.local_fit --seed "$seed" --no-code
+    python -m experiments.shared.combine "models/shared/shared_full_${seed}.pt" --submodel velocity
+    python -m experiments.shared.controls "$seed"
+done
+```
+
+The clipping control executes the exact same candidate-generation, ranking and refinement code as the main controller. Three methods bind the projection call to clipping alone in private function namespaces. This avoids changing the deployed controller or other trials. Tests verify identical code objects, shape, original proposal and bounds, and that some alternative sums really change.
+
+The registration step checks global training data identities, source digests, training lengths, every component tensor in assembled checkpoints, model settings, all input files, the scoring code and all 243 expected result paths. The command `python -m experiments.shared.challenge register` creates `lock.json` once before the first evaluation. Use the existing lock when reproducing registered results. The weights and the code that wrote each checkpoint must be present to verify training provenance. A new run from scratch may have different checkpoint digests and requires its own registration in a separate checkout.
+
+```bash
+python -m experiments.shared.challenge weights
+python -m experiments.shared.confirm run
+python -m experiments.shared.confirm run --panels generated --rules e5
+python -m experiments.shared.confirm replay
+python -m experiments.shared.confirm replay --panels generated --rules e5
+```
+
+The analysis checks the complete grid and file digests before reconstructing the compact first-hit ledger. It measures each of the 50 deadlines, keeps fits paired on each case, and resamples the original reset families for PushT. In the bootstrap implementation, clusters with identical sizes and sums of paired differences are equivalent. Combining them into a multinomial draw gives exactly the same sampling law as drawing their IDs with replacement. No individual member of a family is resampled separately.

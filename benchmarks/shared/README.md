@@ -6,7 +6,7 @@ On [familiar public starts](familiar-first.md), the first fit solved 1,195 of 1,
 
 The [development audit](discovery.md) traces the PushT failures to contact prediction and shows how the new policy handles them. All variants and failed controls are included.
 
-The [confirmation protocol](confirmation/protocol.md) fixes 5,376 start and goal pairs, ten shared controller variants and a separate INTACT reference on generated scenes. [Draws and image hashes](confirmation/draws.csv) are public.
+The [confirmation protocol](confirmation/protocol.md) fixes 5,376 start and goal pairs, ten shared controller variants and a separate INTACT reference on generated scenes. [Draws and image hashes](confirmation/draws.csv) and the [replay procedure](confirmation/README.md) are public.
 
 ## First experiment
 
