@@ -32,9 +32,11 @@ evidence:
 	$(PYTHON) -m experiments.paarbench.analyze_adapters response
 	$(PYTHON) -m experiments.paarbench.analyze_adapters bridge
 	$(PYTHON) -m experiments.paarbench.analyze_adapters control
+	$(PYTHON) -m experiments.paarbench.analyze_adapters chart
+	$(PYTHON) -m experiments.paarbench.switches chart
 	$(PYTHON) -m experiments.paarbench.maze_audit
 	$(PYTHON) -m experiments.paarbench.maze_effects
-	$(PYTHON) -m experiments.paarbench.frontier response bridge control transport off
+	$(PYTHON) -m experiments.paarbench.frontier response bridge control chart transport off
 	$(PYTHON) -m experiments.behavior.records training
 	$(PYTHON) -m experiments.behavior.records public
 	$(PYTHON) -m experiments.behavior.reach_pairs
@@ -55,6 +57,7 @@ evidence:
 	$(PYTHON) -m experiments.tempo.extra_report backup
 	$(PYTHON) -m experiments.tempo.brake_report backup
 	$(PYTHON) -m experiments.tempo.extra_report impact
+	$(PYTHON) -m experiments.tempo.tournament_fits
 	$(PYTHON) -m experiments.tempo.corner_report --pilot
 	$(PYTHON) -m experiments.tempo_pro.analyze
 	$(PYTHON) tools/check_inventory.py

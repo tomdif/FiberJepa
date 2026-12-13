@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-53 ZIP archives contain **21,789 files** including **158 PyTorch checkpoints**. Downloading all of them takes 1,848.7 MB. The installed files occupy 2.91 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+57 ZIP archives contain **22,855 files** including **165 PyTorch checkpoints**. Downloading all of them takes 2,064.1 MB. The installed files occupy 3.14 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -52,6 +52,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [orbit-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/orbit-models.zip) | 0.6 | 3 | Three contact predictors trained on four PAARBench shapes, with learned actuator coefficients | [SHA-256](orbit-models.json) |
 | [orbit-pilots](https://github.com/tomdif/FiberJepa/releases/download/research-v1/orbit-pilots.zip) | 4.9 | 28 | PAARBench controller development and quick checks on the regular selection draws with exact replay | [SHA-256](orbit-pilots.json) |
 | [paar-bridge](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-bridge.zip) | 1.3 | 51 | PAARBench Bridge test and selection with per-replan metrics | [SHA-256](paar-bridge.json) |
+| [paar-chart](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-chart.zip) | 0.8 | 30 | Fixed Fiber Chart evaluation on the three PAARBench pushing settings | [SHA-256](paar-chart.json) |
 | [paar-charts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-charts.zip) | 2.8 | 2 | PushObj and PushT visual correction networks fitted to the optional PAARBench training data | [SHA-256](paar-charts.json) |
 | [paar-control](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-control.zip) | 0.3 | 9 | PAARBench Bridge ablation on shifted targets with per-replan metrics | [SHA-256](paar-control.json) |
 | [paar-deltas](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-deltas.zip) | 3.7 | 2 | PushObj and PushT residual predictors trained on visual displacements. Also requires paar-charts | [SHA-256](paar-deltas.json) |
@@ -76,12 +77,15 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [tempo-followup](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-followup.zip) | 42.2 | 836 | Pushing follow-ups on familiar development draws, all paths, timing models and inverse proposals | [SHA-256](tempo-followup.json) |
 | [tempo-grace](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-grace.zip) | 15.1 | 312 | Post-deadline planning development trials at 40 commands | [SHA-256](tempo-grace.json) |
 | [tempo-impact](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-impact.zip) | 15.7 | 269 | Contact-aligned model, development paths and timing on original tasks for fit 0 | [SHA-256](tempo-impact.json) |
+| [tempo-latency](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-latency.zip) | 6.2 | 3 | Common RGB input streams for policy timing from 120 development episodes | [SHA-256](tempo-latency.json) |
 | [tempo-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-models.zip) | 14.2 | 21 | Twenty-one registered Tempo checkpoints, including contact predictors, time estimators, inverse flows and controls | [SHA-256](tempo-models.json) |
 | [tempo-pace](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-pace.zip) | 28.3 | 584 | Exploratory 40-command RGB pacing policies, two development draws with seed 0 | [SHA-256](tempo-pace.json) |
 | [tempo-pin](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-pin.zip) | 45.2 | 218 | Tucked corner development trials with commands and separate sliding and wedging probes | [SHA-256](tempo-pin.json) |
 | [tempo-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-practice.zip) | 80.5 | 1,489 | 20,000 play and 153,600 practice episodes, including validation groups, generated from simulated RGB and commands | [SHA-256](tempo-practice.json) |
 | [tempo-pro](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-pro.zip) | 71.8 | 96 | Public Push-T Pro grading, RGB measurements and physical replay for four controllers | [SHA-256](tempo-pro.json) |
 | [tempo-teachers](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-teachers.zip) | 17.2 | 12 | Six earlier time and action models including the practice teachers, with six additional development checkpoints | [SHA-256](tempo-teachers.json) |
+| [tempo-tournament-fits](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-tournament-fits.zip) | 16.1 | 7 | Four continuation models and three action proposals trained on repeated attempts, with diagnostic curves | [SHA-256](tempo-tournament-fits.json) |
+| [tempo-tournament](https://github.com/tomdif/FiberJepa/releases/download/research-v1/tempo-tournament.zip) | 192.3 | 1,026 | Eight opening attempts per practice start, containing image measurements, proposals and commands | [SHA-256](tempo-tournament.json) |
 | [transfer-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/transfer-runs.zip) | 39.7 | 288 | Shape and camera transfer, 34,560 replayed trials with all actions, poses, measurements and receipts | [SHA-256](transfer-runs.json) |
 | [turns-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/turns-practice.zip) | 15.5 | 56 | Source-disjoint PushObj practice trials with image hashes, full commands and checkpoint errors for the rectangle study | [SHA-256](turns-practice.json) |
 <!-- end inventory -->

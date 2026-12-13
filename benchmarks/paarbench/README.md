@@ -10,6 +10,8 @@ There are two distinct experiments. The [controller protocol](frozen-protocol.md
 
 [Fiber Bridge](bridge.md) increased the Shift count to **181 / 450 (40.22%)** and reached **229 / 450 (50.89%)** on PushT. It solved more tasks than Frozen but had a larger median final error on joint failures. The [registered control](bridge.md#does-the-motion-feedback-help) solved 187 / 450 on Shift without mixing in the measured response. We include the [full benchmark metrics](frontier/bridge.json).
 
+[Fiber Chart](chart.md) used optional training videos to correct predicted features with a measured estimate of the fingertip's motion. It reached **192 / 450 (42.67%)** on Shift, with a paired difference of +2.44 points [−0.80, 5.65] against Bridge. It did worse on PushT, down 6.67 points [−11.46, −1.95]. The [Delta protocol](delta-protocol.md) asks whether predicting the change from the most recent image can improve on Chart.
+
 ## What if the same action moves the robot differently?
 
 On two changes of dynamics in the [point-maze study](maze/README.md), Fiber Transport reached **246 / 300**. Disabling its action correction gave 232 / 300. The paired gain was 4.67 points (95% interval +0.67 to +9.00). Published AdaJEPA v2 reached 227 / 300 on those two settings and led Transport on the standard maze and on varied layouts.

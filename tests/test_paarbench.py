@@ -115,3 +115,16 @@ def test_adapter_grid_ties_and_expansions():
     assert len(selection("response", cols, {"ridge": 10.0})) == 4
     with pytest.raises(ValueError, match="Winner"):
         selection("response", cols, {"ridge": 100.0})
+
+
+def test_switch_counts_keep_misses_and_delay_separate():
+    from experiments.paarbench.switches import paired
+
+    a = np.array([5, 10, 20, -1, 100, -1, 15])
+    b = np.array([5, 15, 10, 15, -1, -1, 100])
+    assert paired(a, b, 25) == dict(
+        total=7, current=4, previous=4, gains=1, losses=1, earlier=1, later=1, same=1, neither=2
+    )
+    assert paired(a, b, 100) == dict(
+        total=7, current=5, previous=5, gains=1, losses=1, earlier=2, later=1, same=1, neither=1
+    )

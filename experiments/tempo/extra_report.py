@@ -18,15 +18,21 @@ from .backup import CONDITIONS
 from .brake import RULES
 from .development import BASE, OUTPUT, inputs, load, pilot
 from .grace import AFTER, DRAWS
+from .opening import TRIALS as OPENING
 from .pace_report import BASE as RECOVERY
 from .pace_report import altered, count
 from .pacing import STEPS
+from .rally_trial import TRIALS as RALLY
+from .select_trial import TRIALS as SELECT
 from .statistics import grade
 from .travel import distances
 
 OUT = OUTPUT.parent
 ART = OUT.parent / "artifacts"
 TAGS = {
+    "opening": {draw: tuple(OPENING) for draw in DRAWS},
+    "select": {draw: tuple(SELECT) for draw in DRAWS},
+    "rally": {draw: tuple(RALLY) for draw in DRAWS},
     "grace": {draw: tuple(AFTER) for draw in DRAWS},
     "brake": {draw: tuple(RULES) for draw in DRAWS},
     "backup": {draw: tuple(CONDITIONS) for draw in DRAWS},

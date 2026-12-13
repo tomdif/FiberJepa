@@ -57,8 +57,16 @@ def check_manifest(name: str, record: dict) -> None:
             r"(?:settings\.json|practice\.json|group(?:[0-2]\d\d|3[01]\d)\.npz)",
             key,
         )
+        sample = re.fullmatch(
+            r"data/tempo/(?:latency/stream(?:00|12|22)\.npz|"
+            r"tournament/(?:settings\.json|practice\.json|set(?:0\d{3}|10[01]\d|102[0-3])\.npz))",
+            key,
+        )
         require(
-            (len(parts) >= 2 and parts[0] in VALID_TOP) or play is not None or practice is not None,
+            (len(parts) >= 2 and parts[0] in VALID_TOP)
+            or play is not None
+            or practice is not None
+            or sample is not None,
             f"Invalid destination: {key}",
         )
         require(

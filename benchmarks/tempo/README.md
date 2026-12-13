@@ -12,6 +12,8 @@ A [follow-up on late recovery](grace/README.md) kept 1,833 strict finishes and r
 
 The [corner study](corners/README.md) asks how to slide a wedged object far enough to get a fingertip underneath it. It has a different start distribution and reports several command limits.
 
+[Learning from eight attempts on the same image](tournament/README.md) compares new proposal and ranking networks trained on 196,608 short practice attempts. The auxiliary losses improved prediction of future contact features, with little benefit for choosing a timely opening on validation starts.
+
 [Planning for the first useful touch](impact/README.md) recovered 17 strict finishes and lost 12 on two development draws with the same candidate budget.
 
 ## Plan a push on CPU
