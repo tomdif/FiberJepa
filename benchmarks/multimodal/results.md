@@ -115,7 +115,7 @@ At 50, 200 and 400 ms, normalized phone motion errors were 0.742, 1.050 and 0.93
 
 ## How reproducible are the results?
 
-Three separate Small models completed 26,624 updates each. All losses, measured gradient norms and final weights were finite. The global norm limit of 1 was active at every step. The median pre-clipping norm was 3.91, 4.03 and 3.95. The 99th percentile of sampled parameter changes relative to the weight norm stayed below 0.096% for all three. The [training records](training/README.md) connect these measurements to time, memory and the representation at the end of training. The [clipping controls](limits.md) test whether the same recipe needs the limit.
+Three separate Small models completed 26,624 updates each. All losses, measured gradient norms and final weights were finite. The global norm limit of 1 was active at every step. The median pre-clipping norm was 3.91, 4.03 and 3.95. The 99th percentile of sampled parameter changes relative to the weight norm stayed below 0.096% for all three. The [training records](training/README.md) connect these measurements to time, memory and the representation at the end of training. The [clipping controls](limits.md) completed without numerical failure even with the bound inactive. Removing clipping reduced sliding error and increased arm error with commands available.
 
 | Metric | Seed 0 | Seed 42 | Seed 3072 | Mean |
 | --- | ---: | ---: | ---: | ---: |
