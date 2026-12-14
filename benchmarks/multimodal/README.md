@@ -12,7 +12,7 @@ This is a research model. The earlier [visual controller results](../shared/READ
 
 ## Run the released checkpoint
 
-[Download the 16.5 MB ZIP](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal.zip) · [Verified contents and SHA-256](../artifacts/multimodal.json) · [Example code](../../examples/multimodal.py) · [Adding natural speech and photographs](spoken.md) · [Retention study](continuation.md) · [Learning from multiple descriptions](concepts.md) · [Unseen collection](flickr.md) · [DROID instructions](droid-words.md) · [Fine motion](refinement.md) · [Sensor paths](paths.md) · [Robot language and motion](bridge.md)
+[Download the 16.5 MB ZIP](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal.zip) · [Verified contents and SHA-256](../artifacts/multimodal.json) · [Example code](../../examples/multimodal.py) · [Adding natural speech and photographs](spoken.md) · [Retention study](continuation.md) · [Learning from multiple descriptions](concepts.md) · [Unseen collection](flickr.md) · [DROID instructions](droid-words.md) · [Spoken navigation](grabo.md) · [Fine motion](refinement.md) · [Sensor paths](paths.md) · [Robot language and motion](bridge.md)
 
 Use the repository root, Python 3.11 or later and CPU PyTorch. This command downloads one trained network and the 64 simulated development groups. The demo needs no other datasets. Both the archive and the two payloads are verified before use.
 
