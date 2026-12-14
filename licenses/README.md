@@ -12,4 +12,5 @@ The following files preserve the license terms from the pinned upstream projects
 - [CLEAR-LeWM](CLEAR-LeWM.txt) · [Upstream source](https://github.com/DavidSunok/CLEAR-LeWM/blob/18275b66b26899ea451ecdfacf4710a7c3062e5c/LICENSE)
 - [jepa-dojo](jepa-dojo.txt) · [Upstream source](https://github.com/halcdev/jepa-dojo/blob/24f06e93ef572a6c72ff5e7ee66b9609aec57e1b/LICENSE)
 - [BEHAVIOR-1K](BEHAVIOR-1K.txt) · [Upstream source](https://github.com/StanfordVL/BEHAVIOR-1K/blob/a8247a8cc1633fe1ca0cc66aa07243d46c64f155/LICENSE)
+- [MotionSense](MotionSense.txt) · [Upstream source](https://github.com/mmalekzadeh/motion-sense/blob/261cb0d60611a049ab38127738e42cc510ed50f4/LICENSE)
 - [PAARBench](PAARBench.txt) · [Upstream source](https://github.com/ThomasWalker1/PAARBench/blob/0695d8e0649575ecc025a802a4ba0c9de0da4824/LICENSE)
