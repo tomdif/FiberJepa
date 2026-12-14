@@ -30,3 +30,19 @@ The gap repair helped when only an observed height was wrong. It left three nati
 We next [reconstruct whole columns](../../experiments/packing/columns.py). Assign each elevated target to the closest observed foundation within a cube width. Keep that foundation's horizontal location and use the ordering of the measured heights. Set centers to half a cube height above the table and one further cube height for each level. Leave isolated targets and ambiguous height ties alone. This rule assumes complete vertical columns of identical blocks. It cannot infer overhangs, missing supports or a different intended order from an inverted ranking.
 
 The new rule solved all 13 previously observed failures after we removed an initial height cutoff that excluded one noisy start. These are development observations. The [new lock](columns.json) and [paired runner](../../experiments/packing/column_study.py) specify a further 2,000 independent native starts and 400 additional ones with uniform top-height errors in integer micrometres from −32,000 to +32,000. Compare to the vertical repair on every start. Keep the original grader, seeds independent of both earlier panels, and count every command. The primary comparison is the paired change in native success. Report noisy success, action differences, all failures and 20,000-draw percentile intervals separately.
+
+## Height-only results
+
+| Input panel | Gap repair | Earlier rule | Saved / lost starts | Difference in points, 95% interval | Commands saved per start, 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ordinary goal | 997/1,000 | 994/1,000 | 3 / 0 | +0.30 [0.00, 0.70] | 2.00 [0.00, 4.66] |
+| Added vertical error | 390/400 | 173/400 | 217 / 0 | +54.25 [49.25, 59.25] | 359.23 [326.54, 392.16] |
+
+The repair changed only five native requests. It saved 1,997 commands over 1,000 starts. The evidence for a native improvement is limited. The noise panel deliberately targets the failure mode. All 217 changes on that panel rescued a timeout and saved 143,692 commands. Both policies failed on ten unchanged noisy goals. For all 1,178 unchanged requests over both panels the action sequences were identical. Replay reproduced all 1,108,993 commands and terminal observations.
+
+[2,800 runs in 1,400 pairs](supports.csv) · [Estimates and replay checks](supports_results.json) · [Download trajectories](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-supports.zip)
+
+```bash
+python tools/artifacts.py fetch packing-supports
+python -m experiments.packing.support_report
+```
