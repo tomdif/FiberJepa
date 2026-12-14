@@ -29,6 +29,8 @@ We also tested what happens when another group supplies the plans. On [D-JEPA’
 
 The choice of deadline changes the answer on Cube. By command 15, H-JEPA led 79–0. By command 30, Fiber led 150–82. [See both deadlines, uncertainty intervals and other timing choices](benchmarks/shared/turn_return/limits.md).
 
+On [new short T and L tasks](benchmarks/shared/silhouettes/results.md), training the visual controller on varied pushes and adding directional shape features raised success from **3.16% to 68.68%** by command 25, with a new view every five moves. The same version reached **94.14%** by 90. The practice collection contained related shapes.
+
 ## One model across four tasks
 
 **[Fiber-JEPA Unified](benchmarks/shared/unified.md)** learns alternative approaches from demonstrations and routes around visible obstacles. On [new episodes](benchmarks/shared/transfer/README.md) it raised long PushT success from **71.19% to 96.29%** and FourRoom success from **32.42% to 100%** over Shared. The same 3.59M-parameter fit handles both. The study used 1,024 pushes and 512 routes, each repeated with three fits. At a fixed search size, learned proposals added **9.96 percentage points** on long pushes. The longer retry improved success by command 90 but hurt it at 75. A [second study](benchmarks/shared/deadlines/README.md) recorded **96.08%** on another 834 push episodes and **100%** on 856 additional room crossings.

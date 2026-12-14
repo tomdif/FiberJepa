@@ -1,5 +1,7 @@
 # When a smaller object changes the predicted turn
 
+**[Read the fresh control results](results.md)** · 125,952 attempts · [Protocol](protocol.md) · [Individual outcomes](outcomes.csv)
+
 **On 32 practice goals the model misread the short T's change of angle by 57.34° on average. A correction to the orientation estimate reduced this to 1.37°.** The corrected model still forecast the wrong effect from most of the supplied pushes. It also had trouble with the L, despite reading its turn to within a degree on average. The two errors require separate tests.
 
 [Per-push measurements](contact.json) · [Practice generator](../../../experiments/shared/silhouette_pilot.py) · [Diagnostic](../../../experiments/shared/silhouette_probe.py) · [Proposed orientation fix](../../../fiber/harmonic.py) · [Tests](../../../tests/test_harmonic.py)

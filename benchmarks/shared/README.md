@@ -1,5 +1,7 @@
 # Can one Fiber policy handle several different tasks?
 
+A [follow-up on smaller objects](silhouettes/results.md) raised the visual controller from 3.16% to **68.68%** by command 25, with a view every five commands. Most of the gain came from varied practice. All 125,952 attempts include replay checks.
+
 In a [matched test of recovery](reversal/README.md), the adaptive estimator improved success by about 31 points among trials still open after a reversal became visible.
 
 [Unified v2](outlines/README.md) reached 94.89% by move 25 on new goals with the standard T but only 3.19% on the two other bodies, at five commands per view.
