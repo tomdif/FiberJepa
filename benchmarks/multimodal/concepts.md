@@ -66,3 +66,5 @@ python -m experiments.multimodal.consensus_report --write
 ```
 
 Use a separate empty output tree when training. The lock command refuses to overwrite an existing record. For an offline release check, omit `--write` from the last two commands.
+
+[Follow-up experiment](paired-descriptions.md) · Can the mean and difference of paired descriptions preserve both the shared picture and the exact words?
