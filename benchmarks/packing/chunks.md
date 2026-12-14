@@ -65,3 +65,21 @@ The smallest setting has only two objects but the hand still has to pick them up
 Compared with checking every step, Fiber made 86.88% fewer observation calls at a cost of 3.79 extra commands per start [3.56, 4.01]. At the same eight-step cadence, using learned forecasts instead of the static gain while retaining neural inverse correction saved 52.76 commands [48.57, 57.06]. Adding neural inverse correction while keeping learned forecasts saved 6.47 [5.73, 7.25]. The 0.12-command saving against State [−0.05, 0.29] is inconclusive.
 
 [2,800 episodes](chunks2.csv) · [Estimates](chunks2.json) · [Download data](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-chunks-2.zip) · [Audit instructions](../../docs/packing.md#eight-action-bursts)
+
+## Four cubes
+
+The second size uses 400 new starts per control at a limit of 1,000 actions. All 918,268 commands were replayed. The first group's full bursts were also reconstructed from the saved inputs for all six sparse controllers.
+
+| Method | Solved / 400 | By step 500 | Actions | Observations | Detected misses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fiber | 400 | 400 | 113,322 | 14,323 | 36 |
+| State | 400 | 400 | 112,955 | 14,275 | 36 |
+| Forward | 400 | 399 | 124,253 | 15,710 | 37 |
+| Inverse | 400 | 346 | 151,040 | 19,034 | 586 |
+| Gain | 399 | 309 | 155,089 | 19,542 | 832 |
+| FIR | 396 | 318 | 152,880 | 19,272 | 782 |
+| Single | 400 | 400 | 108,729 | 108,729 | 35 |
+
+Fiber used 86.83% fewer observations than Single with 11.48 extra actions per start [10.97, 12.02]. It saved 94.30 commands [88.65, 100.03] against Inverse and 27.33 [25.92, 28.78] against Forward. State saved 0.92 commands [0.47, 1.45] compared with Fiber. Both learned responses obtained perfect first-hit scores here. The [common-action forecast check](forecast.md) examines the losses on identical trajectories.
+
+[2,800 episodes](chunks4.csv) · [Estimates](chunks4.json) · [Download data](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-chunks-4.zip) · [Audit instructions](../../docs/packing.md#eight-action-bursts)
