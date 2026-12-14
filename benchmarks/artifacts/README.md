@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-190 ZIP archives contain **103,582 files** including **379 PyTorch checkpoints**. Downloading all of them takes 11,809.2 MB. The installed files occupy 17.51 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+191 ZIP archives contain **103,670 files** including **379 PyTorch checkpoints**. Downloading all of them takes 11,814.1 MB. The installed files occupy 17.53 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -75,6 +75,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [multimodal-outside](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-outside.zip) | 206.8 | 336 | Forecasts on previously unseen home, power and air sensors. Aligned squared errors and support times from all five joint models plus the independent scalar prior, for all 14 recordings and both splits | [SHA-256](multimodal-outside.json) |
 | [multimodal-parallel](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-parallel.zip) | 12.7 | 6 | CPU training check on five shared sources. Short serial, two-worker and two-to-one recovery fits with all individual batch losses and weights | [SHA-256](multimodal-parallel.json) |
 | [multimodal-practice](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-practice.zip) | 107.7 | 496 | Four goal-practice continuations. Checkpoints, training traces and complete retention panel, including held-out transfer across tasks, sensors and contacts | [SHA-256](multimodal-practice.json) |
+| [multimodal-reach](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-reach.zip) | 5.0 | 88 | Direct-proposal replication on 1,024 starts in four simulators. All 11,264 command traces with paired controls and replay receipts | [SHA-256](multimodal-reach.json) |
 | [multimodal-refinement](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-refinement.zip) | 105.9 | 472 | Four shared fine-motion readouts including their frozen parents, calibration, complete traces and predictions on every evaluation partition | [SHA-256](multimodal-refinement.json) |
 | [multimodal-shared](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-shared.zip) | 94.9 | 495 | Eleven-source comparisons. The primary training trace, three additional checkpoints, all predictions, modality controls, training seeds and matched mean-only fit | [SHA-256](multimodal-shared.json) |
 | [multimodal-size](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-size.zip) | 144.4 | 448 | Ten-source comparisons. Four checkpoints, training, development and held-out forecasts, including the effect of withholding command order | [SHA-256](multimodal-size.json) |

@@ -34,6 +34,8 @@ The [comparison with other ordered inputs](order.md) is complete. Ordinary chron
 
 In a [follow-up with the same architecture](practice.md#what-happened), adding goals at several distances reduced closed-loop success under the registered rule, from **167 to 143 of 256** starts. Using the learned action proposal directly gave 212 with the same new weights. Repeating its mean gave 207. These comparisons used only current and goal images, a fresh view every four commands and a limit of 50. They concern a separate continuation of the eleven-source model.
 
+In [a registered replication on fresh episodes](reach.md#replication-results), the direct proposal solved **778/1,024** by command 50, compared with 647 after rehearsal alone and 245 with the wrong goal. The repeated mean solved 768. Training with short goals helped earlier in each attempt.
+
 ## Does order matter outside the room?
 
 The [sliding experiment](data.md#observation-rules) has no image input. Two control sequences have the same sum, multiset and final command. The moving pad returns to the same position. Friction can leave the cart in different places. The model predicts which command order moves it farther. A tied ordering earns half credit.
