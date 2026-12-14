@@ -13,6 +13,7 @@ import numpy as np
 from . import (
     adaptive_lock,
     audit,
+    caption_scale_lock,
     consolidation_lock,
     continual_lock,
     contrasts,
@@ -36,6 +37,7 @@ NAMES = {
     **freeze.GROUPS,
     "adaptive": (adaptive_lock.PRIMARY,),
     "continual": tuple(continual_lock.RUNS),
+    "caption_scale": tuple(caption_scale_lock.RUNS),
     "practice": tuple(practice_lock.RUNS),
     "refinement": tuple(f"precision{i}_{m}" for i in (10, 11) for m in ("local", "latent")),
 }
@@ -43,6 +45,8 @@ REPEATS = (BASE, *protocol.REPEATS)
 
 
 def identity(name):
+    if name in caption_scale_lock.RUNS:
+        return audit.record(caption_scale_lock.LOCK)[name]["model"]
     if name == adaptive_lock.PRIMARY:
         return audit.record(adaptive_lock.LOCK)[name]["model"]
     if name == consolidation_lock.ORIGIN:
@@ -229,6 +233,8 @@ def fit(name, write=False):
 
 
 def partners(name):
+    if name in caption_scale_lock.RUNS:
+        return [caption_scale_lock.RUNS[name][0], caption_scale_lock.REFERENCE]
     if name == adaptive_lock.PRIMARY:
         return [BASE, adaptive_lock.PARENT]
     if name in practice_lock.RUNS:
@@ -304,6 +310,8 @@ def group(which, names, write=False):
         adaptive_lock.run()
     elif which == "refinement":
         refinement_lock.run()
+    elif which == "caption_scale":
+        caption_scale_lock.run()
     elif which == "continual":
         continual_lock.run()
     elif which == "practice":

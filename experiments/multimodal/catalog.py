@@ -86,6 +86,8 @@ def study(which, index):
     fits = tables.NAMES[which]
     frozen = audit.record(freeze.ROOT / (which + ".json"))
     order = which if which in ("refinement", "continual", "practice", "adaptive") else "train"
+    if which == "caption_scale":
+        order = "continual"
     records = frozen.get("models", frozen)
     ensure(tuple(records) == fits, "Missing or reordered models")
     rows = []
