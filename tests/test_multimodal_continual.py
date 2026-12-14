@@ -220,3 +220,60 @@ def test_joint_recovery_exact(tmp_path, monkeypatch):
     a, b = [load_checkpoint(tmp_path / (k + ".pt")) for k in ("whole", "part")]
     assert a.calibration == b.calibration and a.info["continuation"] == b.info["continuation"]
     assert all(torch.equal(t, b.model.state_dict()[k]) for k, t in a.model.state_dict().items())
+
+
+def test_rehearsal_matches_original_bitwise(tmp_path):
+    from copy import deepcopy
+
+    from experiments.multimodal import withhold
+
+    old = environment(tmp_path)
+    ds = dataset()
+    x = FiberJEPA(
+        Config(
+            width=48, heads=3, depth=1, slots=4, latent=24, response=True, stereo=True, motion=True
+        )
+    )
+    y = deepcopy(x)
+    opts = [c.optimize(m, torch.device("cpu")) for m in (x, y)]
+    spec = dict(
+        mode="projected",
+        steps=16,
+        lr=0.00025,
+        batch=8,
+        captions=4,
+        probe=2,
+        precision="fp32",
+        seed=42,
+    )
+    for i in range(3):
+        args = (ds, (old, bool(i % 2)), torch.Generator(), i)
+        a = c.update(x, opts[0], *args, spec)
+        b = withhold.step(y, opts[1], *args, dict(spec, withheld="all"))
+        assert a == b
+        for k, t in x.state_dict().items():
+            assert torch.equal(t, y.state_dict()[k])
+
+
+@pytest.mark.parametrize("missing", spoken.MODALITIES)
+def test_caption_withholding_blocks_the_gradient(missing):
+    from experiments.multimodal import withhold
+
+    x = FiberJEPA(
+        Config(
+            width=48, heads=3, depth=1, slots=4, latent=24, response=True, stereo=True, motion=True
+        )
+    )
+    data = dataset().sample(6, 42, torch.device("cpu"))
+    with pytest.raises(ValueError):
+        withhold.pair(x, data)
+    del data[missing]
+    loss, stats = withhold.pair(x, data)
+    assert set(stats) == {"loss"} | {a + "_to_" + b for a in data for b in data if a != b}
+    loss.backward()
+    for sensor in spoken.MODALITIES:
+        grads = [p.grad for p in getattr(x.encoder.sensors, sensor).parameters()]
+        if sensor == missing:
+            assert all(t is None for t in grads)
+        else:
+            assert any(t is not None and t.abs().sum() > 0 for t in grads)
