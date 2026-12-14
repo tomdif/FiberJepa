@@ -30,7 +30,16 @@ from fiber.multimodal import (
 from . import streams
 from .robot_data import ensure
 
-MODELS = ("joint_micro", "joint_small", "joint_base", "unified_s0")
+MODELS = (
+    "joint_micro",
+    "joint_small",
+    "joint_base",
+    "unified_s0",
+    "unified_micro42",
+    "unified_s42",
+    "unified_base42",
+    "unified_large42",
+)
 HARDWARE = {"apple": "Apple M3 Max", "rtx": "RTX PRO 6000", "a100": "A100"}
 WORK = ("motion", "speech", "all", "mixed", "camera", "reuse8", "reuse64", "reencode64", "reuse512")
 LENGTHS = (64, 1024, 16384, 65536)

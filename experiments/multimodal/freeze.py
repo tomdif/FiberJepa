@@ -9,16 +9,56 @@ from . import audit, evidence, protocol
 from .download import digest
 from .robot_data import ensure
 
+SCALE = {
+    "unified_micro42": ("micro", 1035048, 0.0004),
+    "unified_s42": ("small", 4436016, 0.0004),
+    "unified_base42": ("base", 17086608, 0.0003),
+    "unified_large42": ("large", 56327584, 0.0002),
+}
+LARGE_SOURCE = "7fb4b46749156d8ef70c4179a0a36ffaa5df5b9768c250c4f4f3c8db80d27163"
+
+
+def scale_identity(name):
+    reference = audit.record(audit.ROOT / "train" / "unified_s42.json")
+    other = audit.record(audit.ROOT / "train" / (name + ".json"))
+    size, count, lr = SCALE[name]
+    config, expected = other["training"], reference["training"]
+    extra = {"size", "config", "lr", "sources"}
+    ensure(
+        {k: v for k, v in config.items() if k not in extra}
+        == {k: v for k, v in expected.items() if k not in extra},
+        "Unmatched scaling",
+    )
+    ensure(config["size"] == size and config["lr"] == lr and other["count"] == count, "Wrong size")
+    ensure(
+        config["config"]["motion"]
+        and config["config"]["stereo"]
+        and config["config"]["response"]
+        and not config["config"]["aggregate"],
+        "Wrong features",
+    )
+    code = dict(expected["sources"])
+    if size == "large":
+        code["fiber/multimodal/model.py"] = LARGE_SOURCE
+    ensure(config["sources"] == code, "Unregistered implementation")
+    for a, b in zip(reference["trace"], other["trace"], strict=True):
+        ensure(
+            all(a[k] == b[k] for k in ("source", "step", "secondary")), "Changed source schedule"
+        )
+    return other["checkpoint"]
+
+
 GROUPS = {
     "size": protocol.SCALING,
     "shared": (protocol.PRIMARY, *protocol.REPEATS, protocol.MEAN),
     "ordered": protocol.ORDERED,
+    "scale": tuple(k for k in SCALE if k != "unified_s42"),
 }
 ROOT = audit.PAPER / "frozen"
 
 
 def lock(name):
-    sha = protocol.check_fit(name)
+    sha = scale_identity(name) if name in GROUPS["scale"] else protocol.check_fit(name)
     report = audit.trace(name)
     ensure(sha == report["sha256"], "Different checkpoint")
     log = audit.ROOT / "train" / (name + ".json")
@@ -52,6 +92,8 @@ def check_matched(group, records):
         ensure(all(d["training"] == first for d in fits.values()), "Scaling data")
     if group == "shared":
         evidence.same_training(protocol.PRIMARY, protocol.MEAN)
+    if group == "scale":
+        protocol.check_fit("unified_s42")
     if group == "ordered":
         for name in protocol.ORDERED:
             compare_representation(name)

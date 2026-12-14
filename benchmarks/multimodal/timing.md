@@ -6,7 +6,7 @@ We measure what it costs to obtain embeddings and numeric predictions. Giving a 
 
 ## Fixed workloads
 
-The primary checkpoint is `unified_s0`. The three sizes use the ten-source recipe. Every workload uses synthetic observations with identical data shapes and checksums across hardware. Binary fractions and byte arrays avoid platform-dependent differences in normal random number generation.
+The primary checkpoint is `unified_s0`. The first three sizes use the ten-source recipe. An [additional four sizes](scale.md) share the full mixture and seed 42. Every workload uses synthetic observations with identical data shapes and checksums across hardware. Binary fractions and byte arrays avoid platform-dependent differences in normal random number generation.
 
 | Name | Data and request |
 | --- | --- |
