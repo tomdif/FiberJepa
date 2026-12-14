@@ -8,6 +8,8 @@ This experiment applies the [fiber idea](README.md#what-makes-it-a-fiber-model) 
 
 [Coordinate transform](../../fiber/multimodal/training/pairs.py) · [Loss](../../experiments/multimodal/caption_pairs.py) · [Training](../../experiments/multimodal/pair_fit.py) · [Tests](../../tests/test_caption_pairs.py)
 
+[Development results](#results-on-development-photos)
+
 ## Comparison set before fitting
 
 Start every experiment from the same [twelve-source model](continuation.md). Continue training for 3,120 steps, seed 1101, peak rate 0.0001, with 128 examples from earlier sources and 256 caption recordings in each update. Keep the earlier augmentations and projected gradient procedure. Use the last update. Check the selected recording indices, old source order, input digests, optimizer rates and finite gradient statistics. All fits use the same device type. Extra terms add computation.
@@ -47,3 +49,29 @@ done
 ```
 
 This requires the [training mixture](data.md) and [caption packs](spoken.md). For exact code digests, use the source revision that introduced this plan.
+
+## Results on development photos
+
+**The new split helped match voices with words. It failed both photo comparisons.** Out of 5,123 recordings, `pair_fiber` placed the correct photo first 3.30% of the time. With the ordinary training recipe that figure was 3.47%. For the main outcome we keep ordinary sampling. All five models start from the same checkpoint.
+
+[Registered models](frozen/paired_descriptions.json) · [All directions and cutoffs](scores/paired_descriptions/dev.csv) · [Paired intervals](scores/paired_descriptions/dev.json) · [Five checkpoints and individual ranks](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-paired-descriptions.zip) · [Manifest](../artifacts/multimodal-paired-descriptions.json)
+
+| Training method | Speech → photograph | Speech → written sentence |
+| --- | ---: | ---: |
+| Single | 3.475% | 84.052% |
+| Paired | 3.338% | 84.267% |
+| Weighted | 3.494% | 83.857% |
+| Center | 3.475% | 83.701% |
+| Center and deviation | 3.299% | 85.243% |
+
+Each column uses the same recordings. Photo retrieval ranks all 1,024 images. Sentence retrieval matches the normalized caption of the recording. Near-duplicates and ambiguity affect these tasks differently.
+
+- For photo retrieval, the change from single to center and deviation was −0.176 percentage points [−0.566, +0.215]. Versus the weighted recipe it was −0.195 [−0.449, +0.078]. The change from individual to centered embeddings for the additional visual term was small. Center minus weighted was −0.020 [−0.254, +0.215].
+- Sentence retrieval rose 1.191 points [+0.625, +1.757] over single. With the center retained, adding the deviation raised sentence retrieval by 1.542 points [+1.054, +2.030], while photo retrieval changed by −0.176 [−0.390, +0.020]. A description’s distinguishing words can help identify the utterance even when matching it to a scene remains difficult.
+
+The paired training batches present fewer distinct photographs. Their in-batch accuracy is unsuitable for comparing the five fits. These results use a common development gallery. One seed and a reused development partition make the secondary gain exploratory. Nothing here measures alignment between independently trained encoders.
+
+```bash
+python tools/artifacts.py fetch multimodal-twelve multimodal-paired-descriptions
+python -m experiments.multimodal.pair_report
+```
