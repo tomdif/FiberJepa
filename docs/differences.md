@@ -8,7 +8,7 @@ The [shared prediction network](../benchmarks/multimodal/model-card.md) applies 
 
 The definition of the fiber depends on the experiment. The visual planner below groups paths using a fitted free-motion response. The multimodal model groups command prefixes by their **mean and duration**. It preserves both the mean and the part left after subtracting it. Seven cosine coefficients per actuator retain this residual completely for the trained horizons. Signed area records the relative order of movement along different axes. None of these statistics guarantees identical physical endpoints after contact.
 
-On [paired rooms](../benchmarks/multimodal/results.md) a separately trained mean-only model chose 746 correct programs in 1,024 spoken decisions. Preserving order raised that to 1,006. The room design requires different answers for identical command means. An ordinary time-ordered sequence also preserves the missing information. The [matched comparison](../benchmarks/multimodal/protocol.md) separates the benefit of retaining order from the benefit of any one way of representing it.
+On [paired rooms](../benchmarks/multimodal/results.md) a separately trained mean-only model chose 746 correct programs in 1,024 spoken decisions. Preserving order raised that to 1,006. The room design requires different answers for identical command means. An ordinary time-ordered sequence also preserves the missing information. In the [matched comparison](../benchmarks/multimodal/order.md), ordinary chronological input solved 1,005 of the same decisions. The benefit of retaining order is clear. The best choice of coordinates depends on the measurement.
 
 ## What stays fixed, and what can change?
 

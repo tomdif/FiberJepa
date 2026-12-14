@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-179 ZIP archives contain **101,038 files** including **359 PyTorch checkpoints**. Downloading all of them takes 11,171.6 MB. The installed files occupy 16.74 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+180 ZIP archives contain **101,410 files** including **362 PyTorch checkpoints**. Downloading all of them takes 11,255.4 MB. The installed files occupy 16.85 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -66,6 +66,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [multimodal-external](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-external.zip) | 0.4 | 6 | Phone transfer on 360 previously unseen MotionSense trials with three trained models and independent linear controls. Participant, activity, sample index, choices and errors | [SHA-256](multimodal-external.json) |
 | [multimodal-goals-dev](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-goals-dev.zip) | 0.8 | 48 | Image-goal pilot with the eleven-source primary model. Six rules on four domains, including all 1,536 native action traces and replay receipts | [SHA-256](multimodal-goals-dev.json) |
 | [multimodal-interventions](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-interventions.zip) | 118.4 | 225 | Five development fits. Matched action-order interventions, optimizer changes, a larger model and initial phone motion controls | [SHA-256](multimodal-interventions.json) |
+| [multimodal-ordered](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-ordered.zip) | 83.8 | 372 | Alternative ordered commands with the same number of learned parameters. Three complete fits and all individual predictions | [SHA-256](multimodal-ordered.json) |
 | [multimodal-parallel](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-parallel.zip) | 12.7 | 6 | CPU training check on five shared sources. Short serial, two-worker and two-to-one recovery fits with all individual batch losses and weights | [SHA-256](multimodal-parallel.json) |
 | [multimodal-refinement](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-refinement.zip) | 105.9 | 472 | Four shared fine-motion readouts including their frozen parents, calibration, complete traces and predictions on every evaluation partition | [SHA-256](multimodal-refinement.json) |
 | [multimodal-shared](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-shared.zip) | 94.9 | 495 | Eleven-source comparisons. The primary training trace, three additional checkpoints, all predictions, modality controls, training seeds and matched mean-only fit | [SHA-256](multimodal-shared.json) |

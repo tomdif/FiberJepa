@@ -28,6 +28,8 @@ The no-speech control always sought a crossing. Counting crossings alone would g
 
 Compared with the matched mean-only fit, keeping command order added **25.39 percentage points**. The 95% paired interval was +24.51 to +26.27 across room groups or +22.99 to +27.75 across speakers. After restricting to the first instance of each of the 233 distinct starting points absent from development, the primary model solved **920/932**, the mean-only model **681/932**. The full sample and sensitivity set use the same fits. These comparisons test the value of keeping information about the path. They cannot distinguish different encodings that retain the whole path.
 
+The [comparison with other ordered inputs](order.md) is complete. Ordinary chronological commands gave 1,005 correct spoken decisions. Adding signed area gave 1,011. The primary had better CRIA translation accuracy than the two chronological versions, while chronological input with area won on cart ordering at the original friction.
+
 ## Does order matter outside the room?
 
 The [sliding experiment](data.md#observation-rules) has no image input. Two control sequences have the same sum, multiset and final command. The moving pad returns to the same position. Friction can leave the cart in different places. The model predicts which command order moves it farther. A tied ordering earns half credit.
