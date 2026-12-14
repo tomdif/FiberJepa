@@ -51,3 +51,36 @@ Across **119,004 transformed inputs**, the largest absolute difference in a lear
 python tools/artifacts.py fetch packing-coupling packing-seams
 python -m experiments.packing.reference_frame
 ```
+
+## Twelve cubes
+
+The learned update saved **2.94 commands per attempt** compared with Checked under sparse observation. The paired 95% interval [−1.47, 9.06] leaves the primary comparison unresolved. With all frames, Full gained 0.25 success points [0.00, 0.75] over Still. Intent had the highest sparse success count. The gap between Full and Intent was −0.50 points [−1.25, 0.00].
+
+| Scene frames | Update | Solved /400 | By 1,250 | Commands | Missed grasps | Delivered scenes | Updates used |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | Still | 397 | 394 | 366,472 | 72 | 4,701 | 68 |
+| All | Checked | 398 | 395 | 365,118 | 47 | 4,676 | 43 |
+| All | Full | 398 | 395 | 365,558 | 55 | 4,684 | 50 |
+| Every fourth | Still | 381 | 82 | 610,889 | 4,692 | 2,625 | 7,064 |
+| Every fourth | Intent | 399 | 391 | 367,304 | 11 | 1,311 | 3,388 |
+| Every fourth | Checked | 396 | 391 | 369,333 | 103 | 1,322 | 3,453 |
+| Every fourth | Full | 397 | 392 | 368,159 | 106 | 1,320 | 3,438 |
+
+A delivered scene contains two RGB views. Counts exclude the two goal views. An update is used when a subsequent request provides neither a direct reading nor a support estimate for the previously selected cube. Of Full's 3,438 sparse updates, 3,415 came from missing images and 23 from a missing estimate in a delivered scene.
+
+Full gained **4.00 success points** [2.25, 6.00] over Still with sparse observations and saved 606.83 commands [586.67, 626.61]. Checked saved 603.89 [583.13, 624.54]. Almost all the gain can be achieved by remembering where the controller tried to place the object. Replay verified all 2,812,833 commands and the proposal checks passed.
+
+### Same hand movements
+
+On each of four sets of recorded trajectories, give all four estimators the exact same starting estimate, request and sensor history. Score their predictions immediately before the camera can correct the result. Include every adjacent pair of requests, including cases that a delivered image would override. This is an additional analysis after the main trials. It isolates local prediction error from the longer-term effects of choosing different actions.
+
+| Recorded controller | Pairs | Still mm | Intent mm | Checked mm | Full mm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Still, all | 4,301 | 242.08 | 3.97 | 5.14 | 5.30 |
+| Checked, sparse | 4,351 | 240.36 | 5.72 | 5.33 | 5.45 |
+| Full, sparse | 4,335 | 240.30 | 6.36 | 5.18 | 5.31 |
+| Intent, sparse | 4,299 | 241.73 | 2.71 | 2.68 | 2.81 |
+
+The table weights each interval equally. Giving each episode equal weight, Full's mean error exceeded Checked's by 0.17 to 0.18 mm on the four sources. Each paired interval excludes zero. The gap runs the other way on the 106 intervals flagged by the Full controller as grasp misses. Full averaged 110.98 mm, Checked 115.94 mm and Intent 164.24 mm. A controller flag is an imperfect measurement. These intervals are rare, depend on the policy and can repeat within one failure. Further improvement will need to handle the common successful transports as well.
+
+[2,800 trials](memory12_results.csv) · [Per-task results and intervals](memory12_results.json) · [Matched errors](updates12.json) · [Per-episode totals](updates12.csv) · [Action and scan archive](../artifacts/packing-memory-12.json) · [Reproduction](../../docs/packing.md#missing-camera-observations)

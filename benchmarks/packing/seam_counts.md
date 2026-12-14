@@ -32,3 +32,22 @@ Indices are zero-based. The two-view cases are group 1279456 index 0 and group 4
 The replay matched all 1,481,717 commands and every goal and scan. Reconstructing the planner from the saved readings matched all proposed actions in the first group. The analysis regenerated from the released archive.
 
 [1,600 trials](seams12_results.csv) · [Intervals and replay records](seams12_results.json) · [Action archive](../artifacts/packing-seams-12.json) · [Reproduction](../../docs/packing.md#larger-scenes)
+
+## Sixteen cubes
+
+With two cameras the filter rescued three timeouts and introduced none. The primary difference was **+0.75 percentage points** [0.00, 1.75]. It saved 16.50 commands per attempt [4.14, 32.40]. With four cameras both methods solved every start. The difference in commands saved was 0.22 [−0.34, 0.87]. Reaching the goal within 1,500 commands remains difficult.
+
+| Views | Filter | Solved, 95% Wilson interval | By 1,500 | Missed grasps | Commands | Selected positions >10 mm off |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Two | Off | 396/400 [97.46%, 99.61%] | 174 | 127 | 576,315 | 123/7,392 |
+| Two | On | 399/400 [98.60%, 99.96%] | 178 | 11 | 569,717 | 5/7,271 |
+| Four | Off | 400/400 [99.05%, 100%] | 187 | 4 | 567,860 | 0/7,244 |
+| Four | On | 400/400 [99.05%, 100%] | 187 | 4 | 567,773 | 0/7,242 |
+
+### Two missing goals and a misplaced stack
+
+On task 5, group 2024, index 7, the two-view observer assigned the wrong targets to cubes 1, 5 and 7 in the **goal image**. The estimates for 1 and 5 fell back to the same point, the center of the table. Cube 7 belonged on top of cube 5. It was assigned to the base position of cube 1. Their goal errors were 221.36, 98.99 and 145.62 mm. On both runs the live observer placed every selected cube within 0.44 mm of its actual current position and the hand missed no grasps. The planner spent its last 18 attempts moving cubes 1 and 5. It finished with the other 13 of 16 cubes in place. With four views the largest goal error was under 0.4 mm and both runs finished in 1,897 commands.
+
+The motion update in [the missing-camera test](memory.md) addresses a different error. Remembering where the robot carried a cube cannot supply a missing destination. All 2,281,665 commands passed the replay check. The first group's planner checks passed and the table regenerated from the published archive.
+
+[1,600 trials](seams16_results.csv) · [Intervals and replay records](seams16_results.json) · [Action archive](../artifacts/packing-seams-16.json) · [Reproduction](../../docs/packing.md#larger-scenes)

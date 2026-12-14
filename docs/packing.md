@@ -304,8 +304,8 @@ python -m experiments.packing.press_report
 For [the larger visual replication](../benchmarks/packing/seam_counts.md) the scoring script first checks the registered program, seeds, actual pose targets, scan masks and replay receipts. Each size can be verified separately.
 
 ```bash
-python tools/artifacts.py fetch packing-seams-12
-python -m experiments.packing.seam_comparison 12
+python tools/artifacts.py fetch packing-seams-12 packing-seams-16
+python -m experiments.packing.seam_comparison 12 16
 ```
 
 To regenerate from an empty results directory on the same simulator stack, retain the locks, fetch `multimodal-motor`, then run the following. The `--sizes` option accepts 12 and 16.
@@ -335,3 +335,24 @@ python -m experiments.packing.contact_switch proposals --workers 4
 python -m experiments.packing.contact_report
 python -m experiments.packing.contact_tail
 ```
+
+## Missing camera observations
+
+For the [sparse-camera study](../benchmarks/packing/memory.md), fetch the motion weights and the complete trial archive for the size of interest. The first command after download checks the protocol, disjoint starts, matching initial inputs, camera schedule, replay receipts and reported results. The next scores the same recorded movements with every estimator, including the learned one, before any optical correction.
+
+```bash
+python tools/artifacts.py fetch packing-coupling packing-memory-12
+python -m experiments.packing.memory_report 12
+python -m experiments.packing.common_updates 12
+```
+
+To regenerate, use the simulator and renderer from the camera section. Keep the published registration and fetch `multimodal-motor` and `packing-coupling` into a checkout with no existing sparse-camera trial data. Retain the earlier camera and filter result CSVs from Git for overlap checks. Each invocation accepts `--sizes 12` or `--sizes 16`.
+
+```bash
+python -m experiments.packing.memory_study run --sizes 12 --workers 4
+python -m experiments.packing.memory_study replay --sizes 12 --workers 4
+python -m experiments.packing.memory_report 12
+python -m experiments.packing.common_updates 12
+```
+
+For a renderer and physics audit of an existing trial archive, run only the replay stage with the motor and motion weights available. Use the reports directly to check the stored receipts without regenerating observations.
