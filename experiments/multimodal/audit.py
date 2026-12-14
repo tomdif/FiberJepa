@@ -93,7 +93,7 @@ def trace(name, *, models=MODELS, root=ROOT):
         norm_median=float(np.median(grad)),
         norm_p99=float(np.quantile(grad, 0.99)),
         norm_max=float(grad.max()),
-        clipped=int((grad > 1).sum()),
+        clipped=int((grad > config.get("clip", 1.0)).sum()),
     )
 
 

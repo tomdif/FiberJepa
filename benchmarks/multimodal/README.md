@@ -1,6 +1,6 @@
 # Fiber-JEPA Multimodal
 
-One checkpoint reads any available combination of two camera views, measured robot state, contact or force, previous commands, speech and text. A shared predictor answers questions such as “Which instruction describes this scene?”, “Where will this arm be in eight samples?” or “Which command sequence is most likely to move the object?” Each output includes an embedding. The numeric readout also estimates physical quantities.
+One checkpoint reads any available combination of two camera views, measured robot state, contact or force, previous commands, phone or watch motion, speech and text. A shared predictor answers questions such as “Which instruction describes this scene?”, “Where will this arm be in eight samples?” or “Which command sequence is most likely to move the object?” Each output includes an embedding. The numeric readout also estimates physical quantities.
 
 [Model](../../fiber/multimodal/model.py) · [Command representation](../../fiber/multimodal/actions.py) · [Training objective](../../experiments/multimodal/objective.py) · [Voice and action](voice.md) · [Data preparation](data.md) · [Tests](../../tests/test_multimodal.py)
 
@@ -32,7 +32,30 @@ The endpoint-only control zeroes all nonconstant coefficients. On the synthetic 
 
 For N tokens and L slots, the first attention operation forms L × N scores per head. Each subsequent mixer forms L × L. Candidate search can reuse the observation read and limit the number of plans per call. These cost properties do not guarantee good predictions for longer horizons or unseen sensor types.
 
-The audio paths cover one-second isolated words and 400 ms windows from synchronized stereo microphones. The text path has a 96-byte limit. The two datasets with language have different pairings. Speech Commands supplies real recordings and transcripts. LIBERO supplies simulated robot videos with task descriptions. DROID supplies recorded real motion without motor commands in the copy used here. SoundAct supplies synchronized stereo sound, wrist video and motion. CRIA supplies wrist video, arm and gripper measurements, force and torque, and logged controller setpoints. Additional time series come from physics simulations. No general conversation, free-form instruction following, or speech synchronized with real robot recordings is assumed.
+The audio paths cover one-second isolated words and 400 ms windows from synchronized stereo microphones. The text path has a 96-byte limit. Language pairings depend on the data. WISDM links human motion to written activity names. Speech Commands supplies real recordings and transcripts. LIBERO supplies simulated robot videos with task descriptions. DROID supplies recorded real motion without motor commands in the copy used here. SoundAct supplies synchronized stereo sound, wrist video and motion. CRIA supplies wrist video, arm and gripper measurements, force and torque, and logged controller setpoints. Additional time series come from physics simulations. No general conversation, free-form instruction following, or speech synchronized with real robot recordings is assumed.
+
+### Training on eleven sources
+
+The eleven-source experiment uses one trainable parameter set. Front ends depend on the sensor format. Normalization statistics, the available channels and the sampling rate still come from the data provider. One update uses one source. A cycle contains 26 updates in a random order, including four batches of matched [TwoRoom interventions](voice.md#intervention-training). The larger training set does not introduce a task selector, an expert router or a wearable head. WISDM uses the same numeric path as an arm measurement and the same text targets as other retrieval tasks.
+
+After [preparing the sources](data.md) and [the additional training interventions](voice.md#intervention-training), run the following from the repository root. Replace the local run name to preserve existing weights.
+
+```bash
+python -m experiments.multimodal.train --name my_model --motion --response --explore --reciprocal \
+  --size small --steps 26624 --batch 128 --lr 0.0004 --seed 0 --report 256 --save 2048 \
+  --clip 1 --probe 64 --media-cache scratch/media59 \
+  --domains pusht tworoom reacher cube libero droid shear speech soundact cria wisdm
+python -m experiments.multimodal.evaluate models/multimodal/my_model.pt --split dev
+python -m experiments.multimodal.inertial_eval models/multimodal/my_model.pt --device cpu --split dev
+```
+
+`--media-cache` expands only the byte arrays to local storage, validates their checksums on reuse, and transfers the requested samples to the accelerator. Metadata, numeric arrays and training indices remain resident. Omit the switch to keep all arrays on the device. Allow about 25 GB of extra disk space. On an A100 the [matched batch check](storage.json) counted 24,556,987,916 bytes of resident data tensors versus 291,591,692 with staging. Three batches of 128 samples per source, including the intervention pack, agreed byte for byte. These totals exclude the model, optimizer, temporary batches and allocator overhead. They measure storage, not speed or end-to-end numerical equality of model fits.
+
+```bash
+python -m experiments.multimodal.storage_check --cache scratch/media59
+```
+
+`--clip` limits the global gradient norm before the optimizer step. `--probe 64` also records the change in the entire parameter vector divided by its previous norm at steps 1, 16, multiples of 64 and the final step. A small step does not establish useful learning. Check the held-out predictions too.
 
 ## Run locally
 

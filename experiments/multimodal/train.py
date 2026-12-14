@@ -49,7 +49,7 @@ def source_hashes():
     files = sorted(Path("fiber/multimodal").glob("*.py"))
     files += [
         Path("experiments/multimodal") / (name + ".py")
-        for name in ("download", "robot_data", "objective", "streams", "train", "intent")
+        for name in ("download", "robot_data", "objective", "streams", "train", "intent", "storage")
     ]
     return {str(p): digest(p) for p in files}
 
@@ -82,6 +82,9 @@ def metadata(a, ds, config, device):
         seed=a.seed,
         variant="aggregate" if a.aggregate_only else "fiber",
         reciprocal=a.reciprocal,
+        clip=a.clip,
+        probe=a.probe,
+        mapped=a.media_cache is not None,
         precision=a.precision,
         training={k: d.sha256 for k, d in ds.items()},
         normalization={k: d.stats for k, d in ds.items() if k in streams.ALL},
@@ -98,7 +101,10 @@ def fit(a):
         and a.batch >= 2
         and 0 < a.lr < 0.05
         and min(a.report, a.save) > 0
-        and a.seed >= 0,
+        and a.seed >= 0
+        and math.isfinite(a.clip)
+        and a.clip > 0
+        and a.probe >= 0,
         "Training settings",
     )
     ensure(a.name and a.name.replace("_", "").replace("-", "").isalnum(), "Use a local run name")
@@ -113,14 +119,16 @@ def fit(a):
             device.type == "cuda" and torch.cuda.is_bf16_supported(),
             "BF16 requires CUDA hardware support",
         )
-    sets = streams.load_train(a.domains, root=a.root, device=device, verify=not a.repacked)
+    sets = streams.load_train(
+        a.domains, root=a.root, device=device, verify=not a.repacked, cache=a.media_cache
+    )
     if a.explore:
         ensure(
             a.motion and "tworoom" in sets and a.batch % 4 == 0,
             "Exploration needs motion, TwoRoom and a multiple of four",
         )
         sets["explore"] = streams.exploration(
-            a.root, device, sets["tworoom"].stats, verify=not a.repacked
+            a.root, device, sets["tworoom"].stats, verify=not a.repacked, cache=a.media_cache
         )
     config = replace(
         SIZES[a.size],
@@ -195,15 +203,24 @@ def fit(a):
             )
         loss.backward()
         norm = torch.nn.utils.clip_grad_norm_(
-            model.parameters(), max_norm=1.0, error_if_nonfinite=True
+            model.parameters(), max_norm=a.clip, error_if_nonfinite=True
         )
         info = (
             torch.stack([norm.detach(), *[v.detach() for v in metrics.values()]]).float().tolist()
         )
         if not all(math.isfinite(x) for x in info):
             raise FloatingPointError(f"Nonfinite update {i}")
-        optimizer.step()
         step = i + 1
+        probe = a.probe > 0 and (step % a.probe == 0 or step in (1, 16, a.steps))
+        if probe:
+            before = torch.cat([p.detach().flatten() for p in model.parameters()])
+        optimizer.step()
+        if probe:
+            after = torch.cat([p.detach().flatten() for p in model.parameters()])
+            ratio = float((after - before).norm() / before.norm().clamp_min(1e-12))
+            if not math.isfinite(ratio):
+                raise FloatingPointError(f"Nonfinite optimizer step {step}")
+            del before, after
         row = dict(
             step=step,
             source=source,
@@ -212,6 +229,8 @@ def fit(a):
             gradient=info[0],
             **dict(zip(metrics, info[1:], strict=True)),
         )
+        if probe:
+            row["relative_update"] = ratio
         rows.append(row)
         if step % a.report == 0 or step == a.steps or step in (1, 16):
             recent = rows[max(start, step - a.report) :]
@@ -285,8 +304,12 @@ def parser():
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--batch", type=int, default=128)
     p.add_argument("--steps", type=int, default=16384)
-    p.add_argument("--domains", choices=streams.ALL, nargs="+", default=list(streams.ALL))
+    p.add_argument("--domains", choices=streams.ALL, nargs="+", default=list(streams.STANDARD))
     p.add_argument("--lr", type=float, default=4e-4)
+    p.add_argument("--clip", type=float, default=1.0, help="Global L2 norm limit before AdamW")
+    p.add_argument(
+        "--probe", type=int, default=0, help="Log the relative optimizer update every N steps"
+    )
     p.add_argument("--report", type=int, default=128)
     p.add_argument("--save", type=int, default=1024)
     p.add_argument("--stop", type=int)
@@ -304,6 +327,11 @@ def parser():
         "--reciprocal",
         action="store_true",
         help="Predict missing modalities in both directions and future contact, sound and action codes",
+    )
+    p.add_argument(
+        "--media-cache",
+        type=Path,
+        help="Unpack media once, then map and stage sampled rows on demand",
     )
     p.add_argument("--repacked", action="store_true")
     p.add_argument("--resume", action="store_true")

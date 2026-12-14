@@ -67,11 +67,12 @@ def measurements(model, w, text):
     # Every source is encoded on its own, irrespective of the full-context call.
     sensors = {k: single(k, paired_copy(x)) for k, x in w.history.items() if k != "action"}
     if text is not None:
-        source = "rgb" if "rgb" in sensors else "audio"
-        z = code(sensors[source])
+        source = "rgb" if "rgb" in sensors else "audio" if "audio" in sensors else "state"
+        encoded = single(source, w.history[source]) if source == "state" else sensors[source]
+        z = code(encoded)
         # A query starting at text has no access to its paired image or word clip.
         prompts = predict(text, source)
-        q = predict(sensors[source], "text")
+        q = predict(encoded, "text")
         for key, x, y in (
             ("label_from_" + source, q, code(text)),
             (source + "_from_label", z, prompts),

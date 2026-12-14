@@ -136,7 +136,7 @@ if __name__ == "__main__":
     a = p.parse_args()
     if a.split == "extra":
         for split, name in evaluate.SETS.items():
-            if name in a.domains:
+            if name in a.domains and name in streams.ROBOT:
                 run(name, split, a.root, a.output, a.repacked)
     else:
         for name in a.domains:

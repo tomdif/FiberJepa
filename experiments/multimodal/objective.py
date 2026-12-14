@@ -45,6 +45,8 @@ MIX = (
     "speech",
     "speech",
     "speech",
+    "wisdm",
+    "wisdm",
 )
 
 
@@ -126,7 +128,7 @@ def reciprocal_pair(model, first, second, labels=None):
     examples by their true text so two recordings of one word never compete.
     """
     (a, x), (b, y) = first, second
-    scene_a = model.observe({a: Signal.now(x)}, check=False)
+    scene_a = model.observe({a: x if isinstance(x, Signal) else Signal.now(x)}, check=False)
     scene_b = model.observe({b: Signal.now(y)}, check=False)
     code_a = model.encoder.embed(scene_a)
     code_b = model.encoder.embed(scene_b)
@@ -144,6 +146,8 @@ def chosen_pair(w, ds, secondary):
     def sensor(k):
         return (k, x[k].values[:, -1])
 
+    if w.label is not None and "rgb" not in x:
+        return ("state", x["state"]), ("text", ds.tokens), w.label
     if secondary and "audio" in x:
         return sensor("rgb"), sensor("audio"), None
     if secondary and w.label is not None:

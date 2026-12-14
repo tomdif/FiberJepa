@@ -22,7 +22,7 @@ from .robot_data import ensure, store
 from .train import setup
 
 VIEWS = ("rgb", "wrist")
-SETS = {"new_tasks": "libero", "new_surface": "shear", "novel_contact": "cria"}
+SETS = {"new_tasks": "libero", "new_surface": "shear", "novel_contact": "cria", "watch": "wisdm"}
 SELECTION = 431955
 WINS = 4
 GALLERY = 32
@@ -112,7 +112,7 @@ def simple(w, ds, buf):
         y = w.future[name]
         now = w.history[name].values[:, -1:]
         hold = now - y
-        slope = (now - w.history[name].values[:, :1]) * 0.5
+        slope = (now - w.history[name].values[:, :1]) / (w.history[name].values.shape[1] - 1)
         drift = hold + slope * ds.future[None, :, None]
         buf["persist_" + name] = cpu(hold.square().mean(-1))
         buf["linear_" + name] = cpu(drift.square().mean(-1))
@@ -184,6 +184,16 @@ def robot(model, ds, w, words, complete, other_plan, other_state):
             classify(vision.latent[:, -1], words, w.label, out, "camera_")
             if complete is not None:
                 classify(full.latent[:, -1], complete, ds.classes[w.label], out, "open_")
+    elif w.label is not None:
+        out["label"] = w.label.cpu().numpy().astype(np.int32)
+        classify(full.latent[:, -1], words, w.label, out)
+        for k, sl in (("acceleration", slice(0, 3)), ("rotation", slice(3, 6))):
+            x = w.history["state"].values
+            mask = torch.zeros_like(x, dtype=torch.bool)
+            mask[:, :, sl] = True
+            reduced = model.observe({"state": Signal(x, channels=mask)}, check=False)
+            prediction = run(k, reduced, None)
+            classify(prediction.latent[:, -1], words, w.label, out, k + "_")
     for name in ("state", "rgb"):
         if name not in w.future:
             continue

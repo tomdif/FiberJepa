@@ -13,11 +13,19 @@ from torch import Tensor
 
 from fiber.multimodal import Signal, encode_text
 
+from . import storage
 from .download import digest
 from .robot_data import DOMAINS, HISTORY, WINDOW, ensure, valid_rows
 
 ROBOT = (*DOMAINS, "libero", "droid", "shear", "soundact", "cria")
-ALL = (*ROBOT, "speech")
+STANDARD = (*ROBOT, "speech")
+ALL = (*STANDARD, "wisdm")
+
+
+def lookback(name):
+    return 63 if name == "wisdm" else HISTORY
+
+
 HORIZONS = (1, 4, 8)
 DEFAULT = Path("scratch/joint")
 DATA = Path("benchmarks/multimodal/data")
@@ -47,7 +55,7 @@ def normalize(data, stats):
 
 def take(x, rows, offsets):
     ix = rows[:, None] + offsets[None]
-    return x.index_select(0, ix.flatten()).unflatten(0, ix.shape)
+    return storage.select(x, ix.flatten()).unflatten(0, ix.shape)
 
 
 class Window(NamedTuple):
@@ -85,7 +93,7 @@ class Dataset:
         x = self.data
         if "audio" in x and "state" not in x:
             return Window(
-                {"audio": Signal.now(x["audio"].index_select(0, rows))},
+                {"audio": Signal.now(storage.select(x["audio"], rows))},
                 None,
                 {},
                 x["label"].index_select(0, rows),
@@ -100,10 +108,10 @@ class Dataset:
             if k in x:
                 # Two images of history. Keep the exact timestamp of the older one.
                 history[k] = Signal(take(x[k], rows, self.history[::2]), times=self.history[::2])
-                future[k] = x[k].index_select(0, rows + WINDOW)
+                future[k] = storage.select(x[k], rows + WINDOW)
         if "audio" in x:
             stamp = self.history[::2]
-            future["audio"] = x["audio"].index_select(0, rows + WINDOW)
+            future["audio"] = storage.select(x["audio"], rows + WINDOW)
             history["audio"] = Signal(
                 take(x["audio"], rows, stamp), take(x["step"], rows, stamp) >= 2, times=stamp
             )
@@ -115,10 +123,10 @@ class Dataset:
         return Window(history, plan, future, label)
 
 
-def load(name, split="train", *, root=DEFAULT, device="cpu", stats=None, verify=True):
+def load(name, split="train", *, root=DEFAULT, device="cpu", stats=None, verify=True, cache=None):
     ensure(
         name in ALL
-        and split in ("train", "dev", "test", "new_tasks", "new_surface", "novel_contact"),
+        and split in ("train", "dev", "test", "new_tasks", "new_surface", "novel_contact", "watch"),
         "Unknown split",
     )
     path = Path(root) / name / (split + ".npz")
@@ -131,17 +139,18 @@ def load(name, split="train", *, root=DEFAULT, device="cpu", stats=None, verify=
             meta[split] == fixed[split],
             "Wrong benchmark input. For independent preprocessing, use --repacked.",
         )
-    with np.load(path, allow_pickle=False) as archive:
-        raw = {k: archive[k] for k in archive.files}
+    raw = storage.open_arrays(path, checksum, cache=cache)
     if split == "train":
         ensure(stats is None, "Always estimate training statistics from the training split")
         stats = moments(raw)
     else:
         ensure(stats is not None, "Evaluation requires training statistics")
     normalize(raw, stats)
-    ensure(all(np.isfinite(v).all() for v in raw.values()), "Nonfinite data")
+    ensure(
+        all(v.dtype.kind in "uib" or np.isfinite(v).all() for v in raw.values()), "Nonfinite data"
+    )
     if "episode" in raw:
-        rows = valid_rows(raw["episode"], raw["step"])
+        rows = valid_rows(raw["episode"], raw["step"], history=lookback(name))
         ensure(len(rows) == meta[split]["windows"], "Window count")
     else:
         rows = np.arange(len(raw["audio"]))
@@ -160,7 +169,7 @@ def load(name, split="train", *, root=DEFAULT, device="cpu", stats=None, verify=
         classes = torch.tensor(keys, device=device)
         tokens = encode_text([labels[k] for k in keys], device=device)
         raw["label"] = np.searchsorted(keys, raw["label"])
-    data = {k: torch.from_numpy(v).to(device) for k, v in raw.items()}
+    data = storage.tensors(raw, device)
     return Dataset(
         name,
         data,
@@ -170,7 +179,7 @@ def load(name, split="train", *, root=DEFAULT, device="cpu", stats=None, verify=
         labels,
         tokens,
         classes,
-        torch.arange(-HISTORY, 1, device=device),
+        torch.arange(-lookback(name), 1, device=device),
         torch.arange(-HISTORY, 0, device=device),
         torch.tensor(HORIZONS, device=device),
         torch.arange(WINDOW, device=device),
@@ -197,7 +206,7 @@ class Exploration:
         )
 
         def pick(k):
-            return self.data[k].index_select(0, ids)
+            return storage.select(self.data[k], ids)
 
         state = pick("state").repeat_interleave(4, 0)
         image = pick("rgb").flatten(0, 1).repeat_interleave(2, 0)
@@ -207,7 +216,7 @@ class Exploration:
         return Window(history, plan, future, None)
 
 
-def exploration(root, device, stats, verify=True):
+def exploration(root, device, stats, verify=True, cache=None):
     path = root / "explore" / "train.npz"
     record = json.loads((path.parent / "index.json").read_text())["train"]
     checksum = digest(path)
@@ -225,10 +234,13 @@ def exploration(root, device, stats, verify=True):
         trajectory=(g, 2, 2, 8, 2),
         target=(g, 2, 2, 64, 64, 3),
     )
-    with np.load(path, allow_pickle=False) as f:
-        raw = {k: f[k] for k in shape}
+    raw = storage.open_arrays(path, checksum, cache=cache)
     ensure(
-        all(raw[k].shape == v and np.isfinite(raw[k]).all() for k, v in shape.items()),
+        set(raw) == set(shape)
+        and all(
+            raw[k].shape == v and (raw[k].dtype.kind in "uib" or np.isfinite(raw[k]).all())
+            for k, v in shape.items()
+        ),
         "Exploration dimensions",
     )
     u = raw["action"]
@@ -237,13 +249,13 @@ def exploration(root, device, stats, verify=True):
     raw["state"] = (raw["state"] - mean) / std
     raw["trajectory"] = (raw["trajectory"][:, :, :, np.array(HORIZONS) - 1, :] - mean) / std
     print("Loaded", g, "matched exploration groups", flush=True)
-    return Exploration({k: torch.from_numpy(v).to(device) for k, v in raw.items()}, stats, checksum)
+    return Exploration(storage.tensors(raw, device), stats, checksum)
 
 
-def load_train(names, *, root, device, verify):
+def load_train(names, *, root, device, verify, cache=None):
     result = {}
     for name in names:
-        ds = load(name, root=root, device=device, verify=verify)
+        ds = load(name, root=root, device=device, verify=verify, cache=cache)
         result[name] = ds
         print("Loaded", name, len(ds.rows), "training samples", flush=True)
     return result
