@@ -47,3 +47,21 @@ Keep all other comparisons secondary, including the embedding-loss control, whic
 Save all inputs at query time, complete proposals, predicted wrist traces and all actions. For Single, keep the action history and the first and final observations. Run every action history through the simulator with the policy absent. Check every sparse observation, stop and terminal state. As a separate test, reconstruct complete proposals offline from the sparse observations for the first group, all five tasks, all six chunked arms and every size.
 
 [Lock](chunks.json) · [Runner and reconstruction](../../experiments/packing/chunk_study.py)
+
+## Two cubes
+
+The smallest setting has only two objects but the hand still has to pick them up. The seven controllers issued 441,042 actions across 2,800 trials. Every action stream was replayed. Complete proposals for 300 trials were independently reconstructed without the simulator from just the sparse observations.
+
+| Method | Solved / 400 | By step 250 | Actions | Observations | Detected misses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fiber | 400 | 400 | 52,967 | 6,753 | 0 |
+| State | 400 | 400 | 53,013 | 6,761 | 0 |
+| Forward | 400 | 397 | 55,556 | 7,082 | 0 |
+| Inverse | 400 | 336 | 74,070 | 9,448 | 358 |
+| Gain | 384 | 292 | 83,268 | 10,574 | 605 |
+| FIR | 400 | 341 | 70,716 | 9,006 | 359 |
+| Single | 400 | 400 | 51,452 | 51,452 | 0 |
+
+Compared with checking every step, Fiber made 86.88% fewer observation calls at a cost of 3.79 extra commands per start [3.56, 4.01]. At the same eight-step cadence, using learned forecasts instead of the static gain while retaining neural inverse correction saved 52.76 commands [48.57, 57.06]. Adding neural inverse correction while keeping learned forecasts saved 6.47 [5.73, 7.25]. The 0.12-command saving against State [−0.05, 0.29] is inconclusive.
+
+[2,800 episodes](chunks2.csv) · [Estimates](chunks2.json) · [Download data](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-chunks-2.zip) · [Audit instructions](../../docs/packing.md#eight-action-bursts)

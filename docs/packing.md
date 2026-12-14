@@ -110,3 +110,37 @@ python -m experiments.packing.film_build
 ```
 
 The [renderer](../experiments/packing/film.py) loads the first tight rearrangement from each controller, plays its commands through MuJoCo, and checks the exact stop and final observation. Every coordinate used by the overlay comes from the selected block and the planner's recorded destination. Target counts come from the task's normal success check. The camera differs from the default to keep nearby cubes visible. Only recorded states and actions were used. The [builder](../experiments/packing/film_build.py) repeats the last frame of the shorter run, retains one frame per command plus the initial state, and embeds the video into [the player](../experiments/packing/replay.html). The output is `output/visualizations/Fiber-JEPA-cubes.html`. Encoding and rendering details can affect the output hash.
+
+## Eight-action bursts
+
+Start in the repository root. Use the [sparse-feedback plan](../benchmarks/packing/chunks.md) and a published size. For two cubes the checks with NumPy alone are
+
+```bash
+python tools/artifacts.py fetch packing-chunks-2
+python tools/artifacts.py verify packing-chunks-2
+python -m experiments.packing.chunk_report 2
+```
+
+Every archive includes all seven conditions. Each row of `inputs` contains one real observation. The corresponding entry of `chunks` contains eight proposed actions including any unused suffix. The `prediction` array stores the controller's wrist and finger estimates after each inner step, held fixed across filler slots for the learned controller. Split these three arrays by cumulative `queries`. Split `actions` and `selection` by cumulative `length`. Single-step baselines use the original trial format without sparse observations.
+
+For an independent check, follow the simulation setup above. Work on a separate copy of the data. Remove its `.replay` receipts to force a new physics replay. The `proposals` check needs only the model, recorded observations and simulation software dependencies. It reconstructs the proposed actions without advancing a simulator. The release uses group 42 for this check. Omit `--groups 42` to check every recorded proposal.
+
+```bash
+python tools/artifacts.py fetch multi-models
+python -m experiments.packing.chunk_study replay --sizes 2 --workers 4
+python -m experiments.packing.chunk_study proposals --sizes 2 --groups 42 --workers 4
+python -m experiments.packing.chunk_report 2
+```
+
+For new policy runs, use a checkout with the models but no trial data. Start with `python -m experiments.packing.chunk_study run --sizes 2 --workers 4` before replay and reconstruction. To verify the fitted finite response independently, run `python scripts/get_multi.py --count 3` followed by `python -m experiments.packing.impulse`. The latter checks the saved coefficients within absolute tolerance `1e-9`.
+
+## Tower and withdrawal runs
+
+The [ordered columns](../benchmarks/packing/supports.md#whole-column-results) and [withdrawal](../benchmarks/packing/withdraw.md#results) studies have separate archives. Run the commands below to check the published scores. To execute new simulations, use a fresh checkout with `multi-models` and the matching simulator environment. For each of `support_study`, `column_study` and `withdraw` run `python -m experiments.packing.MODULE run --workers 4` and then replace `run` with `replay`. Check the results with the same analysis commands as the published runs.
+
+```bash
+python tools/artifacts.py fetch packing-supports packing-columns packing-withdraw
+python -m experiments.packing.support_report
+python -m experiments.packing.support_report --columns
+python -m experiments.packing.dense_report 32 --withdraw
+```
