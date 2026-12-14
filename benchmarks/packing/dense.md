@@ -25,3 +25,23 @@ After a withdrawal, if observed positions are all within 22 mm of the requested 
 * **Precision** uses 10 mm, stricter than the controller's own stopping threshold. Also report rates at both smaller sizes, all timeouts, first hits, declarations and command counts.
 
 Use paired, task-stratified bootstrap intervals across 100 resets per family. Keep model identities fixed. Preserve every action and independently replay each rollout without the controller. The [generator](../../experiments/packing/layouts.py) and [runner](../../experiments/packing/dense.py) contain the full rules. This is a test of the entire controller on unfamiliar arrangements. It is not evidence of physical robot safety or of hardware precision.
+
+## Sixteen cubes on fresh assignments
+
+Both systems first placed all objects on **399 of 400** starts. GripJEPA declared completion and completed the wait in 399, with the blocks remaining within 40 mm on all 399. Only **106 of 400** passed the registered test. The remaining 293 completed waits failed wrist clearance. The median minimum wrist height was 105.33 mm and the median drop over the check was 35.45 mm. The affine system also passed 106.
+
+| Response | First simultaneous | Quiet interval complete | Blocks within 40 mm | Hand and blocks within spec | Also within 10 mm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GripJEPA | 399 | 399 | 399 | 106 | 106 |
+| Affine | 399 | 399 | 399 | 106 | 105 |
+
+Among the 399 completed waits, the median of the worst object error over the final ten steps was 1.90 mm for GripJEPA and 3.81 mm for affine feedback. These are conditional measurements. They exclude the timeout and are separate from the pass rate.
+
+Both controllers timed out building towers at index 9. The observed request for cube 14 had a center height of 243.76 mm. The grading site was 140 mm high. The controller sees an observation after physics has run on the goal scene. Its geometry can depart substantially from the target used for scoring. See the [analogous native problem](supports.md). The main test retained the original goal reader.
+
+[All 800 episodes](dense16.csv) · [Breakdown](dense16.json) · [Actions and replay receipts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-dense-16.zip) · [Checksums](../artifacts/packing-dense-16.json) · [Score calculation](../../experiments/packing/dense_report.py)
+
+```bash
+python tools/artifacts.py fetch packing-dense-16
+python -m experiments.packing.dense_report 16
+```
