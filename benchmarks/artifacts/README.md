@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-271 ZIP archives contain **121,843 files** including **612 PyTorch checkpoints**. Downloading all of them takes 16,584.4 MB. The installed files occupy 22.95 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+272 ZIP archives contain **122,218 files** including **612 PyTorch checkpoints**. Downloading all of them takes 16,705.8 MB. The installed files occupy 23.07 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -170,6 +170,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [packing-dense-16](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-dense-16.zip) | 29.3 | 240 | Fresh layouts with 16 cubes, both response models, 800 rollouts with grading traces and replay checks | [SHA-256](packing-dense-16.json) |
 | [packing-dense-24](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-dense-24.zip) | 44.9 | 240 | Fresh layouts with 24 cubes, both response models, 800 rollouts with grading traces and replay checks | [SHA-256](packing-dense-24.json) |
 | [packing-dense-32](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-dense-32.zip) | 66.6 | 240 | Fresh layouts with 32 cubes, both response models, 800 rollouts with grading traces and replay checks | [SHA-256](packing-dense-32.json) |
+| [packing-kinetic-12](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-kinetic-12.zip) | 121.5 | 375 | Single-cube to 12-cube transfer. Joint, Physical and Numeric in 1,200 matched eight-action trials including plans, observations, commands and independent replay | [SHA-256](packing-kinetic-12.json) |
 | [packing-kinetic-2](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-kinetic-2.zip) | 14.1 | 375 | Single-cube to 2-cube transfer. Joint, Physical and Numeric in 1,200 matched eight-action trials including plans, observations, commands and independent replay | [SHA-256](packing-kinetic-2.json) |
 | [packing-kinetic-4](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-kinetic-4.zip) | 31.3 | 375 | Single-cube to 4-cube transfer. Joint, Physical and Numeric in 1,200 matched eight-action trials including plans, observations, commands and independent replay | [SHA-256](packing-kinetic-4.json) |
 | [packing-kinetic-8](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-kinetic-8.zip) | 67.7 | 375 | Single-cube to 8-cube transfer. Joint, Physical and Numeric in 1,200 matched eight-action trials including plans, observations, commands and independent replay | [SHA-256](packing-kinetic-8.json) |
