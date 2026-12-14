@@ -67,3 +67,25 @@ The incremental change from hearing the correct speech was **−0.000601** [−0
 python tools/artifacts.py fetch multimodal-cue-preview
 python -m experiments.multimodal.cue_report --preview
 ```
+
+## Held-out results
+
+**The primary supervised diagnostic passed its two comparisons.** On the 967 demonstrations with unfamiliar descriptions from 60 test sessions, hearing the two correct synthetic readings reduced error by **0.000547** [0.000138, 0.000972] compared with hearing nothing and by **0.000964** [0.000463, 0.001480] compared with the wrong readings. That is a **0.20%** reduction relative to silence. The readout adds 302,343 trained parameters. It is separate from [the main network](integration.md).
+
+| Readout seed | History, passive | History with forecast, passive | Full, passive | Full, correct speech | Full, swapped speech |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| **817** | 0.313799 | 0.271500 | 0.270896 | 0.270350 | 0.271314 |
+| 341 | 0.312858 | 0.272318 | 0.269549 | 0.269323 | 0.269958 |
+| 1709 | 0.312203 | 0.273478 | 0.271272 | 0.270981 | 0.271690 |
+
+All values are mean absolute errors in training standard deviations 1.6 seconds ahead. The two repeats also favored correct speech over the swapped cue. Their improvements over silence had intervals that included zero, 0.000226 [−0.000189, 0.000672] and 0.000291 [−0.000061, 0.000672]. Increasing the speech coefficient from 0.25 to 1 in the primary run worsened error to 0.272076. On the earlier parent, the primary readout's advantage over silence was 0.000199 [−0.000182, 0.000601], and its advantage over a swapped description was 0.000065 [−0.000360, 0.000521].
+
+The biggest gain came **before adding speech**. The frozen joint network scored 0.305554 without a goal. The full passive readout improved that by 0.034658 [0.029649, 0.039717]. The gain over a history-only fit was 0.042902 [0.032659, 0.053511]. Adding internal features on top of history and the network's motion forecast had an uncertain benefit of 0.000603 [−0.002993, 0.003924]. The result supports a small extra spoken signal in the specified readout. It does not demonstrate live voice control or a large, repeatable effect of adding speech.
+
+[Registration](frozen/cue_probe.json) · [Joint model test](scores/cue_probe/fiber13_s0_test.csv) · [Paired intervals](scores/cue_probe/fiber13_s0_test.json) · [Earlier parent](scores/cue_probe/ground_spoken_future_test.csv) · [Earlier intervals](scores/cue_probe/ground_spoken_future_test.json) · [Development](scores/cue_probe/fiber13_s0_dev.csv) · [Download weights and ledgers](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-cue.zip) · [File checksums](../artifacts/multimodal-cue.json)
+
+```bash
+python tools/artifacts.py fetch multimodal-cue-preview multimodal-cue
+python -m experiments.multimodal.cue_report --freeze
+python -m experiments.multimodal.cue_report
+```
