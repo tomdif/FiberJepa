@@ -2,6 +2,14 @@
 
 **A robot can put its hand in the right place and still do the wrong thing.** Reaching around a mug and reaching through it can give the hand the same final position. Only one path leaves the mug where it started. That difference is the planning problem at the center of Fiber-JEPA.
 
+## What changed in the multimodal model?
+
+The [shared prediction network](../benchmarks/multimodal/model-card.md) applies the path idea inside a model that also handles speech, text, movement and force. The model uses the same weights to supply a goal from an utterance, read a camera and assess the effects of motor programs. Different sensors have different input formats. They use one set of scene slots and the same predictor for missing observations and future effects. The model has no task selector.
+
+The definition of the fiber depends on the experiment. The visual planner below groups paths using a fitted free-motion response. The multimodal model groups command prefixes by their **mean and duration**. It preserves both the mean and the part left after subtracting it. Seven cosine coefficients per actuator retain this residual completely for the trained horizons. Signed area records the relative order of movement along different axes. None of these statistics guarantees identical physical endpoints after contact.
+
+On [paired rooms](../benchmarks/multimodal/results.md) a separately trained mean-only model chose 746 correct programs in 1,024 spoken decisions. Preserving order raised that to 1,006. The room design requires different answers for identical command means. An ordinary time-ordered sequence also preserves the missing information. The [matched comparison](../benchmarks/multimodal/protocol.md) separates the benefit of retaining order from the benefit of any one way of representing it.
+
 ## What stays fixed, and what can change?
 
 Consider 25 commands that each move a pusher in two directions. There are 50 numbers to choose. Specifying where the pusher should finish imposes two equations in a simple linear model. If both equations are independent, 48 directions of variation remain. These choices determine where and when the pusher touches the object.

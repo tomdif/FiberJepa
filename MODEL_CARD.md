@@ -1,4 +1,10 @@
-# Model card · Fiber-JEPA for Push-T Pro
+# Fiber-JEPA model cards
+
+**[Fiber-JEPA Multimodal Small](benchmarks/multimodal/model-card.md)** is the shared predictive model for speech, images, text, actions, motion and contact. Its 4,436,016 parameters serve all eleven training sources. See [inputs and outputs](benchmarks/multimodal/model-card.md#observation-and-prediction-contract), [training and limitations](benchmarks/multimodal/model-card.md#learning-and-evaluation) and [held-out results](benchmarks/multimodal/results.md).
+
+The rest of this page covers the earlier visual pushing models, which have separate checkpoints, planners and evaluation protocols.
+
+## Fiber-JEPA for Push-T Pro
 
 **Release** [pusht-pro-v1](https://github.com/tomdif/FiberJepa/releases/tag/pusht-pro-v1) · **Code** [SurfaceJEPA](fiber/pro/model.py) · **Policy** [ArcSearch](fiber/pro/search.py) · **Recipe** [training and replay](docs/push-t-pro.md)
 
