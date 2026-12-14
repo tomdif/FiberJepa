@@ -1,6 +1,6 @@
 """Shared action-conditioned prediction across sensors, images, speech and language."""
 
-from .actions import basis, fibers
+from .actions import basis, fibers, signed_area
 from .features import SpeechFeatures, encode_text
 from .inference import Bundle, Calibration, load_checkpoint
 from .model import SIZES, Config, FiberJEPA
@@ -20,4 +20,5 @@ __all__ = [
     "encode_text",
     "fibers",
     "load_checkpoint",
+    "signed_area",
 ]

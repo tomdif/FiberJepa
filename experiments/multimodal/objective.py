@@ -14,6 +14,7 @@ import torch.nn.functional as F
 
 from fiber.multimodal import Signal
 
+from . import intent
 from .streams import HORIZONS
 
 TEMPERATURE = 0.07
@@ -62,7 +63,7 @@ def match(x, y, labels=None):
         return loss + 0.25 * (1 - similarity) + 0.1 * spread, top1, spread
 
 
-def masks(history, random):
+def masks(history, random, cold=False):
     """Hide entire streams per row. Never remove every physical observation."""
     selected = {}
     has_image = "rgb" in history
@@ -82,6 +83,15 @@ def masks(history, random):
             elif name == "action":
                 keep = keep & (random[:, 3] > 0.1)
         valid = keep[:, None].expand(*s.values.shape[:2])
+        if cold:
+            retain = random[:, 5] > 0.20
+            if name == "action":
+                valid = valid & retain[:, None]
+            else:
+                valid = valid & (
+                    retain[:, None]
+                    | (torch.arange(valid.size(1), device=valid.device)[None] == valid.size(1) - 1)
+                )
         selected[name] = Signal(s.values, valid, s.times)
     return selected
 
@@ -110,7 +120,7 @@ def speech(model, ds, w, random):
 
 
 def physical(model, ds, w, random, secondary, aggregate_only):
-    context = masks(w.history, random)
+    context = masks(w.history, random, cold=model.config.motion)
     scene = model.observe(context, check=False)
     numeric = [name for name in ("state", "touch") if name in w.future]
     requests = [(name, h) for name in numeric for h in HORIZONS]
@@ -132,6 +142,15 @@ def physical(model, ds, w, random, secondary, aggregate_only):
         error = F.smooth_l1_loss(forecast, target, beta=0.25)
         loss = loss + 4.0 * error / len(numeric)
         metrics[k] = error
+        if model.config.motion and ds.name == "shear":
+            # Intervene on ordering while keeping the physical context and
+            # command sum fixed. The shared dropout mask prevents a shortcut.
+            difference = forecast[::2, -1] - forecast[1::2, -1]
+            effect = target[::2, -1] - target[1::2, -1]
+            contrast = F.smooth_l1_loss(difference, effect, beta=0.2, reduction="none").mean(1)
+            value = (contrast * present[::2]).mean()
+            loss = loss + 2.0 * value
+            metrics["contrast_" + k] = value
     # Condition only on observable history and the commands. The future is
     # encoded independently. Both networks learn from contrastive negatives.
     y = model.target({"state": Signal.now(w.future["state"][:, -1])}, check=False)
@@ -161,14 +180,34 @@ def physical(model, ds, w, random, secondary, aggregate_only):
         cost = F.smooth_l1_loss(inverse.values[:, :, : u.size(-1)], u, beta=0.15)
         loss = loss + 0.5 * cost
         metrics["inverse"] = cost
+    if model.config.motion and ds.name in intent.CARTESIAN:
+        instruction = intent.teach(model, scene, w, ds, random)
+        metrics["instruction"] = instruction
+        loss = loss + instruction
     metrics["loss"] = loss
     return loss, metrics
 
 
 def batch_loss(model, ds, batch, generator, *, secondary=False, aggregate_only=False):
-    ids = ds.random(batch, generator)
+    paired = model.config.motion and ds.name == "shear"
+    if paired:
+        if batch % 2 or len(ds.rows) % 2:
+            raise ValueError("An even number of samples is required for paired effects")
+        index = torch.randint(
+            len(ds.rows) // 2, (batch // 2,), device=ds.device, generator=generator
+        )
+        ids = ds.rows.view(-1, 2).index_select(0, index).flatten()
+    else:
+        ids = ds.random(batch, generator)
     window = ds.window(ids)
-    random = torch.rand(batch, 5, generator=generator, device=ids.device)
+    random = torch.rand(
+        batch // 2 if paired else batch,
+        6 if model.config.motion else 5,
+        generator=generator,
+        device=ids.device,
+    )
+    if paired:
+        random = random.repeat_interleave(2, dim=0)
     if "audio" in window.history:
         return speech(model, ds, window, random)
     return physical(model, ds, window, random, secondary, aggregate_only)

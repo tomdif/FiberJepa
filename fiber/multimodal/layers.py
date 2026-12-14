@@ -136,8 +136,22 @@ class Phrases(nn.Module):
         return self.norm(tokens) + self.position, (x.reshape(len(x), -1, 4) != 0).any(-1)
 
 
+def differences(samples, previous=None):
+    """Backward rates only where both readings exist and time advances."""
+    values, _, times, channels = samples
+    if previous is None:
+        previous = (values[:, :1], times[:, :1], channels[:, :1])
+    before, then, seen = previous
+    last = torch.cat((before, values[:, :-1]), 1)
+    delta = times - torch.cat((then, times[:, :-1]), 1)
+    valid = channels & torch.cat((seen, channels[:, :-1]), 1) & (delta[:, :, None] > 0)
+    rate = (values - last) / delta.clamp_min(1e-4)[:, :, None]
+    # Compress fast outliers while preserving sign and small differences.
+    return torch.cat((torch.asinh(rate.masked_fill(~valid, 0) * 8), valid.float()), -1)
+
+
 class Sensors(nn.Module):
-    def __init__(self, width):
+    def __init__(self, width, motion=False):
         super().__init__()
         self.rgb = Patches(3, width)
         self.audio = Patches(1, width)
@@ -148,16 +162,27 @@ class Sensors(nn.Module):
             nn.Linear(width * 2, width),
             nn.LayerNorm(width),
         )
+        self.rates = (
+            nn.Sequential(
+                nn.Linear(2 * CHANNELS, width, bias=False),
+                nn.SiLU(),
+                nn.Linear(width, width, bias=False),
+            )
+            if motion
+            else None
+        )
         self.types = parameter(len(STREAMS), width, scale=0.55)
         self.clock = Clock(width)
         self.norm = nn.LayerNorm(width)
 
-    def forward(self, name, samples):
+    def forward(self, name, samples, previous=None):
         x, valid, times, channels = samples
         b, t = valid.shape
         x = x.flatten(0, 1)
         if name in NUMERIC:
             y = self.vector(torch.cat((x, channels.flatten(0, 1).float()), -1)).unsqueeze(1)
+            if self.rates is not None and name in ("state", "touch"):
+                y = y + self.rates(differences(samples, previous).flatten(0, 1))[:, None]
         elif name in IMAGE:
             y = self.rgb(x.permute(0, 3, 1, 2))
         elif name == "audio":

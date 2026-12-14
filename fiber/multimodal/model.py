@@ -34,6 +34,7 @@ class Config:
     order: int = 7
     max_steps: int = 64
     decoder_depth: int = 2
+    motion: bool = False
 
     def __post_init__(self):
         if (
@@ -50,6 +51,7 @@ class Config:
                 )
             )
             or self.width % self.heads
+            or type(self.motion) is not bool
             or type(self.order) is not int
             or self.order < 0
             or self.max_steps > 1024
@@ -75,7 +77,7 @@ class Encoder(nn.Module):
     def __init__(self, config: Config):
         super().__init__()
         d = config.width
-        self.sensors = Sensors(d)
+        self.sensors = Sensors(d, motion=config.motion)
         self.prior = parameter(1, 1, d)
         self.slots = parameter(1, config.slots, d)
         self.read = Block(d, config.heads, 1.0)
@@ -133,7 +135,7 @@ class FiberJEPA(nn.Module):
         self.config = config
         d = config.width
         self.encoder = Encoder(config)
-        self.action = ActionCondition(d, config.order, config.max_steps)
+        self.action = ActionCondition(d, config.order, config.max_steps, motion=config.motion)
         self.cue = nn.Linear(config.latent, d, bias=False)
         self.query = nn.Embedding(len(STREAMS), d)
         self.availability = nn.Linear(CHANNELS, d, bias=False)

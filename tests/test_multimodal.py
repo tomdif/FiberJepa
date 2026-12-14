@@ -286,3 +286,45 @@ def test_exact_streamed_attention(model):
         model.observe_stream([])
     with pytest.raises(ValueError):
         model.observe_stream([{"state": Signal(value)}])
+
+
+def test_signed_area_is_an_ordered_pair_feature():
+    from fiber.multimodal import signed_area
+
+    plan = torch.tensor([[[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]])
+    assert signed_area(plan)[0, -1, 0, 1].item() == 1.0
+    torch.testing.assert_close(signed_area(plan)[:, -1], -signed_area(plan.flip(1))[:, -1])
+    assert not signed_area(torch.ones(3, 12, 5)).any()
+    torch.testing.assert_close(signed_area(plan[:, :2]), signed_area(plan)[:, :3])
+
+
+def test_rate_augmented_path():
+    model = FiberJEPA(Config(motion=True, width=48, heads=2, depth=1, slots=5, latent=24)).eval()
+    test_exact_streamed_attention(model)
+    test_gradient_never_reaches_late_actions(model)
+    test_matched_plans_and_memory_reuse(model)
+    test_bad_channels_do_not_leak(model)
+    test_prefix_causality_even_when_querying_jointly(model)
+
+
+def test_weak_intent_is_separate_from_audio():
+    from experiments.multimodal.intent import WORDS, direction
+
+    text = [
+        WORDS[i]
+        for i in direction(torch.tensor([[2.0, 1.0], [-5.0, 2.0], [-1.0, -7.0], [1.0, 3.0]]))
+    ]
+    assert text == ["right", "left", "up", "down"]
+
+
+def test_intervention_update(tmp_path):
+    mock_dataset(tmp_path)
+    training = streams.load("shear", "train", root=tmp_path, verify=False)
+    model = FiberJEPA(Config(motion=True, width=48, heads=2, depth=1, slots=5, latent=24))
+    g = torch.Generator().manual_seed(72)
+    loss, metrics = objective.batch_loss(model, training, 8, g)
+    loss.backward()
+    assert metrics["contrast_state"] > 0 and torch.isfinite(loss)
+    assert model.encoder.sensors.rates[0].weight.grad.abs().sum() > 0
+    with pytest.raises(ValueError):
+        objective.batch_loss(model, training, 7, g)

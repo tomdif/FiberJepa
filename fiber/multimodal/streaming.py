@@ -56,6 +56,7 @@ def read_chunks(encoder, chunks):
     A changing time origin would change the embedding and needs a new read.
     """
     stream = None
+    previous = {}
     device = encoder.prior.device
     block = encoder.read
     for inputs in chunks:
@@ -76,8 +77,12 @@ def read_chunks(encoder, chunks):
             if len(signal.values) != b or signal.values.device != device:
                 raise ValueError("All chunks must have the same batch size and device")
             data = parse(name, signal)
-            stream.add(*encoder.sensors(name, data))
+            stream.add(*encoder.sensors(name, data, previous.get(name)))
             if name in ("state", "touch"):
+                if encoder.sensors.rates is not None:
+                    previous[name] = tuple(
+                        x[:, -1:].clone() for x in (data.values, data.times, data.channels)
+                    )
                 i = STREAMS.index(name)
                 seen = data.channels[:, -1] & (data.times[:, -1:] == 0)
                 visible[:, i] = seen

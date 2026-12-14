@@ -12,7 +12,7 @@ import json
 import math
 import os
 import time
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import numpy as np
@@ -49,7 +49,7 @@ def source_hashes():
     files = sorted(Path("fiber/multimodal").glob("*.py"))
     files += [
         Path("experiments/multimodal") / (name + ".py")
-        for name in ("download", "robot_data", "objective", "streams", "train")
+        for name in ("download", "robot_data", "objective", "streams", "train", "intent")
     ]
     return {str(p): digest(p) for p in files}
 
@@ -113,7 +113,7 @@ def fit(a):
             "BF16 requires CUDA hardware support",
         )
     sets = streams.load_train(a.domains, root=a.root, device=device, verify=not a.repacked)
-    config = SIZES[a.size]
+    config = replace(SIZES[a.size], motion=a.motion)
     spec = metadata(a, sets, config, device)
     model = FiberJEPA(config).train().to(device)
     for conv in (model.encoder.sensors.rgb, model.encoder.sensors.audio):
@@ -275,6 +275,11 @@ def parser():
     p.add_argument("--save", type=int, default=1024)
     p.add_argument("--stop", type=int)
     p.add_argument("--aggregate-only", action="store_true")
+    p.add_argument(
+        "--motion",
+        action="store_true",
+        help="Use rates, ordered area, paired effects and direction cues",
+    )
     p.add_argument("--repacked", action="store_true")
     p.add_argument("--resume", action="store_true")
     return p

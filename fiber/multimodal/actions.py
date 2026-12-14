@@ -45,19 +45,42 @@ def fibers(plan: Tensor, horizons: Sequence[int], order: int = 7) -> Tensor:
     return torch.stack(coeffs, 1)
 
 
+def signed_area(plan: Tensor) -> Tensor:
+    """One oriented area per actuator pair and prefix, closed back to the origin.
+
+    Returns a skew-symmetric [B,T+1,A,A] tensor. The zero prefix is included.
+    If all commands along a path are parallel, every entry is zero. Reversing
+    the order of commands negates the final areas. No environment geometry
+    is used. This is the antisymmetric second level of the path signature.
+    """
+    if plan.ndim != 3 or not plan.is_floating_point():
+        raise ValueError("Invalid plan")
+    with torch.autocast(device_type=plan.device.type, enabled=False):
+        steps = plan.float()
+        start = steps.cumsum(1) - steps
+        cross = start.unsqueeze(-1) * steps.unsqueeze(-2)
+        area = (cross - cross.transpose(-2, -1)).cumsum(1) * 0.5
+        return F.pad(area, (0, 0, 0, 0, 1, 0))
+
+
 class ActionCondition(nn.Module):
     """One representation for every actuator schema. Only the requested prefix is visible."""
 
-    def __init__(self, width: int, order: int, max_steps: int):
+    def __init__(self, width: int, order: int, max_steps: int, motion: bool = False):
         super().__init__()
         self.order = order
+        self.motion = motion
+        if motion:
+            self.register_buffer(
+                "pairs", torch.triu_indices(CHANNELS, CHANNELS, offset=1), persistent=False
+            )
         self.max_steps = max_steps
         table = torch.zeros(max_steps + 1, order + 1, max_steps)
         for h in range(1, max_steps + 1):
             table[h, :, :h] = basis(h, order)
         self.register_buffer("table", table, persistent=False)
         self.encode = nn.Sequential(
-            nn.Linear((order + 2) * CHANNELS, width * 2),
+            nn.Linear((order + 2) * CHANNELS + (self.pairs.size(1) if motion else 0), width * 2),
             nn.SiLU(),
             nn.Linear(width * 2, width),
             nn.LayerNorm(width),
@@ -91,5 +114,14 @@ class ActionCondition(nn.Module):
                 coeff = F.pad(coeff[:, :, :1], (0, 0, 0, self.order))
             width = channels[:, None, None].expand(-1, len(indices), 1, -1)
             summary = F.pad(torch.cat((coeff, width.float()), 2), (0, CHANNELS - c)).flatten(2)
+            if self.motion:
+                if aggregate_only:
+                    area = summary.new_zeros((b, len(indices), self.pairs.size(1)))
+                else:
+                    raw = signed_area(u).index_select(1, indices)
+                    matrix = F.pad(raw, (0, CHANNELS - c, 0, CHANNELS - c))
+                    area = matrix[:, :, self.pairs[0], self.pairs[1]]
+                    area = area / indices.clamp_min(1)[None, :, None]
+                summary = torch.cat((summary, area), -1)
         available = channels.any(-1)[:, None] & (indices[None] > 0)
         return self.encode(summary).masked_fill(~available.unsqueeze(-1), 0)
