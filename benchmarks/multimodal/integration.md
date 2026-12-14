@@ -66,3 +66,22 @@ python -m experiments.multimodal.refine models/multimodal/integrated_s0.pt \
 python -m experiments.multimodal.adapt_fit models/multimodal/correction13_s0_latent.pt \
   --name fiber13_s0 --sha256 "$CORRECTION_SHA" --statistics "$PRIOR_SHA"
 ```
+
+## Scoring the joint study
+
+[Analysis driver](../../experiments/multimodal/integration_report.py) · [Protocol checks](../../tests/test_integration_report.py) · [Initial plan](https://github.com/tomdif/FiberJepa/blob/baae4d3/benchmarks/multimodal/integration.md)
+
+The study uses the same direct inverse query on all four simulated systems. Use slot differences for fits that practiced them. Model and control choices were set before scoring. The primary comparison includes the effect of the training objective **and** use of the learned slot differences. Querying both systems both ways measures the sensitivity to that choice.
+
+| Joint cohort | Primary direct input | Additional controls |
+| --- | --- | --- |
+| `fiber13_s0` | Goal embedding and slot differences | Embedding alone, repeated mean command, swapped goal, cycle, hold |
+| `fiber13_nogoal` | Goal embedding | Also supply the slot differences |
+| Repeats, `base`, `written`, `replay` | Goal embedding and slot differences | Direct only |
+| Twelve-source parent | Goal embedding | Direct only |
+
+This adds up to 14 policies on each of 1,024 reserved simulator starts. Replay every recorded action in the simulator. Use the recorded first success by 50 commands for the primary comparison. Treat shorter horizons and individual systems as secondary. The two no-goal queries can help separate the benefit of practice from that of receiving more information.
+
+Use all seven final fits, the initial caption model and the uncorrected `integrated_s0` for the [Bridge and DROID language panels](narration.md). Each system sees the same query and gallery membership. The two synthetic voices for each query stay together in the resampling. For the primary motion test a negative change favors speech. Keep a comparison with the wrong description and another with no description. In DROID, distinguish the entire gallery from clips without **any** correct caption seen in Bridge training.
+
+Additional checks include [single-input object recognition](teaching.md), [joint and separate calls](batching.md#every-subset-in-one-call), [competing voices](association.md), [other speakers](grabo.md), [unfamiliar sensors](outside.md) and retention of earlier skills. These are separate checks and do not alter the three primary criteria.
