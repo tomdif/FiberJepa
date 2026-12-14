@@ -1,0 +1,35 @@
+--- a/experiments/multimodal/train.py
++++ b/experiments/multimodal/train.py
+@@ -84,0 +85,2 @@
++        clip=a.clip,
++        probe=a.probe,
+@@ -101 +103,4 @@
+-        and a.seed >= 0,
++        and a.seed >= 0
++        and math.isfinite(a.clip)
++        and a.clip > 0
++        and a.probe >= 0,
+@@ -198 +203 @@
+-            model.parameters(), max_norm=1.0, error_if_nonfinite=True
++            model.parameters(), max_norm=a.clip, error_if_nonfinite=True
+@@ -205 +209,0 @@
+-        optimizer.step()
+@@ -206,0 +211,10 @@
++        probe = a.probe > 0 and (step % a.probe == 0 or step in (1, 16, a.steps))
++        if probe:
++            before = torch.cat([p.detach().flatten() for p in model.parameters()])
++        optimizer.step()
++        if probe:
++            after = torch.cat([p.detach().flatten() for p in model.parameters()])
++            ratio = float((after - before).norm() / before.norm().clamp_min(1e-12))
++            if not math.isfinite(ratio):
++                raise FloatingPointError(f"Nonfinite optimizer step {step}")
++            del before, after
+@@ -214,0 +229,2 @@
++        if probe:
++            row["relative_update"] = ratio
+@@ -289,0 +306,4 @@
++    p.add_argument("--clip", type=float, default=1.0, help="Global L2 norm limit before AdamW")
++    p.add_argument(
++        "--probe", type=int, default=0, help="Log the relative optimizer update every N steps"
++    )
