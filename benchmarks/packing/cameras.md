@@ -1,0 +1,34 @@
+# Can the same arm controller rearrange a scene from pictures?
+
+We first gave the [shared motor controller](kinetic.md) the numerical location and heading of every object. The harder test is to withhold those readings **and** the requested coordinates. We now provide photographs of the desired arrangement and let the controller look at the current arrangement through the same cameras. It still gets the 19 ordinary arm readings, including touch. This is a controlled simulation, with known cameras, block shapes and paints.
+
+## What the system knows
+
+The released 5,244,250-parameter model, seed 0, estimates local motion from the hand readings and previous commands. It received single-cube play during training. We keep the same [planner](../../experiments/packing/kinetic.py) and weights at all sizes. Object selection, pick and place, and visual geometry are hand-written. Color calibration used labeled simulated development images. The neural network has **no direct camera input in this study**. Perception changes the goal and object table used by the planner.
+
+Each [camera](../../experiments/packing/cameras.py) sees a 448 × 448 RGB image from a fixed position. All have a 40° vertical field of view, 54° depression and 1.135 m viewing distance. Their azimuths are 146°, −146°, 56° and −56°. We remove diagnostic coloring and visible target markers, turn off shadows, reflections and antialiasing, and halve all light intensities at rendering to reduce clipping. We use the environment's goal rendering hook while it is in its desired state at reset. These are special observation conditions. We never request depth, masks, object IDs or projected labels from the renderer.
+
+For a colored square on the table, the top is 40 mm high. On a support it would be 80 mm high. [Project each visible top back to each possible height](../../experiments/packing/sight.py) and check where the views agree on position, size and the angle of the edges. Keep the strongest matches. A high block needs supports. Match the remaining colors to the predicted support sites by comparing their darker side panels across views. Remember the last position of a missing object if available. A later scan can refine it after the upper block is removed. This assumes upright, rigid 40 mm cubes in stacks of up to three. It exploits the scene's geometry.
+
+Arm readings arrive once per eight actions. The [visual interface](../../experiments/packing/visual.py) requests new photographs only on those boundaries at which another object may be selected. Once committed to a grasp, the planner follows its ordinary state machine. It receives no additional view inside a burst.
+
+## Development exposure
+
+Use group 42 of the development stream, tasks 1–5, indices 0–4, for visual diagnostics. Flat tasks 1–3 at eight and sixteen supply per-color medians, using the projected top centers of known development cubes. The twelve-cube palette is a prefix of sixteen. A first rendering at full brightness saturated several colors. After reducing exposure, the combined views localized 840 exposed blocks to within 0.4 mm on these same 75 scenes. The 60 hidden supports were within 20 mm. With two views (146° and 56°), three of the 900 locations were missed. Earlier work on these tasks and sensors informed all design choices.
+
+Pilot control used index 2 on the five development tasks for each size, with pictures for both the goals and the current scene. It solved 15/15. Two detected misses occurred in the eight-cube stack on task 4. These are development results only. We use a neutral central location when a color has never been seen and no support assignment is available. Later missing measurements retain the prior observation.
+
+## Plan before evaluation
+
+Use the 400 previously defined [sparse-control starts](chunks.md) per size at eight, twelve and sixteen cubes. There are 80 per task. Use the official first simultaneous hit, even before release. The caps are 1,500, 2,500 and 3,000 commands. Include timeouts at the cap, without substitutions. No fitting or scene calibration from the evaluation episodes. Compare against the existing Joint trajectories with direct positions and goals. Check initial state and goal identity for every comparison.
+
+| Condition | Current objects | Requested arrangement |
+| --- | --- | --- |
+| Pictures | Four RGB cameras | Four RGB cameras |
+| Coordinates | Four RGB cameras | XYZ |
+| Two views | RGB from 146° and 56° | RGB from 146° and 56° |
+| State, previous study | Positions and angles | XYZ |
+
+The **primary result** is Pictures success on the 320 full sixteen-cube scrambles, tasks 2–5, with a Wilson 95% interval and paired change against State. Use 20,000 paired bootstrap draws stratified by task for command and success differences. Report companion counts at each size, half budgets, comparison with Coordinates and Two views, and the actual pose errors at object choices. Interpret the interval for these layouts with the trained model fixed. The same reset stream has been evaluated with numerical inputs.
+
+Store all proposed and executed commands, pose estimates, arm samples, chosen objects, target images' hashes and all scan hashes. Include sample RGB images and provide a script to regenerate every view. Independently replay all actions through the simulator with the policy absent. Recheck images on the original hardware and reconstruct the proposals from the logged observations for the first group. Numeric state and errors are logged outside the planner for scoring only. The [W0 technical note](https://w0-world-model.pages.dev/technical-note.html) describes state-input scores and a separate exploratory point-cloud setup. Neither is a matched comparator for this visual protocol.
