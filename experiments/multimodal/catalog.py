@@ -12,7 +12,7 @@ from . import audit, freeze, parallel_check, protocol, stability, tables
 from .robot_data import ensure
 
 # Only completed studies belong here. A fit can be registered before reporting.
-RELEASED = ("size", "shared", "refinement", "ordered", "limits")
+RELEASED = ("size", "shared", "refinement", "ordered", "limits", "temporal")
 
 
 def inventory():
@@ -135,6 +135,19 @@ def main():
     index = inventory()
     parallel_check.verify(index)
     fits = sum(study(w, index) for w in RELEASED)
+    for group in ("temporal",):
+        external = audit.record(tables.FOLDER / ("external_" + group + ".json"))
+        ensure(tuple(external["models"]) == tables.NAMES[group][:3], "External fit set")
+        for (name, r), base in zip(external["models"].items(), tables.REPEATS, strict=True):
+            ensure(
+                r["model"] == tables.identity(name)
+                and r["parent"] == base
+                and r["parent_sha"] == tables.identity(base)
+                and r["source"] == index[f"results/multimodal/external/{name}.npz"],
+                "Changed external comparison",
+            )
+            intervals(r["comparisons"])
+            intervals(r["paired"])
     for name, r in audit.record(tables.FOLDER / "external.json")["models"].items():
         ensure(
             r["model"] == tables.identity(name)

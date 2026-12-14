@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-181 ZIP archives contain **101,658 files** including **364 PyTorch checkpoints**. Downloading all of them takes 11,311.3 MB. The installed files occupy 16.92 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+183 ZIP archives contain **102,036 files** including **367 PyTorch checkpoints**. Downloading all of them takes 11,398.4 MB. The installed files occupy 17.03 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -72,6 +72,8 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [multimodal-refinement](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-refinement.zip) | 105.9 | 472 | Four shared fine-motion readouts including their frozen parents, calibration, complete traces and predictions on every evaluation partition | [SHA-256](multimodal-refinement.json) |
 | [multimodal-shared](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-shared.zip) | 94.9 | 495 | Eleven-source comparisons. The primary training trace, three additional checkpoints, all predictions, modality controls, training seeds and matched mean-only fit | [SHA-256](multimodal-shared.json) |
 | [multimodal-size](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-size.zip) | 144.4 | 448 | Ten-source comparisons. Four checkpoints, training, development and held-out forecasts, including the effect of withholding command order | [SHA-256](multimodal-size.json) |
+| [multimodal-temporal-external](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-temporal-external.zip) | 0.4 | 6 | MotionSense transfer of the temporal study under the original fixed protocol. Numeric predictions for all three seeds, including the sensor sign control | [SHA-256](multimodal-temporal-external.json) |
+| [multimodal-temporal](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-temporal.zip) | 86.7 | 372 | Three fits with a shared temporal residual on numeric sensors. Final parameters, training logs and ledgers across every partition | [SHA-256](multimodal-temporal.json) |
 | [multimodal](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal.zip) | 16.5 | 2 | Fiber-JEPA Multimodal. One eleven-source Small checkpoint and all 64 simulated development layouts with two doors each | [SHA-256](multimodal.json) |
 | [orbit-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/orbit-controls.zip) | 0.6 | 3 | Orbit predictors without the next-embedding objective, matched seeds and fitting schedule | [SHA-256](orbit-controls.json) |
 | [orbit-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/orbit-models.zip) | 0.6 | 3 | Three contact predictors trained on four PAARBench shapes, with learned actuator coefficients | [SHA-256](orbit-models.json) |

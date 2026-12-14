@@ -2,7 +2,7 @@
 
 Each text file records the numeric progress lines from a complete run and its final model receipt. The associated CSV combines them with the [frozen optimizer summaries](../frozen) and effective ranks from the [test scores](../scores).
 
-[Eleven-source training](shared.csv) · [Command representations](ordered.csv) · [Clipping controls](limits.csv)
+[Eleven-source training](shared.csv) · [Command representations](ordered.csv) · [Clipping controls](limits.csv) · [Temporal extension](temporal.csv)
 
 | Original Small fit | GPU | Peak GiB | Median gradient norm | Maximum norm | 99th percentile weight change | Speech rank | CRIA predicted / target rank |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |

@@ -144,6 +144,8 @@ On ten sources Small improved on Micro in speech and sound-conditioned motion. B
 | Base | 17,086,608 | 93.94% | 98.54% | 74.38% | 3.34 | 0.637 | 0.991 |
 | Small with command means | 4,436,016 | 93.38% | 73.44% | 50.00% | 3.54 | 0.713 | 0.906 |
 
+The [time-series follow-up](temporal.md) improves activity recognition across the three training seeds on WISDM phones, WISDM watches and the separate MotionSense population. The dedicated feature classifier still has the higher mean accuracy. The scores above remain those of the original models.
+
 ## Verify the evidence
 
 [Ten-source scores](scores/size.csv) · [Eleven-source scores](scores/shared.csv) · [All comparisons](scores/paired) · [Ten-source archive](../artifacts/multimodal-size.json) · [Eleven-source archive](../artifacts/multimodal-shared.json) · [Controls](../artifacts/multimodal-controls.json) · [Timing protocol](timing.md)

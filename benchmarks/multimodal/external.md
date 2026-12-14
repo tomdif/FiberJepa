@@ -4,6 +4,8 @@ This separate transfer check was specified while the first eleven-source models 
 
 [Fixed data and code digests](external.json) · [Evaluation code](../../experiments/multimodal/external_motion.py) · [Core evaluation plan](protocol.md)
 
+The [temporal follow-up](temporal.md#do-the-gains-travel) retests this same participant set after changing the shared numeric representation. The original comparison below remains fixed.
+
 ## Results on the 24 new participants
 
 The [frozen](frozen/shared.json) primary network correctly named **79.38%** of activities given five options and **51.91%** given all 18. A linear classifier fitted to motion features on WISDM scored **88.26%** and **69.34%** respectively. The difference was −8.89 percentage points [−13.44, −3.89] for five choices and −17.43 [−23.09, −11.81] for 18. The same five activities occur in both tests.
