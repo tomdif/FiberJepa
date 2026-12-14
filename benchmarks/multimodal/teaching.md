@@ -51,3 +51,60 @@ python -m experiments.multimodal.withhold models/multimodal/unified_s0.pt \
 ```
 
 Use `rgb` and `text` for the other omissions. Use each seed's own [parent hash](frozen/shared.json). On the current checkout `python -m pytest -q tests/test_multimodal_continual.py` checks exact CPU update parity with the original trainer when all sensors are kept. It checks each omitted stem receives no gradient from the paired loss. The regular rehearsal update is intentionally separate.
+
+## Development check
+
+The image-only probe improved by **20.70 percentage points** on 1,024 development photographs. A paired interval over those photographs was +18.81 to +23.30 points. This compares two stages of training, so it cannot isolate what speech contributed. The three comparisons above use separately fitted controls.
+
+| Input available to the probe | 11 sources, memory | 12 sources, memory | 11 sources, key | 12 sources, key |
+| --- | ---: | ---: | ---: | ---: |
+| Photograph | 10.73 | **31.42** | 9.28 | 30.47 |
+| Written description | 13.31 | **50.23** | 8.62 | 43.49 |
+| Spoken description | 6.95 | **36.97** | 6.28 | 33.22 |
+
+Values are 80-category mean average precision in percent. Writing and speech use the same 5,123 descriptions. All classes occur at least once in both panels. These are linear readouts after fitting on independent training examples. They measure the information available about which objects were present. They do not locate those objects, measure unsupervised detection or show that the model can obey an instruction.
+
+### Why look inside the encoder?
+
+If two different scenes always become the same vector, a predictor cannot make different decisions for them. A distinct failure is for most variation to be concentrated in very few directions. We check **both the memory before projection and the final key**, separately for each kind of input. Mixing sensors into a single statistic could hide a model that only distinguishes voices from pictures. This diagnostic draws on the question raised by [Sun et al. in SADL](https://arxiv.org/abs/2611.21596). Fiber uses its own objective. The measurements below do not reproduce that loss.
+
+| Input | Memory variation, 11 → 12 | Memory effective rank, 11 → 12 | Key variation, 11 → 12 | Key effective rank, 11 → 12 |
+| --- | ---: | ---: | ---: | ---: |
+| Photograph | 64.3% → 49.9% | 37.8 → 22.8 | 85.7% → 54.5% | 15.4 → 10.1 |
+| Writing | 47.0% → 58.9% | 27.6 → 33.2 | 56.0% → 93.3% | 12.5 → 21.5 |
+| Voice | 40.9% → 61.3% | 26.6 → 41.5 | 47.5% → 93.7% | 13.4 → 21.6 |
+
+No vector was identically zero. The image key used fewer effective dimensions even as recognition improved. Eight directions accounted for 90% of its centered variation. That warrants monitoring as the model grows. A low rank alone cannot tell us which distinctions matter. No conclusion about unseen sensors or every training step follows from these final checkpoints.
+
+For a matrix of features with one row per observation, variation is the fraction of squared energy left after subtracting the mean row. Effective rank is the exponential entropy of normalized centered covariance eigenvalues. Both measures are zero for constant rows by convention. The memory has width 192 and the key has width 128 in these fits. The [streaming implementation](../../fiberjepa/geometry.py) merges centered scatter matrices without retaining features. It also reports pairwise cosine excluding self pairs, leading variance, participation ratio and the dimensions needed for 90% of variance.
+
+```python
+import torch
+from fiberjepa.geometry import Moments
+
+meter = Moments()
+with torch.inference_mode():
+    for observations in batches:
+        memory = model.observe(observations)
+        meter.update(memory.slots.mean(1))
+print(meter.report())
+```
+
+Use a fresh meter for each sensor or view and comparable sets of observations. Each call takes a nonempty floating matrix. The example assumes an evaluation-mode `FiberJEPA` and an iterable of single-sensor batches.
+
+[Per-class scores](scores/objects/preview.json) · [All measurements](scores/objects/preview.csv) · [Rank ledgers](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-objects-preview.zip) · [Checksums](../artifacts/multimodal-objects-preview.json) · [Probe](../../experiments/multimodal/object_probe.py) · [Reconstruction](../../experiments/multimodal/object_report.py)
+
+```bash
+python tools/artifacts.py fetch multimodal-objects-preview
+python -m experiments.multimodal.object_report preview
+python -m pytest -q tests/test_object_probe.py tests/test_geometry.py
+```
+
+The archive includes numeric hit flags and tie boundaries in rank order. The photo-memory panel also records the rank of every photo within every class so the paired resampling can be repeated. The report reconstructs object AP and uncertainty without a GPU or source recordings. It checks the stored geometry for consistency. To recompute the representations, start with an empty result folder, prepare [the source data](spoken.md), fetch `multimodal` and `multimodal-twelve` and run the following command.
+
+```bash
+python -m experiments.multimodal.object_probe \
+  models/multimodal/unified_s0.pt models/multimodal/shared12_s0.pt --part dev
+```
+
+The object membership flags are transformations of [MS COCO](https://cocodataset.org/) instance annotations. Credit goes to the COCO Consortium and [Lin et al.](https://arxiv.org/abs/1405.0312), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [data credits](../../THIRD_PARTY.md).
