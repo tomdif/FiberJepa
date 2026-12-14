@@ -74,6 +74,7 @@ SIZES = {
     "micro": Config(),
     "small": Config(width=192, heads=6, depth=4, slots=12, latent=128),
     "base": Config(width=320, heads=8, depth=8, slots=16, latent=192, decoder_depth=3),
+    "large": Config(width=512, heads=8, depth=12, slots=24, latent=256, decoder_depth=4),
 }
 
 
