@@ -279,6 +279,9 @@ def pilots(write=False):
     selections = ("ground_plain", "ground_future", a, b, c, d)
     bridge_report.run(selections, "dev", pairs, FOLLOWUP, write)
     bridge_report.captions(selections, "dev", pairs, FOLLOWUP, write)
+    from . import grabo_report
+
+    grabo_report.run(write, names, FOLLOWUP / "navigation", ("dev",))
 
 
 if __name__ == "__main__":

@@ -57,3 +57,37 @@ do
     --steps 3120 --lr 0.0002 --name "ground_$mode" --pairing "$mode"
 done
 ```
+
+## Development results
+
+**Hearing a description during training made the matching problem much easier. It did little for the harder problem of acting on an instruction.** On 1,314 Bridge recordings the change from `random_future` to `spoken_future` added 21.58 percentage points to spoken retrieval, with a 95% paired interval of +13.52 to +30.72 across 72 sessions. Written retrieval changed by 0.00 points [−2.59, +2.46]. The 786 alternatives stayed fixed, including when we restricted the queries to the 711 recordings with new sentences. All four models used the same intermediate parent.
+
+| Training condition | Spoken | Spoken, new | Written | Written, new | Error with no cue | With spoken cue | With wrong speech |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `random_future` | 0.685% | 0.07% | 22.68% | 5.06% | 0.3848 | 0.3986 | 0.3996 |
+| `equal_future` | 1.64% | 0.28% | 3.27% | 3.23% | 0.4184 | 0.4269 | 0.4283 |
+| **`spoken_future`** | **22.26%** | **5.77%** | **22.68%** | **6.19%** | **0.3872** | **0.3885** | **0.3952** |
+| `equal_spoken` | 4.34% | 3.02% | 4.26% | 3.80% | 0.4188 | 0.4202 | 0.4219 |
+
+Error is mean absolute error on the final measured state in standardized units. Smaller is better. With the selected fit, hearing the right description improved on the wrong one by 0.00672 [0.00187, 0.01187]. The difference from no cue was +0.00126 [−0.00447, +0.00674]. On new sentences the correct spoken cue **increased** error by 0.00638 [0.00204, 0.01146] compared with no cue. A wrong instruction can disturb a prediction even if a correct one adds little information.
+
+Predicting the missing future mattered. With the ordinary sampler, adding future prediction to `ground_plain` changed the no-cue error from 0.6630 to 0.3848. It reduced full written retrieval by 5.25 points [−10.71, −0.64]. The new-sentence change was −0.84 [−2.05, +0.31]. Giving all descriptions equal sampling probability lost many familiar matches without a corresponding gain on new sentences.
+
+### Where the improvement stops
+
+- With `spoken_future` a spoken Bridge sentence retrieved its written form 81.49% of the time. A recording retrieved a spoken alternative 22.26% directly and 21.16% through the predicted text representation. For new sentences the direct advantage over training without generated speech was 5.70 points [1.20, 13.72].
+- On **DROID**, 60.95% of spoken sentences retrieved their text. Only **0.55%** of 275 annotated recordings retrieved an associated spoken sentence from 726 alternatives, against a uniform 0.38%. The gain over `random_future` was 0.18 points [−0.56, +0.95]. Excluding every recording with a Bridge training sentence left 266 queries at 0.56%. Cross-voice matching is much stronger than transfer across robot and camera setups.
+- On **human speech**, spoken-caption to written-caption retrieval changed from 63.24% to 63.03%, a difference of −0.21 points [−1.29, +0.88]. On the Dutch [Grabo](grabo.md) development speakers, cross-speaker command matching with the same labeled support was 40.45% without and 42.53% with the synthetic examples. Neither collection tests spoken robot control.
+
+**Decision for the longer study.** Use `spoken_future` with ordinary recording draws. The spoken gain met the development rule. Full written matching was unchanged, and the paired intervals included zero for the changes in no-cue error and human caption matching. This is a selection on development results. Intervals covering zero do not establish equivalence. Keep the written and spoken comparisons separate and require a no-cue control for any claim of better motion forecasting.
+
+[Full Bridge table](scores/narration/bridge_dev.csv) · [Paired effects](scores/narration/bridge_dev.json) · [Full DROID table](scores/narration/droid_dev.csv) · [DROID intervals](scores/narration/droid_dev.json) · [Camera and prefix controls](scores/grounding_followup/dev.csv) · [Human speech](scores/grounding_followup/spoken_dev.csv) · [Dutch commands](scores/grounding_followup/navigation/commands.csv) · [All four fits](frozen/grounding_followup.json)
+
+[Download the fitted weights and outcomes](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-narration.zip) · [Hashes](../artifacts/multimodal-narration.json)
+
+To reproduce the tables without the original recordings, fetch the earlier fits and the additional numeric outcomes. This checks the inputs and training traces, recomputes every rank summary and compares paired intervals.
+
+```bash
+python tools/artifacts.py fetch multimodal-concepts multimodal-grounding multimodal-narration
+python -m experiments.multimodal.narration_report
+```

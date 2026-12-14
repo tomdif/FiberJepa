@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-191 ZIP archives contain **103,670 files** including **379 PyTorch checkpoints**. Downloading all of them takes 11,814.1 MB. The installed files occupy 17.53 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+192 ZIP archives contain **103,742 files** including **383 PyTorch checkpoints**. Downloading all of them takes 11,888.8 MB. The installed files occupy 17.62 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -71,6 +71,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [multimodal-grounding](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-grounding.zip) | 53.6 | 20 | Three joint learning pilots on BridgeData and all twelve preceding sources. Weights, traces, individual held-out development queries, language and state prediction controls. Add multimodal-concepts for the common intermediate parent | [SHA-256](multimodal-grounding.json) |
 | [multimodal-interventions](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-interventions.zip) | 118.4 | 225 | Five development fits. Matched action-order interventions, optimizer changes, a larger model and initial phone motion controls | [SHA-256](multimodal-interventions.json) |
 | [multimodal-limits](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-limits.zip) | 55.9 | 248 | Two full training controls with larger global gradient limits. All parameters, training traces, test predictions and transfer controls | [SHA-256](multimodal-limits.json) |
+| [multimodal-narration](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-narration.zip) | 74.7 | 72 | Robot instructions as speech or text, plus independent Dutch command confusion counts. Four matched development runs, all parameters and training traces plus comparison ledgers for eight fits, including utterance controls. Add multimodal-concepts and multimodal-grounding for earlier checkpoints | [SHA-256](multimodal-narration.json) |
 | [multimodal-ordered](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-ordered.zip) | 83.8 | 372 | Alternative ordered commands with the same number of learned parameters. Three complete fits and all individual predictions | [SHA-256](multimodal-ordered.json) |
 | [multimodal-outside](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-outside.zip) | 206.8 | 336 | Forecasts on previously unseen home, power and air sensors. Aligned squared errors and support times from all five joint models plus the independent scalar prior, for all 14 recordings and both splits | [SHA-256](multimodal-outside.json) |
 | [multimodal-parallel](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-parallel.zip) | 12.7 | 6 | CPU training check on five shared sources. Short serial, two-worker and two-to-one recovery fits with all individual batch losses and weights | [SHA-256](multimodal-parallel.json) |

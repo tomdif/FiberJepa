@@ -72,7 +72,7 @@ python tools/artifacts.py fetch multimodal-concepts multimodal-grounding
 python -m experiments.multimodal.bridge_report
 ```
 
-[Follow-up with balanced sampling and synthetic speech](narration.md)
+[See what changed with balanced sampling and synthetic speech](narration.md#development-results)
 
 ## Scoring
 

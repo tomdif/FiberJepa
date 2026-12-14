@@ -70,9 +70,9 @@ def read(name, split):
     return meta, d
 
 
-def run(write=False, names=MODELS, output=OUTPUT):
+def run(write=False, names=MODELS, output=OUTPUT, splits=grabo.SPLITS):
     rows = []
-    for split in grabo.SPLITS:
+    for split in splits:
         out = {}
         for name in names:
             spec, d = read(name, split)

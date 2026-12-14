@@ -1,0 +1,334 @@
+{
+  "title": "Robot instructions as speech or text, plus independent Dutch command confusion counts. Four matched development runs, all parameters and training traces plus comparison ledgers for eight fits, including utterance controls. Add multimodal-concepts and multimodal-grounding for earlier checkpoints",
+  "tag": "research-v1",
+  "asset": "multimodal-narration.zip",
+  "sha256": "1a2e132cb358c9e425021576300fb76b03a73f89974794015663a763cf7db18e",
+  "bytes": 74663687,
+  "expanded_bytes": 88370341,
+  "files": {
+    "models/multimodal/ground_equal_future.pt": {
+      "sha256": "eae03ecb9fb7e057e399765a173309879825859af6387b1cb52d7e8613060858",
+      "bytes": 17815409,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4436016,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/ground_equal_spoken.pt": {
+      "sha256": "a939ca5edd79849089cf9369fa47dcbb905b1d2377e67a3a1911129d83adf7db",
+      "bytes": 17815473,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4436016,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/ground_random_future.pt": {
+      "sha256": "03552f2de3572994bd5074fa75c7730fbee4496efa53e113334c99bbed209924",
+      "bytes": 17815592,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4436016,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/ground_spoken_future.pt": {
+      "sha256": "a8a9e194ec1a5a9614b29e02cc9751e1b7219b6d3bd7542237edfce7c80d22e8",
+      "bytes": 17815656,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4436016,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "results/multimodal/bridge/ground_equal_future/dev.json": {
+      "sha256": "461d93705f5b3269daa86ee32c7cae03ed35467f82b1483b739cc7190b67544c",
+      "bytes": 709
+    },
+    "results/multimodal/bridge/ground_equal_future/dev.npz": {
+      "sha256": "9fef7e1f0cba911567a926325e0611f7a22144dc90e76b6e07dd357cf5c28505",
+      "bytes": 575021
+    },
+    "results/multimodal/bridge/ground_equal_spoken/dev.json": {
+      "sha256": "d8e4f222da7b461ba705baef0cf84068ff985a355d2481ec23df3d61d1d5aed8",
+      "bytes": 709
+    },
+    "results/multimodal/bridge/ground_equal_spoken/dev.npz": {
+      "sha256": "49cdce6b20cf97389edd08911977e06dda700a1a92fc49306fa0c1df24aafbad",
+      "bytes": 578671
+    },
+    "results/multimodal/bridge/ground_random_future/dev.json": {
+      "sha256": "a324e94dac47ad08642110fc316908b7a8112e235964663f3c70b0efe3fda1d6",
+      "bytes": 709
+    },
+    "results/multimodal/bridge/ground_random_future/dev.npz": {
+      "sha256": "353a919778dd3288259de3ebb5d1bdb42832f48f32de681b8a685afc3cf4608a",
+      "bytes": 566395
+    },
+    "results/multimodal/bridge/ground_spoken_future/dev.json": {
+      "sha256": "8fa9a1f0311d9720a1c903dccf273f88a92707a9f908b3d16ecfa6e339ac1bf5",
+      "bytes": 709
+    },
+    "results/multimodal/bridge/ground_spoken_future/dev.npz": {
+      "sha256": "5e412bab95a77e1dbf8b6de1591becc7c5f04da21ad65799934c722c7533d6a1",
+      "bytes": 569711
+    },
+    "results/multimodal/grabo/ground_equal_future/dev.json": {
+      "sha256": "2158b48bd158b2a3d59c88e4f0f1e28f2e68723bb0036522d71432536877f8e4",
+      "bytes": 422
+    },
+    "results/multimodal/grabo/ground_equal_future/dev.npz": {
+      "sha256": "ade95b0afbb58cf09d996a4a00424c806cb17c5a5e73ec7e538d8aca6532abee",
+      "bytes": 20871
+    },
+    "results/multimodal/grabo/ground_equal_spoken/dev.json": {
+      "sha256": "40bc11422f7370d6402ebb1a0300d6cafde8027dc1fce3f6726d33e6773bf6e9",
+      "bytes": 422
+    },
+    "results/multimodal/grabo/ground_equal_spoken/dev.npz": {
+      "sha256": "abca3bb55547ac82a681ceaf8a9e297acaf312b807df9c26488e1ae439732d9a",
+      "bytes": 20977
+    },
+    "results/multimodal/grabo/ground_future/dev.json": {
+      "sha256": "46d7f61206184749b375e538445a0a336e4a9ca614fdf292c3d5880d8b018091",
+      "bytes": 422
+    },
+    "results/multimodal/grabo/ground_future/dev.npz": {
+      "sha256": "3e3b153f5b458c30254ed299017f066fe4e59cf2419eeb43e554ff58a2af45d3",
+      "bytes": 20984
+    },
+    "results/multimodal/grabo/ground_grouped/dev.json": {
+      "sha256": "b27b763b954fd5edb11ead993b54456f2d429139b8dbc03f01ba43312f684ec4",
+      "bytes": 422
+    },
+    "results/multimodal/grabo/ground_grouped/dev.npz": {
+      "sha256": "146b01356f15c8bd9051fb58f6566c7d8eb452eaa9092a33e34446c5b52cbd21",
+      "bytes": 20870
+    },
+    "results/multimodal/grabo/ground_plain/dev.json": {
+      "sha256": "a5405c3fcd65a50f7ef41f9c489584f3126853742d4abcbc105caaf702604618",
+      "bytes": 422
+    },
+    "results/multimodal/grabo/ground_plain/dev.npz": {
+      "sha256": "1c3709a64aa4843db55e6413709bef26405b9c8d2e72d974e577ef4acf38afcd",
+      "bytes": 21017
+    },
+    "results/multimodal/grabo/ground_random_future/dev.json": {
+      "sha256": "88e5ed68ebe19924a1e95484fae679187ca8438e8722b2924a08b5fcde5fc96e",
+      "bytes": 422
+    },
+    "results/multimodal/grabo/ground_random_future/dev.npz": {
+      "sha256": "7bca7ff04e2c40e358a855a1e7abe05ea7b23633e5257016475425f60ef63b62",
+      "bytes": 21064
+    },
+    "results/multimodal/grabo/ground_spoken_future/dev.json": {
+      "sha256": "3a00a2223d0f217e166dbbab0aaf8725e6941b680f0e151d140e5f306649c7ed",
+      "bytes": 422
+    },
+    "results/multimodal/grabo/ground_spoken_future/dev.npz": {
+      "sha256": "ba418d58920dfe61bb9a5afe0259f7d47775ce66430b6ed46d4f416dd3c7c32f",
+      "bytes": 20985
+    },
+    "results/multimodal/grabo/partial4096/dev.json": {
+      "sha256": "e30726f2cc50d476f89c132c40f406b098401d26d1399c3fd7a54d8412b167b5",
+      "bytes": 422
+    },
+    "results/multimodal/grabo/partial4096/dev.npz": {
+      "sha256": "e94e47b819398085badc521744aaa2b2c0d73a61b4d3bf26d6b88b1118329824",
+      "bytes": 20911
+    },
+    "results/multimodal/integration/ground_equal_future.json": {
+      "sha256": "1a569683a43820aa21124170f5b4e5cb54b6c857df9cdb4f3edb59799082516d",
+      "bytes": 2449236
+    },
+    "results/multimodal/integration/ground_equal_spoken.json": {
+      "sha256": "131474b269fa4af34a0ee95e93effe4a08ec357520f2d7ea696b75ab3cd4955f",
+      "bytes": 2842647
+    },
+    "results/multimodal/integration/ground_random_future.json": {
+      "sha256": "5b4eb9ac89ca3a1ff7830eda2f52017dcc4e764f45c7f4e63acb4a048f9f36c9",
+      "bytes": 2446181
+    },
+    "results/multimodal/integration/ground_spoken_future.json": {
+      "sha256": "e5d19bc54060ddd204b668e367e48436663cede56bcd6a47e6b2c0ee0dea1d65",
+      "bytes": 2838746
+    },
+    "results/multimodal/narration/ground_equal_future/bridge/dev.json": {
+      "sha256": "6fbb361f3d9569849dc7fc2dd8475b15a79df965a7f7c3c1ed54ec68dce7bf91",
+      "bytes": 1331
+    },
+    "results/multimodal/narration/ground_equal_future/bridge/dev.npz": {
+      "sha256": "941b5bc8c6c1e9c5d6d04948e401ed3c4a2af092d365be0e1b61fd9aeff7c467",
+      "bytes": 401279
+    },
+    "results/multimodal/narration/ground_equal_future/droid/dev.json": {
+      "sha256": "c531871505c7007d99332da51974141cbe497bc03f7a9e88a867547f4cf97f5b",
+      "bytes": 1201
+    },
+    "results/multimodal/narration/ground_equal_future/droid/dev.npz": {
+      "sha256": "8eb17607ca78f9267d1a7c333be00bf88a23a30dd0b84e84168f036269556c49",
+      "bytes": 16540
+    },
+    "results/multimodal/narration/ground_equal_spoken/bridge/dev.json": {
+      "sha256": "d540207f87d06c6ea31dd608353b56a95bfb5cb04d8f0d065cb5073fe97a7596",
+      "bytes": 1331
+    },
+    "results/multimodal/narration/ground_equal_spoken/bridge/dev.npz": {
+      "sha256": "7be4f8c0e1d97c821ee59f8705c98aa864afbedb0fce98ef60add599f35573bc",
+      "bytes": 396315
+    },
+    "results/multimodal/narration/ground_equal_spoken/droid/dev.json": {
+      "sha256": "5eddd2a8df06377c56f8473a60dd5b1506fe424efb3fa23d78d036a50ae2a587",
+      "bytes": 1201
+    },
+    "results/multimodal/narration/ground_equal_spoken/droid/dev.npz": {
+      "sha256": "4b26e40f7b62a97dfcaf8e7f5d0b3746086b883382a72efb08f8aadd263de967",
+      "bytes": 14823
+    },
+    "results/multimodal/narration/ground_future/bridge/dev.json": {
+      "sha256": "1263eb64b217a0a4ed5555af006efdc6c6429f5620a469f0c37795de903c0b53",
+      "bytes": 1331
+    },
+    "results/multimodal/narration/ground_future/bridge/dev.npz": {
+      "sha256": "f517c0e947acb8a30fb058586e34c4272d6571395a9d94f4cec0e5930f2a23a5",
+      "bytes": 400562
+    },
+    "results/multimodal/narration/ground_future/droid/dev.json": {
+      "sha256": "2f7204bb5ad887bc66facdc794f44d269d8d8e9fb17465d2a476f63ae48aac49",
+      "bytes": 1201
+    },
+    "results/multimodal/narration/ground_future/droid/dev.npz": {
+      "sha256": "719158d2352224e833ee7bcdfd8beebf447554cecb8d1fd70420a9585e9cf41a",
+      "bytes": 16531
+    },
+    "results/multimodal/narration/ground_grouped/bridge/dev.json": {
+      "sha256": "f23be30d5db5f988b8803047d09a01d4a0720d6c185522abc53668fc1ed86a74",
+      "bytes": 1331
+    },
+    "results/multimodal/narration/ground_grouped/bridge/dev.npz": {
+      "sha256": "62e01705c42d5b3acf0dfac68d7e38ff2e075481005823c2acdb3aa6202e2bb0",
+      "bytes": 400358
+    },
+    "results/multimodal/narration/ground_grouped/droid/dev.json": {
+      "sha256": "2d15380eb47a4586dbcbda39473540f77cb1ae0695f3ee08192b0c695891a3d7",
+      "bytes": 1201
+    },
+    "results/multimodal/narration/ground_grouped/droid/dev.npz": {
+      "sha256": "770b9f6e13daebce27afde9699ddd18dc7168f29f923371f0e1cbc39504c6cfa",
+      "bytes": 16532
+    },
+    "results/multimodal/narration/ground_plain/bridge/dev.json": {
+      "sha256": "dc28bd6762ca6a2bae3b22029f0a1b0f6866de9a57ab0824a48d09df533308cd",
+      "bytes": 1331
+    },
+    "results/multimodal/narration/ground_plain/bridge/dev.npz": {
+      "sha256": "3b89e467ed05f18a0731bf6e48c9745db5387b8431f3b7cc08aff992d04b7cb4",
+      "bytes": 400500
+    },
+    "results/multimodal/narration/ground_plain/droid/dev.json": {
+      "sha256": "ddbc739500108111d8b6dccefde68fb2b5424b3e89021a50a61ebf3cc41ef7f8",
+      "bytes": 1201
+    },
+    "results/multimodal/narration/ground_plain/droid/dev.npz": {
+      "sha256": "9c42c809ea57b405a2d3a790579ed59b14d689e898587415531d0f84fd319d39",
+      "bytes": 16520
+    },
+    "results/multimodal/narration/ground_random_future/bridge/dev.json": {
+      "sha256": "66366c3106a3dc3507dec4f93278edfb266b22f28bf8938516c80e6f009ae315",
+      "bytes": 1331
+    },
+    "results/multimodal/narration/ground_random_future/bridge/dev.npz": {
+      "sha256": "299d0b6bc07aab175faac87ef93ced79bab6999c9196d89920ddfe8d6aef9860",
+      "bytes": 400649
+    },
+    "results/multimodal/narration/ground_random_future/droid/dev.json": {
+      "sha256": "21f72e5147332a90ee59d095149ced3e81476bd5c89ccd8d261f5a18922a75a0",
+      "bytes": 1201
+    },
+    "results/multimodal/narration/ground_random_future/droid/dev.npz": {
+      "sha256": "2618af2a38ffe95789c1396d9f1f653cb329a5f4e615c4cd04451e8a57b83ff8",
+      "bytes": 16519
+    },
+    "results/multimodal/narration/ground_spoken_future/bridge/dev.json": {
+      "sha256": "753f55e4fd58d20af602d6abfdbcdf76bf31dda2de1c042aa7f57e28a28b275a",
+      "bytes": 1331
+    },
+    "results/multimodal/narration/ground_spoken_future/bridge/dev.npz": {
+      "sha256": "5d0410525ae8ae6dadd1d65a09e9a1c6cca11b8ffb5126b22130af64e85028b9",
+      "bytes": 394516
+    },
+    "results/multimodal/narration/ground_spoken_future/droid/dev.json": {
+      "sha256": "81ea28661709e7397d9420afa690e3a8b423348c4abbe944c5c50bd3b27c8ee4",
+      "bytes": 1201
+    },
+    "results/multimodal/narration/ground_spoken_future/droid/dev.npz": {
+      "sha256": "0b33e1da26783acd50ff2f1afec74a4c2f4a6639a2c1bd602b08cb3254102baa",
+      "bytes": 14743
+    },
+    "results/multimodal/narration/partial4096/bridge/dev.json": {
+      "sha256": "2af7f5ba4aa8f09ff48d702a92b9a3288990fe376fdf44cef437785ef379f2a4",
+      "bytes": 1331
+    },
+    "results/multimodal/narration/partial4096/bridge/dev.npz": {
+      "sha256": "c5dd8bfa6a90e7a2ba6aa8c6b564f266b6b9e5ca25347fe45a6d4af400c9853d",
+      "bytes": 402654
+    },
+    "results/multimodal/narration/partial4096/droid/dev.json": {
+      "sha256": "b5564c157dd969513338f16bb6369fc7d09da6b3cdf744a6edaddf3500bf247a",
+      "bytes": 1201
+    },
+    "results/multimodal/narration/partial4096/droid/dev.npz": {
+      "sha256": "e0de709532eacd2ab774ffc14fb692e12b8204e498025ffe0b24df603b0fe6eb",
+      "bytes": 16222
+    },
+    "results/multimodal/spoken/ground_equal_future/dev.json": {
+      "sha256": "b9525bd31125cfe4330eb9b78be1bda2f8de6567ebe814f9b27e86e1f4441b28",
+      "bytes": 7123
+    },
+    "results/multimodal/spoken/ground_equal_future/dev.npz": {
+      "sha256": "55c99b0e83a1802d85bfac92373cf18a8c54ce5eb5ee11b6f12d9e03af9c5e0f",
+      "bytes": 173366
+    },
+    "results/multimodal/spoken/ground_equal_spoken/dev.json": {
+      "sha256": "1e72fde541ba60073a8d32631c42457d37ad3f706c5a5481a55ea671a7ba4edb",
+      "bytes": 7122
+    },
+    "results/multimodal/spoken/ground_equal_spoken/dev.npz": {
+      "sha256": "96770f014cb773566a93d354d5a8b1bd179b077fb6cb31c1fc3e196dfa6fde21",
+      "bytes": 174078
+    },
+    "results/multimodal/spoken/ground_random_future/dev.json": {
+      "sha256": "c68897d997dee05f4eda5d36b234bbd00d6c467cf6b2b68ddeba832194f162d9",
+      "bytes": 7109
+    },
+    "results/multimodal/spoken/ground_random_future/dev.npz": {
+      "sha256": "90bf1e3fbad78525711eb3f1edf02b24ba49a29a8f989e2514ed657d322fa18b",
+      "bytes": 172859
+    },
+    "results/multimodal/spoken/ground_spoken_future/dev.json": {
+      "sha256": "2f5c2f00db13bf9839460a601d374b4bc730efd3548a880559fa4bb4c10cc968",
+      "bytes": 7154
+    },
+    "results/multimodal/spoken/ground_spoken_future/dev.npz": {
+      "sha256": "8e53affc9bd0ccc7e8799df505e4988c146847216c2f436d6662497d79237503",
+      "bytes": 173382
+    }
+  }
+}
