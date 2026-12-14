@@ -2,6 +2,8 @@
 
 A shared number of coordinates says little about shared meaning. A stronger question is whether changing one property of a command produces a similar arrangement of points across very different inputs. We specified this test after the [timing study](modifiers.md), before extracting its geometry. It is an internal search for structure.
 
+[A later experiment](tempo.md#the-idea) constructs a timing plane from physical motion, then tests whether a spoken change and a silent demonstration can be added on that plane.
+
 ## Fixed questions
 
 Use the unmodified twelve-source encoder. It never saw the timing labels during JEPA fitting. It had received paired spoken and written inputs. Read its final 128-dimensional unit key directly, before the supervised timing readout. Analyze its 192-dimensional memory average separately. Never select a projection by how orderly it looks. Reserve the [84 new requests](normalization.md) for confirmation, including 72 motion requests and 12 declines. Exclude declines from geometry as there is no corresponding motion. Print the earlier 60 motion phrases separately.

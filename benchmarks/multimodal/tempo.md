@@ -65,3 +65,99 @@ The [training archive](../artifacts/multimodal-tempo.json) includes all 48 fitte
 On 64 development recordings, the hand-designed timing moments on the measured wrist coordinates reached 64 correct choices. On video, uncorrected distances between memory slots gave 40, local features 49 and pixels 42. Joint gave 54, 58 and 57 correct choices in seed order, compared with 17, 20 and 21 using shuffled wrist targets. Detail gave 63, 63 and 62. Simple gave 64, 64 and 63. Detail was selected on this small development split. Every learned filter had access to measured wrist travel during training.
 
 On the 80 development requests, averaged over the three fits, Complete reached 67.08% on speech and 67.08% on writing. Speech-only training reached 63.44% on speech and writing-only training reached 72.08% on writing. Separate reached 57.19% on speech and 61.67% on writing. This split includes only the four taught motion categories plus refusals.
+
+## Held-out results
+
+The registered correction improved the combined result from **28.87% to 40.33%**. The paired difference was **+11.46 percentage points** [8.27, 14.87]. This comparison isolates the extra temporal filter on previously unseen requests and reaches. Timing from raw pixels with the same size of learned filter scored 40.36%. There is no evidence here of a lead over that simpler input.
+
+The model got its pace from a spoken request, observed a silent demonstration filmed from the new viewpoint, then selected how to execute a different reach. The demonstrations all used normal speed. Only the execution required combining smoothness with a new pace. In the table below, the first two rows are the primary comparison. Every row uses the same 128 paired starts and 24 phrase families.
+
+| Pace and style evidence | Exact combination and endpoint |
+| --- | ---: |
+| Voice plus corrected video patches | **40.33%** |
+| Same inputs, no correction | 28.87% |
+| No demonstration | 20.64% |
+| Opposite style demonstrated | 0.88% |
+| Desired style supplied exactly | 40.47% |
+| Both fields stated in a single utterance | 28.62% |
+| Read pace only from speech and style only from video | 41.28% |
+| Use corrected pooled video features | 35.48% |
+| Use corrected wrist features | 40.13% |
+| Use measured wrist positions | 40.43% |
+| Use raw pixel changes | 32.29% |
+| Correct pixel changes and coordinates with one filter | 40.29% |
+| Correct pixel changes with a dedicated filter | 40.36% |
+
+- The gain over dropping the demonstration was 19.70 points [14.64, 24.71]. Swapping smooth and ordinary demonstration inputs almost eliminated correct choices. The two input streams contribute different information by construction.
+- The difference from the dedicated pixel correction was −0.02 points [−0.09, 0.04]. Exact style input gained only 0.14 points over the primary system. The spoken message and the rule combining its prediction with a demonstration remain important constraints.
+- Giving each sensor one explicit responsibility improved on addition by 0.94 points [0.48, 1.47]. With Separate in place of Complete, assigning fields explicitly reached 48.48%. Replacing the spoken request by writing with the original addition rule reached 50.12%.
+- With the original camera providing the demonstration and the new scene receiving the movement, Complete plus Detail achieved 39.72%, compared with 25.93% without correction.
+
+[Per-condition results](scores/tempo/compositions.csv) · [3,072 scene and phrase-family cells](scores/tempo/cells.csv) · [Intervals and all conditions](scores/tempo/summary.json)
+
+## Can language describe both attributes?
+
+Each column for all requests includes the 96 declines. The two missing combinations cover 192 of the 672 phrases. Counts in this table average the three fits and the four speech renderings or one written version. Single-input rows report only the channel used during fitting. Separate and Complete each have their own single-input controls.
+
+| Supervision and input | Speech, all | Speech, missing | Writing, all | Writing, missing |
+| --- | ---: | ---: | ---: | ---: |
+| Complete | 45.73% | 17.58% | 50.99% | 19.79% |
+| Complete, same channel alone | 43.79% | 14.80% | 52.23% | 23.26% |
+| Complete, local patches alone | 43.66% | 12.67% | 46.03% | 10.07% |
+| Complete, memory alone | 23.07% | 0.69% | 20.98% | 0.69% |
+| Separate | 44.12% | **41.06%** | 54.07% | **47.22%** |
+| Separate, same channel alone | 45.54% | 44.53% | 53.42% | 55.21% |
+| Separate, local patches alone | 46.74% | 38.50% | 52.28% | 46.01% |
+| Separate, memory alone | 23.15% | 18.66% | 20.83% | 15.10% |
+
+Teaching the fields separately helped on the withheld combinations by **23.48 points** [19.01, 28.17] for speech and **27.43 points** [21.35, 33.85] for writing. It reduced average spoken performance over all requests. Single-channel training scored higher than the shared readout on both withheld columns for Separate.
+
+Does adding writing help speech? Across all requests, Complete improved by 1.95 points [0.63, 3.25] while Separate lost 1.41 [−2.72, −0.11]. Adding speech changed writing by −1.24 [−3.32, 0.89] for Complete and +0.64 [−1.93, 3.27] for Separate. These are differences in readout training. Both rely on the same multimodal pretraining.
+
+**The refusal behavior is unreliable.** Complete declined 48.70% of spoken requests outside the interface and Separate declined 49.13%. These controls are experimental. They cannot be trusted to stop a physical robot.
+
+[Counts by exact rendering, code and fit](scores/tempo/language.csv) · [All seven categories including previous phrases](scores/tempo/summary.json)
+
+## What movement alone reveals
+
+For each split, 128 starts give 768 executions. Of these, 256 per split are the two missing combinations. These columns count exact recognition of one of six styles from an entire observed movement. Every signal uses the same two directions fitted to measured wrist travel. A style is chosen with no spoken or written cue.
+
+| Measurement | New, all | New, missing | Turn, all | Turn, missing |
+| --- | ---: | ---: | ---: | ---: |
+| Direct wrist coordinates | 100% | 100% | 100% | 100% |
+| Corrected shared wrist memory | 99.52% | 98.57% | 99.31% | 97.92% |
+| Corrected local wrist features | 95.23% | 85.68% | 95.57% | 86.72% |
+| Video memory | 50.13% | 23.44% | 55.99% | 30.08% |
+| Video memory, corrected | 71.79% | 41.80% | 80.69% | 57.68% |
+| Video memory, shuffled teacher | 19.18% | 0.78% | 18.92% | 1.30% |
+| Local video features | 60.29% | 26.17% | 69.53% | 39.84% |
+| Local video features, corrected | 81.29% | 45.31% | 85.24% | 55.73% |
+| Pixels and coordinates, shared correction on pixels | 91.97% | 77.08% | 94.10% | 82.42% |
+| Pixels with dedicated correction | 97.40% | 92.58% | 98.26% | 94.79% |
+
+For local video features the correction improved missing combinations on Turn by 15.89 points [10.94, 20.83]. Errors concentrate at high speed. For fast smooth in New, 342 of 384 decisions across three fits chose fast plain, and 42 were correct. On Turn the corresponding counts were 314 and 70. These are repeated decisions on 128 physical trajectories per split. On the same fast smooth recordings the wrist positions support perfect recognition. Distortion of the timing estimate depends on sensor and rate.
+
+All 1,536 new reaches finished within 1.36 mm of the supplied target. In all 768 matched comparisons, smoothing reduced RMS change of executed velocity and **increased peak speed**. A steadier reach at equal duration can have a faster middle. All 92,160 held-out simulator commands, including positioning, and 44,544 RGB frames passed replay. Recomputing the controller on 192 held-out reaches matched every command.
+
+[All reaches](scores/tempo/reaches.csv) · [Motion confusion tables](scores/tempo/recognition.csv) · [Held-out traces and predictions](../artifacts/multimodal-tempo-test.json)
+
+## Reproduce the comparison
+
+Use the unified Python environment and the [packing dependencies](../../docs/packing.md). Download the motor model, the fitted readouts and the held-out archive. No rendering or speech synthesis is needed for the first two audits.
+
+```bash
+python tools/artifacts.py fetch multimodal-motor multimodal-tempo multimodal-tempo-test
+python -m experiments.multimodal.tempo_lock
+python -m experiments.multimodal.tempo_report
+python -m experiments.multimodal.tempo_forecasts check paired previous check_movement new turn
+```
+
+The report checks the registration and action receipts, then regenerates the tables from submitted predictions. The forecasts command repeats readout inference on cached features and compares every output within a small floating-point tolerance. To run the frozen encoder on the recordings again, run both sensor commands below. The last command uses the [same eSpeak NG installation](modifiers.md) and regenerates each request and its features. Exact feature digests can depend on platform. The release features used CPU PyTorch 2.8 on Apple silicon.
+
+```bash
+python -m experiments.multimodal.tempo_sensors teach check new turn
+python -m experiments.multimodal.tempo_detail teach check new turn
+python -m experiments.multimodal.tempo_words teach check paired previous
+```
+
+For a full physics audit use the simulator versions in [the protocol](../../experiments/packing/protocol.py) with the EGL renderer. Run `python -m experiments.multimodal.tempo_capture replay teach check new turn --workers 4`. Use `capture` in a separate directory without existing reach files to generate actions. Keep the teaching and development material in place for the two test partitions. New fits belong in a separate research checkout without the original registration and output files. After generating and replaying teaching and development examples, run the two sensor commands with `teach check`, generate `tempo_words teach check`, then fit `tempo_rate` on CPU and `tempo_request --device cuda` with `CUBLAS_WORKSPACE_CONFIG=:4096:8`. Create a new registration with `tempo_lock --seal` before generating any held-out data. A refit can give different weights and has a separate identity.

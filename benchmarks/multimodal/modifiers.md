@@ -6,6 +6,8 @@
 
 [Reserved results](#reserved-results) · [Use a voice recording or an agent](#try-the-editable-interface)
 
+[Follow-up on a 3D simulated arm](tempo.md#held-out-results) · Combine a pace by voice with the style of a different reach on video.
+
 ## Design
 
 Start from the published `shared12_s0`, a frozen 4,436,016-parameter model. Keep it fixed for vision, language, speech and motion prediction. Fit a small supervised readout for the modifier. Disclose its training phrases, architecture, inputs and size. At evaluation, read the goal from a separate, fixed written direction. Supply one modifier either as UTF-8 text or as a complete synthesized utterance. The voice path receives the waveform alone. A separate language model can propose a structured edit as an additional comparison.

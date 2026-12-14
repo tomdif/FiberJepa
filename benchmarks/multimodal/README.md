@@ -2,6 +2,8 @@
 
 **[Start with the thirteen-source checkpoint](thirteen.md).** This 5M-parameter model improved image-goal success by 9.86 points on 1,024 new episodes and used both stereo sound and camera input. It lost 7.98 points on human speech to text retrieval. [Predict from a file](json.md) · [All results and controls](integration.md) · [Compare motor paths from one observation](trajectory.md) · [Seven-system motion experiment](motor.md)
 
+[**A spoken pace and a silent example**](tempo.md#held-out-results) · Joint timing and language readouts improved a custom combination test by 11.46 points to 40.33%. A small model reading pixel changes tied. The [two missing language combinations](tempo.md#can-language-describe-both-attributes) benefited from teaching only one attribute at a time.
+
 The longer walkthrough below uses the original eleven-source network. Each study links to the exact weights it used.
 
 [Combine sight and speech](composition.md#results) · [Fresh colors and camera shifts](contrast.md#results) · [A common command map](potential.md) · [Fine turns on new speakers](radial.md#results) · [Turn a spoken command inside one predictor](geometry.md) · [Edit speed and smoothness with speech](modifiers.md#reserved-results) · [Do separate encoders find the same shapes?](independent.md#results) · [What changes with two descriptions per picture?](paired-descriptions.md#results-on-development-photos)
