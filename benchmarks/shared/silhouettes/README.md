@@ -47,6 +47,8 @@ The [practice generator](experience.md) produced 65,536 pushes and 1,638,400 com
 
 [Training plan](training.md) · [All commands and resets](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-silhouettes-training.zip) · [Archive manifest](../../artifacts/unified-silhouettes-training.json) · [Per-batch camera and feature digests](camera.json)
 
+A second host independently replayed all 65,536 practice trajectories. All 128 groups reproduced the recorded frame and contact digests. The [receipt](independent.json) lists the software versions and each comparison. This checks data generation, without measuring model accuracy.
+
 The download stores numerical inputs and image checksums. Use the pinned simulator to regenerate the RGB frames. The learner uses only the measured visual features and commands. To check the collection without a simulator, run the following commands.
 
 ```bash

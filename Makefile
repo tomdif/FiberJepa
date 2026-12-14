@@ -78,6 +78,7 @@ evidence:
 	$(PYTHON) -m experiments.shared.outline_pilot verify
 	$(PYTHON) -m experiments.shared.silhouette_probe verify
 	$(PYTHON) -m experiments.shared.silhouette_cache verify
+	$(PYTHON) -m experiments.shared.silhouette_evidence receipt
 	$(PYTHON) -m experiments.shared.silhouette_cases audit
 	$(PYTHON) -m experiments.shared.silhouette_retain --offline
 	$(PYTHON) -m experiments.shared.silhouette_models report
