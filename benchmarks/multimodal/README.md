@@ -1,5 +1,7 @@
 # Fiber-JEPA Multimodal
 
+[Thirteen-source experiment](integration.md) · [Robot instructions as speech and text](narration.md#development-results) · [Consistency on new cameras](relations.md#results)
+
 [Model card](model-card.md) · **[Python interface](predictor.md)** · **[Read the held-out results](results.md)** · [Download and run the model](#run-the-released-checkpoint) · [Three-seed comparison](scores/shared.csv) · [Data and controls](#training-on-eleven-sources)
 
 One checkpoint reads any available combination of two camera views, measured robot state, contact or force, previous commands, phone or watch motion, speech and text. A shared predictor answers questions such as “Which instruction describes this scene?”, “Where will this arm be in eight samples?” or “Which command sequence is most likely to move the object?” Each output includes an embedding. The numeric readout also estimates physical quantities.
