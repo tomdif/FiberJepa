@@ -1,0 +1,321 @@
+{
+  "protocol": "04f1fcf67e53c133a642e070b42b71f7f37e0b9e848f7e4105a91e7e6380b717",
+  "models": {
+    "limit8_s0": {
+      "name": "limit8_s0",
+      "model": "876e64985975e88593ee1699ead409f0f1a24158a092b18da042dfed2907110a",
+      "train": "8fb7c5eed5315b02cdd7df2512d1bb2a768ff56bc7b64ed9a3fad796e536bac7",
+      "parameters": 4436016,
+      "settings": {
+        "config": {
+          "width": 192,
+          "heads": 6,
+          "depth": 4,
+          "slots": 12,
+          "latent": 128,
+          "order": 7,
+          "max_steps": 64,
+          "decoder_depth": 2,
+          "motion": true,
+          "stereo": true,
+          "response": true,
+          "aggregate": false
+        },
+        "size": "small",
+        "steps": 26624,
+        "bs": 128,
+        "lr": 0.0004,
+        "seed": 0,
+        "variant": "fiber",
+        "reciprocal": true,
+        "clip": 8.0,
+        "probe": 64,
+        "mapped": true,
+        "precision": "bf16",
+        "repacked": false,
+        "torch": "2.8.0+cu128",
+        "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+      },
+      "source": {
+        "fiber/multimodal/__init__.py": "ef395342a3753f981317352bf36e882ea68a453af73946ee249d54dadaab8228",
+        "fiber/multimodal/actions.py": "99cd1592410b88803d0334228629b313369277e2acbb3a98ffe7b807fac0ed5f",
+        "fiber/multimodal/features.py": "95810e429cfbd501cb6d073733eb0022a56e1cfde202bbf27fb7c3a7259b9d06",
+        "fiber/multimodal/inference.py": "9f23aebb9d3567d86743e62b3ca662ee9f3e7d6f9ae51cc171f85bc9e21b40bf",
+        "fiber/multimodal/layers.py": "589445757c63331a084f1a281a316494f189f732f0898865e13d3dd480ae5e38",
+        "fiber/multimodal/model.py": "95c98dac170a4d22f03b1d049eb9b7c260ebfec552b06ebe298f969faf509dc6",
+        "fiber/multimodal/response.py": "72451eeef32629e05f0139d52ccb4282f814daed0055f4e3e794d3a60ca9881c",
+        "fiber/multimodal/signals.py": "58b3167b0ca4c266c3d754dcd7449f47fbbfb29a3c6c4412534385525360271b",
+        "fiber/multimodal/stereo.py": "7129d4299d1a8af3b61cb3f2af2d7fda21013cb8c1cc9c429fc6cd2cf2848ae7",
+        "fiber/multimodal/streaming.py": "bd1671ecaebd6f68b04a09babb17b0547b7ff1b8eb0621742b44a2c3dbbe88ba",
+        "experiments/multimodal/download.py": "62ffb42ebae2dcf6ffa41312a5cea5ce6ecaf7e03a0a4966a205075b7e83c19d",
+        "experiments/multimodal/robot_data.py": "cc0ef62887cc6b2f16238f64f9f7fb1c3c46a7fe289b2120cdf46bea68b9b9e9",
+        "experiments/multimodal/objective.py": "a09110ac7cdec056b19c9303622d50bf348c5fb6d580fd6305b4c0f5cda49b88",
+        "experiments/multimodal/streams.py": "8fa4c208988568d8816c469b4a5bd19d24e7ff75b8061d2423372ce2aafed1dd",
+        "experiments/multimodal/train.py": "9a5e373b1e9fbe0be8fdeb9900088dec66afc9a6d2463d51a68465bac234dcbf",
+        "experiments/multimodal/intent.py": "465d1796b1ac44105b144af12f8e656ed04ccf48df39546fca45d42055d60e31",
+        "experiments/multimodal/storage.py": "ac7bc05d69102c107a6c41c4d85ffcb829081ed4a82501df996127defc2b5bf2"
+      },
+      "training": {
+        "pusht": "8d7a5ebfe4ecc4e6388adbec4b5c427b7b5081acbb09a41e35ec23fb6d8de057",
+        "tworoom": "adb32da9cfe158d7694488009f279705da52e8e600916fb63767caedc0ad6567",
+        "reacher": "5ea997033484f6859a08d1e7dce0840332b98150f1c15a4f2817f3d03e822cd0",
+        "cube": "4a7f5228d229a760bb7b0c624d879a1c04b7fe8dfd5d63611bb1e0c26a43f412",
+        "libero": "9a847bc936a33dd3baeb34c69e6cfde38c4573ee50d950039c490736842fd3fc",
+        "droid": "9bdf82b9eb9429bca118ce0d69e07f1e68bcd1d2962091bb4ee0968951277d20",
+        "shear": "cc086f066ddcaf74910232dab57bc21b60fa9a3836e5d8c18b55c6344814f088",
+        "speech": "62843c35d659f9acf1bde84cea2db86466f2f72aeb2bc07a390915506244ab49",
+        "soundact": "5ea37c5c10e3e12bb76e53675ce4fdf70f996102a89d5408672aae5cbb7fca60",
+        "cria": "154cd80a15bd7fb4b95d89134da21492c15ea893817ace3b4e6eacc9bda4422e",
+        "wisdm": "5d587d00395fa0d48f86826a2fb817f10522d2874847672ddc8694eb6e0c90e9",
+        "explore": "1955a548f41337c0ca1b20328f4a927da101873cc2044835bae407850f7fc3b9"
+      },
+      "trace": {
+        "loss": {
+          "pusht": {
+            "steps": 1024,
+            "window": 128,
+            "first": 5.008139470592141,
+            "last": 1.014984049834311
+          },
+          "tworoom": {
+            "steps": 1024,
+            "window": 128,
+            "first": 3.905389416962862,
+            "last": 1.443627049215138
+          },
+          "reacher": {
+            "steps": 1024,
+            "window": 128,
+            "first": 3.935334274545312,
+            "last": 1.0359606691636145
+          },
+          "cube": {
+            "steps": 2048,
+            "window": 128,
+            "first": 4.933813881129026,
+            "last": 1.4833093024790287
+          },
+          "libero": {
+            "steps": 3072,
+            "window": 128,
+            "first": 5.929962545633316,
+            "last": 0.6850344934500754
+          },
+          "droid": {
+            "steps": 2048,
+            "window": 128,
+            "first": 3.4344269689172506,
+            "last": 1.448490809649229
+          },
+          "shear": {
+            "steps": 2048,
+            "window": 128,
+            "first": 5.070358315482736,
+            "last": 2.083391869440675
+          },
+          "speech": {
+            "steps": 4096,
+            "window": 128,
+            "first": 5.0820237174630165,
+            "last": 0.3047315099975094
+          },
+          "soundact": {
+            "steps": 2048,
+            "window": 128,
+            "first": 4.305048909038305,
+            "last": 0.9951498974114656
+          },
+          "cria": {
+            "steps": 2048,
+            "window": 128,
+            "first": 3.9684557765722275,
+            "last": 1.05069773318246
+          },
+          "wisdm": {
+            "steps": 2048,
+            "window": 128,
+            "first": 4.909753531217575,
+            "last": 2.079649167135358
+          },
+          "explore": {
+            "steps": 4096,
+            "window": 128,
+            "first": 5.695324402302504,
+            "last": 1.76522561814636
+          }
+        },
+        "clipped": 1969,
+        "norm_median": 3.7552744150161743,
+        "norm_p99": 15.164913215637222,
+        "norm_max": 59.039791107177734,
+        "probes": {
+          "clip": 8.0,
+          "period": 64,
+          "samples": 418,
+          "median": 0.0004661960410885513,
+          "p99": 0.000922594180447049,
+          "maximum": 0.001009414903819561,
+          "last": 9.271134331356734e-05
+        }
+      }
+    },
+    "limitfree_s0": {
+      "name": "limitfree_s0",
+      "model": "74bbe8fa9c6817ce7fbefa587e6f5f1bea60c80aa80a2a66ece3197b4b991d43",
+      "train": "0536dfea3bab0e05e366aa32520e5ed1475b5af2ae733e7e3689d84eb11f94ab",
+      "parameters": 4436016,
+      "settings": {
+        "config": {
+          "width": 192,
+          "heads": 6,
+          "depth": 4,
+          "slots": 12,
+          "latent": 128,
+          "order": 7,
+          "max_steps": 64,
+          "decoder_depth": 2,
+          "motion": true,
+          "stereo": true,
+          "response": true,
+          "aggregate": false
+        },
+        "size": "small",
+        "steps": 26624,
+        "bs": 128,
+        "lr": 0.0004,
+        "seed": 0,
+        "variant": "fiber",
+        "reciprocal": true,
+        "clip": 1e+30,
+        "probe": 64,
+        "mapped": true,
+        "precision": "bf16",
+        "repacked": false,
+        "torch": "2.8.0+cu128",
+        "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+      },
+      "source": {
+        "fiber/multimodal/__init__.py": "ef395342a3753f981317352bf36e882ea68a453af73946ee249d54dadaab8228",
+        "fiber/multimodal/actions.py": "99cd1592410b88803d0334228629b313369277e2acbb3a98ffe7b807fac0ed5f",
+        "fiber/multimodal/features.py": "95810e429cfbd501cb6d073733eb0022a56e1cfde202bbf27fb7c3a7259b9d06",
+        "fiber/multimodal/inference.py": "9f23aebb9d3567d86743e62b3ca662ee9f3e7d6f9ae51cc171f85bc9e21b40bf",
+        "fiber/multimodal/layers.py": "589445757c63331a084f1a281a316494f189f732f0898865e13d3dd480ae5e38",
+        "fiber/multimodal/model.py": "95c98dac170a4d22f03b1d049eb9b7c260ebfec552b06ebe298f969faf509dc6",
+        "fiber/multimodal/response.py": "72451eeef32629e05f0139d52ccb4282f814daed0055f4e3e794d3a60ca9881c",
+        "fiber/multimodal/signals.py": "58b3167b0ca4c266c3d754dcd7449f47fbbfb29a3c6c4412534385525360271b",
+        "fiber/multimodal/stereo.py": "7129d4299d1a8af3b61cb3f2af2d7fda21013cb8c1cc9c429fc6cd2cf2848ae7",
+        "fiber/multimodal/streaming.py": "bd1671ecaebd6f68b04a09babb17b0547b7ff1b8eb0621742b44a2c3dbbe88ba",
+        "experiments/multimodal/download.py": "62ffb42ebae2dcf6ffa41312a5cea5ce6ecaf7e03a0a4966a205075b7e83c19d",
+        "experiments/multimodal/robot_data.py": "cc0ef62887cc6b2f16238f64f9f7fb1c3c46a7fe289b2120cdf46bea68b9b9e9",
+        "experiments/multimodal/objective.py": "a09110ac7cdec056b19c9303622d50bf348c5fb6d580fd6305b4c0f5cda49b88",
+        "experiments/multimodal/streams.py": "8fa4c208988568d8816c469b4a5bd19d24e7ff75b8061d2423372ce2aafed1dd",
+        "experiments/multimodal/train.py": "9a5e373b1e9fbe0be8fdeb9900088dec66afc9a6d2463d51a68465bac234dcbf",
+        "experiments/multimodal/intent.py": "465d1796b1ac44105b144af12f8e656ed04ccf48df39546fca45d42055d60e31",
+        "experiments/multimodal/storage.py": "ac7bc05d69102c107a6c41c4d85ffcb829081ed4a82501df996127defc2b5bf2"
+      },
+      "training": {
+        "pusht": "8d7a5ebfe4ecc4e6388adbec4b5c427b7b5081acbb09a41e35ec23fb6d8de057",
+        "tworoom": "adb32da9cfe158d7694488009f279705da52e8e600916fb63767caedc0ad6567",
+        "reacher": "5ea997033484f6859a08d1e7dce0840332b98150f1c15a4f2817f3d03e822cd0",
+        "cube": "4a7f5228d229a760bb7b0c624d879a1c04b7fe8dfd5d63611bb1e0c26a43f412",
+        "libero": "9a847bc936a33dd3baeb34c69e6cfde38c4573ee50d950039c490736842fd3fc",
+        "droid": "9bdf82b9eb9429bca118ce0d69e07f1e68bcd1d2962091bb4ee0968951277d20",
+        "shear": "cc086f066ddcaf74910232dab57bc21b60fa9a3836e5d8c18b55c6344814f088",
+        "speech": "62843c35d659f9acf1bde84cea2db86466f2f72aeb2bc07a390915506244ab49",
+        "soundact": "5ea37c5c10e3e12bb76e53675ce4fdf70f996102a89d5408672aae5cbb7fca60",
+        "cria": "154cd80a15bd7fb4b95d89134da21492c15ea893817ace3b4e6eacc9bda4422e",
+        "wisdm": "5d587d00395fa0d48f86826a2fb817f10522d2874847672ddc8694eb6e0c90e9",
+        "explore": "1955a548f41337c0ca1b20328f4a927da101873cc2044835bae407850f7fc3b9"
+      },
+      "trace": {
+        "loss": {
+          "pusht": {
+            "steps": 1024,
+            "window": 128,
+            "first": 4.997705100104213,
+            "last": 1.0339712467975914
+          },
+          "tworoom": {
+            "steps": 1024,
+            "window": 128,
+            "first": 4.028968730941415,
+            "last": 1.457763696089387
+          },
+          "reacher": {
+            "steps": 1024,
+            "window": 128,
+            "first": 4.060367975383997,
+            "last": 1.0644832602702081
+          },
+          "cube": {
+            "steps": 2048,
+            "window": 128,
+            "first": 5.046858554705977,
+            "last": 1.489395497366786
+          },
+          "libero": {
+            "steps": 3072,
+            "window": 128,
+            "first": 5.939770169556141,
+            "last": 0.6930797784589231
+          },
+          "droid": {
+            "steps": 2048,
+            "window": 128,
+            "first": 3.507993306964636,
+            "last": 1.4565488658845425
+          },
+          "shear": {
+            "steps": 2048,
+            "window": 128,
+            "first": 5.119059847667813,
+            "last": 2.0779676688835025
+          },
+          "speech": {
+            "steps": 4096,
+            "window": 128,
+            "first": 5.122373532503843,
+            "last": 0.31329261453356594
+          },
+          "soundact": {
+            "steps": 2048,
+            "window": 128,
+            "first": 4.431001340970397,
+            "last": 1.0244805365800858
+          },
+          "cria": {
+            "steps": 2048,
+            "window": 128,
+            "first": 4.061013078317046,
+            "last": 1.0635401257313788
+          },
+          "wisdm": {
+            "steps": 2048,
+            "window": 128,
+            "first": 4.931264638900757,
+            "last": 2.1083124643191695
+          },
+          "explore": {
+            "steps": 4096,
+            "window": 128,
+            "first": 5.735854651778936,
+            "last": 1.7890372034162283
+          }
+        },
+        "clipped": 0,
+        "norm_median": 3.766507863998413,
+        "norm_p99": 13.445162439346316,
+        "norm_max": 40.33424377441406,
+        "probes": {
+          "clip": 1e+30,
+          "period": 64,
+          "samples": 418,
+          "median": 0.00046004666364751756,
+          "p99": 0.0008825812075519934,
+          "maximum": 0.0010356528218835592,
+          "last": 8.947896276367828e-05
+        }
+      }
+    }
+  }
+}
