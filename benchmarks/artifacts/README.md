@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-162 ZIP archives contain **97,150 files** including **329 PyTorch checkpoints**. Downloading all of them takes 9,816.5 MB. The installed files occupy 13.70 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+163 ZIP archives contain **97,486 files** including **329 PyTorch checkpoints**. Downloading all of them takes 9,854.2 MB. The installed files occupy 13.83 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -178,6 +178,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [unified-placement](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-placement.zip) | 16.2 | 96 | Sixteen fixed scores on 384 practice tasks with three fits. Every command of all 18,432 trials | [SHA-256](unified-placement.json) |
 | [unified-public](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-public.zip) | 5.1 | 204 | The unified controller under two observation frequencies on three H-JEPA task panels and three public LeWM protocols on four tasks. All 8,700 action sequences and replay receipts | [SHA-256](unified-public.json) |
 | [unified-ranks](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-ranks.zip) | 18.1 | 240 | Predictions for all 492,288 fixed development paths under each of five contact training conditions, including first-choice ranks and terminal angle forecasts | [SHA-256](unified-ranks.json) |
+| [unified-regression](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-regression.zip) | 37.7 | 336 | 53,850 historical repeats across 5 domains using the same combined checkpoints at both camera rates plus reference timing. Includes command histories and replay receipts | [SHA-256](unified-regression.json) |
 | [unified-resets](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-resets.zip) | 8.6 | 288 | Closed-loop checks under six initializations of all 50 familiar PushT tasks. Every command and replay receipt across 7,200 tests | [SHA-256](unified-resets.json) |
 | [unified-response](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-response.zip) | 19.9 | 144 | RGB response calibration on 256 practice scenes, three actuator settings, eight policies and three fits. All 18,432 sequences, effective command digests and replay receipts | [SHA-256](unified-response.json) |
 | [unified-retries](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-retries.zip) | 5.1 | 48 | All 6,144 action traces for 16 registered alternative partitions of the retry window on development episodes | [SHA-256](unified-retries.json) |
