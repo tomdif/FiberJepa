@@ -66,7 +66,7 @@ Each row has 400 starts. The two columns headed “Blocks” ignore wrist height
 | Pairs | 100 | 13 | 8 | 72 | 27 |
 | Towers | 99 | 99 | 96 | 96 | 20 |
 
-On both sizes, 287 full checks failed solely on wrist height for GripJEPA. The controller withdraws higher over tall structures and allows too little headroom on both flat tasks. On 32 cubes the median minimum wrist height during the check was 105.43 mm, below the 120 mm requirement. The [withdrawal test](withdraw.md) isolates this mechanism on fresh arrangements. Even a perfect withdrawal cannot fix the remaining placement errors by itself.
+On both sizes, 287 full checks failed solely on wrist height for GripJEPA. The controller withdraws higher over tall structures and allows too little headroom on both flat tasks. On 32 cubes the median minimum wrist height during the check was 105.43 mm, below the 120 mm requirement. The [withdrawal test](withdraw.md#results) isolates this mechanism on fresh arrangements. Raising the wrist increased the 40 mm score from 113 to 399 on those 400 starts. Even a perfect withdrawal cannot fix the remaining placement errors by itself.
 
 ### Two distinct timeouts
 

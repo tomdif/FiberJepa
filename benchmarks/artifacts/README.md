@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-247 ZIP archives contain **113,727 files** including **549 PyTorch checkpoints**. Downloading all of them takes 13,820.6 MB. The installed files occupy 19.89 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+248 ZIP archives contain **113,967 files** including **549 PyTorch checkpoints**. Downloading all of them takes 13,886.5 MB. The installed files occupy 19.96 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -153,6 +153,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [packing-dense-32](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-dense-32.zip) | 66.6 | 240 | Fresh layouts with 32 cubes, both response models, 800 rollouts with grading traces and replay checks | [SHA-256](packing-dense-32.json) |
 | [packing-lights](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-lights.zip) | 6.4 | 482 | 4x6 Lights Out with reversible operators, learned poses, 1,600 episodes including all decisions, intermediary light states, commands and replay checks | [SHA-256](packing-lights.json) |
 | [packing-supports](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-supports.zip) | 21.5 | 840 | Two support rules, 1,000 native tower starts and 400 noisy goal starts, all command sequences and playback receipts | [SHA-256](packing-supports.json) |
+| [packing-withdraw](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-withdraw.zip) | 65.8 | 240 | 400 further paired 32-cube starts, original and raised withdrawals, grading traces and replay receipts | [SHA-256](packing-withdraw.json) |
 | [paired-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paired-runs.zip) | 113.5 | 16 | Matched eight-cube runs, including action arrays, call times, goal and initial hashes | [SHA-256](paired-runs.json) |
 | [pro-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/pro-controls.zip) | 33.7 | 51 | Development-only Push-T Pro training controls and all proposal traces | [SHA-256](pro-controls.json) |
 | [radio-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/radio-models.zip) | 0.1 | 2 | R1Pro arm prediction, fitted link geometry and two residual networks trained on public demonstrations | [SHA-256](radio-models.json) |
