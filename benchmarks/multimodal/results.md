@@ -30,6 +30,10 @@ Compared with the matched mean-only fit, keeping command order added **25.39 per
 
 The [comparison with other ordered inputs](order.md) is complete. Ordinary chronological commands gave 1,005 correct spoken decisions. Adding signed area gave 1,011. The primary had better CRIA translation accuracy than the two chronological versions, while chronological input with area won on cart ordering at the original friction.
 
+## What happens with an image goal?
+
+In a [follow-up with the same architecture](practice.md#what-happened), adding goals at several distances reduced closed-loop success under the registered rule, from **167 to 143 of 256** starts. Using the learned action proposal directly gave 212 with the same new weights. Repeating its mean gave 207. These comparisons used only current and goal images, a fresh view every four commands and a limit of 50. They concern a separate continuation of the eleven-source model.
+
 ## Does order matter outside the room?
 
 The [sliding experiment](data.md#observation-rules) has no image input. Two control sequences have the same sum, multiset and final command. The moving pad returns to the same position. Friction can leave the cart in different places. The model predicts which command order moves it farther. A tied ordering earns half credit.

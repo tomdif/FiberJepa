@@ -6,6 +6,47 @@ The [pilot](goals.md) exposed a weakness. When a goal was 25 commands away, the 
 
 This plan follows the development pilot and the earlier forecast benchmarks. The new starts are from the same test episodes used for forecast evaluation. Their closed-loop outcomes were unseen when choosing the comparison. Training had begun and a short run had exercised the simulator interface on development examples. This is a follow-up experiment on familiar sources. Generalization to a new robot remains a separate question.
 
+## What happened
+
+**The primary comparison failed.** With the combined decision rule, long-distance practice and slot differences solved **143/256** held-out starts. The parent solved **167/256**. That is −9.38 percentage points with a 95% matched interval of −15.23 to −3.52. The new policy gained 27 starts and lost 51. Simply repeating the original training gave 181 successes.
+
+**The same trained weights did much better when we took the actions they proposed directly.** This was a secondary comparison among six rules. It needs a separate replication. We keep the original primary comparison above.
+
+| Fit, test starts | Combined / 256 | Direct inverse / 256 | Repeat mean / 256 | Image score / 256 | Fixed mean / 256 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Parent | 167 | 156 | 165 | 131 | 130 |
+| Continue original training | 181 | 158 | 175 | 144 | 140 |
+| Short goals, slot differences | 164 | 195 | 189 | 139 | 144 |
+| Mixed distances, compact cue | 156 | 195 | 198 | 140 | 150 |
+| Mixed distances, slot differences | **143** | **212** | 207 | 150 | 163 |
+
+The largest change came on Reacher. The direct policy solved 54/64 and the combined policy solved 13/64 with the same weights. In 74 of the 256 paired cases, the direct proposal worked and the combined choice failed. The reverse happened five times. Both policies replan, so we cannot attribute the whole loss to the first decision.
+
+| Policy | PushT | TwoRoom | Reacher | Cube | By 8 | By 15 | By 25 | By 50 | Mean commands, failures at 50 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Zeros | 0 | 7 | 0 | 36 | 39 | 40 | 41 | 43 | 42.20 |
+| Parent, combined | 17 | 61 | 44 | 45 | 89 | 139 | 160 | 167 | 23.29 |
+| Mixed distances and slots, combined | 16 | 59 | 13 | 55 | 73 | 107 | 137 | 143 | 27.62 |
+| Mixed distances and slots, direct | 38 | 64 | 54 | 56 | 60 | 102 | 180 | 212 | 21.21 |
+| Short goals and slots, direct | 27 | 61 | 63 | 44 | 87 | 169 | 192 | 195 | 19.10 |
+
+Each simulator column counts successes out of 64 by command 50. The four budget columns pool all 256 starts. A large share of Cube goals already count as solved on zero commands after stepping the simulator. The direct mixed-distance model solved 170 goals that zeros missed and missed one that zeros solved. Repeating the predicted mean came within five successes of the full direct proposal. These results give limited support for command shape as the cause of the gain. Short goals helped at tight deadlines.
+
+On development examples, the mixed-distance slot model also lost with the combined rule (132 vs 167 for the parent) and gained with the direct rule (204 vs 160). We examined the held-out breakdown before choosing a new primary comparison.
+
+### Did earlier skills survive?
+
+The slot model got 98.05% of spoken room decisions and 93.81% of isolated words correct, compared with 98.24% and 93.54% for the parent. Its measured arm-position error on the full SoundAct windows was 3.48 cm against 3.58 cm. The replay-only model got 3.46 cm. These are single-seed observations. [All retention and transfer rows](scores/practice.csv) · [Matched comparisons](scores/paired/practice_slots_vs_unified_s0.json)
+
+[Development counts and starts](goals/practice_dev.json) · [Test counts, starts and intervals](goals/practice_test.json) · [Four trained models and traces](../artifacts/multimodal-practice.json) · [Recorded simulator commands and checksums](../artifacts/multimodal-goals.json) · [Scoring code](../../experiments/multimodal/practice_report.py)
+
+To check the published counts with the original files, fetch the parent, practice weights and rollout archives, then run the report without writing. The simulator is needed only to check each recorded trajectory against a new reset.
+
+```bash
+python tools/artifacts.py fetch multimodal multimodal-practice multimodal-goals-dev multimodal-goals
+python -m experiments.multimodal.practice_report
+```
+
 ## One inverse query
 
 Two independently observed scenes share an encoder. Use the embedding of the desired observation as an instruction. For the detailed comparison, subtract each current scene slot from the corresponding desired slot, then make these differences available to the decoder alongside the current slots. Which positions are useful is learned. No goal positions, measurement anchors, or actuator masks pass directly from the goal to the numeric readout.
