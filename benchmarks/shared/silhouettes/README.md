@@ -40,3 +40,40 @@ python tools/artifacts.py fetch unified-hindsight unified-rollout-models
 python -m experiments.shared.silhouette_pilot
 python -m experiments.shared.silhouette_probe rebuild
 ```
+
+## Extra experience and controls
+
+The [practice generator](experience.md) produced 65,536 pushes and 1,638,400 commands. The camera encoder processed 1,703,936 images including the resets. A reported contact occurred in 65,379 trajectories, over 698,455 simulation steps. We retained the other 157 trajectories too. The nearest match to the four sorted rectangle side lengths of each evaluation body still differed by at least 0.692 table units in one dimension. The new training collection deliberately includes similar bodies.
+
+[Training plan](training.md) · [All commands and resets](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-silhouettes-training.zip) · [Archive manifest](../../artifacts/unified-silhouettes-training.json) · [Per-batch camera and feature digests](camera.json)
+
+The download stores numerical inputs and image checksums. Use the pinned simulator to regenerate the RGB frames. The learner uses only the measured visual features and commands. To check the collection without a simulator, run the following commands.
+
+```bash
+python tools/artifacts.py fetch unified-silhouettes-training
+python -m experiments.shared.silhouette_evidence verify
+python -m experiments.shared.silhouette_evidence resample
+python -m experiments.shared.silhouette_cases audit
+python -m experiments.shared.silhouette_retain --offline
+```
+
+The archive check verified every byte of all 128 files against the release and the camera ledger. In an additional resampling check on Apple silicon with NumPy 2.2.6 all commands and seeds matched the Linux run exactly. Arithmetic in the generator gave differences up to 8.89 × 10⁻¹⁶ for the physical parameters and 1.71 × 10⁻¹³ for the initial states. Exact replay uses the stored doubles. The original production check (`python -m experiments.shared.silhouette_cache raw`) requires bitwise equality even for computed doubles and fails on this Mac. The portable verifier preserves the exact file and camera hashes.
+
+To repeat training, start from a clean output directory with the [original caches](../hindsight/README.md#reproduction), [additional training windows](../rollout/README.md#reproduce) and [evaluation environment](../../../requirements/evaluation.txt). Allow about 65 GB of local space for images and measurements in addition to the earlier training caches. Exact feature hashes can depend on the recorded GPU and software.
+
+```bash
+python tools/artifacts.py fetch unified-v2-models
+python -m experiments.shared.silhouette_evidence replay --save-rgb
+python -m experiments.shared.silhouette_cache raw
+python -m experiments.shared.silhouette_cache encode
+python -m experiments.shared.silhouette_cache cache
+for seed in 0 42 3072
+do
+    for condition in repeat varied signed
+    do
+        python -m experiments.shared.silhouette_fit "$condition" --seed "$seed"
+    done
+done
+```
+
+The [new physical tasks](tasks) include 2,048 pushing tasks selected from 178,639 draws, 1,024 navigation tasks and 1,024 archive examples. Each of 512 L-shaped goals has a mirror test. [Independent replay](../../../experiments/shared/silhouette_mirror.py) recovered the same first success for all 512 mirrored reference paths. These are checks on the evaluator. They do not measure policy performance.
