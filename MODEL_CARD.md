@@ -1,5 +1,7 @@
 # Fiber-JEPA model cards
 
+**[Fiber-JEPA Multimodal, thirteen sources](benchmarks/multimodal/thirteen.md)** is the default for local file prediction. The [same 4,998,714 parameters](benchmarks/multimodal/integration.md) serve robot and sensor forecasting, spoken and written retrieval and image-goal simulation.
+
 **[Fiber-JEPA Multimodal Small](benchmarks/multimodal/model-card.md)** is the shared predictive model for speech, images, text, actions, motion and contact. Its 4,436,016 parameters serve all eleven training sources. See [inputs and outputs](benchmarks/multimodal/model-card.md#observation-and-prediction-contract), [training and limitations](benchmarks/multimodal/model-card.md#learning-and-evaluation) and [held-out results](benchmarks/multimodal/results.md).
 
 The rest of this page covers the earlier visual pushing models, which have separate checkpoints, planners and evaluation protocols.

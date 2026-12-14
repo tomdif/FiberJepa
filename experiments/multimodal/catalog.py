@@ -26,6 +26,7 @@ RELEASED = (
     "sphere",
     "continual",
     "caption_scale",
+    "integration",
 )
 
 
@@ -239,7 +240,7 @@ def main():
     duplex_check.verify(index)
     unfamiliar_sensors(index)
     fits = sum(study(w, index) for w in RELEASED)
-    for group in ("temporal", "paths", "sphere", "continual"):
+    for group in ("temporal", "paths", "sphere", "continual", "integration"):
         external = audit.record(tables.FOLDER / ("external_" + group + ".json"))
         ensure(tuple(external["models"]) == tables.NAMES[group][:3], "External fit set")
         for (name, r), base in zip(external["models"].items(), tables.REPEATS, strict=True):
