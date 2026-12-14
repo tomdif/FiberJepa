@@ -1,0 +1,52 @@
+{
+  "title": "Exact GPU recovery during joint training. Two 208-step training checks on the full thirteen-source schedule, weights, traces and runtime receipts. Add multimodal-twelve and multimodal to verify",
+  "tag": "research-v1",
+  "asset": "multimodal-recovery.zip",
+  "sha256": "d840f6ea6a8397011239ad438881a322344ab654d5aef9daa08063f47287dafd",
+  "bytes": 35584140,
+  "expanded_bytes": 38786048,
+  "files": {
+    "models/multimodal/resume13_full.pt": {
+      "sha256": "d59e5e943c67e16fce2793bf4863693087b303db057bc6e701bcb6d87d2c52c8",
+      "bytes": 19166043,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4772904,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/resume13_split.pt": {
+      "sha256": "e84a8a64ad28dd0cbf966159ffbc6792b8bacea8d37bd6abce0c4432b0981e3a",
+      "bytes": 19166239,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4772904,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "results/multimodal/integration/resume13_full.json": {
+      "sha256": "01cd654f2ca06b6f08554d7b5ccbfb5d75b65783f302f9eea50524d9b47cc776",
+      "bytes": 226218
+    },
+    "results/multimodal/integration/resume13_split.json": {
+      "sha256": "f6f1760bcdd3181f747cddac0f33daaa0a719b902cdb2cc4cfc7f7e63abad0a3",
+      "bytes": 226218
+    },
+    "results/multimodal/recovery/resume13_full.json": {
+      "sha256": "dcf9b0b406d89bbb67e0c224f3ea12831e5c5f9e8908151e5deba4a4895f3670",
+      "bytes": 594
+    },
+    "results/multimodal/recovery/resume13_split.json": {
+      "sha256": "622930c778f6b4515d1fb65f4c659fdeee5fdca2de7f11d16af1cd90b6f6321e",
+      "bytes": 736
+    }
+  }
+}

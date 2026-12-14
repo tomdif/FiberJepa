@@ -2,6 +2,10 @@
 
 This follow-up was planned during the [eleven-source work](protocol.md), before fitting a model on [SpokenCOCO](spoken.md). The question concerns both learning and retention. Training only on the latest examples is an important control. A second control separates the effect of revisiting earlier data from the choice of gradient update. This use of rehearsal requires retaining the original training data.
 
+[Download the primary twelve-source weights and training log](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-twelve.zip) · [SHA-256 and contents](../artifacts/multimodal-twelve.json) · [Use as the parent in a recovery test](recovery.md)
+
+Fetch with `python tools/artifacts.py fetch multimodal-twelve`. The final model file is `models/multimodal/shared12_s0.pt`. Its SHA-256 is `bbc8b5d0767c3c0a2332c1e308867d9d2943f4d4969cb29eb511178357ff46be`. This is also the seed-zero starting point for the [joint experiment](integration.md).
+
 ## Fixed runs
 
 Start each run with the final weights of the matching `unified_s` parent. Start a fresh optimizer. Select **`shared12_s0` at the last update** as the primary twelve-source model. Evaluate that one checkpoint on all tasks. No teachers, networks chosen at inference, extra trainable layers, task IDs, per-task readouts, best-step selection or post-training correction are used. Training selects input pairs according to the available recordings, and the user specifies the target sensor and delay.

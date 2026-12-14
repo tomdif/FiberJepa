@@ -1,6 +1,6 @@
 # Fiber-JEPA Multimodal
 
-[Thirteen-source experiment](integration.md) · [Two-GPU recovery](duplex.md) · [Robot instructions as speech and text](narration.md#development-results) · [Consistency on new cameras](relations.md#results)
+[Thirteen-source experiment](integration.md) · [Twelve-source weights](continuation.md) · [Restarting training](recovery.md) · [Two-GPU recovery](duplex.md) · [Robot instructions as speech and text](narration.md#development-results) · [Consistency on new cameras](relations.md#results)
 
 [Model card](model-card.md) · **[Python interface](predictor.md)** · **[Read the held-out results](results.md)** · [Download and run the model](#run-the-released-checkpoint) · [Three-seed comparison](scores/shared.csv) · [Data and controls](#training-on-eleven-sources)
 

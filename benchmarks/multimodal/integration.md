@@ -32,6 +32,8 @@ The input and prediction API is unchanged. Camera, spectrogram, UTF-8 and numeri
 
 This is one saved network. It includes modality-specific input transforms and a numeric decoding path. The optional [sensor-consistency check](relations.md) belongs to a different parent and is excluded.
 
+[Tested interruption and restart](recovery.md) · [Starting checkpoint](continuation.md)
+
 ## Fixed fits
 
 | Final name | Seed | Robot descriptions | Additional image goals | Temporal and path additions |
