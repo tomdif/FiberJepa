@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-189 ZIP archives contain **103,452 files** including **376 PyTorch checkpoints**. Downloading all of them takes 11,805.1 MB. The installed files occupy 17.50 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+190 ZIP archives contain **103,582 files** including **379 PyTorch checkpoints**. Downloading all of them takes 11,809.2 MB. The installed files occupy 17.51 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -61,6 +61,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [multi-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multi-models.zip) | 31.8 | 17 | Multi-cube sensing, arm and grip models, state-only controls and calibration | [SHA-256](multi-models.json) |
 | [multi-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multi-runs.zip) | 144.2 | 76 | OGBench two, three, four and eight cubes, RGB controls and development runs | [SHA-256](multi-runs.json) |
 | [multimodal-adaptive](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-adaptive.zip) | 28.2 | 126 | One frozen eleven-source model with a scalar dynamical prior. Includes both sets of weights, the interpolation and prior training traces, and the original evaluation panels | [SHA-256](multimodal-adaptive.json) |
+| [multimodal-agreement](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-agreement.zip) | 4.1 | 130 | Checking predicted agreement across sensors. Three small readouts of unified_s0 with their training logs, all original and switched-stream scores and the microphone displacement study | [SHA-256](multimodal-agreement.json) |
 | [multimodal-concepts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-concepts.zip) | 68.3 | 16 | Caption supervision development study. Four checkpoints including the intermediate parent, all training traces and full ranking ledgers on 1,024 development photographs | [SHA-256](multimodal-concepts.json) |
 | [multimodal-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-controls.zip) | 2.6 | 32 | Test geometry, program trajectories and targets. Separate regressions, controller setpoints and passive controls on held-out robot tasks | [SHA-256](multimodal-controls.json) |
 | [multimodal-development](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-development.zip) | 86.1 | 158 | Multimodal development. Six checkpoints including the two pilot fits, complete training curves, corrected development evaluations, nine separate linear controls and stereo interventions | [SHA-256](multimodal-development.json) |

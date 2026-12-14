@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Iterable, Sequence
 from pathlib import Path
 
@@ -22,6 +23,7 @@ from fiber.multimodal.model import Request
 from fiber.multimodal.signals import CHANNELS, Context
 from fiber.multimodal.utterance import UtteranceFeatures, sentences
 
+from .agreement import Agreement, AgreementHead
 from .search import Ranking, _blocks, _finish, _merge, _positive, _unit, nearest
 
 
@@ -44,6 +46,7 @@ class Predictor:
         self._word = SpeechFeatures().to(self.device)
         self._speech = UtteranceFeatures().to(self.device)
         self._stereo = StereoFeatures().to(self.device)
+        self._agreement: AgreementHead | None = None
 
     @classmethod
     def from_checkpoint(cls, path: str | Path, *, sha256: str, device="cpu") -> Predictor:
@@ -51,6 +54,35 @@ class Predictor:
         if not isinstance(sha256, str) or len(sha256) != 64:
             raise ValueError("Provide the checkpoint SHA-256")
         return cls(load_checkpoint(path, sha256=sha256, device=device))
+
+    def load_agreement(self, path: str | Path, *, sha256: str) -> None:
+        """Attach a compatible optional readout without changing prediction."""
+        with Path(path).open("rb") as f:
+            if hashlib.file_digest(f, "sha256").hexdigest() != sha256:
+                raise ValueError("Wrong agreement digest")
+            f.seek(0)
+            packet = torch.load(f, map_location="cpu", weights_only=True)
+        if not isinstance(packet, dict) or packet.get("format") != "fiber-agreement-v1":
+            raise ValueError("Unexpected agreement format")
+        spec = packet["config"]
+        if not self.info.get("sha256") or spec["weight"] != self.info["sha256"]:
+            raise ValueError("Readout belongs to a different predictor")
+        if spec["variant"] not in {"predictive", "direct", "transfer"}:
+            raise ValueError("Unknown agreement variant")
+        with torch.random.fork_rng(devices=[]):
+            head = AgreementHead(direct=spec["variant"] == "direct")
+        head.load_state_dict(packet["model"], strict=True)
+        if packet["count"] != sum(v.numel() for v in head.parameters()) or not all(
+            torch.isfinite(v).all() for v in head.parameters()
+        ):
+            raise ValueError("Invalid agreement parameters")
+        self._agreement = head.eval().to(self.device)
+
+    def agreement(self, history: Context) -> Agreement:
+        """Return advisory input compatibility scores. No inputs are automatically removed."""
+        if self._agreement is None:
+            raise ValueError("Call load_agreement with a matching readout first")
+        return self._agreement.assess(self.model, history)
 
     def text(self, lines: Sequence[str]) -> Signal:
         """Encode complete UTF-8 strings, retaining the end of long instructions."""

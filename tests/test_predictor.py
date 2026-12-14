@@ -1,11 +1,14 @@
 """Unified inference through the installable package. No release files required."""
 
+import hashlib
+
 import pytest
 import torch
 import torch.nn.functional as F
 
 from fiber.multimodal import Bundle, Config, FiberJEPA, SpeechFeatures
 from fiberjepa import Predictor, Query, Signal, nearest
+from fiberjepa.agreement import AgreementHead
 
 
 @pytest.fixture()
@@ -79,6 +82,40 @@ def test_reject_ambiguous_searches():
             nearest(torch.ones(2), torch.ones(2, 2), **invalid)
     with pytest.raises(ValueError, match="SHA"):
         Predictor.from_checkpoint("missing.pt", sha256=None)
+
+
+def test_optional_agreement_is_pinned_and_passive(agent, tmp_path):
+    agent.info["sha256"] = "a" * 64
+    file = tmp_path / "probe.pt"
+    example = {
+        "state": Signal(torch.randn(1, 3, 2)),
+        "action": Signal(torch.randn(1, 2, 1)),
+        "touch": Signal.now(torch.randn(1, 2)),
+    }
+    before = agent.predict(example, [("state", 4)])
+    head = AgreementHead()
+    packet = dict(
+        format="fiber-agreement-v1",
+        config=dict(variant="predictive", weight=agent.info["sha256"]),
+        count=sum(v.numel() for v in head.parameters()),
+        model=head.state_dict(),
+    )
+    torch.save(packet, file)
+    sha = hashlib.sha256(file.read_bytes()).hexdigest()
+    with pytest.raises(ValueError, match="load_agreement"):
+        agent.agreement(example)
+    with pytest.raises(ValueError, match="digest"):
+        agent.load_agreement(file, sha256="b" * 64)
+    state = torch.get_rng_state()
+    agent.load_agreement(file, sha256=sha)
+    assert torch.equal(state, torch.get_rng_state())
+    torch.testing.assert_close(
+        agent.agreement(example).probabilities, head.assess(agent.model, example).probabilities
+    )
+    torch.testing.assert_close(agent.predict(example, [("state", 4)]), before, atol=0, rtol=0)
+    agent.info["sha256"] = "c" * 64
+    with pytest.raises(ValueError, match="different predictor"):
+        agent.load_agreement(file, sha256=sha)
 
 
 def test_speech_and_text_paths(agent):

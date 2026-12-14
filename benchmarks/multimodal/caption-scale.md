@@ -18,7 +18,7 @@ Use the declared input partitions, eligible episodes, speech labels, augmentatio
 ```bash
 for size in micro base large
 do
-  python -m experiments.multimodal.continual "models/multimodal/unified_${size}42.pt" \\
+  python -m experiments.multimodal.continual "models/multimodal/unified_${size}42.pt" \
     --name "voice_${size}42" --seed 42 --mode projected
 done
 ```
