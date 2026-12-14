@@ -41,11 +41,14 @@ The [check](../../experiments/multimodal/mixed.py) selects 32 fixed observations
 | --- | --- | ---: | ---: | ---: | ---: |
 | `cross_small` | [CPU](mixed/cross_small/cpu.json) | 32 | 320 | 1,280 | 0.00000238 |
 | `cross_small` | [A100](mixed/cross_small/cuda.json) | 32 | 320 | 1,280 | 0.00000238 |
+| `unified_s0` | [CPU](mixed/unified_s0/cpu.json) | 32 | 384 | 1,568 | 0.00000226 |
+| `unified_s0` | [RTX PRO 6000](mixed/unified_s0/cuda.json) | 32 | 384 | 1,568 | 0.00000310 |
 
 Each difference is between mixed and separate calls **on the same device**. This tests execution consistency. It does not score the correctness of a forecast. The nine-source checkpoint includes no wearable training. Compare the [accuracy studies](interventions.md) for its limitations.
 
 ```bash
-python tools/artifacts.py fetch multimodal-interventions
+python tools/artifacts.py fetch multimodal multimodal-interventions
+python -m experiments.multimodal.mixed models/multimodal/unified_s0.pt --device cpu --output scratch/check
 python -m experiments.multimodal.mixed models/multimodal/cross_small.pt --device cpu --output scratch/check
 python -m experiments.multimodal.mixed models/multimodal/cross_small.pt --device cuda --output scratch/check
 ```
