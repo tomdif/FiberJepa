@@ -8,6 +8,25 @@ This is a research model. The earlier [visual controller results](../shared/READ
 
 [Eleven-source evaluation plan](protocol.md) · [External phone transfer](external.md) · [Four sizes](scale.md) · [Matched order and stability tests](interventions.md) · [First development results](development.md) · [First six development checkpoints](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-development.zip) · [Checksums and individual files](../artifacts/multimodal-development.json). Fetch with `python tools/artifacts.py fetch multimodal-development`. This archive contains eight- and nine-source experiments. It does not include raw footage or audio.
 
+## Run the released checkpoint
+
+[Download the 16.5 MB ZIP](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal.zip) · [Verified contents and SHA-256](../artifacts/multimodal.json) · [Example code](../../examples/multimodal.py) · [Adding natural speech and photographs](spoken.md) · [Retention study](continuation.md) · [Fine motion](refinement.md)
+
+Use the repository root, Python 3.11 or later and CPU PyTorch. This command downloads one trained network and the 64 simulated development groups. The demo needs no other datasets. Both the archive and the two payloads are verified before use.
+
+```bash
+python -m pip install -e .
+python tools/artifacts.py fetch multimodal
+python -m examples.multimodal
+```
+
+The example uses the final **4,436,016-parameter `unified_s0`** for every prediction. All 26,624 training updates use the same weights across eleven sources. Training is finished before inference. The text and audio encoders produce a continuous goal vector. A single mixed prediction call then handles the two rooms, the two sliding experiments and an optional phone history. No simulator output enters that prediction.
+
+- The default instruction is **left**. Move the door while holding the command and start fixed. The network chooses programs 1 and 5, using zero-based indices. Both simulated moves end at (90, 156). The predicted endpoints are about (87.5, 157.1) and (85.1, 156.2).
+- On the default sliding example, both motor programs have the same total. The model **misorders** their outcomes. It predicts about 33 and 39 mm. The simulation gives 40 and 25 mm. Use `--seed` to explore other cases. The two examples illustrate behavior, without estimating a success rate.
+- To provide speech, use `--wav direction.wav` with a 16 kHz mono signed 16-bit PCM file up to one second long. For a typed direction, use `--room 1 --word up`. The evaluation uses horizontal instructions in even rooms and vertical instructions in odd rooms.
+- To add a motion record, use `--motion phone.csv`. Supply 64 rows at 20 Hz, oldest first, without a header. The first three columns contain acceleration in m/s² including gravity. The final three contain angular velocity in rad/s. Use the axis conventions in [WISDM](data.md). Predictions outside the training distribution can be unreliable.
+
 ## How the model works
 
 1. A shared camera encoder reads both 64 × 64 views. A second convolutional front end reads a log-mel spectrogram and, where available, a plane of stereo cues. A text front end reads UTF-8 bytes. A single numeric adapter reads both values and channel masks for robot state, contact, force and previous actions. The type and observation time label each token. Neither the benchmark nor the task number is an input.

@@ -2,7 +2,7 @@
 
 **Many paths can reach the same point. What will each path move along the way?**
 
-[Multimodal model](benchmarks/multimodal/README.md) · [What sets Fiber apart](docs/differences.md) · [All benchmarks](benchmarks/README.md) · [Model size and latency](benchmarks/performance/README.md) · [Weights and trial data](benchmarks/artifacts/README.md) · [Method](docs/method.md) · [Model card](MODEL_CARD.md) · [Corrections](docs/release-audit.md) · [Training](docs/push-t-pro.md) · [Evidence](benchmarks/pusht-pro/README.md) · [JEPA research index](docs/survey/README.md) · [Related work and licenses](docs/related-work.md)
+[Run the multimodal checkpoint](benchmarks/multimodal/README.md#run-the-released-checkpoint) · [What sets Fiber apart](docs/differences.md) · [All benchmarks](benchmarks/README.md) · [Model size and latency](benchmarks/performance/README.md) · [Weights and trial data](benchmarks/artifacts/README.md) · [Method](docs/method.md) · [Model card](MODEL_CARD.md) · [Corrections](docs/release-audit.md) · [Training](docs/push-t-pro.md) · [Evidence](benchmarks/pusht-pro/README.md) · [JEPA research index](docs/survey/README.md) · [Related work and licenses](docs/related-work.md)
 
 A robot can reach the same point by taking many paths. In a pushing task, one path misses the object, one slides it, and another spins it. Fiber-JEPA learns how a control moves the part of the scene the robot can influence directly. It uses that response to construct plans, then predicts what else will move along each path.
 
