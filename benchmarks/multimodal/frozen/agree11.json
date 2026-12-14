@@ -1,0 +1,364 @@
+{
+  "agree11_predictive": {
+    "sha256": "d01b69482081f01747912628139dbc52c6f602bb2d399f8beeb1eb2773829e57",
+    "log": "7a13610f62fe987b7bc7faa1245a0321dd733773ecbaa46c783330a43946d0f9",
+    "parameters": 5633,
+    "clipped": 974,
+    "max_norm": 5.140830993652344,
+    "loss_first180": 1.115817288723257,
+    "loss_last180": 0.6340941892315944,
+    "parent": "unified_s0",
+    "weight": "6af3e37e2c3aebc1c820ad62e8059b364dfa0ecdcd6911a87bef3e77e8ca4187",
+    "variant": "predictive",
+    "steps": 3600,
+    "rate": 0.002,
+    "batch": 128,
+    "seed": 19471,
+    "training": {
+      "pusht": {
+        "names": [
+          "rgb",
+          "state",
+          "action"
+        ],
+        "inputs": "e6a6c2d4b1f8d6af979df3db7adf42817987885279847d9bf9b4fce36d24196b",
+        "cases": 4608,
+        "pairs": 192
+      },
+      "tworoom": {
+        "names": [
+          "rgb",
+          "state",
+          "action"
+        ],
+        "inputs": "5ed97f9bb37e77603079b54c3617dada4dca54a805180d430c78fb232fae9551",
+        "cases": 4608,
+        "pairs": 192
+      },
+      "reacher": {
+        "names": [
+          "rgb",
+          "state",
+          "action"
+        ],
+        "inputs": "2c8e0979b0897a631d5aa88aa92823950cbb8ff1db68bd200744a25ef966da3e",
+        "cases": 4080,
+        "pairs": 170
+      },
+      "cube": {
+        "names": [
+          "rgb",
+          "state",
+          "touch",
+          "action"
+        ],
+        "inputs": "d030e8adab823975a9f680fde4a47f75aa70e7636260f39e9e12ce26d0bf300f",
+        "cases": 4608,
+        "pairs": 192
+      },
+      "libero": {
+        "names": [
+          "rgb",
+          "wrist",
+          "state",
+          "action",
+          "text"
+        ],
+        "inputs": "e8d3e90f1af9fd82636f5b8f609a3de39f224051dbd75dfbacc16120f733d91d",
+        "cases": 12600,
+        "pairs": 525
+      },
+      "droid": {
+        "names": [
+          "rgb",
+          "wrist",
+          "state"
+        ],
+        "inputs": "0696fb7ab9da4cd643d11e9784b52a5de64910d949a63db1c722bdad7530e1ac",
+        "cases": 33288,
+        "pairs": 1387
+      },
+      "shear": {
+        "names": [
+          "state",
+          "touch",
+          "action"
+        ],
+        "inputs": "ccfe43b4bdda828073f0c2e3389f0966752887ad784cdc6217d7effda30655dd",
+        "cases": 4096,
+        "pairs": 2048
+      },
+      "soundact": {
+        "names": [
+          "rgb",
+          "state",
+          "audio"
+        ],
+        "inputs": "3037c5e4e8c5f6805763a0033d0c7084845d02f48b14c60b62c6452ae3500fe8",
+        "cases": 2952,
+        "pairs": 123
+      },
+      "cria": {
+        "names": [
+          "rgb",
+          "state",
+          "touch",
+          "action"
+        ],
+        "inputs": "c00d7bfe741b756a5c4039d1169fd46609e27406e1bb674647c37bba0b891fff",
+        "cases": 18600,
+        "pairs": 775
+      }
+    },
+    "files": {
+      "pusht": "8d7a5ebfe4ecc4e6388adbec4b5c427b7b5081acbb09a41e35ec23fb6d8de057",
+      "tworoom": "adb32da9cfe158d7694488009f279705da52e8e600916fb63767caedc0ad6567",
+      "reacher": "5ea997033484f6859a08d1e7dce0840332b98150f1c15a4f2817f3d03e822cd0",
+      "cube": "4a7f5228d229a760bb7b0c624d879a1c04b7fe8dfd5d63611bb1e0c26a43f412",
+      "libero": "9a847bc936a33dd3baeb34c69e6cfde38c4573ee50d950039c490736842fd3fc",
+      "droid": "9bdf82b9eb9429bca118ce0d69e07f1e68bcd1d2962091bb4ee0968951277d20",
+      "shear": "cc086f066ddcaf74910232dab57bc21b60fa9a3836e5d8c18b55c6344814f088",
+      "soundact": "5ea37c5c10e3e12bb76e53675ce4fdf70f996102a89d5408672aae5cbb7fca60",
+      "cria": "154cd80a15bd7fb4b95d89134da21492c15ea893817ace3b4e6eacc9bda4422e"
+    },
+    "code": {
+      "agreement_fit.py": "f706811b233bf251562dce9a552a55133998b56b0b218c9c2941df679f5b5b9c",
+      "agreement_data.py": "3a382d9bb415d890737782f9d255d1f6b5dd984965d21df4b7c132b9b04413a1",
+      "agreement.py": "452dfcb934326671968c32c6ffc73ae4c7403c8ec68614298f2665183250e988"
+    }
+  },
+  "agree11_direct": {
+    "sha256": "cc25bb461ce0f6aa88a409a808b8d047fc3258dc7ba6e649c15469cf599ebd55",
+    "log": "9d0c435f89d40d5d12c18ae223f995863ed9708dd2a7874938e657c9f851b31c",
+    "parameters": 5633,
+    "clipped": 45,
+    "max_norm": 1.469839334487915,
+    "loss_first180": 1.1579667588075002,
+    "loss_last180": 0.9507707526286443,
+    "parent": "unified_s0",
+    "weight": "6af3e37e2c3aebc1c820ad62e8059b364dfa0ecdcd6911a87bef3e77e8ca4187",
+    "variant": "direct",
+    "steps": 3600,
+    "rate": 0.002,
+    "batch": 128,
+    "seed": 19471,
+    "training": {
+      "pusht": {
+        "names": [
+          "rgb",
+          "state",
+          "action"
+        ],
+        "inputs": "e6a6c2d4b1f8d6af979df3db7adf42817987885279847d9bf9b4fce36d24196b",
+        "cases": 4608,
+        "pairs": 192
+      },
+      "tworoom": {
+        "names": [
+          "rgb",
+          "state",
+          "action"
+        ],
+        "inputs": "5ed97f9bb37e77603079b54c3617dada4dca54a805180d430c78fb232fae9551",
+        "cases": 4608,
+        "pairs": 192
+      },
+      "reacher": {
+        "names": [
+          "rgb",
+          "state",
+          "action"
+        ],
+        "inputs": "2c8e0979b0897a631d5aa88aa92823950cbb8ff1db68bd200744a25ef966da3e",
+        "cases": 4080,
+        "pairs": 170
+      },
+      "cube": {
+        "names": [
+          "rgb",
+          "state",
+          "touch",
+          "action"
+        ],
+        "inputs": "d030e8adab823975a9f680fde4a47f75aa70e7636260f39e9e12ce26d0bf300f",
+        "cases": 4608,
+        "pairs": 192
+      },
+      "libero": {
+        "names": [
+          "rgb",
+          "wrist",
+          "state",
+          "action",
+          "text"
+        ],
+        "inputs": "e8d3e90f1af9fd82636f5b8f609a3de39f224051dbd75dfbacc16120f733d91d",
+        "cases": 12600,
+        "pairs": 525
+      },
+      "droid": {
+        "names": [
+          "rgb",
+          "wrist",
+          "state"
+        ],
+        "inputs": "0696fb7ab9da4cd643d11e9784b52a5de64910d949a63db1c722bdad7530e1ac",
+        "cases": 33288,
+        "pairs": 1387
+      },
+      "shear": {
+        "names": [
+          "state",
+          "touch",
+          "action"
+        ],
+        "inputs": "ccfe43b4bdda828073f0c2e3389f0966752887ad784cdc6217d7effda30655dd",
+        "cases": 4096,
+        "pairs": 2048
+      },
+      "soundact": {
+        "names": [
+          "rgb",
+          "state",
+          "audio"
+        ],
+        "inputs": "3037c5e4e8c5f6805763a0033d0c7084845d02f48b14c60b62c6452ae3500fe8",
+        "cases": 2952,
+        "pairs": 123
+      },
+      "cria": {
+        "names": [
+          "rgb",
+          "state",
+          "touch",
+          "action"
+        ],
+        "inputs": "c00d7bfe741b756a5c4039d1169fd46609e27406e1bb674647c37bba0b891fff",
+        "cases": 18600,
+        "pairs": 775
+      }
+    },
+    "files": {
+      "pusht": "8d7a5ebfe4ecc4e6388adbec4b5c427b7b5081acbb09a41e35ec23fb6d8de057",
+      "tworoom": "adb32da9cfe158d7694488009f279705da52e8e600916fb63767caedc0ad6567",
+      "reacher": "5ea997033484f6859a08d1e7dce0840332b98150f1c15a4f2817f3d03e822cd0",
+      "cube": "4a7f5228d229a760bb7b0c624d879a1c04b7fe8dfd5d63611bb1e0c26a43f412",
+      "libero": "9a847bc936a33dd3baeb34c69e6cfde38c4573ee50d950039c490736842fd3fc",
+      "droid": "9bdf82b9eb9429bca118ce0d69e07f1e68bcd1d2962091bb4ee0968951277d20",
+      "shear": "cc086f066ddcaf74910232dab57bc21b60fa9a3836e5d8c18b55c6344814f088",
+      "soundact": "5ea37c5c10e3e12bb76e53675ce4fdf70f996102a89d5408672aae5cbb7fca60",
+      "cria": "154cd80a15bd7fb4b95d89134da21492c15ea893817ace3b4e6eacc9bda4422e"
+    },
+    "code": {
+      "agreement_fit.py": "f706811b233bf251562dce9a552a55133998b56b0b218c9c2941df679f5b5b9c",
+      "agreement_data.py": "3a382d9bb415d890737782f9d255d1f6b5dd984965d21df4b7c132b9b04413a1",
+      "agreement.py": "452dfcb934326671968c32c6ffc73ae4c7403c8ec68614298f2665183250e988"
+    }
+  },
+  "agree11_transfer": {
+    "sha256": "3f328c3baf7fe68f0d01945e52eea7215b4e8537d8413f6a73dbb0e7327642ee",
+    "log": "4e3ea799b2e37e2eb734f9adc07f7e044780a158151054fe78022366a43c1030",
+    "parameters": 5633,
+    "clipped": 558,
+    "max_norm": 5.138487339019775,
+    "loss_first180": 1.1582886725664139,
+    "loss_last180": 0.7167629659175873,
+    "parent": "unified_s0",
+    "weight": "6af3e37e2c3aebc1c820ad62e8059b364dfa0ecdcd6911a87bef3e77e8ca4187",
+    "variant": "transfer",
+    "steps": 3600,
+    "rate": 0.002,
+    "batch": 128,
+    "seed": 19471,
+    "training": {
+      "pusht": {
+        "names": [
+          "rgb",
+          "state",
+          "action"
+        ],
+        "inputs": "e6a6c2d4b1f8d6af979df3db7adf42817987885279847d9bf9b4fce36d24196b",
+        "cases": 4608,
+        "pairs": 192
+      },
+      "tworoom": {
+        "names": [
+          "rgb",
+          "state",
+          "action"
+        ],
+        "inputs": "5ed97f9bb37e77603079b54c3617dada4dca54a805180d430c78fb232fae9551",
+        "cases": 4608,
+        "pairs": 192
+      },
+      "reacher": {
+        "names": [
+          "rgb",
+          "state",
+          "action"
+        ],
+        "inputs": "2c8e0979b0897a631d5aa88aa92823950cbb8ff1db68bd200744a25ef966da3e",
+        "cases": 4080,
+        "pairs": 170
+      },
+      "cube": {
+        "names": [
+          "rgb",
+          "state",
+          "touch",
+          "action"
+        ],
+        "inputs": "d030e8adab823975a9f680fde4a47f75aa70e7636260f39e9e12ce26d0bf300f",
+        "cases": 4608,
+        "pairs": 192
+      },
+      "libero": {
+        "names": [
+          "rgb",
+          "wrist",
+          "state",
+          "action",
+          "text"
+        ],
+        "inputs": "e8d3e90f1af9fd82636f5b8f609a3de39f224051dbd75dfbacc16120f733d91d",
+        "cases": 12600,
+        "pairs": 525
+      },
+      "shear": {
+        "names": [
+          "state",
+          "touch",
+          "action"
+        ],
+        "inputs": "ccfe43b4bdda828073f0c2e3389f0966752887ad784cdc6217d7effda30655dd",
+        "cases": 4096,
+        "pairs": 2048
+      },
+      "cria": {
+        "names": [
+          "rgb",
+          "state",
+          "touch",
+          "action"
+        ],
+        "inputs": "c00d7bfe741b756a5c4039d1169fd46609e27406e1bb674647c37bba0b891fff",
+        "cases": 18600,
+        "pairs": 775
+      }
+    },
+    "files": {
+      "pusht": "8d7a5ebfe4ecc4e6388adbec4b5c427b7b5081acbb09a41e35ec23fb6d8de057",
+      "tworoom": "adb32da9cfe158d7694488009f279705da52e8e600916fb63767caedc0ad6567",
+      "reacher": "5ea997033484f6859a08d1e7dce0840332b98150f1c15a4f2817f3d03e822cd0",
+      "cube": "4a7f5228d229a760bb7b0c624d879a1c04b7fe8dfd5d63611bb1e0c26a43f412",
+      "libero": "9a847bc936a33dd3baeb34c69e6cfde38c4573ee50d950039c490736842fd3fc",
+      "shear": "cc086f066ddcaf74910232dab57bc21b60fa9a3836e5d8c18b55c6344814f088",
+      "cria": "154cd80a15bd7fb4b95d89134da21492c15ea893817ace3b4e6eacc9bda4422e"
+    },
+    "code": {
+      "agreement_fit.py": "f706811b233bf251562dce9a552a55133998b56b0b218c9c2941df679f5b5b9c",
+      "agreement_data.py": "3a382d9bb415d890737782f9d255d1f6b5dd984965d21df4b7c132b9b04413a1",
+      "agreement.py": "452dfcb934326671968c32c6ffc73ae4c7403c8ec68614298f2665183250e988"
+    }
+  }
+}
