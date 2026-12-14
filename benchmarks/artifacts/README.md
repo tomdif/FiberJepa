@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-163 ZIP archives contain **97,486 files** including **329 PyTorch checkpoints**. Downloading all of them takes 9,854.2 MB. The installed files occupy 13.83 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+164 ZIP archives contain **97,822 files** including **329 PyTorch checkpoints**. Downloading all of them takes 9,888.8 MB. The installed files occupy 13.95 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -194,6 +194,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [unified-turn](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-turn.zip) | 59.3 | 90 | Full action histories and physical replay checks for all 46,080 attempts on 1,024 feasible pushes, including INTACT E5 at three intervals | [SHA-256](unified-turn.json) |
 | [unified-uncertainty](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-uncertainty.zip) | 26.2 | 288 | Twelve ways to allocate the final search round on the practice tasks. All 27,648 action logs and replay receipts | [SHA-256](unified-uncertainty.json) |
 | [unified-v2-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-v2-models.zip) | 40.7 | 3 | Fiber-JEPA Unified v2. Each of the three complete 3,588,993-parameter fits includes the joint contact and proposal weights, visual calibration and shared deployment settings | [SHA-256](unified-v2-models.json) |
+| [unified-v2-regression](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-v2-regression.zip) | 34.5 | 336 | Joint controller on all 53,850 earlier trials across five skills and several camera schedules. Includes full requests, exact replay receipts and the independent peer subset | [SHA-256](unified-v2-regression.json) |
 <!-- end inventory -->
 
 Each manifest specifies the filename, size and SHA-256 digest for the ZIP and for every installed file. When available, checkpoint entries also include the seed, training step and configuration fields. Each ZIP includes attribution and a `SHA256SUMS` list. The installer extracts payload files into `models/` and `results/`. Synthetic play archives also install the numeric groups and manifests in `data/contour/`.
