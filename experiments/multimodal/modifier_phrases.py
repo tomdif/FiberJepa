@@ -8,8 +8,8 @@ from collections import Counter
 LABELS = ("slow", "slow steady", "normal", "normal steady", "fast", "fast steady", "decline")
 RENDERINGS = {
     "train": (("en-gb+f2", 155), ("en-us+m3", 185), ("en-us+f4", 170), ("en-gb+m1", 170)),
-    "dev": (("en-sc", 175), ("en-us+f2", 150)),
-    "test": (("en-us", 175), ("en-gb+f3", 160), ("en-in+m2", 155), ("en-sc+f4", 190)),
+    "dev": (("en-gb-scotland", 175), ("en-us+f2", 150)),
+    "test": (("en-us", 175), ("en-gb+f3", 160), ("en-gb-x-rp+m2", 155), ("en-gb-scotland+f4", 190)),
 }
 
 # Each base form appears in a plain request and a request for smoothing.
