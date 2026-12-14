@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-287 ZIP archives contain **129,002 files** including **622 PyTorch checkpoints**. Downloading all of them takes 17,981.8 MB. The installed files occupy 24.46 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+288 ZIP archives contain **129,162 files** including **702 PyTorch checkpoints**. Downloading all of them takes 17,983.2 MB. The installed files occupy 24.46 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -174,6 +174,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [packing-columns](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-columns.zip) | 32.4 | 1,440 | Ordered support projection and height-only control, 2,400 paired starts, all observations at reset and termination, actions and independent replay | [SHA-256](packing-columns.json) |
 | [packing-contact-official](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-contact-official.zip) | 92.4 | 1,200 | 2,400 official switch trials including 2 ms contact records, optical votes, arm readings and separate physics and proposal audits. Add packing-lights and packing-sensors for scoring | [SHA-256](packing-contact-official.json) |
 | [packing-contact-random](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-contact-random.zip) | 91.4 | 1,200 | 2,400 random switch trials including 2 ms contact records, optical votes, arm readings and separate physics and proposal audits. Add packing-lights and packing-sensors for scoring | [SHA-256](packing-contact-random.json) |
+| [packing-coupling](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-coupling.zip) | 1.4 | 160 | All 80 initial motion transfer fits and their logs. Includes wrist, finger and touch controls for 20 seeds. Add packing-cameras-8 and packing-seams to train | [SHA-256](packing-coupling.json) |
 | [packing-dense-16](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-dense-16.zip) | 29.3 | 240 | Fresh layouts with 16 cubes, both response models, 800 rollouts with grading traces and replay checks | [SHA-256](packing-dense-16.json) |
 | [packing-dense-24](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-dense-24.zip) | 44.9 | 240 | Fresh layouts with 24 cubes, both response models, 800 rollouts with grading traces and replay checks | [SHA-256](packing-dense-24.json) |
 | [packing-dense-32](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-dense-32.zip) | 66.6 | 240 | Fresh layouts with 32 cubes, both response models, 800 rollouts with grading traces and replay checks | [SHA-256](packing-dense-32.json) |

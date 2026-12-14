@@ -1,0 +1,38 @@
+# When a camera loses an object
+
+On [three twelve-cube starts](seam_counts.md#when-an-accurate-placement-disappears), a hand carried a cube to the right place and the camera lost it. The planner kept trying to pick it up from the last observed position. We ask which part of a measured wrist path moved the object. A follow-up question is whether learning that relationship beats simply trusting the planned motion.
+
+## What the model knows
+
+Use the [same motor checkpoint](../multimodal/motor.md), eight-command bursts, arm channels, calibrated two-view image goals, filtered detector and handwritten planner as before. The new [3,875-parameter module](../../fiberjepa/coupling.py) estimates a past displacement between image requests. The combined parameter count is 5,248,125. The optical detector and discrete planner remain separate. This module was trained after studying earlier trials, with **additional eight-cube data**. Its result cannot be credited to the original single-cube transfer model alone.
+
+At each interval the module predicts three numbers from zero to one. Multiply the wrist's horizontal displacement, height change and turn by those fractions, sum the contributions and add them to the previous estimate. The inputs include the last object's optical pose and the intervening wrist positions, wrist rotations, finger opening and touch samples. They exclude the planned endpoint, task, identity, new image and simulator object state. The two neighboring intervals on each side can help infer whether the object moved. All samples precede or coincide with the camera request. This estimates an unseen effect of an action already taken.
+
+The same horizontal fraction multiplies both planar coordinates. Its inputs include distances, the amount of rotation, heights and contact information. Shifting or rotating the entire scene on the table thus shifts or rotates the answer in exactly the same way. This structure is built in. The learned fractions have no contact labels and need not equal physical attachment probabilities.
+
+## Training and selection
+
+Start with the 400 previously published eight-cube [four-camera episodes](../artifacts/packing-cameras-8.json) and take every pair of successive scans where both measurements of the selected object have direct top evidence. This yields 2,580 examples. Train the [predictor](../../experiments/packing/coupling_fit.py) against a fixed optical embedding of the new pose. It contains XYZ and a sine and cosine of four times the angle to account for a square's symmetry. No simulator poses, rewards, goal images or planned destinations are read during fitting.
+
+The [other eight-cube starts](../artifacts/packing-seams.json) provided 2,532 development examples. For initial seed 0, 2,479 estimates were within 10 mm of the new camera estimate. The median error was 2.04 mm and the maximum was 175.08 mm. These numbers refer to visible endpoints. Across 20 fits, occasional training failures affected all four sensor combinations. We retained the first full-input fit, seed 0, for all closed-loop comparisons. [Weights for all 80 runs](../artifacts/packing-coupling.json) include the poor fits.
+
+On the previously identified four timeouts spanning three starts, the new estimate was within 4.15 to 5.46 mm of the simulator position immediately after the missed observation. The requested destination was within 1.82 to 3.15 mm. Both updates recovered all four episodes without a missed grasp. These diagnostic cases informed this test.
+
+## Frozen comparison
+
+Evaluate 400 new starts on each of twelve and sixteen cubes, 80 per task, resetting independently between conditions. No additional optimization. Keep original timeouts and all attempts. Match initial states, goals, images and scoring sites. All cameras that are present take precedence over predictions when the detector sees the object or assigns it to a support. Only the previously picked object is eligible for a motion update. Others retain the previous optical fallback.
+
+| Rule | If the last selected object has no estimate | Scan periods |
+| --- | --- | --- |
+| Still | Keep its old pose | 1, 4 |
+| Intent | Move it to the requested pose even if the grasp failed | 4 |
+| Checked | Trust the request unless the original controller counted a missed grasp | 1, 4 |
+| Full | Predict from the measured path | 1, 4 |
+
+Period 1 supplies every requested image. Period 4 supplies the initial scene and every fourth request after that, with black images between them. The goal image is always supplied. Missing scenes are withheld for every object and both cameras. This is a custom observation constraint. The number of requests can differ once decisions diverge.
+
+**Primary at each size** is commands saved by Full over Checked at period 4, charging all timeouts at the cap. Record success alongside it. The main secondary comparison is Full minus Still in success points at period 1. Include all controls and tasks, camera counts, immediate prediction errors against simulator positions, grasp misses, and paired 95% intervals from 20,000 within-task bootstrap replicates. Check no seed or start overlaps the previous same-size camera tests. Report the sizes separately.
+
+Replay the full action streams with the policy removed, regenerate every delivered image and recalculate priors, support estimates and object assignments. Reconstruct complete proposed bursts and intended poses independently in the first group. Only the evaluator reads actual cube positions.
+
+[Registration](memory.json) · [Observer](../../experiments/packing/object_memory.py) · [Execution and replay](../../experiments/packing/memory_study.py)
