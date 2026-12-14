@@ -9,7 +9,7 @@ from pathlib import Path
 BASE = "https://rail.eecs.berkeley.edu/datasets/ogbench/"
 FOLDER = Path("data/multi")
 SHA = json.loads(Path("configs/multi-data.json").read_text())
-CONFIG = Path("research/JEPA4R/configs/env/cube/official_sources.json")
+NAMES = {2: "double", 3: "triple", 4: "quadruple"}
 
 
 def fetch(count, split, part=0):
@@ -17,7 +17,12 @@ def fetch(count, split, part=0):
         name = f"cube-octuple-play-v0-{part:03}" + ("-val" if split == "val" else "") + ".npz"
         spec = {"url": BASE + "cube-octuple-play-100m-v0/" + name, "name": name}
     else:
-        spec = json.loads(CONFIG.read_text())[str(count)]["files"][split]
+        if count not in NAMES:
+            raise ValueError("Expected 2, 3, 4 or 8 cubes")
+        name = f"cube-{NAMES[count]}-play-v0" + ("-val" if split == "val" else "") + ".npz"
+        if name not in SHA:
+            raise ValueError("Missing dataset checksum for " + name)
+        spec = {"name": name, "url": BASE + name}
     p = FOLDER / spec["name"]
     if p.name != spec["name"] or not spec["url"].startswith(BASE):
         raise ValueError("Unexpected OGBench source")
@@ -40,8 +45,6 @@ def fetch(count, split, part=0):
             ],
             check=True,
         )
-        if "bytes" in spec and tmp.stat().st_size != spec["bytes"]:
-            raise IOError("unexpected file length")
     candidate = p if p.exists() else tmp
     with candidate.open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
@@ -59,7 +62,7 @@ def fetch(count, split, part=0):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--count", nargs="+", type=int, default=[2, 3, 4, 8])
+    parser.add_argument("--count", nargs="+", type=int, choices=(*NAMES, 8), default=[2, 3, 4, 8])
     parser.add_argument("--part", type=int, default=0)
     opt = parser.parse_args()
     FOLDER.mkdir(parents=True, exist_ok=True)
