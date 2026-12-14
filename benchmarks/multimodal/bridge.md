@@ -44,6 +44,18 @@ Use the last update. The primary development measure is top-one retrieval of the
 
 Use future prediction in a longer study if it improves prefix forecasting without a clear loss of instruction matching. Prefer the simpler sampling rule for indistinguishable results. Keep the test sessions out of all three development runs. A later full model needs its own locked comparison against its parent and a control that repeats training without new demonstrations.
 
+## Scoring
+
+The [evaluator](../../experiments/multimodal/bridge_eval.py) ranks each description by cosine similarity to the predicted language embedding. All distinct normalized sentences in the partition compete. In the other direction, every demonstration carrying the sentence is a valid match. Give uniform credit within exact ties. Control inputs include just the primary camera, the final primary frame, both cameras, measured state, reversed readings, repeated final readings and one final snapshot of all streams. Keep the original timestamps and missingness for reversal and repetition. Also score the direct encoder similarities.
+
+For every pair of clips from the same recording session with different wording, compare the sum of the two correct affinities with the sum after swapping the sentences. Ties earn half credit. This assignment is harder to solve from the room alone. It is still sensitive to which objects happen to be present.
+
+For completion, retrieve the exact terminal image and state separately from the full partition. Report mean absolute numeric error in training standard deviations over seven coordinates. Compare the real instruction, no instruction, a different instruction and persistence. The incorrect cue comes from the next different instruction in that session in cyclic episode order, or another session if necessary. The same-session subset excludes the fallback. The instruction was assigned to the entire clip and may describe its end. No new action is taken.
+
+The [report](../../experiments/multimodal/bridge_report.py) uses 20,000 paired resamples of recording sessions and retains all queries from each selected session, with fixed galleries. Use sentence resampling for text queries. Effects are first minus second, in percentage points for top-one and raw standardized units for error. Scores on rare classes, the many related interventions and overlap between tasks all warrant caution.
+
+Before training on Bridge, the **intermediate** parent selected one correct description out of 1,314 development clips. It assigned 49.1% of the within-session pairs correctly. Its standardized error was 0.684 with no instruction and 0.691 with the recorded instruction. This was a partial caption fit. These values do not measure the final twelve-source checkpoint.
+
 ## Reproduce
 
 Use [the eleven-source data](data.md), [SpokenCOCO](spoken.md), [DROID evaluation annotations](droid-words.md) and the same development parent as in [the caption study](concepts.md). Install the multimodal dependencies first. The source download below is 44.61 GB. Allow about 18 GB more for the clip packs and reusable decoded subsets. Raw observations and instructions remain with the data providers.
@@ -61,6 +73,15 @@ do
     --sha256 783aa4a56b2a7b927675989c582bb090f38aef741f11708408e32638e9fb031f \
     --pairing "$mode" --name "ground_$mode"
 done
+```
+
+For the development scores, verify the original intermediate weights and traces. Use the [registered training history](../../experiments/multimodal/integration_lock.py) and run the following. The stored prediction files allow offline reconstruction without robot footage.
+
+```bash
+python -m experiments.multimodal.integration_lock
+python -m experiments.multimodal.bridge_eval models/multimodal/{partial4096,ground_plain,ground_grouped,ground_future}.pt --split dev
+python -m experiments.multimodal.spoken_eval models/multimodal/{partial4096,ground_plain,ground_grouped,ground_future}.pt --split dev
+python -m experiments.multimodal.bridge_report
 ```
 
 The reference conversion used PyAV 15.1.0, OpenCV 4.13.0 and PyArrow 21.0.0. Use the published implementation and compare the converted file digests before fitting.

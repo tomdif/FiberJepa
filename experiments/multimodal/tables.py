@@ -18,6 +18,7 @@ from . import (
     cria,
     evidence,
     freeze,
+    integration_lock,
     practice_lock,
     protocol,
     refinement_lock,
@@ -40,7 +41,11 @@ REPEATS = (BASE, *protocol.REPEATS)
 
 
 def identity(name):
-    if name == consolidation_lock.ORIGIN or name in consolidation_lock.PILOTS:
+    if name == consolidation_lock.ORIGIN:
+        return consolidation_lock.PARTIAL
+    if name in integration_lock.PILOTS:
+        return audit.record(integration_lock.LOCK)[name]["model"]
+    if name in consolidation_lock.PILOTS:
         return audit.record(consolidation_lock.PILOT_PATH)[name]["model"]
     if name in practice_lock.RUNS:
         return audit.record(practice_lock.LOCK)[name]["model"]

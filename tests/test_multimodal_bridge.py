@@ -1,5 +1,6 @@
 """Recording membership, causal cutoff, sensor loss and exact continuation."""
 
+import hashlib
 from dataclasses import asdict, replace
 
 import numpy as np
@@ -11,8 +12,10 @@ from experiments.multimodal import (
     audit,
     bridge,
     bridge_data,
+    bridge_eval,
     bridge_objective,
     bridge_overlap,
+    bridge_report,
     continual,
     integrate,
     spoken,
@@ -201,3 +204,28 @@ def test_recovery(tmp_path, monkeypatch):
     assert all(
         torch.equal(p, q) for p, q in zip(a.model.parameters(), b.model.parameters(), strict=True)
     )
+
+
+def test_joint_assignment_cue_swap_and_forecast_ledger():
+    ds = corpus()
+    ds.clips["familiar"] = ds.clips["label"] < 4
+    x = bridge_eval.evaluate(small().eval(), ds, torch.device("cpu"))
+    spec = dict(
+        videos=12,
+        sentences=10,
+        keys=hashlib.sha256(b"".join(ds.clips[k].tobytes() for k in bridge_eval.META)).hexdigest(),
+    )
+    bridge_report.validate(x, spec)
+    assert not (x["label"][x["left"]] == x["label"][x["right"]]).any()
+    assert np.array_equal(x["session"][x["alternative"]], x["session"])
+    assert np.all(x["label"][x["alternative"]] != x["label"])
+    assert x["error_guided"].shape == (12, 7)
+    rows, metrics = bridge_report.measure("mini", x)
+    assert len(rows) > 35
+    assert bridge_report.compare(x, metrics, metrics, draws=25)["all"]["full"]["difference"] == 0
+    assert "error_guided_vs_error_passive" in bridge_report.compare(x, metrics, draws=25)["all"]
+    x["rank_full"][0, 0] = 100
+    with pytest.raises(ValueError):
+        bridge_report.validate(x, spec)
+    a, b, c = bridge_eval.indices(np.array([0, 0, 1, 2]), np.array([0, 1, 1, 1]))
+    assert a.tolist() == [1, 0, 0, 0] and b.tolist() == [0] and c.tolist() == [1]
