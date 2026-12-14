@@ -103,6 +103,7 @@ class Dataset:
                 future[k] = x[k].index_select(0, rows + WINDOW)
         if "audio" in x:
             stamp = self.history[::2]
+            future["audio"] = x["audio"].index_select(0, rows + WINDOW)
             history["audio"] = Signal(
                 take(x["audio"], rows, stamp), take(x["step"], rows, stamp) >= 2, times=stamp
             )

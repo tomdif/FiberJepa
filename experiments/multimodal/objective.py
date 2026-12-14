@@ -119,7 +119,43 @@ def semantic(model, ds):
     return model.target({"text": Signal.now(ds.tokens)}, check=False)
 
 
-def speech(model, ds, w, random):
+def reciprocal_pair(model, first, second, labels=None):
+    """Match two independently observed streams through the same query decoder.
+
+    A transcript is supplied once for each class. The reverse loss groups
+    examples by their true text so two recordings of one word never compete.
+    """
+    (a, x), (b, y) = first, second
+    scene_a = model.observe({a: Signal.now(x)}, check=False)
+    scene_b = model.observe({b: Signal.now(y)}, check=False)
+    code_a = model.encoder.embed(scene_a)
+    code_b = model.encoder.embed(scene_b)
+    predict_b = model.predict(scene_a, [(b, 0)], check=False).latent[:, 0]
+    predict_a = model.predict(scene_b, [(a, 0)], check=False).latent[:, 0]
+    left, accuracy, _ = match(predict_b, code_b, labels)
+    right, reverse, _ = match(code_a, predict_a, labels)
+    return 0.5 * (left + right), {a + "_to_" + b: accuracy, b + "_to_" + a: reverse}
+
+
+def chosen_pair(w, ds, secondary):
+    """One extra present-time matching problem using observed streams alone."""
+    x = w.history
+
+    def sensor(k):
+        return (k, x[k].values[:, -1])
+
+    if secondary and "audio" in x:
+        return sensor("rgb"), sensor("audio"), None
+    if secondary and w.label is not None:
+        return sensor("rgb"), ("text", ds.tokens), w.label
+    if secondary and "wrist" in x:
+        return sensor("rgb"), sensor("wrist"), None
+    if secondary and "touch" in x:
+        return sensor("state"), sensor("touch"), None
+    return sensor("rgb" if "rgb" in x else "touch"), sensor("state"), None
+
+
+def speech(model, ds, w, random, reciprocal=False):
     augmented = spec_augment(w.history["audio"].values[:, 0], random)
     scene = model.observe({"audio": Signal.now(augmented)}, check=False)
     pred = model.predict(scene, [("text", 0)], check=False)
@@ -128,10 +164,19 @@ def speech(model, ds, w, random):
     # Encourage direct retrieval as well as prediction through the query decoder.
     aligned, _, _ = match(model.encoder.embed(scene), words, w.label)
     total = loss + 0.25 * aligned
-    return total, {"loss": total, "text": correct, "spread": spread}
+    metrics = {"text": correct, "spread": spread}
+    if reciprocal:
+        # The audio code and the queried output of a written word share a
+        # target geometry. No speech from a test speaker is used here.
+        text = model.observe({"text": Signal.now(ds.tokens)}, check=False)
+        pred_audio = model.predict(text, [("audio", 0)], check=False).latent[:, 0]
+        reverse, agreement, _ = match(model.encoder.embed(scene), pred_audio, w.label)
+        total = total + 0.25 * reverse
+        metrics["text_to_audio"] = agreement
+    return total, dict(metrics, loss=total)
 
 
-def physical(model, ds, w, random, secondary, aggregate_only):
+def physical(model, ds, w, random, secondary, aggregate_only, reciprocal=False):
     context = masks(w.history, random, cold=model.config.motion)
     scene = model.observe(context, check=False)
     numeric = [name for name in ("state", "touch") if name in w.future]
@@ -139,6 +184,8 @@ def physical(model, ds, w, random, secondary, aggregate_only):
     visual = "wrist" if secondary and "wrist" in w.future else "rgb"
     if visual in w.future:
         requests.append((visual, HORIZONS[-1]))
+    if reciprocal and "audio" in w.future:
+        requests.append(("audio", HORIZONS[-1]))
     if w.label is not None:
         requests.append(("text", 0))
     present = random[:, 4] > 0.12 if w.plan is not None else None
@@ -194,6 +241,23 @@ def physical(model, ds, w, random, secondary, aggregate_only):
         metrics["visual"] = score
         if secondary:
             goal = img
+    if reciprocal:
+        for name in ("touch", "audio"):
+            if name in w.future:
+                target = w.future[name]
+                if name == "touch":
+                    target = target[:, -1]
+                code = model.target({name: Signal.now(target)}, check=False)
+                index = requests.index((name, HORIZONS[-1]))
+                cost, score, _ = match(forward.latent[:, index], code)
+                loss = loss + 0.15 * cost
+                metrics["future_" + name] = score
+        # Random interventions have replicated views and are already paired
+        # in the effect loss. No independent negatives are available there.
+        if ds.name not in ("explore", "shear"):
+            cost, pair = reciprocal_pair(model, *chosen_pair(w, ds, secondary))
+            loss = loss + 0.12 * cost
+            metrics.update(pair)
     if w.label is not None:
         words = semantic(model, ds)
         text, score, _ = match(forward.latent[:, -1], words, w.label)
@@ -208,6 +272,13 @@ def physical(model, ds, w, random, secondary, aggregate_only):
         cost = F.smooth_l1_loss(inverse.values[:, :, : u.size(-1)], u, beta=0.15)
         loss = loss + 0.5 * cost
         metrics["inverse"] = cost
+        if reciprocal:
+            # These controls are *targets* in the inverse query. Future actions
+            # are not provided when predicting the required sequence.
+            command = model.target({"action": Signal(w.plan)}, check=False)
+            cost, score, _ = match(inverse.latent[:, -1], command)
+            loss = loss + 0.10 * cost
+            metrics["action_code"] = score
     if model.config.motion and ds.name in intent.CARTESIAN:
         instruction = intent.teach(model, scene, w, ds, random)
         metrics["instruction"] = instruction
@@ -216,13 +287,15 @@ def physical(model, ds, w, random, secondary, aggregate_only):
     return loss, metrics
 
 
-def batch_loss(model, ds, batch, generator, *, secondary=False, aggregate_only=False):
+def batch_loss(
+    model, ds, batch, generator, *, secondary=False, aggregate_only=False, reciprocal=False
+):
     if ds.name == "explore":
         window = ds.draw(batch, generator)
         random = torch.rand(batch // 4, 6, generator=generator, device=ds.device).repeat_interleave(
             4, dim=0
         )
-        return physical(model, ds, window, random, secondary, aggregate_only)
+        return physical(model, ds, window, random, secondary, aggregate_only, reciprocal)
     paired = model.config.motion and ds.name == "shear"
     if paired:
         if batch % 2 or len(ds.rows) % 2:
@@ -243,5 +316,5 @@ def batch_loss(model, ds, batch, generator, *, secondary=False, aggregate_only=F
     if paired:
         random = random.repeat_interleave(2, dim=0)
     if "audio" in window.history and not window.future:
-        return speech(model, ds, window, random)
-    return physical(model, ds, window, random, secondary, aggregate_only)
+        return speech(model, ds, window, random, reciprocal)
+    return physical(model, ds, window, random, secondary, aggregate_only, reciprocal)

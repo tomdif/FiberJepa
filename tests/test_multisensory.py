@@ -125,3 +125,88 @@ def test_crossed_voice_interventions():
     silent = scores["without_voice"].view(2, 2, 2, 8)
     torch.testing.assert_close(silent[:, :, 0], silent[:, :, 1])
     torch.testing.assert_close(scores["mean_only"][:, ::2], scores["mean_only"][:, 1::2])
+
+
+@pytest.mark.parametrize("source", ["soundact", "libero", "cria", "speech"])
+def test_reciprocal_training_reaches_target_queries(source):
+    from types import SimpleNamespace
+
+    from experiments.multimodal import objective, streams
+    from fiber.multimodal.signals import STREAMS
+
+    torch.manual_seed(477)
+    model = FiberJEPA(
+        Config(
+            width=48, heads=2, depth=1, slots=6, latent=24, motion=True, stereo=True, response=True
+        )
+    )
+    b = 8
+    x = torch.rand(b, 6)
+
+    def img(t):
+        return torch.randint(0, 256, (b, t, 64, 64, 3), dtype=torch.uint8)
+
+    d = SimpleNamespace(name=source, tokens=encode_text(["down", "up", "open", "close"]))
+    label = torch.arange(4).repeat(2)
+    if source == "speech":
+        clip = torch.randint(0, 256, (b, 64, 64), dtype=torch.uint8)
+        w = streams.Window({"audio": Signal.now(clip)}, None, {}, label)
+        loss, metrics = objective.speech(model, d, w, x, reciprocal=True)
+        want = {"text", "audio"}
+        assert "text_to_audio" in metrics
+    else:
+        history = {"rgb": Signal(img(2)), "state": Signal(torch.rand(b, 3, 5))}
+        future = {"state": torch.rand(b, 3, 5), "rgb": img(1)[:, 0]}
+        plan = None if source == "soundact" else torch.rand(b, 8, 6)
+        want = {"state", "rgb"}
+        if source == "soundact":
+            sound = torch.randint(0, 256, (b, 3, 64, 64, 2), dtype=torch.uint8)
+            history["audio"] = Signal(sound[:, :2])
+            future["audio"] = sound[:, 2]
+            want.add("audio")
+        elif source == "libero":
+            history["wrist"] = Signal(img(2))
+            future["wrist"] = img(1)[:, 0]
+            want.update(("text", "wrist", "action"))
+        else:
+            history["touch"] = Signal(torch.rand(b, 3, 6))
+            future["touch"] = torch.rand(b, 3, 6)
+            want.update(("touch", "action"))
+        w = streams.Window(history, plan, future, label if source == "libero" else None)
+        loss, metrics = objective.physical(model, d, w, x, True, False, reciprocal=True)
+    assert torch.isfinite(loss)
+    loss.backward()
+    grad = model.query.weight.grad.norm(dim=1)
+    assert torch.isfinite(grad).all()
+    assert {name for i, name in enumerate(STREAMS) if grad[i] > 0} == want
+
+
+def test_alternative_microphone_checks():
+    from experiments.multimodal import synchrony
+
+    e = np.repeat([0, 1, 1000, 1001], [9, 6, 7, 11])
+    alternative, delay = synchrony.substitution(e)
+    assert (e != e[alternative]).all() and np.array_equal(e[alternative] // 1000, e // 1000)
+    assert np.array_equal(e, e[delay]) and (delay != np.arange(len(e))).all()
+    x = torch.randint(0, 256, (3, 2, 64, 64, 2), dtype=torch.uint8)
+    torch.testing.assert_close(synchrony.mirror(synchrony.mirror(x)), x)
+    torch.testing.assert_close(synchrony.mirror(x)[..., 0], x[..., 0])
+    assert np.all(np.sort(delay) == np.arange(len(e)))
+    with pytest.raises(ValueError):
+        synchrony.substitution(np.zeros(4, dtype=int))
+
+
+def test_matched_times_and_tie_credit():
+    from experiments.multimodal import evaluate, recall
+
+    clusters = np.array([1, 2, 3, 1, 3, 2, 2, 1, 3, 1])
+    idx, candidates = recall.local_gallery(clusters, 3)
+    assert len(idx) == 6
+    assert (clusters[idx] != 1).all()
+    np.testing.assert_array_equal(idx, candidates[:, 0])
+    assert np.all(clusters[idx, None] == clusters[candidates])
+    values = np.eye(len(clusters), dtype=np.float32)
+    hits = evaluate.ranks(values[idx], values, candidates)
+    np.testing.assert_allclose(hits, 1.0)
+    ties = evaluate.ranks(values[idx] * 0, values, candidates)
+    np.testing.assert_allclose(ties, 1 / 3)

@@ -13,6 +13,7 @@ Use the repository root. Install `python -m pip install -e '.[multimodal,stereo]
 | [Sliding pad](data/shear/index.json) | 98,304 | 4,096 | 8,192 | 8,192 at higher friction |
 | [Speech Commands](data/speech/index.json) | 84,843 | 9,981 | 11,005 | |
 | [SoundAct](data/soundact/index.json) | 24,869 | 3,224 | 3,150 | |
+| [CRIA](data/cria/index.json) | 962,551 | 162,406 | 163,216 | 477,603 from five held-out tasks |
 
 Windows overlap within episodes. A new time window rarely amounts to a new independent experiment. Evaluation uses up to four windows per eligible robot episode, all paired pad interventions and all spoken words. Use episodes, intervention pairs or speakers as resampling units. The physical experiments use offsets in recorded samples. These can correspond to different durations.
 

@@ -1,0 +1,696 @@
+{
+  "title": "Multimodal development. Six checkpoints including the two pilot fits, complete training curves, corrected development evaluations, nine separate linear controls and stereo interventions",
+  "tag": "research-v1",
+  "asset": "multimodal-development.zip",
+  "sha256": "191e62b291aa692caa3abf52da5b06c83e628eaf75a817432cd166f5b34b492a",
+  "bytes": 86080115,
+  "expanded_bytes": 105499242,
+  "files": {
+    "models/multimodal/motion_small.pt": {
+      "sha256": "dfab61b9bc135fe1b400014c6a2c1d17a1f744fc3cb9b4259e86b8f117618785",
+      "bytes": 17523303,
+      "fit": {
+        "seed": 0,
+        "step": 16383,
+        "steps": 16384,
+        "variant": "fiber",
+        "count": 4366192,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/prototype.pt": {
+      "sha256": "ce5285cad9aceadb5679a2f2e4c15a5c5306ec3dceb4275210c30805ecc510cd",
+      "bytes": 3777739,
+      "fit": {
+        "seed": 22,
+        "step": 4095,
+        "steps": 4096,
+        "variant": "fiber",
+        "count": 932032,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/prototype_small.pt": {
+      "sha256": "82aadf89509de178ae718922235cbde884a910d6d12357736276552e99afd8dc",
+      "bytes": 17166647,
+      "fit": {
+        "seed": 22,
+        "step": 4095,
+        "steps": 4096,
+        "variant": "fiber",
+        "count": 4277104,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/reference_micro.pt": {
+      "sha256": "2c6cb73ad2a1b15bd9d246b5d7f7479970959b3cb24ba1b6fe23d6f24a288d16",
+      "bytes": 3778931,
+      "fit": {
+        "seed": 0,
+        "step": 16383,
+        "steps": 16384,
+        "variant": "fiber",
+        "count": 932032,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/reference_small.pt": {
+      "sha256": "0bdb01f18574103cb8d6207e4789ed6bf7c0256f10b9400d3058cf0a4f328db2",
+      "bytes": 17166775,
+      "fit": {
+        "seed": 0,
+        "step": 16383,
+        "steps": 16384,
+        "variant": "fiber",
+        "count": 4277104,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/spatial_small.pt": {
+      "sha256": "70f7b40e2ead07fdf925470377df30230a8a218bd7117114bb55411d8c8dc5c6",
+      "bytes": 17528731,
+      "fit": {
+        "seed": 0,
+        "step": 18431,
+        "steps": 18432,
+        "variant": "fiber",
+        "count": 4367392,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "results/multimodal/development/prototype/dev/cube.json": {
+      "sha256": "41f2e92dee7983129f61dbfb947662956be1370924d1a2449f258abd7caa318d",
+      "bytes": 3762
+    },
+    "results/multimodal/development/prototype/dev/cube.npz": {
+      "sha256": "f146651455938f1eefcf83e68b00be37735d3b5eb3c56b378531a5ff32991773",
+      "bytes": 73078
+    },
+    "results/multimodal/development/prototype/dev/droid.json": {
+      "sha256": "3c08e8d130de8e6f0d6d33af50e3ec12787196dea663d11c07701dda8e1c7d24",
+      "bytes": 2071
+    },
+    "results/multimodal/development/prototype/dev/droid.npz": {
+      "sha256": "deaca1389e5f8c3a18278a910642f1c6a145faf6da6cd45e6f5d55635c695617",
+      "bytes": 146511
+    },
+    "results/multimodal/development/prototype/dev/libero.json": {
+      "sha256": "faf08c65b75cf8e120d10eded12de845cd7dcf550389e2eddc84d7839ff808c3",
+      "bytes": 2899
+    },
+    "results/multimodal/development/prototype/dev/libero.npz": {
+      "sha256": "93194f95d1687555ddd6362af55adc30609caf85d9e0e44b1a70a8ff9f9f86ea",
+      "bytes": 112117
+    },
+    "results/multimodal/development/prototype/dev/pusht.json": {
+      "sha256": "47d0bda4292241006fe357955372ecfbc498a75ee7415490eb86bb9fca16b2fa",
+      "bytes": 2572
+    },
+    "results/multimodal/development/prototype/dev/pusht.npz": {
+      "sha256": "7fd542928d0bcbacb147e8c3043e72201bc5591f9171292e45042140083f93f3",
+      "bytes": 44264
+    },
+    "results/multimodal/development/prototype/dev/reacher.json": {
+      "sha256": "459b55cbd41098b114a74d258f33723af5ddeadb6d96cf6e21b0ef7c420783ef",
+      "bytes": 2575
+    },
+    "results/multimodal/development/prototype/dev/reacher.npz": {
+      "sha256": "effd55b6a62f6acf179462b4c6a3800b7f84dca91fd0352388e3b0b602bf4ff0",
+      "bytes": 43634
+    },
+    "results/multimodal/development/prototype/dev/shear.json": {
+      "sha256": "3430cb1d02bad3e07492833d5cdd20e7b74caacd8286cad7b1e1d930bb90597c",
+      "bytes": 3212
+    },
+    "results/multimodal/development/prototype/dev/shear.npz": {
+      "sha256": "5422b15d993a69460f90a1303e9512b5525404f5d819cb0c84333baf47859550",
+      "bytes": 1025935
+    },
+    "results/multimodal/development/prototype/dev/speech.json": {
+      "sha256": "a9d0ffb60da9d462ec6917b0c33afdd3a5bb8d94d5d75c89774bc45e481ffd55",
+      "bytes": 599
+    },
+    "results/multimodal/development/prototype/dev/speech.npz": {
+      "sha256": "cc5dcaf8bb77d73b6e97b9bef8da896e7957367f500bd661dfdd8db1cba6ab42",
+      "bytes": 34584
+    },
+    "results/multimodal/development/prototype/dev/tworoom.json": {
+      "sha256": "16368a1227911aa0748dad04bc1e7d2c9d7b95de3f90557965cbfe032b86639d",
+      "bytes": 2591
+    },
+    "results/multimodal/development/prototype/dev/tworoom.npz": {
+      "sha256": "b502b8d8324a61d8d123931c4c59b2a3746140ffb13b6b3b6903aa5baf0f5eb5",
+      "bytes": 43828
+    },
+    "results/multimodal/development/prototype_small/dev/cube.json": {
+      "sha256": "4ef5b05f3d89421c578208e7b5ce6cfa06caa838548e72a235302b393f147b35",
+      "bytes": 3734
+    },
+    "results/multimodal/development/prototype_small/dev/cube.npz": {
+      "sha256": "c96d2988b776dee0359a5adffde6ac42b919ad7a690442f1ea15d24a08697b29",
+      "bytes": 73134
+    },
+    "results/multimodal/development/prototype_small/dev/droid.json": {
+      "sha256": "08edeb6fc33570270cdfb9c37d4d0d12a906189a7d86a222670748e29cb209aa",
+      "bytes": 2079
+    },
+    "results/multimodal/development/prototype_small/dev/droid.npz": {
+      "sha256": "7bc591b4725c522798e979a9e3ead58bed3554b4971177bbd13986f13925d754",
+      "bytes": 146594
+    },
+    "results/multimodal/development/prototype_small/dev/libero.json": {
+      "sha256": "e760c836cd9700b2ba27d04267d36400ea45a7042f16e18d7975138f4af7d7b6",
+      "bytes": 2927
+    },
+    "results/multimodal/development/prototype_small/dev/libero.npz": {
+      "sha256": "b2449ed6d7987507e0bb12032880ba2faa379f45538357918d9f7a6d65fb2c8a",
+      "bytes": 112287
+    },
+    "results/multimodal/development/prototype_small/dev/pusht.json": {
+      "sha256": "0bbad0de6bbce6afeb3c2db963bcf2175019d3ca9794d407d43de919aac382c1",
+      "bytes": 2580
+    },
+    "results/multimodal/development/prototype_small/dev/pusht.npz": {
+      "sha256": "79e86f473a32b584db6e931ea47a7a8d60b71c57c6617b5d254700ca42ec4fea",
+      "bytes": 44218
+    },
+    "results/multimodal/development/prototype_small/dev/reacher.json": {
+      "sha256": "57bd9bb0ca868105d4b1222efd7a9e86756449071da8f9dc5995259c39469c09",
+      "bytes": 2577
+    },
+    "results/multimodal/development/prototype_small/dev/reacher.npz": {
+      "sha256": "8fb84c74a68904ce8a1b3da5e7cad0518bf733ddb842b70add107c2deea71b30",
+      "bytes": 43690
+    },
+    "results/multimodal/development/prototype_small/dev/shear.json": {
+      "sha256": "055ab15dbb7171d6cf8f8a3d20747093059a1de94ae5119f5ba306086541488b",
+      "bytes": 3216
+    },
+    "results/multimodal/development/prototype_small/dev/shear.npz": {
+      "sha256": "25566c6368bf331df7766bdb95c272d506e79f99a28f331dd89b902bc6612cbd",
+      "bytes": 1027327
+    },
+    "results/multimodal/development/prototype_small/dev/speech.json": {
+      "sha256": "35aa0b067c8603ef7f8496f99798ba94514fcedb557584386e6f9ca3c7c8b3af",
+      "bytes": 600
+    },
+    "results/multimodal/development/prototype_small/dev/speech.npz": {
+      "sha256": "7c4e72eaf20f49f3525fbf71603b08fc6182841c2e9d13bbee04ff38bd335675",
+      "bytes": 32153
+    },
+    "results/multimodal/development/prototype_small/dev/tworoom.json": {
+      "sha256": "3e9e92e3582f7398001f7fd56c529cdaa3ed8fb4b56385722df1aed30d380044",
+      "bytes": 2592
+    },
+    "results/multimodal/development/prototype_small/dev/tworoom.npz": {
+      "sha256": "a89f9485e24227008337f2ad9cf2bf753456dcee2b2486e725a183b448068516",
+      "bytes": 43812
+    },
+    "results/multimodal/eval/motion_small/dev/cube.json": {
+      "sha256": "72c3ca31e789df2e50cbe50a7ac0d1df84d628e4a23a783644afe658aba68320",
+      "bytes": 3762
+    },
+    "results/multimodal/eval/motion_small/dev/cube.npz": {
+      "sha256": "5d802eab71fa07d06ba7e3c8afae3a8573fb34d3e94e37c9c384ff81bec81548",
+      "bytes": 73056
+    },
+    "results/multimodal/eval/motion_small/dev/droid.json": {
+      "sha256": "323c26c15608bc150298bd2c82c402565adf90704018cf61f37a986679707956",
+      "bytes": 2080
+    },
+    "results/multimodal/eval/motion_small/dev/droid.npz": {
+      "sha256": "d5c8ad0efcda2d3ffce1e5eb862594db2a339506b2a6f6fc3fc22fb85b2aba31",
+      "bytes": 146625
+    },
+    "results/multimodal/eval/motion_small/dev/libero.json": {
+      "sha256": "028ce524a7fc3cb7106e97659bb6b27df52c5e6b8cec736f660caf8b9f54fd23",
+      "bytes": 2920
+    },
+    "results/multimodal/eval/motion_small/dev/libero.npz": {
+      "sha256": "4f3923e7782d91e36a05938b699f420f2276ccc75964163904a46098c7d537fa",
+      "bytes": 112318
+    },
+    "results/multimodal/eval/motion_small/dev/pusht.json": {
+      "sha256": "254f9d16a8ed514c33bf574711f2104cc644dd668c6db5b74a97ecc754dd4710",
+      "bytes": 2590
+    },
+    "results/multimodal/eval/motion_small/dev/pusht.npz": {
+      "sha256": "b8c7c0814b49f971f161ded3cc45da57a3138163caffcd95e4225a704e50f967",
+      "bytes": 43885
+    },
+    "results/multimodal/eval/motion_small/dev/reacher.json": {
+      "sha256": "2edcd0a13d660bdd9a5bd45b99221d38269c1defdd0e68e69fccafdcd726a64a",
+      "bytes": 2582
+    },
+    "results/multimodal/eval/motion_small/dev/reacher.npz": {
+      "sha256": "74b0c8e058d457f8a6e7f4e291b921b5a3b20e15b777029859eddaff7da67573",
+      "bytes": 43573
+    },
+    "results/multimodal/eval/motion_small/dev/shear.json": {
+      "sha256": "51231272bdc89af784b5c7cbb9e21d0544d87de95b977a68d556b0774052ba29",
+      "bytes": 3218
+    },
+    "results/multimodal/eval/motion_small/dev/shear.npz": {
+      "sha256": "a2aaa9a76f690d044e4f35d861eedac2c465c7aebeab37e3f7092fc8f672ac44",
+      "bytes": 1029194
+    },
+    "results/multimodal/eval/motion_small/dev/speech.json": {
+      "sha256": "f7d2d342e27e86da1a3f194250d9c0ab393a4c6fa29197540720365eb3fc3b96",
+      "bytes": 600
+    },
+    "results/multimodal/eval/motion_small/dev/speech.npz": {
+      "sha256": "952758628b1cdc8dd4cab19f3e6933fc60a32d6ab5f50fe130973413cd9a3ce3",
+      "bytes": 28892
+    },
+    "results/multimodal/eval/motion_small/dev/tworoom.json": {
+      "sha256": "351b4a0409b2c7b779ca06c58bb502e2bd6388b8915e91f5591032274cf5cb55",
+      "bytes": 2591
+    },
+    "results/multimodal/eval/motion_small/dev/tworoom.npz": {
+      "sha256": "a2f7f5896f4b43a740cec64e69911c7d4a5951c600d11f940f115e8ae3af0ca6",
+      "bytes": 43725
+    },
+    "results/multimodal/eval/reference_micro/dev/cube.json": {
+      "sha256": "555497b517bcb84aa755f25b9b730223b7a4599be030a11618c05034266f3610",
+      "bytes": 3749
+    },
+    "results/multimodal/eval/reference_micro/dev/cube.npz": {
+      "sha256": "0e234b3d1fc272f0b36497890049637f6e5622c69aac8d58cf1d2ef824cfaf62",
+      "bytes": 72995
+    },
+    "results/multimodal/eval/reference_micro/dev/droid.json": {
+      "sha256": "2ec19b87bd69b66332a3be170310019598a1e3a90c74b901f125cf70082d73e0",
+      "bytes": 2067
+    },
+    "results/multimodal/eval/reference_micro/dev/droid.npz": {
+      "sha256": "c933ccb5d1855709d802d2bbbcbaacab99e188de3bfe230e166b83725be2eb4c",
+      "bytes": 146680
+    },
+    "results/multimodal/eval/reference_micro/dev/libero.json": {
+      "sha256": "cc76a5de8d9a81d1710644f233861df20c240a81b880ea3a993c25ce2334d600",
+      "bytes": 2909
+    },
+    "results/multimodal/eval/reference_micro/dev/libero.npz": {
+      "sha256": "a2d98d746e756393e4561a0d2739df60d7d06067e044bf39c0244cce2c98d434",
+      "bytes": 112216
+    },
+    "results/multimodal/eval/reference_micro/dev/pusht.json": {
+      "sha256": "f5a1c533ee1e520f874fb81ddf7f558cbc2ae656844116fdbaaebbb7254741e9",
+      "bytes": 2588
+    },
+    "results/multimodal/eval/reference_micro/dev/pusht.npz": {
+      "sha256": "3fbb248bdc42aaf7551be543c61aa353a069280d25b1086346e3ffc601b9183a",
+      "bytes": 43970
+    },
+    "results/multimodal/eval/reference_micro/dev/reacher.json": {
+      "sha256": "52ae2bb00d3474f282d85d91511443fc2ab559287849f16fc2553f5d62defb8e",
+      "bytes": 2575
+    },
+    "results/multimodal/eval/reference_micro/dev/reacher.npz": {
+      "sha256": "fe26f8978d611f3e116b39c087f5fb6a0731c99cd96d7ca1d62106686789ac64",
+      "bytes": 43532
+    },
+    "results/multimodal/eval/reference_micro/dev/shear.json": {
+      "sha256": "b3cf92d953c62b4afcefe132be05c0f72b31c8cb8006d847dea0f164811e02ab",
+      "bytes": 3225
+    },
+    "results/multimodal/eval/reference_micro/dev/shear.npz": {
+      "sha256": "e500be5a059a279620c73dc46d1e3e42d2c8e0e01987fa9aa1fcaffce6d6d73e",
+      "bytes": 1028875
+    },
+    "results/multimodal/eval/reference_micro/dev/speech.json": {
+      "sha256": "069126c385ae6dcc0e150c7ff04692b6b6017ba1bfba81b78c84e0c86fd96017",
+      "bytes": 597
+    },
+    "results/multimodal/eval/reference_micro/dev/speech.npz": {
+      "sha256": "7f79241f0b1ce6e0b34264fee37f72f85908d31a158555bdcf2c72d3ed439558",
+      "bytes": 30287
+    },
+    "results/multimodal/eval/reference_micro/dev/tworoom.json": {
+      "sha256": "b225eea191e58e8f0e889ca53451cb7b7e7b51b06fc29de9b3564143911867ef",
+      "bytes": 2584
+    },
+    "results/multimodal/eval/reference_micro/dev/tworoom.npz": {
+      "sha256": "51fb4a659daf057ebe6cc9c7284e02c70576c3e78fa9aead61795a86a7173119",
+      "bytes": 43790
+    },
+    "results/multimodal/eval/reference_small/dev/cube.json": {
+      "sha256": "31d8c22454d7f45645eee3fb4749e48e60405b28ac6919f5c23b3a54d75e5a3a",
+      "bytes": 3760
+    },
+    "results/multimodal/eval/reference_small/dev/cube.npz": {
+      "sha256": "3f067c4f0c06e6a13e6dc13ecf96398c93fc0f7b3d30ec8a397ba6536f67e626",
+      "bytes": 73064
+    },
+    "results/multimodal/eval/reference_small/dev/droid.json": {
+      "sha256": "bd0f4cb057944e9f8b6e9f728807d33fc1866a16821af0e7e2ba7f63f554a7c2",
+      "bytes": 2076
+    },
+    "results/multimodal/eval/reference_small/dev/droid.npz": {
+      "sha256": "9df1511c21033d5cd001ab0402661c3214891c9be0c5d10729577b37c2b265fa",
+      "bytes": 146726
+    },
+    "results/multimodal/eval/reference_small/dev/libero.json": {
+      "sha256": "1c3341a7618895fd0c1fadb4bcd6dba5a9ca3c878fa2bcf1554908daba39965c",
+      "bytes": 2898
+    },
+    "results/multimodal/eval/reference_small/dev/libero.npz": {
+      "sha256": "58870bf84617196c3c5a49d08bb9e9460966d8c02d224d69fa167800b23bf7b9",
+      "bytes": 112302
+    },
+    "results/multimodal/eval/reference_small/dev/pusht.json": {
+      "sha256": "fdac4dcaf201cb1b1fd4e0b5d9cb507cd19c5685186af151d7e62d94e2e69218",
+      "bytes": 2594
+    },
+    "results/multimodal/eval/reference_small/dev/pusht.npz": {
+      "sha256": "0406a56c8d23964c48419b998af22901d90627205e651d79e1e8ea09ed793f2e",
+      "bytes": 43902
+    },
+    "results/multimodal/eval/reference_small/dev/reacher.json": {
+      "sha256": "99e7778a9251f886dbdd80c0bf8a29f8cd10d19f3f6cd46bd7ae1ef2cc8fc64b",
+      "bytes": 2590
+    },
+    "results/multimodal/eval/reference_small/dev/reacher.npz": {
+      "sha256": "c3e0bd576656ae82bce14b1ff9cd10bfc1334c63f38a78236ab64624a8c886b7",
+      "bytes": 43558
+    },
+    "results/multimodal/eval/reference_small/dev/shear.json": {
+      "sha256": "d5cec6e4d28006c92b30bf40b9048447c05839c52b316e78694ea26e63fc4b29",
+      "bytes": 3220
+    },
+    "results/multimodal/eval/reference_small/dev/shear.npz": {
+      "sha256": "87253d3a5ec7e96f3b9440f62526ba8adb6932edefa7b3148133ec53753facf3",
+      "bytes": 1029096
+    },
+    "results/multimodal/eval/reference_small/dev/speech.json": {
+      "sha256": "e33091e289a72ee2f5515733a80afc64855e39b16b2c7ca561aa5eabedf3edc8",
+      "bytes": 599
+    },
+    "results/multimodal/eval/reference_small/dev/speech.npz": {
+      "sha256": "5194c1f3a2d508d6f94a051cd2af4fd468b1f98e1e593ebe92dbdbe8109b5572",
+      "bytes": 29091
+    },
+    "results/multimodal/eval/reference_small/dev/tworoom.json": {
+      "sha256": "ae56de04210708048c0c01b4000627110797cb0287b5bf59e9b5415d71f50a96",
+      "bytes": 2600
+    },
+    "results/multimodal/eval/reference_small/dev/tworoom.npz": {
+      "sha256": "2a5618d863bbe2c0f0158a7083029bb34bb4e5044977ffd76750377d30804bd3",
+      "bytes": 43702
+    },
+    "results/multimodal/eval/spatial_small/dev/cube.json": {
+      "sha256": "54dc00c3d919b82b31c3f46707b943eb8a5a40216dc1a1c369f2ced06f760011",
+      "bytes": 3749
+    },
+    "results/multimodal/eval/spatial_small/dev/cube.npz": {
+      "sha256": "4c65d071287f9105b4cbc52dbb63ed2491f7e26c6e6cc679232c9bd48217447e",
+      "bytes": 73077
+    },
+    "results/multimodal/eval/spatial_small/dev/droid.json": {
+      "sha256": "de295ea5217a854bb6963776ceccba030b5722bc5f52566fb17cd5969396554e",
+      "bytes": 2068
+    },
+    "results/multimodal/eval/spatial_small/dev/droid.npz": {
+      "sha256": "8cd28d03f1918be1a6de4c3cb9cfe247533c5bbfe8704002719a54d8c7c4d60e",
+      "bytes": 146660
+    },
+    "results/multimodal/eval/spatial_small/dev/libero.json": {
+      "sha256": "6bf680c8afa72d6706a7075f915d44adf630f3c8039ca721a5bae1b437f1e7dd",
+      "bytes": 2904
+    },
+    "results/multimodal/eval/spatial_small/dev/libero.npz": {
+      "sha256": "2c9b375dc0bc342cff476ec648d2220d4745f3a0699640057fe8008457fb6ca2",
+      "bytes": 112291
+    },
+    "results/multimodal/eval/spatial_small/dev/pusht.json": {
+      "sha256": "d740432388880de62e201a3664ceed62f709d4d6d77f28d7d224c9bdadce84e2",
+      "bytes": 2594
+    },
+    "results/multimodal/eval/spatial_small/dev/pusht.npz": {
+      "sha256": "cef972bf0bb8e0ba8d9f66a2ed2befe97c68267b20c0e61ba098663c6b236ebf",
+      "bytes": 43955
+    },
+    "results/multimodal/eval/spatial_small/dev/reacher.json": {
+      "sha256": "83082d2f0e9bbc47eb0744eb32ed63f3202763da785c478d5289795b561b1e38",
+      "bytes": 2586
+    },
+    "results/multimodal/eval/spatial_small/dev/reacher.npz": {
+      "sha256": "f5d4ce8312f16a2ecb03e3eacfeda4d180b76a9c768163ae06e98a810846cdc9",
+      "bytes": 43548
+    },
+    "results/multimodal/eval/spatial_small/dev/shear.json": {
+      "sha256": "c088a08ea28eafc072dab581838c05f1856d6cba4107c02d47a75c5d88992135",
+      "bytes": 3227
+    },
+    "results/multimodal/eval/spatial_small/dev/shear.npz": {
+      "sha256": "09156b216d257110ca4d1161509b462093b4f6509268ff6334f8b8407a721624",
+      "bytes": 1029233
+    },
+    "results/multimodal/eval/spatial_small/dev/soundact.json": {
+      "sha256": "ed252cdff30577690a5578453b509315bc13b1821b1d6148ada3a867f9d2b626",
+      "bytes": 2002
+    },
+    "results/multimodal/eval/spatial_small/dev/soundact.npz": {
+      "sha256": "7444944ba2d1ad5947f3521de6000a87654eb4b9d94d341ae430773f38f672c3",
+      "bytes": 18939
+    },
+    "results/multimodal/eval/spatial_small/dev/speech.json": {
+      "sha256": "5a4944e3058ad11802a16a8c990dcb6be20c71160d1d0519cc30df58a79bde15",
+      "bytes": 599
+    },
+    "results/multimodal/eval/spatial_small/dev/speech.npz": {
+      "sha256": "7cc1f471d23922cd38663f72c4c45c5067f3174304a663182efac6e75a4a7b08",
+      "bytes": 28655
+    },
+    "results/multimodal/eval/spatial_small/dev/tworoom.json": {
+      "sha256": "a7f8522f73725cd0e4c8348fa9699b1b18f0c3968c2015f2934d2cce4a17fcbd",
+      "bytes": 2583
+    },
+    "results/multimodal/eval/spatial_small/dev/tworoom.npz": {
+      "sha256": "a06684f9fe050041861c4395ca41e34bbf9dd11f2af70f81656a88e276e1f057",
+      "bytes": 43733
+    },
+    "results/multimodal/listening/spatial_small/dev.json": {
+      "sha256": "3cece9c5305ecde271d538b5ebcdc54ff1ca8be1ec607f11776b5104e3695360",
+      "bytes": 2612
+    },
+    "results/multimodal/listening/spatial_small/dev.npz": {
+      "sha256": "fa73c4c00f0927b2203a6c841e8e842695eb5e4f59a93636de7fde4e6cd4de93",
+      "bytes": 19579
+    },
+    "results/multimodal/recall/spatial_small/dev/cube.json": {
+      "sha256": "d27704992632e978fa0061e8a2eea36282b0f5b5198f18a1122ebd116e3b0147",
+      "bytes": 3448
+    },
+    "results/multimodal/recall/spatial_small/dev/cube.npz": {
+      "sha256": "7b62ab4bfe01614e866a6944232064c3af2a64004866b8a3450b034d3b739440",
+      "bytes": 16079
+    },
+    "results/multimodal/recall/spatial_small/dev/droid.json": {
+      "sha256": "7d7b0475ab95dfbc76c60c729a2e7a18f4909893c0e7258462c24c1b967954bb",
+      "bytes": 2731
+    },
+    "results/multimodal/recall/spatial_small/dev/droid.npz": {
+      "sha256": "6d3ff9cf8feaffdc0825cca6426231ba672f5abaf9b10cdb32ae0b2641df8416",
+      "bytes": 25703
+    },
+    "results/multimodal/recall/spatial_small/dev/libero.json": {
+      "sha256": "ab15a23c6877ba392050a53faeaad11880eca4dc6322ac1df37cd49890cc7565",
+      "bytes": 3258
+    },
+    "results/multimodal/recall/spatial_small/dev/libero.npz": {
+      "sha256": "2f0259e6ff1cbbd381972d3ac9ca4a1d2738450ca59a86d0e68a97143df36433",
+      "bytes": 20096
+    },
+    "results/multimodal/recall/spatial_small/dev/pusht.json": {
+      "sha256": "ff6cb538750603ffae7ce3a3070a30e06aa3f3ec93ea64313b45089e3f54a78a",
+      "bytes": 2173
+    },
+    "results/multimodal/recall/spatial_small/dev/pusht.npz": {
+      "sha256": "c6d96acc80a43d47bf235a0d5cd6b55747792a4d1f4bd4a2127f9c4c7349d65b",
+      "bytes": 9523
+    },
+    "results/multimodal/recall/spatial_small/dev/reacher.json": {
+      "sha256": "5faf5163ac092d6e4db7c4b6a88e01ab5ed7a6fbbab51938506946b0add12ab6",
+      "bytes": 2180
+    },
+    "results/multimodal/recall/spatial_small/dev/reacher.npz": {
+      "sha256": "137afd26475b168eb62f08f5f963d3415cc017dbae0f12a601501c4bb9ca944b",
+      "bytes": 9323
+    },
+    "results/multimodal/recall/spatial_small/dev/shear.json": {
+      "sha256": "679697fb9047c618860bbcfa5552cd5a74c09d16c14b41c3ea23b83bf7430b9c",
+      "bytes": 2403
+    },
+    "results/multimodal/recall/spatial_small/dev/shear.npz": {
+      "sha256": "06170990da28b7c04c15747b73dd628f8c7412e3bb3b323a6cbb798104020c12",
+      "bytes": 37507
+    },
+    "results/multimodal/recall/spatial_small/dev/soundact.json": {
+      "sha256": "defa38099a071d1df4582f5473e8ebb979ba533a33d6823e2544bd8b760d7dc2",
+      "bytes": 2604
+    },
+    "results/multimodal/recall/spatial_small/dev/soundact.npz": {
+      "sha256": "42fbafcb8433499418f98e4d46e1cf8e8e3254be13fa841587958170e59d802d",
+      "bytes": 9890
+    },
+    "results/multimodal/recall/spatial_small/dev/speech.json": {
+      "sha256": "b8e7f3e021e8dc4bdc2bfbc23f565a0e4b8c28b3a83eeb0cb1a6efb4ef8aff6e",
+      "bytes": 531
+    },
+    "results/multimodal/recall/spatial_small/dev/speech.npz": {
+      "sha256": "7849bec6a7606d231c84d23a543fbe8f019da04696f08bf234b27b4f7992a354",
+      "bytes": 25181
+    },
+    "results/multimodal/recall/spatial_small/dev/tworoom.json": {
+      "sha256": "b5140ba87b964cb57493d3d1bb2c81ba539a5699098b68936f5f24dab15426dd",
+      "bytes": 2155
+    },
+    "results/multimodal/recall/spatial_small/dev/tworoom.npz": {
+      "sha256": "8ecf7849ee8116f932db1b1e78141097cc76b408a85eebce95f2b97b1e6672c4",
+      "bytes": 9342
+    },
+    "results/multimodal/ridge/dev/cria.json": {
+      "sha256": "65b3c4092ab3b52d4481483098fc84b31916789ea353de9c176fe232191de71b",
+      "bytes": 589
+    },
+    "results/multimodal/ridge/dev/cria.npz": {
+      "sha256": "ff9de9aa7c6beba996bd5ea1c20b1fcd9471ab0aeccb1caa4616823ad602cb50",
+      "bytes": 98882
+    },
+    "results/multimodal/ridge/dev/cube.json": {
+      "sha256": "65b5fb3d1b35b5cba76b5debcad5ce7d559a9df91c95e79a707fc66da532270c",
+      "bytes": 548
+    },
+    "results/multimodal/ridge/dev/cube.npz": {
+      "sha256": "c93ff2e08364d52caf863ed526c718ae07c37a988e84a3be63e53513f9bff4f3",
+      "bytes": 41078
+    },
+    "results/multimodal/ridge/dev/droid.json": {
+      "sha256": "aa41d269ebd9d41f1ee8a46d3aaedd2930edcaa559ebd8f6c178e5bee8874bac",
+      "bytes": 477
+    },
+    "results/multimodal/ridge/dev/droid.npz": {
+      "sha256": "663e0afcc1210437ce64a85b0f6009ac879b92f9f6e45acd7114749eeb70ec1a",
+      "bytes": 59723
+    },
+    "results/multimodal/ridge/dev/libero.json": {
+      "sha256": "82d6373b16d89c9b9b18ea132e37e1a8270d28ea9169bab33f3f3208fb7b7fb2",
+      "bytes": 442
+    },
+    "results/multimodal/ridge/dev/libero.npz": {
+      "sha256": "e700939803632c8be9de972ed82801181c82d6eb6c66f8b4deb9ca35a4b023a0",
+      "bytes": 36967
+    },
+    "results/multimodal/ridge/dev/pusht.json": {
+      "sha256": "369582bc3cc7dd615594be62b036b33969ff3a00362c538b96f05bd167ce645b",
+      "bytes": 446
+    },
+    "results/multimodal/ridge/dev/pusht.npz": {
+      "sha256": "9a4cbe68db9d80a930b071d295b5c764b0960646c05c35458b6d9587cf071f8e",
+      "bytes": 13778
+    },
+    "results/multimodal/ridge/dev/reacher.json": {
+      "sha256": "b08ac21dbb790fa5b50525349efbfc037ac4190003dcfdc0de2aff510ac55b5f",
+      "bytes": 437
+    },
+    "results/multimodal/ridge/dev/reacher.npz": {
+      "sha256": "dd0b37a64026e0d3e147dd15eb364dd0924a65e3196ba5bfbfad18cda2861ca4",
+      "bytes": 15965
+    },
+    "results/multimodal/ridge/dev/shear.json": {
+      "sha256": "fe5ce6ed46344a8f8661c0c26be1c7f6658b311e5a967315f5eb9aa43d742928",
+      "bytes": 625
+    },
+    "results/multimodal/ridge/dev/shear.npz": {
+      "sha256": "411c02b9c2b3aafe737bf4b55ea2a9cf9962f1674219af4c26a90be7acc12879",
+      "bytes": 279481
+    },
+    "results/multimodal/ridge/dev/soundact.json": {
+      "sha256": "f476ae14fce634f2ecafee9eb8d39b2da43cdc005a79d71ece0752fbfef9687c",
+      "bytes": 476
+    },
+    "results/multimodal/ridge/dev/soundact.npz": {
+      "sha256": "4672e5b93d19d22b0f80c78395e0405463823ee60a9acd9f1c1f0317df7882cb",
+      "bytes": 16487
+    },
+    "results/multimodal/ridge/dev/tworoom.json": {
+      "sha256": "727d0aea5c4f253c537ebb70582a0abf29be71dc9faa819067f23256cf274b24",
+      "bytes": 440
+    },
+    "results/multimodal/ridge/dev/tworoom.npz": {
+      "sha256": "15203d9908f82cc6730a46b2e6657fd9883f0d73b08ab2968859182081856fa4",
+      "bytes": 11938
+    },
+    "results/multimodal/synchrony/spatial_small/dev.json": {
+      "sha256": "dd283fbdd1b2b9ed0d9f3add14a1333432027202920e995c415be4adc0298386",
+      "bytes": 680
+    },
+    "results/multimodal/synchrony/spatial_small/dev.npz": {
+      "sha256": "6f9bbcbfd8715813b820db5b531ce97c67fdbd3d7d305721f6a6f926680e8dc1",
+      "bytes": 134679
+    },
+    "results/multimodal/train/motion_small.json": {
+      "sha256": "76aac9dc75d4b695c4c8391f427bcdb436a0de968d7739e25b9664cc4114a495",
+      "bytes": 4046324
+    },
+    "results/multimodal/train/prototype.json": {
+      "sha256": "c003918324cba1ebf12efcf20ecb7a226e8feaf3a30312ec58b5aae7652d2246",
+      "bytes": 976855
+    },
+    "results/multimodal/train/prototype_small.json": {
+      "sha256": "109007581c92b122a400d507b012f8c5bbb8e939940cd7088e7e0b465c3697a4",
+      "bytes": 976771
+    },
+    "results/multimodal/train/reference_micro.json": {
+      "sha256": "4e89a8d0dbc0e751c1e810261b7cb5d72f7d91767c97bf813d5ec7dbd49960c9",
+      "bytes": 3822237
+    },
+    "results/multimodal/train/reference_small.json": {
+      "sha256": "dc8ed72e92ab9d94a17e406ce7feb9e144b505a6f3592204806783e63a791bb6",
+      "bytes": 3818919
+    },
+    "results/multimodal/train/spatial_small.json": {
+      "sha256": "952bf8cef327171bba5902c45d775711dfb0e35303c717511c30f3b98739fa15",
+      "bytes": 4478394
+    },
+    "results/multimodal/voice/motion_small/dev.json": {
+      "sha256": "4fd3d34a7f76af206076277bbb526deb73a7b6c345cb8268cd44d581908446f3",
+      "bytes": 1477
+    },
+    "results/multimodal/voice/motion_small/dev.npz": {
+      "sha256": "cfb6a6c36a545f6bea39653eff7abaf2754081b7129c98b023a8290c2632c301",
+      "bytes": 59190
+    },
+    "results/multimodal/voice/reference_micro/dev.json": {
+      "sha256": "df232ddb19665a3b5b29d22d60add0963c9f4cb44ba645f33d0bdd12d9e67a3d",
+      "bytes": 1468
+    },
+    "results/multimodal/voice/reference_micro/dev.npz": {
+      "sha256": "3f8ae5590d0addcd44876d3f8e8f8090df142eca842b4ce6e235f46015aa2bc6",
+      "bytes": 58534
+    },
+    "results/multimodal/voice/reference_small/dev.json": {
+      "sha256": "a712e1fea4b1da0ab3ab04e31b48e0cb44d48276ca81797e729849e9771579a4",
+      "bytes": 1468
+    },
+    "results/multimodal/voice/reference_small/dev.npz": {
+      "sha256": "a6fb0623edee4f38852c30ac81613f28b49c536305ef52654d971a940bfa8e3d",
+      "bytes": 58357
+    },
+    "results/multimodal/voice/spatial_small/dev.json": {
+      "sha256": "a0782430fcb0f404e3c6d7fd7758c6116fec6ba1cd81856b61d9102c4278df15",
+      "bytes": 1477
+    },
+    "results/multimodal/voice/spatial_small/dev.npz": {
+      "sha256": "7b8a602e8c30ac08a83ad16316bce4dfad6caf2e818483f21edbd1001125b80e",
+      "bytes": 59006
+    }
+  }
+}

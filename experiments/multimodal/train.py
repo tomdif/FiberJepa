@@ -81,6 +81,7 @@ def metadata(a, ds, config, device):
         lr=a.lr,
         seed=a.seed,
         variant="aggregate" if a.aggregate_only else "fiber",
+        reciprocal=a.reciprocal,
         precision=a.precision,
         training={k: d.sha256 for k, d in ds.items()},
         normalization={k: d.stats for k, d in ds.items() if k in streams.ALL},
@@ -190,6 +191,7 @@ def fit(a):
                 g,
                 secondary=secondary,
                 aggregate_only=a.aggregate_only,
+                reciprocal=a.reciprocal,
             )
         loss.backward()
         norm = torch.nn.utils.clip_grad_norm_(
@@ -297,6 +299,11 @@ def parser():
     p.add_argument("--response", action="store_true", help="Learn a shared finite impulse response")
     p.add_argument(
         "--explore", action="store_true", help="Add matched random TwoRoom interventions"
+    )
+    p.add_argument(
+        "--reciprocal",
+        action="store_true",
+        help="Predict missing modalities in both directions and future contact, sound and action codes",
     )
     p.add_argument("--repacked", action="store_true")
     p.add_argument("--resume", action="store_true")

@@ -6,6 +6,8 @@ One checkpoint reads any available combination of two camera views, measured rob
 
 This is a research model. The earlier [visual controller results](../shared/README.md) belong to different checkpoints. The setting here is predictive learning from recorded demonstrations, speech and simulated interventions. No hardware control claim follows from these data.
 
+[First six development checkpoints](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-development.zip) · [Checksums and individual files](../artifacts/multimodal-development.json). Fetch with `python tools/artifacts.py fetch multimodal-development`. This archive contains eight- and nine-source experiments. It does not include raw footage or audio.
+
 ## How the model works
 
 1. A shared camera encoder reads both 64 × 64 views. A second convolutional front end reads a log-mel spectrogram and, where available, a plane of stereo cues. A text front end reads UTF-8 bytes. A single numeric adapter reads both values and channel masks for robot state, contact, force and previous actions. The type and observation time label each token. Neither the benchmark nor the task number is an input.
@@ -91,6 +93,12 @@ python -m experiments.multimodal.listening models/multimodal/multisensory.pt --s
 **Preserving small changes.** A linear model can extrapolate very small displacements that an attention bottleneck loses. With `--response` the [numeric readout](../../fiber/multimodal/response.py) also receives the latest measured levels, two backward rates, two past commands and the requested command coefficients. The same decoder selects a mixture of 16 learned linear maps for every source, horizon and sensor. A missing interval invalidates the affected rates. Only the last three timestamps per stream are retained. A mask removes hidden values before constructing this path. An aggregate-only checkpoint permanently suppresses the nonconstant coefficients, including in this readout.
 
 **Using the image when the same command leads somewhere else.** The [exploration data](voice.md#intervention-training) add four batches per cycle. A scene and a motor program vary independently. The loss includes the error in the predicted effect of each change. Compare with a model trained on the identical four-way examples with `--aggregate-only` to test the importance of ordered action coefficients. The two training variants have exactly the same number of parameters.
+
+### Reciprocal prediction
+
+With `--reciprocal`, the same output projection predicts additional targets. These include future sound, future contact and the latent representation of an entire action program in an inverse query. For two sensors observed together, encode each separately and ask each to predict the missing one at time zero. The program also asks a written word to predict an audio representation and a written instruction to predict a scene. Repeated captions share a candidate. The network never receives the paired target through another stream of the same query. These objectives require synchronized observations or labels for each trained pair. This is not training on every possible combination.
+
+[Retrieval](../../experiments/multimodal/recall.py) measures whether the predicted embedding picks out its paired measurement from 32 different episodes. A second gallery uses four times within one demonstration, where appearance alone can be less informative. The sliding pad instead has two interventions per group. Exact ties share credit. [Microphone controls](../../experiments/multimodal/synchrony.py) change only the sound at every valid origin, including a deliberate within-episode time shift for diagnosis. That shifted input can be from the future. Only the aligned history is used to measure actual forecasting.
 
 ## Related work
 
