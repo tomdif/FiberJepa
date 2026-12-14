@@ -124,4 +124,7 @@ class ActionCondition(nn.Module):
                     area = area / indices.clamp_min(1)[None, :, None]
                 summary = torch.cat((summary, area), -1)
         available = channels.any(-1)[:, None] & (indices[None] > 0)
-        return self.encode(summary).masked_fill(~available.unsqueeze(-1), 0)
+        encoded = self.encode(summary).masked_fill(~available.unsqueeze(-1), 0)
+        # This view contains only the prefix moments. The mask and area are
+        # never a back channel for an omitted or aggregate-only plan.
+        return encoded, summary[:, :, : (self.order + 1) * CHANNELS]

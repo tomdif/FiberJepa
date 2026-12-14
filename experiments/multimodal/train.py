@@ -83,7 +83,7 @@ def metadata(a, ds, config, device):
         variant="aggregate" if a.aggregate_only else "fiber",
         precision=a.precision,
         training={k: d.sha256 for k, d in ds.items()},
-        normalization={k: d.stats for k, d in ds.items()},
+        normalization={k: d.stats for k, d in ds.items() if k in streams.ALL},
         sources=source_hashes(),
         repacked=a.repacked,
         torch=str(torch.__version__),
@@ -113,7 +113,21 @@ def fit(a):
             "BF16 requires CUDA hardware support",
         )
     sets = streams.load_train(a.domains, root=a.root, device=device, verify=not a.repacked)
-    config = replace(SIZES[a.size], motion=a.motion, stereo="soundact" in a.domains)
+    if a.explore:
+        ensure(
+            a.motion and "tworoom" in sets and a.batch % 4 == 0,
+            "Exploration needs motion, TwoRoom and a multiple of four",
+        )
+        sets["explore"] = streams.exploration(
+            a.root, device, sets["tworoom"].stats, verify=not a.repacked
+        )
+    config = replace(
+        SIZES[a.size],
+        motion=a.motion,
+        stereo="soundact" in a.domains,
+        response=a.response,
+        aggregate=a.aggregate_only,
+    )
     spec = metadata(a, sets, config, device)
     model = FiberJEPA(config).train().to(device)
     for conv in (model.encoder.sensors.rgb, model.encoder.sensors.audio):
@@ -155,7 +169,7 @@ def fit(a):
         print("Recovered", start, flush=True)
         del snapshot
     g = torch.Generator(device=device)
-    plan = order(a.seed, a.steps, a.domains)
+    plan = order(a.seed, a.steps, list(sets))
     origin = time.perf_counter()
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
@@ -279,6 +293,10 @@ def parser():
         "--motion",
         action="store_true",
         help="Use rates, ordered area, paired effects and direction cues",
+    )
+    p.add_argument("--response", action="store_true", help="Learn a shared finite impulse response")
+    p.add_argument(
+        "--explore", action="store_true", help="Add matched random TwoRoom interventions"
     )
     p.add_argument("--repacked", action="store_true")
     p.add_argument("--resume", action="store_true")

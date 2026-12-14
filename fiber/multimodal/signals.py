@@ -45,11 +45,12 @@ class Samples(NamedTuple):
 
 
 class Memory(NamedTuple):
-    """Fixed-size scene representation, latest observed physical anchors and masks."""
+    """Fixed-size scene slots, physical anchors, masks and optional numeric history."""
 
     slots: Tensor
     anchors: Tensor
     visible: Tensor
+    trace: Tensor
 
 
 class Forecast(NamedTuple):

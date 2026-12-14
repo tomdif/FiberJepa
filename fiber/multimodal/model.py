@@ -10,6 +10,7 @@ import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
 
+from . import response
 from .actions import ActionCondition
 from .layers import Block, Sensors, parameter
 from .signals import (
@@ -36,6 +37,8 @@ class Config:
     decoder_depth: int = 2
     motion: bool = False
     stereo: bool = False
+    response: bool = False
+    aggregate: bool = False
 
     def __post_init__(self):
         if (
@@ -54,6 +57,8 @@ class Config:
             or self.width % self.heads
             or type(self.stereo) is not bool
             or type(self.motion) is not bool
+            or type(self.response) is not bool
+            or type(self.aggregate) is not bool
             or type(self.order) is not int
             or self.order < 0
             or self.max_steps > 1024
@@ -79,6 +84,7 @@ class Encoder(nn.Module):
     def __init__(self, config: Config):
         super().__init__()
         d = config.width
+        self.keep_history = config.response
         self.sensors = Sensors(d, motion=config.motion, stereo=config.stereo)
         self.prior = parameter(1, 1, d)
         self.slots = parameter(1, config.slots, d)
@@ -98,6 +104,7 @@ class Encoder(nn.Module):
         masks = [torch.ones(b, 1, dtype=torch.bool, device=device)]
         zero = torch.zeros(b, CHANNELS, device=device)
         hidden = torch.zeros_like(zero, dtype=torch.bool)
+        history = {} if self.keep_history else None
         anchors = []
         visible = []
         for name in STREAMS:
@@ -107,6 +114,7 @@ class Encoder(nn.Module):
                 if len(data.values) != b or data.values.device != device:
                     raise ValueError("Every observation must share the batch size and device")
                 source, mask = self.sensors(name, data)
+                response.append(history, name, data)
                 tokens.append(source)
                 masks.append(mask)
                 if name in ("state", "touch"):
@@ -118,7 +126,12 @@ class Encoder(nn.Module):
         slots = self.read(self.slots.expand(b, -1, -1), torch.cat(tokens, 1), torch.cat(masks, 1))
         for layer in self.trunk:
             slots = layer(slots)
-        return Memory(self.finish(slots), torch.stack(anchors, 1), torch.stack(visible, 1))
+        return Memory(
+            self.finish(slots),
+            torch.stack(anchors, 1),
+            torch.stack(visible, 1),
+            response.taps(history, zero),
+        )
 
     def embed(self, memory: Memory) -> Tensor:
         return unit(self.key(memory.slots.mean(1)))
@@ -152,6 +165,7 @@ class FiberJEPA(nn.Module):
         self.numeric = nn.Sequential(nn.Linear(d, d * 2), nn.SiLU(), nn.Linear(d * 2, CHANNELS))
         nn.init.normal_(self.numeric[-1].weight, std=0.002)
         nn.init.zeros_(self.numeric[-1].bias)
+        self.response = response.Response(d, config.order) if config.response else None
 
     def observe(self, inputs: Context, *, check: bool = True) -> Memory:
         return self.encoder(inputs, check=check)
@@ -203,6 +217,7 @@ class FiberJEPA(nn.Module):
         visible = memory.visible.index_select(1, kinds)
         q = self.query(kinds) + self.encoder.sensors.clock(steps.float())
         q = q[None] + self.availability(visible.float())
+        coeff = None
         if plan is not None:
             if (
                 plan.ndim != 3
@@ -211,9 +226,15 @@ class FiberJEPA(nn.Module):
                 or plan.device != device
             ):
                 raise ValueError("Plan must cover every requested horizon and match the context")
-            q = q + self.action(
-                plan, steps, present, channels, aggregate_only=aggregate_only, check=check
+            effect, coeff = self.action(
+                plan,
+                steps,
+                present,
+                channels,
+                aggregate_only=self.config.aggregate or aggregate_only,
+                check=check,
             )
+            q = q + effect
         elif present is not None or channels is not None:
             raise ValueError("Provided a mask without a command plan")
         if cue is not None:
@@ -224,7 +245,10 @@ class FiberJEPA(nn.Module):
         for layer in self.decode:
             q = layer(q, memory.slots)
         q = self.finish(q)
-        return Forecast(unit(self.project(q)), anchor + self.numeric(q).float())
+        change = self.numeric(q).float()
+        if self.response is not None:
+            change = change + self.response(q, memory.trace, coeff)
+        return Forecast(unit(self.project(q)), anchor + change)
 
     def forward(
         self, inputs: Context, requests: Sequence[Request], plan: Tensor | None = None, **kwargs

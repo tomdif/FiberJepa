@@ -328,3 +328,110 @@ def test_intervention_update(tmp_path):
     assert model.encoder.sensors.rates[0].weight.grad.abs().sum() > 0
     with pytest.raises(ValueError):
         objective.batch_loss(model, training, 7, g)
+
+
+def test_response_attention_masks_and_prefixes():
+    model = FiberJEPA(
+        Config(
+            motion=True, response=True, stereo=True, width=48, heads=2, depth=1, slots=5, latent=24
+        )
+    ).eval()
+    test_exact_streamed_attention(model)
+    test_gradient_never_reaches_late_actions(model)
+    test_matched_plans_and_memory_reuse(model)
+    test_bad_channels_do_not_leak(model)
+    test_all_missing_uses_prior(model)
+    test_prefix_causality_even_when_querying_jointly(model)
+    test_inactive_plan_and_padding(model)
+    assert model.response.kernel.weight.grad.abs().sum() > 0
+    assert model.response.gate.weight.grad.abs().sum() > 0
+    sequence = {
+        name: torch.randn(5, 7, c) for name, c in (("state", 2), ("touch", 6), ("action", 5))
+    }
+    times = torch.arange(-6, 1)
+    valid = torch.rand(5, 7) >= 0.25
+
+    def chunk(a, b):
+        return {k: Signal(x[:, a:b], valid[:, a:b], times[a:b]) for k, x in sequence.items()}
+
+    dense = model.observe(chunk(0, 7))
+    stream = model.observe_stream([chunk(0, 1), chunk(1, 5), chunk(5, 6), chunk(6, 7)])
+    same(dense, stream)
+    assert stream.trace.shape == (5, 3, 3, 33)
+    with torch.inference_mode():
+        cmd = torch.randn(5, 8, 5)
+        req = [("touch", 4), ("state", 8)]
+        same(model.predict(dense, req, cmd), model.predict(stream, req, cmd))
+
+
+def test_response_rates_do_not_cross_missing_intervals():
+    from fiber.multimodal.response import features
+
+    model = FiberJEPA(Config(motion=True, response=True))
+    x = torch.arange(12).float().reshape(1, 3, 4)
+    valid = torch.tensor([[True, False, True]])
+    m = model.observe({"state": Signal(x, valid)})
+    y = features(m.trace)
+    torch.testing.assert_close(y[:, :4], x[:, -1])
+    assert not y[:, 4:].any()
+    mask = torch.tensor([[True, True, True]])
+    moved = model.observe({"state": Signal(x, mask, torch.tensor([-6, -2, 0]))})
+    z = features(moved.trace).view(1, 8, 16)
+    torch.testing.assert_close(z[0, 1, :4], torch.full((4,), 2.0))
+    torch.testing.assert_close(z[0, 2, :4], torch.full((4,), 4.0))
+
+
+def test_trained_aggregate_cannot_recover_order():
+    model = FiberJEPA(Config(motion=True, response=True, aggregate=True)).eval()
+    m = model.observe({"touch": Signal(torch.randn(4, 3, 5))})
+    cmd = torch.randint(-8, 9, (4, 8, 7)).float() / 8
+    req = [("state", 8), ("rgb", 8), ("touch", 8)]
+    same(model.predict(m, req, cmd), model.predict(m, req, cmd.flip(1)))
+
+
+def test_generated_exploration_groups(tmp_path):
+    from experiments.multimodal import explore
+    from experiments.multimodal.download import digest
+
+    r = np.random.default_rng(43)
+    n = 8
+    trials = [explore.sample(i) for i in range(n)]
+    x = np.stack([o[1] for o in trials])
+    assert np.all(x != np.floor(x))
+    u = np.stack([o[3] for o in trials])
+    np.testing.assert_array_equal(u[:, 0], u[:, 1, ::-1])
+    np.testing.assert_array_equal(u[:, 0].sum(1), u[:, 1].sum(1))
+    assert (u != np.round(u)).any((2, 3)).all()
+    path = tmp_path / "explore" / "train.npz"
+    path.parent.mkdir()
+    trajectory = (
+        x[:, None, None, None, :] + u[:, None].cumsum(3) * 5 + r.normal(0, 2, (n, 2, 2, 8, 2))
+    )
+    np.savez(
+        path,
+        state=x,
+        action=u,
+        trajectory=trajectory.astype(np.float32),
+        rgb=r.integers(0, 256, (n, 2, 64, 64, 3), dtype=np.uint8),
+        target=r.integers(0, 256, (n, 2, 2, 64, 64, 3), dtype=np.uint8),
+    )
+    (path.parent / "index.json").write_text(
+        json.dumps({"train": {"sha256": digest(path), "groups": n}})
+    )
+    ds = streams.exploration(tmp_path, "cpu", {"state": [[112, 112], [42, 42]]}, verify=False)
+    g = torch.Generator().manual_seed(63)
+    w = ds.draw(8, g)
+    assert torch.equal(w.plan[::4], w.plan[2::4])
+    assert torch.equal(w.plan[::2], w.plan[1::2].flip(1))
+    rgb = w.history["rgb"].values
+    torch.testing.assert_close(rgb[::2], rgb[1::2])
+    assert torch.any(rgb[::4] != rgb[2::4])
+    model = FiberJEPA(
+        Config(motion=True, response=True, width=48, heads=2, depth=1, slots=5, latent=24)
+    )
+    loss, metrics = objective.batch_loss(model, ds, 16, g)
+    loss.backward()
+    assert torch.isfinite(loss)
+    assert metrics["camera_effect"] > 0 and metrics["command_effect"] > 0
+    assert model.encoder.sensors.rgb.stem[0].weight.grad.abs().sum() > 0
+    assert model.response.kernel.weight.grad.abs().sum() > 0

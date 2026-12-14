@@ -86,6 +86,12 @@ python -m experiments.multimodal.evaluate models/multimodal/multisensory.pt --sp
 python -m experiments.multimodal.listening models/multimodal/multisensory.pt --split dev
 ```
 
+### Two experiments on the shared predictor
+
+**Preserving small changes.** A linear model can extrapolate very small displacements that an attention bottleneck loses. With `--response` the [numeric readout](../../fiber/multimodal/response.py) also receives the latest measured levels, two backward rates, two past commands and the requested command coefficients. The same decoder selects a mixture of 16 learned linear maps for every source, horizon and sensor. A missing interval invalidates the affected rates. Only the last three timestamps per stream are retained. A mask removes hidden values before constructing this path. An aggregate-only checkpoint permanently suppresses the nonconstant coefficients, including in this readout.
+
+**Using the image when the same command leads somewhere else.** The [exploration data](voice.md#intervention-training) add four batches per cycle. A scene and a motor program vary independently. The loss includes the error in the predicted effect of each change. Compare with a model trained on the identical four-way examples with `--aggregate-only` to test the importance of ordered action coefficients. The two training variants have exactly the same number of parameters.
+
 ## Related work
 
 [VL-JEPA](https://arxiv.org/abs/2512.10942) motivates predicting continuous language embeddings. [MJEPA](https://arxiv.org/abs/2606.25225) studies audio and video, and [U-JEPA](https://arxiv.org/abs/2611.41048) studies multimodal alignment. [LeJEPA](https://arxiv.org/abs/2511.08544) studies distributional regularization. Our variance floor is a simpler penalty. The fixed latent array draws on [Perceiver IO](https://arxiv.org/abs/2107.14795). The research question here is whether order-sensitive control prediction, masked sensory forecasts and retrieval can coexist in a small shared model. Related architectures already support multiple modalities.

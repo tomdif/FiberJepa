@@ -14,7 +14,7 @@ from fiber.multimodal import Signal, encode_text
 
 WORDS = ("right", "left", "down", "up")
 # The two archives with observed agent x,y in image coordinates.
-CARTESIAN = ("tworoom", "pusht")
+CARTESIAN = ("tworoom", "pusht", "explore")
 
 
 def direction(delta):

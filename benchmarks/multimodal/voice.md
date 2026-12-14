@@ -18,6 +18,14 @@ Each group has four decisions. There are 64 development groups and 256 final gro
 
 Compare speech, the true written instruction, the image removed or exchanged between doors, the cue removed or exchanged between words, losing the nonconstant action coefficients, and selecting the closest transcript before predicting intent. Report every intervention, overall success, crossings, both crossings in a group and success on all four decisions. A policy that listens correctly but chooses curves without seeing the door can average 75% overall while solving at most one of each pair of crossings.
 
+## Intervention training
+
+We first tried the direction labels with the ordinary archive. On development data that model succeeded on 182 of 256 decisions with speech, but still solved 181 without a camera. It solved both crossings in only one of 64 groups. This motivated adding examples where the camera can change the outcome of a fixed command. This design is informed by the development task. Any later gain on that task tests generalization within the simulator, not zero-shot transfer to a new simulator.
+
+The [generator](../../experiments/multimodal/explore.py) uses the original physics engine. It samples 16,384 subpixel starts, two nearby doorway positions and two continuous motor sequences per start. The sequences are a randomly accelerated command program and its time reversal. Dyadic commands give exactly matching totals. We keep all 65,536 outcomes. No training sequence is one of the evaluation programs and no training start is an evaluation start. This restriction does not preclude repeated wall positions. No speech is attached to a simulated trajectory during fitting.
+
+Under the same plan, the final positions differ by over five pixels in 17,089 of 32,768 pairs when the image changes. Within the same image, reversing the commands has that effect in 7,054 of 32,768 pairs. The [index](data/explore/index.json) includes the hash. The predictor receives the current image and position, then the command prefix appropriate to each forecast horizon. The sampler uses the existing TwoRoom calibration. Sensor dropout is identical across all four members of a group. Training compares both the absolute outcome and the two paired changes. It supplies no crossing label or door location. Generate these training inputs with `python -m experiments.multimodal.explore` and train with `--motion --explore`.
+
 ## Reproduction
 
 Use the [evaluation dependencies](../../requirements/evaluation.txt), the [speech pack](data.md) and a trained multimodal checkpoint. Hold out the final split while developing changes.

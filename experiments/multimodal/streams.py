@@ -176,6 +176,69 @@ def load(name, split="train", *, root=DEFAULT, device="cpu", stats=None, verify=
     )
 
 
+@dataclass
+class Exploration:
+    """Row order is group, scene, control. Use the existing TwoRoom calibration."""
+
+    data: dict[str, Tensor]
+    stats: dict
+    sha256: str
+    name: str = "explore"
+
+    @property
+    def device(self):
+        return self.data["state"].device
+
+    def draw(self, batch, generator):
+        ensure(batch % 4 == 0, "Need complete intervention groups")
+        ids = torch.randint(
+            len(self.data["state"]), (batch // 4,), device=self.device, generator=generator
+        )
+
+        def pick(k):
+            return self.data[k].index_select(0, ids)
+
+        state = pick("state").repeat_interleave(4, 0)
+        image = pick("rgb").flatten(0, 1).repeat_interleave(2, 0)
+        plan = pick("action")[:, None].expand(-1, 2, -1, -1, -1).flatten(0, 2)
+        history = {"state": Signal.now(state), "rgb": Signal.now(image)}
+        future = {"state": pick("trajectory").flatten(0, 2), "rgb": pick("target").flatten(0, 2)}
+        return Window(history, plan, future, None)
+
+
+def exploration(root, device, stats, verify=True):
+    path = root / "explore" / "train.npz"
+    record = json.loads((path.parent / "index.json").read_text())["train"]
+    checksum = digest(path)
+    ensure(checksum == record["sha256"], "Damaged exploration pack")
+    if verify:
+        ensure(
+            record == json.loads((DATA / "explore" / "index.json").read_text())["train"],
+            "Wrong exploration pack",
+        )
+    g = record["groups"]
+    shape = dict(
+        state=(g, 2),
+        rgb=(g, 2, 64, 64, 3),
+        action=(g, 2, 8, 2),
+        trajectory=(g, 2, 2, 8, 2),
+        target=(g, 2, 2, 64, 64, 3),
+    )
+    with np.load(path, allow_pickle=False) as f:
+        raw = {k: f[k] for k in shape}
+    ensure(
+        all(raw[k].shape == v and np.isfinite(raw[k]).all() for k, v in shape.items()),
+        "Exploration dimensions",
+    )
+    u = raw["action"]
+    ensure(np.array_equal(u[:, 0], u[:, 1, ::-1]), "Intervention mismatch")
+    mean, std = [np.asarray(z, np.float32) for z in stats["state"]]
+    raw["state"] = (raw["state"] - mean) / std
+    raw["trajectory"] = (raw["trajectory"][:, :, :, np.array(HORIZONS) - 1, :] - mean) / std
+    print("Loaded", g, "matched exploration groups", flush=True)
+    return Exploration({k: torch.from_numpy(v).to(device) for k, v in raw.items()}, stats, checksum)
+
+
 def load_train(names, *, root, device, verify):
     result = {}
     for name in names:

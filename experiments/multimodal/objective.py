@@ -21,6 +21,10 @@ TEMPERATURE = 0.07
 # One batch per entry in a permuted cycle. Within a robot batch, cameras,
 # sensors, labels and planned actions belong to the very same episode.
 MIX = (
+    "explore",
+    "explore",
+    "explore",
+    "explore",
     "soundact",
     "soundact",
     "cria",
@@ -150,6 +154,22 @@ def physical(model, ds, w, random, secondary, aggregate_only):
         error = F.smooth_l1_loss(forecast, target, beta=0.25)
         loss = loss + 4.0 * error / len(numeric)
         metrics[k] = error
+        if ds.name == "explore":
+            # Differences cancel the common origin. Score the response to changing
+            # only the commands and to changing only the visual scene separately.
+            def contrasts(x):
+                last = x[:, -1].reshape(-1, 2, 2, x.size(-1))
+                return torch.stack((last[:, :, 1] - last[:, :, 0], last[:, 1] - last[:, 0]), 1)
+
+            expected = contrasts(target)
+            actual = contrasts(forecast)
+            residual = F.smooth_l1_loss(actual, expected, reduction="none", beta=0.08).mean((2, 3))
+            have_rgb = context["rgb"].present[::4, -1]
+            valid = torch.stack((present[::4], present[::4] & have_rgb), 1)
+            contrast = (residual * valid).mean(0)
+            metrics["command_effect"] = contrast[0]
+            metrics["camera_effect"] = contrast[1]
+            loss = loss + 4.0 * contrast.sum()
         if model.config.motion and ds.name == "shear":
             # Intervene on ordering while keeping the physical context and
             # command sum fixed. The shared dropout mask prevents a shortcut.
@@ -197,6 +217,12 @@ def physical(model, ds, w, random, secondary, aggregate_only):
 
 
 def batch_loss(model, ds, batch, generator, *, secondary=False, aggregate_only=False):
+    if ds.name == "explore":
+        window = ds.draw(batch, generator)
+        random = torch.rand(batch // 4, 6, generator=generator, device=ds.device).repeat_interleave(
+            4, dim=0
+        )
+        return physical(model, ds, window, random, secondary, aggregate_only)
     paired = model.config.motion and ds.name == "shear"
     if paired:
         if batch % 2 or len(ds.rows) % 2:
