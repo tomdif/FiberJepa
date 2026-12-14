@@ -17,14 +17,7 @@ import torch
 
 from experiments.multimodal import shear
 from experiments.multimodal.intent import WORDS
-from fiber.multimodal import (
-    Query,
-    Signal,
-    SpeechFeatures,
-    encode_text,
-    load_checkpoint,
-    predict_batch,
-)
+from fiberjepa import Predictor, Query, Signal, nearest
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "benchmarks" / "multimodal" / "data"
@@ -40,13 +33,14 @@ def clip(path):
         ) or not 1 <= f.getnframes() <= 16000:
             raise ValueError("Use a mono 16 kHz, 16-bit PCM WAV of at most one second")
         pcm = np.frombuffer(f.readframes(f.getnframes()), dtype="<i2").astype(np.float32) / 32768
-    return SpeechFeatures()(torch.from_numpy(pcm)[None])
+    return torch.from_numpy(pcm)[None]
 
 
-def identify(model, embedding, source):
+def identify(agent, embedding, source):
     names = json.loads((DATA / source / "labels.json").read_text())
-    choices = model.target({"text": Signal.now(encode_text(names))})
-    return [names[i] for i in (embedding @ choices.T)[0].topk(3).indices.tolist()]
+    choices = agent.embed({"text": agent.text(names)})
+    match = nearest(embedding, choices, k=3)
+    return [names[i] for i in match.indices[0].tolist()]
 
 
 def cart_cases(norm, seed):
@@ -100,17 +94,16 @@ def run(a):
         ):
             raise ValueError("Pass the checkpoint's SHA-256 with --sha256")
         sha = json.loads(receipt.read_text())["files"]["models/multimodal/unified_s0.pt"]["sha256"]
-    pack = load_checkpoint(a.model, sha256=sha)
-    model = pack.model
+    pack = Predictor.from_checkpoint(a.model, sha256=sha)
     if hashlib.sha256(a.rooms.read_bytes()).hexdigest() != ROOM_SHA:
         raise ValueError("Expected the released development scenes")
     report = dict(parameters=pack.info["count"], checkpoint=sha, room=a.room)
     if a.wav:
         # The decoded word is diagnostic. Use the continuous vector to choose paths.
-        cue = model({"audio": Signal.now(clip(a.wav))}, [("text", 0)]).latent[:, 0]
-        report["spoken_candidates"] = identify(model, cue, "speech")
+        cue = pack.predict({"audio": pack.word(clip(a.wav))}, [("text", 0)]).latent[:, 0]
+        report["spoken_candidates"] = identify(pack, cue, "speech")
     else:
-        cue = model.target({"text": Signal.now(encode_text([a.word]))})
+        cue = pack.embed({"text": pack.text([a.word])})
         report["written_cue"] = a.word
     with np.load(a.rooms, allow_pickle=False) as world:
         doors, current = door_cases(pack.calibration["tworoom"], world, a.room, cue)
@@ -122,7 +115,7 @@ def run(a):
                 raise ValueError("Use a checkpoint trained on phone motion")
             batch.append(motion_case(pack.calibration["wisdm"], a.motion))
         # Exactly one prediction call for both camera scenes, both force trials and the phone.
-        output = predict_batch(model, batch)
+        output = pack.batch(batch)
         values = torch.cat([y.values[:, :1, :2] for y in output[: len(doors)]]).reshape(2, 9, 2)
         delta = values - current
         scores = (delta[:, 1:] * delta[:, :1]).sum(-1)
@@ -150,7 +143,7 @@ def run(a):
         (predicted[1] - predicted[0]) * (actual[1] - actual[0]) > 0
     )
     if a.motion:
-        report["activity_candidates"] = identify(model, output[-1].latent[:, 0], "wisdm")
+        report["activity_candidates"] = identify(pack, output[-1].latent[:, 0], "wisdm")
         report["next_400ms"] = (
             pack.calibration["wisdm"].native("state", output[-1].values[0, 3, :6]).tolist()
         )

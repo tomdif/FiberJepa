@@ -2,7 +2,7 @@
 
 **One network predicts missing or future observations from a changing set of sensors.** It can compare future plans, find a matching recording or description and forecast numeric measurements. One call can serve different observations and questions across the batch. This card describes the primary eleven-source model released by Thomas DiFiore.
 
-[Example](../../examples/multimodal.py) · [Implementation](../../fiber/multimodal) · [Training](README.md#training-on-eleven-sources) · [Results](results.md) · [Data](data.md) · [Terms](../../NOTICE)
+[Python interface](predictor.md) · [Example](../../examples/multimodal.py) · [Implementation](../../fiber/multimodal) · [Training](README.md#training-on-eleven-sources) · [Results](results.md) · [Data](data.md) · [Terms](../../NOTICE)
 
 | Item | Released model |
 | --- | --- |

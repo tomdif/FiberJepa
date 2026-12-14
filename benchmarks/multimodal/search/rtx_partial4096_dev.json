@@ -1,0 +1,59 @@
+{
+  "device": "cuda",
+  "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.8.0+cu128",
+  "threads": 1,
+  "top": 10,
+  "tile": 4096,
+  "rows": 128,
+  "seed": 831041,
+  "trials": 5,
+  "runner": "82c11b00f393b32c9e2305e5067a68907a0afb23f09cb975d62b1c140d9a91e8",
+  "search": "ad16a045b159e2bf3ed788138d4b68aac5ba6de58c620cc89f370e936f2448a5",
+  "model": "partial4096",
+  "weight": "783aa4a56b2a7b927675989c582bb090f38aef741f11708408e32638e9fb031f",
+  "split": "dev",
+  "shape": [
+    1024,
+    5123,
+    128
+  ],
+  "inputs": [
+    "c420a7139f3ee938f2433ab61e303c4fb18e2e31227ddf00a59e8a89eb9c0f95",
+    "ebbe0ec16a91b1380fa9cb50186ab66eba4feb1d5f441bdf48c94f689704cad3"
+  ],
+  "dense": {
+    "ns": [
+      38571200,
+      28591080,
+      42230634,
+      48947147,
+      39365031
+    ],
+    "median_ms": 39.365031,
+    "start_high_water_bytes": 1592487936,
+    "high_water_bytes": 1592487936,
+    "increase_bytes": 0,
+    "extra_device_bytes": 24376832
+  },
+  "blocked": {
+    "ns": [
+      83807088,
+      66902514,
+      49482646,
+      61842834,
+      51178973
+    ],
+    "median_ms": 61.842834,
+    "start_high_water_bytes": 1604575232,
+    "high_water_bytes": 1604575232,
+    "increase_bytes": 0,
+    "extra_device_bytes": 11429376
+  },
+  "top_one_changes": 0,
+  "rank_changes": 0,
+  "membership_changes": 0,
+  "max_score_error": 0.0,
+  "reference_indices": "52f9f759e58693e5e40d4c4db1ba4b5527553a2b43b7591016e92e94a50f5941",
+  "blocked_indices": "52f9f759e58693e5e40d4c4db1ba4b5527553a2b43b7591016e92e94a50f5941"
+}
