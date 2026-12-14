@@ -17,7 +17,12 @@ def main() -> None:
     plan.add_argument("--goal", required=True, type=Path)
     plan.add_argument("--current", required=True, type=Path)
     plan.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
-    from . import describe
+    from . import describe, forecast
+
+    predict = commands.add_parser(
+        "predict", help="predict from local images, WAV, text and readings in JSON"
+    )
+    forecast.arguments(predict)
 
     caption = commands.add_parser("describe", help="rank sentences for an image, speech or both")
     describe.arguments(caption)
@@ -26,9 +31,9 @@ def main() -> None:
         from .demo import experiment
 
         result = experiment(args.seed)
-    elif args.task == "describe":
+    elif args.task in ("describe", "predict"):
         try:
-            result = describe.run(args)
+            result = describe.run(args) if args.task == "describe" else forecast.run(args)
         except (OSError, ValueError) as exc:
             parser.error(str(exc))
     else:

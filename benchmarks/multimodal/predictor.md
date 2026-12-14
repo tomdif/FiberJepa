@@ -1,6 +1,6 @@
 # One interface for prediction, retrieval and action proposals
 
-[Predictor](../../fiberjepa/predictive.py) · [Search](../../fiberjepa/search.py) · [Runnable demo](../../examples/multimodal.py) · [Tests](../../tests/test_predictor.py) · [Model card](model-card.md)
+[Predictor](../../fiberjepa/predictive.py) · [Search](../../fiberjepa/search.py) · [Local JSON command](json.md) · [Runnable demo](../../examples/multimodal.py) · [Tests](../../tests/test_predictor.py) · [Model card](model-card.md)
 
 The input is a dictionary of observations. The question is a list of **what to predict and how far ahead**, such as `("text", 0)` for a missing description and `("state", 8)` for future motion. The model predicts both with the same weights. A latent prediction represents a possible observation. It can be compared to a recording, image or string without generating a waveform, a frame or a sentence.
 
