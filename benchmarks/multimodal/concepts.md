@@ -24,6 +24,30 @@ Use the final step of each fit. Compare speech-to-picture top-one recall in the 
 
 If either extra loss fails to help speech-to-image recall, keep the ordinary loss ahead of that variant. Prefer the simpler loss for an unclear gain, especially if sentence retrieval declines. Further changes based on these results require their own evaluation. The 5,000-photo and external galleries are excluded from this development comparison.
 
+## Development outcome
+
+**Keep the ordinary loss.** The multiple-description loss recovered five more pictures from speech in 5,123 queries, but its estimated gain included losses. It reduced speech-to-transcript recall by 2.01 percentage points [−2.58, −1.45]. There is no clear benefit to justify a larger training readout in the next model.
+
+| Final step | Speech → picture | Text → picture | Picture → text | Speech → text | Picture → speech | Text → speech |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Intermediate parent | 0.51% | 1.05% | 1.42% | 61.33% | 1.07% | 62.46% |
+| Ordinary | 0.96% | 1.85% | 1.66% | 74.74% | 1.66% | 73.75% |
+| One description | 0.96% | 1.97% | 1.07% | 73.28% | 1.27% | 72.52% |
+| Multiple descriptions | 1.05% | 1.85% | 1.27% | 72.73% | 1.37% | 72.54% |
+
+These are predictor top-one recalls in the [complete development galleries](spoken.md). A recording query can match an identical transcript. Different pictures may be described by similar sentences and the picture gallery still requires the paired picture. The scores measure retrieval, not word transcription error.
+
+- Ordinary training raised speech-to-picture retrieval from 26 to 49 correct queries, a gain of 0.45 points [0.14, 0.76]. All three pilot fits saw more examples than their common intermediate parent.
+- The single-caption objective also recovered 49 pictures. The paired difference against ordinary training was 0.00 points [−0.23, 0.25]. The actual items differed.
+- With multiple captions, 54 pictures were recovered. The change was +0.10 points [−0.18, 0.37]. Of 1,024 image groups, 23 improved, 19 declined and 982 tied. All intervals use 20,000 paired resamples of picture groups and leave the galleries fixed.
+
+[Full scores](scores/concepts/dev.csv) · [Intervals and ledger checksums](scores/concepts/dev.json) · [Pilot weights and trace identities](frozen/concepts.json) · [Download all four fits and ledgers](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-concepts.zip) · [Manifest](../artifacts/multimodal-concepts.json)
+
+```bash
+python tools/artifacts.py fetch multimodal-concepts
+python -m experiments.multimodal.consensus_report
+```
+
 ## Reproduction
 
 Use the same [processed training and development data](spoken.md), earlier [training packs](data.md) and the intermediate model `partial4096.pt`. Its provenance includes the original optimizer schedule and the exact number of completed steps. This is a development checkpoint.
