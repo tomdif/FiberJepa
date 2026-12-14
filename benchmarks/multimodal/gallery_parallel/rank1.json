@@ -1,0 +1,114 @@
+{
+  "rank": 1,
+  "world": 2,
+  "local": 128,
+  "start": "2265c2aa332ba8c0df6eac5ce79085231a9a9b4e6c265a4cca6fab2ea3f8beeb",
+  "spec": {
+    "check": "823b33bb683ee9345ca54a233201f582c16ff94a3fd241b5d07f1bfa7adc8e1b",
+    "replicas": "a15f47864e5958c7d7e5ff8a508ba6f891e6fb7e86e4148f44c2712c49d52a84",
+    "transport": "82e7459671f0482462ea16f849d6fdc66cd0039fa9e66a8d5f706195d8aa6df6",
+    "recipe": {
+      "model": "shared12_s0",
+      "sha256": "bbc8b5d0767c3c0a2332c1e308867d9d2943f4d4969cb29eb511178357ff46be",
+      "batch": 256,
+      "microbatch": 32,
+      "tile": 256,
+      "seed": 550217,
+      "omit": "text",
+      "index": "40269882f81854b8409972a1b266970179c05970b7968e41f08a2510850f4fec",
+      "implementation": "cd39a446ac486197ae7a441b269a141bb8d291e8a1956e42f759a7bd59bc8ea2",
+      "dense": "6e55444204371549b9814d2ab05be193da988a4957fabca27e875e6910f2ef6c",
+      "sampler": "88a47e7e0a86d1d0cd49388c8295f7ae85c6bff125b993bcfb3b34c87d14f9eb",
+      "program": "87fc1822f82c42e985d92657c83ddc126e6a1350a5bbed33dda20713c6e22038"
+    },
+    "steps": 6,
+    "lr": 0.00015,
+    "precision": "fp32",
+    "clip": 1.0,
+    "weight_decay": 0.01
+  },
+  "rows": [
+    {
+      "step": 1,
+      "source": {
+        "input_bytes": 7733760,
+        "inputs": "1a1d77076bf9a93d907e513461702f457661534085ceac0b7cb2e6651fcd49ed"
+      },
+      "omitted": "rgb",
+      "before": "2265c2aa332ba8c0df6eac5ce79085231a9a9b4e6c265a4cca6fab2ea3f8beeb",
+      "after": "3a9cd98938de0ade07ab69f1685b0436236b5e63f34ee9d777033bfa2e44dc76",
+      "loss": 4.197596549987793,
+      "norm": 12.03817367553711,
+      "audit": null
+    },
+    {
+      "step": 2,
+      "source": {
+        "input_bytes": 7733760,
+        "inputs": "2aba5ba8bce8d2d3960b29cb82574c0d630557ce40b2216e5dc4515bd1e190cb"
+      },
+      "omitted": "text",
+      "before": "3a9cd98938de0ade07ab69f1685b0436236b5e63f34ee9d777033bfa2e44dc76",
+      "after": "7fbfdad091daf8d7870e6a73d36b00e75b9d2e01132a0a09890a4acee6e8b6c9",
+      "loss": 3.6499950885772705,
+      "norm": 23.10268211364746,
+      "audit": null
+    },
+    {
+      "step": 3,
+      "source": {
+        "input_bytes": 7733760,
+        "inputs": "1bd2edfc6f5c29157538a2c78f622f074f61abfd29b1d9fd030f2e1293dfa34a"
+      },
+      "omitted": "audio",
+      "before": "7fbfdad091daf8d7870e6a73d36b00e75b9d2e01132a0a09890a4acee6e8b6c9",
+      "after": "fb20d9968fc07cddb2f5eaecb54b4fe948a088138975be037bebb4d58d37ed5b",
+      "loss": 3.6764702796936035,
+      "norm": 12.531200408935547,
+      "audit": null
+    },
+    {
+      "step": 4,
+      "source": {
+        "input_bytes": 7733760,
+        "inputs": "5ef426e77462dbd35de955e494f7e950d13b99ec2542de7fb004d9906b86cd62"
+      },
+      "omitted": "rgb",
+      "before": "fb20d9968fc07cddb2f5eaecb54b4fe948a088138975be037bebb4d58d37ed5b",
+      "after": "669675362d954cd135ef0be93d289fca46c69850dabac682aea521bd87fbfc4e",
+      "loss": 4.4789838790893555,
+      "norm": 19.273757934570312,
+      "audit": null
+    },
+    {
+      "step": 5,
+      "source": {
+        "input_bytes": 7733760,
+        "inputs": "25a330cc8ef50169874f1d1392543566a54c2e7c336be2952bc5dfc077a12ae4"
+      },
+      "omitted": "text",
+      "before": "669675362d954cd135ef0be93d289fca46c69850dabac682aea521bd87fbfc4e",
+      "after": "ae78a343543b6eb0c43b192536080a8d2d9d1ea941366c96341f700c878d39bb",
+      "loss": 3.9022369384765625,
+      "norm": 16.973188400268555,
+      "audit": null
+    },
+    {
+      "step": 6,
+      "source": {
+        "input_bytes": 7733760,
+        "inputs": "645f73f06ef07ce5c6aec70537ab75e38fd8621fa587a877e0260c5f15e0188c"
+      },
+      "omitted": "audio",
+      "before": "ae78a343543b6eb0c43b192536080a8d2d9d1ea941366c96341f700c878d39bb",
+      "after": "425707cdfd3c52f0645cd2f0ebcb6125085b9b0ce143917aad11a25aadffc6ff",
+      "loss": 3.7246720790863037,
+      "norm": 9.674711227416992,
+      "audit": null
+    }
+  ],
+  "bytes_sent": 99015800,
+  "packets": 49,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.8.0+cu128"
+}

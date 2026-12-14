@@ -57,7 +57,7 @@ For N tokens and L slots, the first attention operation forms L × N scores per 
 
 The eleven-source model covers one-second isolated words and 400 ms windows from synchronized stereo microphones. The text path reads 96 bytes per observation. The [caption extension](spoken.md) can group multiple observations into one query. Language pairings depend on the data. WISDM links human motion to written activity names. Speech Commands supplies real recordings and transcripts. LIBERO supplies simulated robot videos with task descriptions. DROID supplies recorded real motion without motor commands in the copy used here. SoundAct supplies synchronized stereo sound, wrist video and motion. CRIA supplies wrist video, arm and gripper measurements, force and torque, and logged controller setpoints. Additional time series come from physics simulations. No general conversation, free-form instruction following, or speech synchronized with real robot recordings is assumed.
 
-[Four sizes on the full mixture](scale.md) · [Training on multiple workers](parallel.md) · [Long-history training](chunked.md) · [Training records](training/README.md) · [Gradient norm study](limits.md) · [Time-series extension](temporal.md) · [Alignment without negative pairs](sphere.md)
+[Four sizes on the full mixture](scale.md) · [Training on multiple workers](parallel.md) · [4,096 aligned examples in one update](gallery-memory.md) · [Long-history training](chunked.md) · [Training records](training/README.md) · [Gradient norm study](limits.md) · [Time-series extension](temporal.md) · [Alignment without negative pairs](sphere.md)
 
 ### Training on eleven sources
 

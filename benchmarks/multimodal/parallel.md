@@ -14,6 +14,8 @@
 
 The model used the Micro preset with the [temporal residual](temporal.md) and stereo features. Each update combined two independent batches of 16, for 768 sampled examples in total. Each batch retained its original set of contrastive candidates. The experiment used the original training partitions. No samples from the development or test partitions entered the runs. The 24 updates are a test of implementation, far too few for a predictive benchmark.
 
+[Follow-up with a shared contrastive gallery across workers](gallery-memory.md#two-workers-one-comparison-set)
+
 ## Why worker count can matter
 
 Suppose worker A reads speech while worker B sees a force measurement. Only A uses the audio encoder and only B uses the contact path. Both still contribute to the same predictor. When averaging gradients each needs to receive the other's update. A parameter unused everywhere must keep a missing gradient. Otherwise AdamW can change it through weight decay and momentum alone.

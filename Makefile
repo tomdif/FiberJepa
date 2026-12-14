@@ -28,6 +28,8 @@ evidence:
 	$(PYTHON) -m experiments.performance.catalog
 	$(PYTHON) -m experiments.multimodal.catalog
 	$(PYTHON) -m experiments.multimodal.rolling_report
+	$(PYTHON) -m experiments.multimodal.gallery_memory
+	$(PYTHON) -m experiments.multimodal.gallery_parallel
 	@for host in cpu a100 rtx; do $(PYTHON) -m experiments.multimodal.chunked_check --verify --host $$host || exit 1; done
 	$(PYTHON) -m experiments.shared.pilot
 	$(PYTHON) -m experiments.shared.series
