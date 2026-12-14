@@ -1,0 +1,532 @@
+{
+  "practice_slots": {
+    "model": "59ee94db9553fbe397cf29ce043d48e0463022490688d81367bf8d4972410897",
+    "log": "7c565790b91fa61801325c7ad444168851b9d7659d73cf0a79c2f534724a631f",
+    "config": {
+      "parent": "6af3e37e2c3aebc1c820ad62e8059b364dfa0ecdcd6911a87bef3e77e8ca4187",
+      "steps": 11700,
+      "mode": "slots",
+      "seed": 0,
+      "batch": 128,
+      "lr": 0.0002,
+      "probe": 64,
+      "precision": "bf16",
+      "code": {
+        "fiber/multimodal/__init__.py": "a44ae037d2090a7aed9df60382925f2d4713143662aad9ecdfac4d81ff3b3178",
+        "fiber/multimodal/actions.py": "558bfb48e5afc8969ce8f0f45501e06deb026ea0aa490634b17bdbbfda1ed729",
+        "fiber/multimodal/batching.py": "a8ea1e02ef73994b0a8c6da9d3c88819f847f620ed96fb3eee3b0e4250bc7b14",
+        "fiber/multimodal/features.py": "95810e429cfbd501cb6d073733eb0022a56e1cfde202bbf27fb7c3a7259b9d06",
+        "fiber/multimodal/inference.py": "9f23aebb9d3567d86743e62b3ca662ee9f3e7d6f9ae51cc171f85bc9e21b40bf",
+        "fiber/multimodal/layers.py": "48129974679990013266f47d8fba610d5b621df55b49bd8781d32d2095a669cf",
+        "fiber/multimodal/model.py": "42b32670515799eccb81c3884e9c4bd52f152bcb65ad935e3c59a11b9b101187",
+        "fiber/multimodal/online.py": "ae49f6b5f7c8674dfe3d6b46e3636055f30c77a4a9fd741540519707a708dda5",
+        "fiber/multimodal/refinement.py": "945803cc85f4f0e838334214819f53448669432e2a6d52751a6747470d78e1f2",
+        "fiber/multimodal/response.py": "72451eeef32629e05f0139d52ccb4282f814daed0055f4e3e794d3a60ca9881c",
+        "fiber/multimodal/signals.py": "58b3167b0ca4c266c3d754dcd7449f47fbbfb29a3c6c4412534385525360271b",
+        "fiber/multimodal/stereo.py": "7129d4299d1a8af3b61cb3f2af2d7fda21013cb8c1cc9c429fc6cd2cf2848ae7",
+        "fiber/multimodal/streaming.py": "788c6e782655b154005f74cb4f185b729681d72f4dc2d39222a0c97d30a3711c",
+        "fiber/multimodal/temporal.py": "eef255af6151df3db21722d0763119978f125ac6e66f80ee805378a0fbaecf34",
+        "fiber/multimodal/utterance.py": "2bc54a60791d4dd73e8b58c3842f6f9e3aee26a43b04d1d5414787c6a9b648f8",
+        "experiments/multimodal/download.py": "62ffb42ebae2dcf6ffa41312a5cea5ce6ecaf7e03a0a4966a205075b7e83c19d",
+        "experiments/multimodal/robot_data.py": "cc0ef62887cc6b2f16238f64f9f7fb1c3c46a7fe289b2120cdf46bea68b9b9e9",
+        "experiments/multimodal/objective.py": "a09110ac7cdec056b19c9303622d50bf348c5fb6d580fd6305b4c0f5cda49b88",
+        "experiments/multimodal/streams.py": "8fa4c208988568d8816c469b4a5bd19d24e7ff75b8061d2423372ce2aafed1dd",
+        "experiments/multimodal/train.py": "49bf2047454ac4507bfb902d4552b3a5ff2c70960bc8dba1393a758c42a8f54a",
+        "experiments/multimodal/intent.py": "465d1796b1ac44105b144af12f8e656ed04ccf48df39546fca45d42055d60e31",
+        "experiments/multimodal/storage.py": "ac7bc05d69102c107a6c41c4d85ffcb829081ed4a82501df996127defc2b5bf2",
+        "experiments/multimodal/spoken.py": "88a47e7e0a86d1d0cd49388c8295f7ae85c6bff125b993bcfb3b34c87d14f9eb",
+        "experiments/multimodal/spoken_data.py": "da525dbbc81e354facd5bb4c06341c2c87fadc22f4d0c8dc4478bfc67b4f40bd",
+        "experiments/multimodal/spoken_objective.py": "6e55444204371549b9814d2ab05be193da988a4957fabca27e875e6910f2ef6c",
+        "experiments/multimodal/continual.py": "2638090fb3a7fb93d86762ffeb320aaa6ca891cd5acd9b00e08540c276a8a0f0",
+        "experiments/multimodal/goal_learning.py": "f05029999fefddc91624ab495d3aea34abc6d1327308210f86db008a83f98007",
+        "experiments/multimodal/practice.py": "95a511a1ebd493316f5586a8bea06f37265733476e7ba54ecf32b54b94a2900a"
+      },
+      "eligible": {
+        "pusht": 33303,
+        "tworoom": 21986,
+        "reacher": 56947,
+        "cube": 64128,
+        "libero": 129812,
+        "cria": 925351
+      },
+      "device": "NVIDIA A100-SXM4-80GB",
+      "torch": "2.8.0+cu128"
+    },
+    "trace": {
+      "steps": 11700,
+      "conflicts": 4113,
+      "clipped": 11700,
+      "old_loss": {
+        "first": 1.2477709611412138,
+        "last": 1.1370442176994402,
+        "median": 1.223166286945343,
+        "p99": 2.563357481956482,
+        "maximum": 3.2497496604919434
+      },
+      "rehearsal_norm": {
+        "first": 4.1217794376425445,
+        "last": 3.8599822926335037,
+        "median": 4.0060789585113525,
+        "p99": 10.612716541290284,
+        "maximum": 22.802927017211914
+      },
+      "relative_update": {
+        "first": 0.00024085763077252793,
+        "last": 0.00024085763077252793,
+        "median": 0.0002458814124111086,
+        "p99": 0.00045631600194610654,
+        "maximum": 0.00046637756167910993
+      },
+      "goal_loss": {
+        "first": 2.109312465589028,
+        "last": 1.2722641416476108,
+        "median": 1.026391088962555,
+        "p99": 3.5019151806831363,
+        "maximum": 4.691874027252197
+      },
+      "angle_loss": {
+        "first": 0.37926466697354044,
+        "last": 0.21821740987434168,
+        "median": 0.180403433740139,
+        "p99": 0.7106965070962906,
+        "maximum": 1.2571858167648315
+      },
+      "control": {
+        "first": 0.17526586177154968,
+        "last": 0.12230695633479627,
+        "median": 0.0874423049390316,
+        "p99": 0.39035692602396016,
+        "maximum": 0.4344414174556732
+      },
+      "action_hit": {
+        "first": 0.1949615478515625,
+        "last": 0.4358367919921875,
+        "median": 0.3203125,
+        "p99": 0.8671875,
+        "maximum": 0.9296875
+      },
+      "image_hit": {
+        "first": 0.901580810546875,
+        "last": 0.946990966796875,
+        "median": 0.9375,
+        "p99": 1.0,
+        "maximum": 1.0
+      },
+      "program_hit": {
+        "first": 0.8320465087890625,
+        "last": 0.9469146728515625,
+        "median": 0.9453125,
+        "p99": 1.0,
+        "maximum": 1.0
+      },
+      "path_loss": {
+        "first": 0.5444882975425571,
+        "last": 0.1686055587779265,
+        "median": 0.1860620602965355,
+        "p99": 0.8324316042661667,
+        "maximum": 1.5131254196166992
+      },
+      "goal_norm": {
+        "first": 5.805919948965311,
+        "last": 3.5737344382796437,
+        "median": 4.014238595962524,
+        "p99": 11.66272028923035,
+        "maximum": 24.618486404418945
+      },
+      "preclip": {
+        "first": 1.4238145255949348,
+        "last": 1.4229663787409663,
+        "median": 1.417802631855011,
+        "p99": 1.617211301326752,
+        "maximum": 1.944932460784912
+      },
+      "cosine": {
+        "first": 0.005108902552073857,
+        "last": 0.004922555075516755,
+        "median": 0.005082171177491546,
+        "p99": 0.3076862087845807,
+        "maximum": 0.8913812637329102
+      }
+    }
+  },
+  "practice_cue": {
+    "model": "744b7684c4ef9a94fc4fd9b63a7e6e9c614ff06ae41affff3761c903cd54c98d",
+    "log": "7783f8a7dafb550732f6b46e16db5744d49d74e05602b82a281d41e5848b94d8",
+    "config": {
+      "parent": "6af3e37e2c3aebc1c820ad62e8059b364dfa0ecdcd6911a87bef3e77e8ca4187",
+      "steps": 11700,
+      "mode": "cue",
+      "seed": 0,
+      "batch": 128,
+      "lr": 0.0002,
+      "probe": 64,
+      "precision": "bf16",
+      "code": {
+        "fiber/multimodal/__init__.py": "a44ae037d2090a7aed9df60382925f2d4713143662aad9ecdfac4d81ff3b3178",
+        "fiber/multimodal/actions.py": "558bfb48e5afc8969ce8f0f45501e06deb026ea0aa490634b17bdbbfda1ed729",
+        "fiber/multimodal/batching.py": "a8ea1e02ef73994b0a8c6da9d3c88819f847f620ed96fb3eee3b0e4250bc7b14",
+        "fiber/multimodal/features.py": "95810e429cfbd501cb6d073733eb0022a56e1cfde202bbf27fb7c3a7259b9d06",
+        "fiber/multimodal/inference.py": "9f23aebb9d3567d86743e62b3ca662ee9f3e7d6f9ae51cc171f85bc9e21b40bf",
+        "fiber/multimodal/layers.py": "48129974679990013266f47d8fba610d5b621df55b49bd8781d32d2095a669cf",
+        "fiber/multimodal/model.py": "42b32670515799eccb81c3884e9c4bd52f152bcb65ad935e3c59a11b9b101187",
+        "fiber/multimodal/online.py": "ae49f6b5f7c8674dfe3d6b46e3636055f30c77a4a9fd741540519707a708dda5",
+        "fiber/multimodal/refinement.py": "945803cc85f4f0e838334214819f53448669432e2a6d52751a6747470d78e1f2",
+        "fiber/multimodal/response.py": "72451eeef32629e05f0139d52ccb4282f814daed0055f4e3e794d3a60ca9881c",
+        "fiber/multimodal/signals.py": "58b3167b0ca4c266c3d754dcd7449f47fbbfb29a3c6c4412534385525360271b",
+        "fiber/multimodal/stereo.py": "7129d4299d1a8af3b61cb3f2af2d7fda21013cb8c1cc9c429fc6cd2cf2848ae7",
+        "fiber/multimodal/streaming.py": "788c6e782655b154005f74cb4f185b729681d72f4dc2d39222a0c97d30a3711c",
+        "fiber/multimodal/temporal.py": "eef255af6151df3db21722d0763119978f125ac6e66f80ee805378a0fbaecf34",
+        "fiber/multimodal/utterance.py": "2bc54a60791d4dd73e8b58c3842f6f9e3aee26a43b04d1d5414787c6a9b648f8",
+        "experiments/multimodal/download.py": "62ffb42ebae2dcf6ffa41312a5cea5ce6ecaf7e03a0a4966a205075b7e83c19d",
+        "experiments/multimodal/robot_data.py": "cc0ef62887cc6b2f16238f64f9f7fb1c3c46a7fe289b2120cdf46bea68b9b9e9",
+        "experiments/multimodal/objective.py": "a09110ac7cdec056b19c9303622d50bf348c5fb6d580fd6305b4c0f5cda49b88",
+        "experiments/multimodal/streams.py": "8fa4c208988568d8816c469b4a5bd19d24e7ff75b8061d2423372ce2aafed1dd",
+        "experiments/multimodal/train.py": "49bf2047454ac4507bfb902d4552b3a5ff2c70960bc8dba1393a758c42a8f54a",
+        "experiments/multimodal/intent.py": "465d1796b1ac44105b144af12f8e656ed04ccf48df39546fca45d42055d60e31",
+        "experiments/multimodal/storage.py": "ac7bc05d69102c107a6c41c4d85ffcb829081ed4a82501df996127defc2b5bf2",
+        "experiments/multimodal/spoken.py": "88a47e7e0a86d1d0cd49388c8295f7ae85c6bff125b993bcfb3b34c87d14f9eb",
+        "experiments/multimodal/spoken_data.py": "da525dbbc81e354facd5bb4c06341c2c87fadc22f4d0c8dc4478bfc67b4f40bd",
+        "experiments/multimodal/spoken_objective.py": "6e55444204371549b9814d2ab05be193da988a4957fabca27e875e6910f2ef6c",
+        "experiments/multimodal/continual.py": "2638090fb3a7fb93d86762ffeb320aaa6ca891cd5acd9b00e08540c276a8a0f0",
+        "experiments/multimodal/goal_learning.py": "f05029999fefddc91624ab495d3aea34abc6d1327308210f86db008a83f98007",
+        "experiments/multimodal/practice.py": "95a511a1ebd493316f5586a8bea06f37265733476e7ba54ecf32b54b94a2900a"
+      },
+      "eligible": {
+        "pusht": 33303,
+        "tworoom": 21986,
+        "reacher": 56947,
+        "cube": 64128,
+        "libero": 129812,
+        "cria": 925351
+      },
+      "device": "NVIDIA A100-SXM4-80GB",
+      "torch": "2.8.0+cu128"
+    },
+    "trace": {
+      "steps": 11700,
+      "conflicts": 4133,
+      "clipped": 11700,
+      "old_loss": {
+        "first": 1.246484366914956,
+        "last": 1.1397792943316745,
+        "median": 1.227348506450653,
+        "p99": 2.5631867241859436,
+        "maximum": 3.104691505432129
+      },
+      "rehearsal_norm": {
+        "first": 4.077258923556656,
+        "last": 3.86298172082752,
+        "median": 4.001783132553101,
+        "p99": 10.781007604599,
+        "maximum": 19.599159240722656
+      },
+      "relative_update": {
+        "first": 0.0002410598237278267,
+        "last": 0.0002410598237278267,
+        "median": 0.0002450467145536095,
+        "p99": 0.00046866052201949054,
+        "maximum": 0.000489181315060705
+      },
+      "goal_loss": {
+        "first": 1.9913760434137657,
+        "last": 1.2725575565127656,
+        "median": 1.0232843160629272,
+        "p99": 3.5214949822425843,
+        "maximum": 5.117319583892822
+      },
+      "angle_loss": {
+        "first": 0.3350069115840597,
+        "last": 0.2181793361637574,
+        "median": 0.18038050830364227,
+        "p99": 0.6988454765081406,
+        "maximum": 1.1318299770355225
+      },
+      "control": {
+        "first": 0.1656059026990988,
+        "last": 0.12246862859501562,
+        "median": 0.08743936941027641,
+        "p99": 0.3922298687696458,
+        "maximum": 0.508374810218811
+      },
+      "action_hit": {
+        "first": 0.25323486328125,
+        "last": 0.4364776611328125,
+        "median": 0.328125,
+        "p99": 0.8671875,
+        "maximum": 0.9296875
+      },
+      "image_hit": {
+        "first": 0.9015045166015625,
+        "last": 0.94573974609375,
+        "median": 0.9375,
+        "p99": 1.0,
+        "maximum": 1.0
+      },
+      "program_hit": {
+        "first": 0.8338165283203125,
+        "last": 0.946929931640625,
+        "median": 0.9453125,
+        "p99": 1.0,
+        "maximum": 1.0
+      },
+      "path_loss": {
+        "first": 0.5363947129808366,
+        "last": 0.16795145357900765,
+        "median": 0.18420521169900894,
+        "p99": 0.833472844362259,
+        "maximum": 1.5128378868103027
+      },
+      "goal_norm": {
+        "first": 5.433275776915252,
+        "last": 3.584361287066713,
+        "median": 4.018712520599365,
+        "p99": 11.538180513381965,
+        "maximum": 26.91718101501465
+      },
+      "preclip": {
+        "first": 1.4250749219208956,
+        "last": 1.4228986320085824,
+        "median": 1.417698860168457,
+        "p99": 1.6264778363704682,
+        "maximum": 1.9493838548660278
+      },
+      "cosine": {
+        "first": 0.005397636871066425,
+        "last": 0.003931490788680492,
+        "median": 0.004934918601065874,
+        "p99": 0.32271515399217626,
+        "maximum": 0.900048553943634
+      }
+    }
+  },
+  "practice_short": {
+    "model": "afdc93d26aee84f5bdc9268a38f233cf771023b742d24cf360f75e4bfe83a3ee",
+    "log": "b9647761ee623e64af112cfe032cd2ef1690a6251cca40b375b14ee91098f1a5",
+    "config": {
+      "parent": "6af3e37e2c3aebc1c820ad62e8059b364dfa0ecdcd6911a87bef3e77e8ca4187",
+      "steps": 11700,
+      "mode": "short",
+      "seed": 0,
+      "batch": 128,
+      "lr": 0.0002,
+      "probe": 64,
+      "precision": "bf16",
+      "code": {
+        "fiber/multimodal/__init__.py": "a44ae037d2090a7aed9df60382925f2d4713143662aad9ecdfac4d81ff3b3178",
+        "fiber/multimodal/actions.py": "558bfb48e5afc8969ce8f0f45501e06deb026ea0aa490634b17bdbbfda1ed729",
+        "fiber/multimodal/batching.py": "a8ea1e02ef73994b0a8c6da9d3c88819f847f620ed96fb3eee3b0e4250bc7b14",
+        "fiber/multimodal/features.py": "95810e429cfbd501cb6d073733eb0022a56e1cfde202bbf27fb7c3a7259b9d06",
+        "fiber/multimodal/inference.py": "9f23aebb9d3567d86743e62b3ca662ee9f3e7d6f9ae51cc171f85bc9e21b40bf",
+        "fiber/multimodal/layers.py": "48129974679990013266f47d8fba610d5b621df55b49bd8781d32d2095a669cf",
+        "fiber/multimodal/model.py": "42b32670515799eccb81c3884e9c4bd52f152bcb65ad935e3c59a11b9b101187",
+        "fiber/multimodal/online.py": "ae49f6b5f7c8674dfe3d6b46e3636055f30c77a4a9fd741540519707a708dda5",
+        "fiber/multimodal/refinement.py": "945803cc85f4f0e838334214819f53448669432e2a6d52751a6747470d78e1f2",
+        "fiber/multimodal/response.py": "72451eeef32629e05f0139d52ccb4282f814daed0055f4e3e794d3a60ca9881c",
+        "fiber/multimodal/signals.py": "58b3167b0ca4c266c3d754dcd7449f47fbbfb29a3c6c4412534385525360271b",
+        "fiber/multimodal/stereo.py": "7129d4299d1a8af3b61cb3f2af2d7fda21013cb8c1cc9c429fc6cd2cf2848ae7",
+        "fiber/multimodal/streaming.py": "788c6e782655b154005f74cb4f185b729681d72f4dc2d39222a0c97d30a3711c",
+        "fiber/multimodal/temporal.py": "eef255af6151df3db21722d0763119978f125ac6e66f80ee805378a0fbaecf34",
+        "fiber/multimodal/utterance.py": "2bc54a60791d4dd73e8b58c3842f6f9e3aee26a43b04d1d5414787c6a9b648f8",
+        "experiments/multimodal/download.py": "62ffb42ebae2dcf6ffa41312a5cea5ce6ecaf7e03a0a4966a205075b7e83c19d",
+        "experiments/multimodal/robot_data.py": "cc0ef62887cc6b2f16238f64f9f7fb1c3c46a7fe289b2120cdf46bea68b9b9e9",
+        "experiments/multimodal/objective.py": "a09110ac7cdec056b19c9303622d50bf348c5fb6d580fd6305b4c0f5cda49b88",
+        "experiments/multimodal/streams.py": "8fa4c208988568d8816c469b4a5bd19d24e7ff75b8061d2423372ce2aafed1dd",
+        "experiments/multimodal/train.py": "49bf2047454ac4507bfb902d4552b3a5ff2c70960bc8dba1393a758c42a8f54a",
+        "experiments/multimodal/intent.py": "465d1796b1ac44105b144af12f8e656ed04ccf48df39546fca45d42055d60e31",
+        "experiments/multimodal/storage.py": "ac7bc05d69102c107a6c41c4d85ffcb829081ed4a82501df996127defc2b5bf2",
+        "experiments/multimodal/spoken.py": "88a47e7e0a86d1d0cd49388c8295f7ae85c6bff125b993bcfb3b34c87d14f9eb",
+        "experiments/multimodal/spoken_data.py": "da525dbbc81e354facd5bb4c06341c2c87fadc22f4d0c8dc4478bfc67b4f40bd",
+        "experiments/multimodal/spoken_objective.py": "6e55444204371549b9814d2ab05be193da988a4957fabca27e875e6910f2ef6c",
+        "experiments/multimodal/continual.py": "2638090fb3a7fb93d86762ffeb320aaa6ca891cd5acd9b00e08540c276a8a0f0",
+        "experiments/multimodal/goal_learning.py": "f05029999fefddc91624ab495d3aea34abc6d1327308210f86db008a83f98007",
+        "experiments/multimodal/practice.py": "95a511a1ebd493316f5586a8bea06f37265733476e7ba54ecf32b54b94a2900a"
+      },
+      "eligible": {
+        "pusht": 33303,
+        "tworoom": 21986,
+        "reacher": 56947,
+        "cube": 64128,
+        "libero": 129812,
+        "cria": 925351
+      },
+      "device": "NVIDIA A100-SXM4-80GB",
+      "torch": "2.8.0+cu128"
+    },
+    "trace": {
+      "steps": 11700,
+      "conflicts": 3971,
+      "clipped": 11700,
+      "old_loss": {
+        "first": 1.241826354758814,
+        "last": 1.126274512091186,
+        "median": 1.1957424879074097,
+        "p99": 2.5323482537269593,
+        "maximum": 2.981781244277954
+      },
+      "rehearsal_norm": {
+        "first": 4.223440601490438,
+        "last": 3.8965867701917887,
+        "median": 4.0682692527771,
+        "p99": 10.709924964904785,
+        "maximum": 23.370437622070312
+      },
+      "relative_update": {
+        "first": 0.00023935541405965499,
+        "last": 0.00023935541405965499,
+        "median": 0.0002401372039457783,
+        "p99": 0.00046941820182837545,
+        "maximum": 0.0004842320631723851
+      },
+      "goal_loss": {
+        "first": 1.656833871791605,
+        "last": 0.8942841195384972,
+        "median": 0.6445490419864655,
+        "p99": 2.6238632392883305,
+        "maximum": 4.4336652755737305
+      },
+      "angle_loss": {
+        "first": 0.24982900690156384,
+        "last": 0.14435860108892484,
+        "median": 0.09660965204238892,
+        "p99": 0.43848723590374,
+        "maximum": 0.8455126285552979
+      },
+      "control": {
+        "first": 0.14112324761299533,
+        "last": 0.09359478595433757,
+        "median": 0.058259449899196625,
+        "p99": 0.30470647752285007,
+        "maximum": 0.4103345274925232
+      },
+      "action_hit": {
+        "first": 0.3375701904296875,
+        "last": 0.714019775390625,
+        "median": 0.625,
+        "p99": 0.921875,
+        "maximum": 0.9609375
+      },
+      "image_hit": {
+        "first": 0.9026947021484375,
+        "last": 0.9493408203125,
+        "median": 0.9453125,
+        "p99": 1.0,
+        "maximum": 1.0
+      },
+      "program_hit": {
+        "first": 0.8334197998046875,
+        "last": 0.9501495361328125,
+        "median": 0.9453125,
+        "p99": 1.0,
+        "maximum": 1.0
+      },
+      "path_loss": {
+        "first": 0.5410252769070212,
+        "last": 0.1654513833054807,
+        "median": 0.17868343740701675,
+        "p99": 0.8379383188486101,
+        "maximum": 1.512244701385498
+      },
+      "goal_norm": {
+        "first": 5.825507258065045,
+        "last": 2.8376055201515555,
+        "median": 3.963215470314026,
+        "p99": 13.130256795883186,
+        "maximum": 30.336206436157227
+      },
+      "preclip": {
+        "first": 1.4250455985311419,
+        "last": 1.4245986831374466,
+        "median": 1.4198008179664612,
+        "p99": 1.6852603316307069,
+        "maximum": 1.9393706321716309
+      },
+      "cosine": {
+        "first": 0.006457099319220561,
+        "last": 0.006469644877995506,
+        "median": 0.007917179260402918,
+        "p99": 0.4200512900948525,
+        "maximum": 0.8805792331695557
+      }
+    }
+  },
+  "practice_replay": {
+    "model": "11317cb4ab6843bd3d2113e2e593e99463db28a0593ab806f59711301179144f",
+    "log": "f739805221f63858b2c37ed3b01d19d3d0738976a5b6b06cda1b7d4ec9cca401",
+    "config": {
+      "parent": "6af3e37e2c3aebc1c820ad62e8059b364dfa0ecdcd6911a87bef3e77e8ca4187",
+      "steps": 11700,
+      "mode": "replay",
+      "seed": 0,
+      "batch": 128,
+      "lr": 0.0002,
+      "probe": 64,
+      "precision": "bf16",
+      "code": {
+        "fiber/multimodal/__init__.py": "a44ae037d2090a7aed9df60382925f2d4713143662aad9ecdfac4d81ff3b3178",
+        "fiber/multimodal/actions.py": "558bfb48e5afc8969ce8f0f45501e06deb026ea0aa490634b17bdbbfda1ed729",
+        "fiber/multimodal/batching.py": "a8ea1e02ef73994b0a8c6da9d3c88819f847f620ed96fb3eee3b0e4250bc7b14",
+        "fiber/multimodal/features.py": "95810e429cfbd501cb6d073733eb0022a56e1cfde202bbf27fb7c3a7259b9d06",
+        "fiber/multimodal/inference.py": "9f23aebb9d3567d86743e62b3ca662ee9f3e7d6f9ae51cc171f85bc9e21b40bf",
+        "fiber/multimodal/layers.py": "48129974679990013266f47d8fba610d5b621df55b49bd8781d32d2095a669cf",
+        "fiber/multimodal/model.py": "42b32670515799eccb81c3884e9c4bd52f152bcb65ad935e3c59a11b9b101187",
+        "fiber/multimodal/online.py": "ae49f6b5f7c8674dfe3d6b46e3636055f30c77a4a9fd741540519707a708dda5",
+        "fiber/multimodal/refinement.py": "945803cc85f4f0e838334214819f53448669432e2a6d52751a6747470d78e1f2",
+        "fiber/multimodal/response.py": "72451eeef32629e05f0139d52ccb4282f814daed0055f4e3e794d3a60ca9881c",
+        "fiber/multimodal/signals.py": "58b3167b0ca4c266c3d754dcd7449f47fbbfb29a3c6c4412534385525360271b",
+        "fiber/multimodal/stereo.py": "7129d4299d1a8af3b61cb3f2af2d7fda21013cb8c1cc9c429fc6cd2cf2848ae7",
+        "fiber/multimodal/streaming.py": "788c6e782655b154005f74cb4f185b729681d72f4dc2d39222a0c97d30a3711c",
+        "fiber/multimodal/temporal.py": "eef255af6151df3db21722d0763119978f125ac6e66f80ee805378a0fbaecf34",
+        "fiber/multimodal/utterance.py": "2bc54a60791d4dd73e8b58c3842f6f9e3aee26a43b04d1d5414787c6a9b648f8",
+        "experiments/multimodal/download.py": "62ffb42ebae2dcf6ffa41312a5cea5ce6ecaf7e03a0a4966a205075b7e83c19d",
+        "experiments/multimodal/robot_data.py": "cc0ef62887cc6b2f16238f64f9f7fb1c3c46a7fe289b2120cdf46bea68b9b9e9",
+        "experiments/multimodal/objective.py": "a09110ac7cdec056b19c9303622d50bf348c5fb6d580fd6305b4c0f5cda49b88",
+        "experiments/multimodal/streams.py": "8fa4c208988568d8816c469b4a5bd19d24e7ff75b8061d2423372ce2aafed1dd",
+        "experiments/multimodal/train.py": "49bf2047454ac4507bfb902d4552b3a5ff2c70960bc8dba1393a758c42a8f54a",
+        "experiments/multimodal/intent.py": "465d1796b1ac44105b144af12f8e656ed04ccf48df39546fca45d42055d60e31",
+        "experiments/multimodal/storage.py": "ac7bc05d69102c107a6c41c4d85ffcb829081ed4a82501df996127defc2b5bf2",
+        "experiments/multimodal/spoken.py": "88a47e7e0a86d1d0cd49388c8295f7ae85c6bff125b993bcfb3b34c87d14f9eb",
+        "experiments/multimodal/spoken_data.py": "da525dbbc81e354facd5bb4c06341c2c87fadc22f4d0c8dc4478bfc67b4f40bd",
+        "experiments/multimodal/spoken_objective.py": "6e55444204371549b9814d2ab05be193da988a4957fabca27e875e6910f2ef6c",
+        "experiments/multimodal/continual.py": "2638090fb3a7fb93d86762ffeb320aaa6ca891cd5acd9b00e08540c276a8a0f0",
+        "experiments/multimodal/goal_learning.py": "f05029999fefddc91624ab495d3aea34abc6d1327308210f86db008a83f98007",
+        "experiments/multimodal/practice.py": "95a511a1ebd493316f5586a8bea06f37265733476e7ba54ecf32b54b94a2900a"
+      },
+      "eligible": {
+        "pusht": 33303,
+        "tworoom": 21986,
+        "reacher": 56947,
+        "cube": 64128,
+        "libero": 129812,
+        "cria": 925351
+      },
+      "device": "NVIDIA A100-SXM4-80GB",
+      "torch": "2.8.0+cu128"
+    },
+    "trace": {
+      "steps": 11700,
+      "conflicts": null,
+      "clipped": 11700,
+      "old_loss": {
+        "first": 1.2291742246598005,
+        "last": 1.111211031442508,
+        "median": 1.2009670734405518,
+        "p99": 2.618539726734162,
+        "maximum": 3.2070634365081787
+      },
+      "rehearsal_norm": {
+        "first": 4.2835053517483175,
+        "last": 3.7437192988581955,
+        "median": 3.995351552963257,
+        "p99": 11.327339839935307,
+        "maximum": 23.48052215576172
+      },
+      "relative_update": {
+        "first": 0.00023445924462558234,
+        "last": 0.00023445924462558234,
+        "median": 0.0002361040678806603,
+        "p99": 0.000454562185332179,
+        "maximum": 0.0004855950246565044
+      }
+    }
+  }
+}
