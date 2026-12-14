@@ -34,3 +34,47 @@ python -m experiments.multimodal.mswc_data
 ```
 
 Allow about 4 GB for the 12 compressed Opus test shards, split metadata and selected features. The scripts verify all source SHA-256 digests, stream audio members without writing files from inside the archives, decode to mono at 16 kHz, center to one second and use the original [speech features](../../fiber/multimodal/features.py). Use the package versions in [the conversion record](mswc.json) to reproduce the feature digest. No source audio, spectrograms or speaker identifiers are included in the public release.
+
+## Results
+
+**Speech improved, but both retention targets failed.** With a penalty on the difference between the spoken and written versions of the same command, the average gain was **10.05 percentage points** on the 2,188 familiar words (paired 95% interval **+9.06 to +11.05**). The goals and simulated rooms did not change. Only the map reading direction from the frozen decoder changed. Direct regression on the labels was 1.64 points better than the paired fit (+1.20 to +2.08). A four-word lookup was stronger still.
+
+| Source of heading | Familiar fine turns | Equal weight per word | Mean error | Compass fine turns |
+| --- | ---: | ---: | ---: | ---: |
+| First harmonic | 51.61% | 50.86% | 21.57° | 10.28% |
+| Paired speech and writing | 61.66% | 60.47% | 19.89° | 14.58% |
+| Deliberately wrong pairing | 9.98% | 9.83% | 65.50° | 7.51% |
+| Paired on other words | 58.09% | 57.35% | 19.81° | 15.29% |
+| Direct supervision | 63.30% | 62.11% | 19.43° | 15.50% |
+| Physical displacement | 39.67% | 38.90% | 27.78° | 15.55% |
+| Nearest center in three dimensions | 90.09% | 89.16% | 11.38° | 43.84% |
+| Nearest input text key | **90.71%** | **90.16%** | 11.06° | **44.56%** |
+| Supply the actual direction | 99.45% | 99.44% | 0° | 99.52% |
+
+Mean error and word balancing in the table refer to the first panel. Each fit makes 26,256 fine-turn decisions on that panel, with only 2,188 distinct clips. Pairing **other** words alone gained 6.48 points (+5.43 to +7.53). Correct directional pairs added another 3.57 points over that control (+2.63 to +4.52). This suggests that a useful part of the correction reduces variation common to many words. Swapping the partners broke it. The spelling of each held-out clip is used only for scoring.
+
+| Earlier 153 examples | Original | Paired | Direct |
+| --- | ---: | ---: | ---: |
+| Spoken | 69.68% | 81.05% | 86.38% |
+| Written | 98.35% | 93.65% | 97.84% |
+| Motor between anchors | 98.28% | 95.62% | 95.26% |
+
+The same 386-coefficient linear map has to work everywhere. Pairing cost 4.70 points on writing and 2.65 on motors. Even direct supervision cost over two points on motors. **The discrete controls have a different limitation**. They always return one of four headings. The [motor test](harmonics.md#results) needs continuous outputs.
+
+### Where the word fails
+
+Nearest text key identified the closest cardinal class in 91.22% of the familiar cases and 44.79% of the compass cases. The latter hides an extreme asymmetry. In seed 0, 262 of 278 instances of “east” and 260 of 276 instances of “west” were both assigned to “left”. A good “west” rate alone would be misleading. A learner trained to hear four direction words has no demonstrated general rule for attaching new terms to a compass.
+
+[Full scores by run, word and turn](scores/geometry/invariant.json) · [Frozen protocol](frozen/invariant.json) · [Calibration](../../experiments/multimodal/invariant_fit.py) · [Inference](../../experiments/multimodal/invariant_eval.py) · [Analysis](../../experiments/multimodal/invariant_report.py) · [File checksums](../artifacts/multimodal-invariant.json)
+
+### Reproduce without audio
+
+Fetch the direction archives in the [geometry guide](geometry.md#reproduction), then run
+
+```bash
+python tools/artifacts.py fetch multimodal-harmonic multimodal-invariant
+python -m experiments.multimodal.invariant_report
+python -m pytest -q tests/test_sensor_invariance.py
+```
+
+The archive supplies anonymous group indices, training moments and per-recording predictions. The analysis refits the readout from the moments, checks the model and source digests, repeats the 16-way choices and resamples speakers. With the original datasets prepared, `invariant_fit --fit` and `invariant_eval` in `experiments.multimodal` run the two neural passes. As elsewhere, a new fit may produce a different hash and cannot be substituted into the locked record.

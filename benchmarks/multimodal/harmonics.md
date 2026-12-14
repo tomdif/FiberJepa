@@ -63,4 +63,6 @@ python -m experiments.multimodal.harmonic_report
 python -m pytest -q tests/test_harmonic_heading.py
 ```
 
+A [follow-up with another speech corpus](word-transfer.md#results) checks whether reading and hearing the same direction can reduce this error.
+
 See the [geometry guide](geometry.md#reproduction) for the earlier archives. The code checks the rotation law for arbitrary vectors, physical scaling, shuffled candidates, stalled paths, both signed orientations, and the supervised fit. The bootstrap intervals use recordings with both layouts and all turns together. They condition on these training runs. Some speakers contributed more than one recording.
