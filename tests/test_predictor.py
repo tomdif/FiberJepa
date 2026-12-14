@@ -84,7 +84,10 @@ def test_reject_ambiguous_searches():
         Predictor.from_checkpoint("missing.pt", sha256=None)
 
 
-def test_optional_agreement_is_pinned_and_passive(agent, tmp_path):
+@pytest.mark.parametrize("relation", [False, True])
+def test_optional_agreement_is_pinned_and_passive(agent, tmp_path, relation):
+    from fiberjepa.relations import RelationHead
+
     agent.info["sha256"] = "a" * 64
     file = tmp_path / "probe.pt"
     example = {
@@ -93,13 +96,20 @@ def test_optional_agreement_is_pinned_and_passive(agent, tmp_path):
         "touch": Signal.now(torch.randn(1, 2)),
     }
     before = agent.predict(example, [("state", 4)])
-    head = AgreementHead()
+    width = agent.model.config.latent
+    head = RelationHead(width, "history") if relation else AgreementHead()
     packet = dict(
         format="fiber-agreement-v1",
         config=dict(variant="predictive", weight=agent.info["sha256"]),
         count=sum(v.numel() for v in head.parameters()),
         model=head.state_dict(),
     )
+    if relation:
+        packet.pop("config")
+        packet.update(
+            format="fiber-relations-v1",
+            spec=dict(mode="history", latent=width, weight=agent.info["sha256"]),
+        )
     torch.save(packet, file)
     sha = hashlib.sha256(file.read_bytes()).hexdigest()
     with pytest.raises(ValueError, match="load_agreement"):
