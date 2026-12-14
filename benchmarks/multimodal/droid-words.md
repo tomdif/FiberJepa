@@ -44,3 +44,25 @@ do
 done
 python -m experiments.multimodal.droid_report
 ```
+
+## Results
+
+**Both primary models missed all 284 top-one queries.** Only about one hit was expected from a uniform random guess. A paired bootstrap of two all-zero outcomes gives [0, 0] for the observed difference. That interval cannot establish equal capabilities or exclude rare successes. The full gallery is too hard to separate these models at rank one.
+
+| Check | Eleven sources | With captions | Uniform |
+| --- | ---: | ---: | ---: |
+| Correct instruction first | 0/284 | 0/284 | 0.37% |
+| In first five | 5/284 | 8/284 | 1.84% |
+| In first ten | 12/284 | 14/284 | 3.65% |
+| Prefer the linked description within the same scene | 48.55% | 46.64% | 50% |
+
+For the first ten, the change was +0.70 percentage points [−2.69, 3.96] with paired scene resampling. The two caption-trained repeats found 1 and 2 correct answers at rank one. Reversing the observations also found zero top-one answers for the main continuation. Its arm-only comparison found four, and its last primary frame alone found two. Of 752 individual sentences, the model retrieved a linked clip first for just two when given all 356 candidates.
+
+These fits had only seen the motion and imagery of other DROID demonstrations. They had learned language from different tasks and sources. Further training on captions transferred to [spoken command identification](grabo.md#results), while this experiment found no reliable benefit for assigning an instruction to an unfamiliar robot video. The [joint study](integration.md) adds paired robot demonstrations from a separate collection.
+
+[Test rows](scores/droid_words/test.csv) · [Paired intervals](scores/droid_words/test.json) · [Development](scores/droid_words/dev.csv) · [Anonymous scores and links](../artifacts/multimodal-droid-words.json)
+
+```bash
+python tools/artifacts.py fetch multimodal-droid-words
+python -m experiments.multimodal.droid_report
+```

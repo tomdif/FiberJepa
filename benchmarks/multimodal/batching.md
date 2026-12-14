@@ -67,14 +67,19 @@ The following maximum absolute differences cover both numeric predictions and em
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `shared12_s0` | [M3 Max CPU](shared_call/shared12_s0/cpu.json) | 0.00000674 | 0 | 0 | 0.00000238 | 0 | 0 |
 | `shared12_s0` | [RTX PRO 6000](shared_call/shared12_s0/cuda.json) | 0.00000525 | 0 | 0.00000274 | 0.00000477 | 0 | 0 |
+| `fiber13_s0` | [M3 Max CPU](shared_call/fiber13_s0/cpu.json) | 0.00006390 | 0 | 0 | 0.00001907 | 0 | 0 |
+| `fiber13_s0` | [A100](shared_call/fiber13_s0/cuda.json) | 0.00001621 | 0 | 0.00000668 | 0.00000525 | 0 | 0 |
 
 **Real observations.** Each of 32 additional GPU batches held one row from each of the 12 development collections. We retained the original 11 source windows and replaced the text-only fixture with a [SpokenCOCO](spoken.md) question. Rotate the withheld input among picture, voice and written caption. All 384 rows were evaluated separately as well. Across 1,536 queries the largest absolute difference was **0.00000358**. These checks concern repeated execution of one network. The sensors in different rows did not come from the same event.
+
+For the [joint model](integration.md), add a Bridge demonstration prefix to each recorded batch. Each of the 32 calls still visited the encoder and first decoder block once. For 416 rows across all 13 sources and 1,664 individual requests, the largest difference from separate execution was 0.00000239. Passing the check means requests can share a call without materially changing the answers. It does not measure how accurate those answers are.
 
 [Experiment](../../experiments/multimodal/shared_call.py) · [Numerical checks](../../experiments/multimodal/shared_call_check.py) · [Tests](../../tests/test_shared_call.py)
 
 ```bash
 # Verify the published records without an accelerator or recordings
 python -m experiments.multimodal.shared_call_check shared12_s0
+python -m experiments.multimodal.shared_call_check fiber13_s0
 python -m pytest -q tests/test_shared_call.py
 
 # Rerun on CPU after fetching multimodal-twelve

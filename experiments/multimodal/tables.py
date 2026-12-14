@@ -47,6 +47,8 @@ REPEATS = (BASE, *protocol.REPEATS)
 
 
 def identity(name):
+    if name.startswith(("aspect_", "screen_")):
+        return audit.record(freeze.ROOT / "aspects.json")[name]["model"]
     if name.startswith("pair_"):
         return audit.record(freeze.ROOT / "paired_descriptions.json")[name]["model"]
     if name.startswith("omit_"):

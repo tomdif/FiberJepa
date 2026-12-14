@@ -39,3 +39,27 @@ python -m pytest -q tests/test_multimodal_grabo.py
 ```
 
 [Streaming data reader](../../experiments/multimodal/grabo_data.py) · [Evaluation and fixed prompts](../../experiments/multimodal/grabo.py) · [Data credits](../../THIRD_PARTY.md)
+
+## Results
+
+**With examples from five other speakers, the caption-trained features identified 365 of 864 Dutch commands (42.25%).** The eleven-source parent identified 113 (13.08%). The gain of 29.17 points is conditional on the same three test speakers. Individual scores for the new model were 40.28%, 28.12% and 58.33%. The same labeled examples with pooled spectrograms gave 18.63%. Training for the new stage included both captions and rehearsal.
+
+| Method | Parent | Main continuation | Repeat 42 | Repeat 3072 |
+| --- | ---: | ---: | ---: | ---: |
+| Dutch text choices, no examples | 5.79% | 18.63% | 16.67% | 18.63% |
+| Five other speakers, predicted text | 13.08% | 42.25% | 52.66% | 47.69% |
+| Five other speakers, audio embedding | 13.08% | 43.40% | 52.66% | 48.73% |
+| New combinations, 24 choices | 3.47% | 17.01% | 19.44% | 13.54% |
+| One example of each command from the same speaker | 26.39% | 58.21% | 60.35% | 61.49% |
+| Four examples from the same speaker | 34.72% | 76.91% | 79.86% | 74.83% |
+
+The primary prediction got the speed category right 85.42% of the time and the destination attributes right 50.35%. A single wrong attribute loses the exact command. When we let the decoder know the answer must be one of the eight held-out commands, accuracy rose from 17.01% to 59.03%. That restriction supplies information that a real listener may lack. The audio embedding alone slightly exceeded the predicted text representation on the main test. A sensor can gain useful structure during training even if the final prediction step adds little at inference.
+
+On the one English speaker, direct matching with English templates scored only 14/288 (4.86%). The model did not demonstrate general command understanding or safe vehicle operation. Personalization tests used different numbers of evaluation recordings and cannot diagnose transfer to new speakers.
+
+[All 36 methods and training controls](scores/grabo/commands.csv) · [Dutch test](scores/grabo/test.json) · [English](scores/grabo/english.json) · [Anonymous confusion counts](../artifacts/multimodal-grabo.json)
+
+```bash
+python tools/artifacts.py fetch multimodal-grabo
+python -m experiments.multimodal.grabo_report
+```
