@@ -18,7 +18,7 @@ fiber-jepa predict examples/forecast.json --compact
 
 **[From one cube to sixteen](benchmarks/packing/kinetic.md#sixteen-cubes)** · Using a single motor checkpoint and a hand-written pick-and-place planner, Fiber reached every target on 2,000/2,000 simulated starts. It received object positions and goals, with eight actions per observation. The numeric control tied on success and saved 11.77 commands per full sixteen-cube rearrangement. [Move a placed cube mid-task](benchmarks/packing/recovery.md#results) · [Watch a related planner in action](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-cubes.html) · [What matches W0](benchmarks/packing/kinetic.md#five-sizes-together)
 
-[Estimate cube positions from RGB](benchmarks/packing/cameras.md#eight-cubes) · [Keep all 32 placements within a centimetre](benchmarks/packing/parking.md#results) · [Time an eight-action plan](benchmarks/packing/kinetic.md#eight-action-planner-latency) · [Solve every Lights Out board difference](benchmarks/packing/distance.md#results)
+[Reach image goals with two cameras](benchmarks/packing/seams.md#fresh-results) · [Keep all 32 placements within a centimetre](benchmarks/packing/parking.md#results) · [Time an eight-action plan](benchmarks/packing/kinetic.md#eight-action-planner-latency) · [Solve every Lights Out board difference](benchmarks/packing/distance.md#results)
 
 ## How the visual controller plans
 

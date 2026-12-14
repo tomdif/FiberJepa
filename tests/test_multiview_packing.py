@@ -78,3 +78,16 @@ def test_registrations_are_unchanged_and_stream_is_fresh():
         assert mode == "two" and p.seed_for is not original and visual.Visual is not actor
     assert p.seed_for is original and visual.Visual is actor
     planner_latency.verify(json.loads(planner_latency.OUT.read_text()))
+
+
+def test_independent_box_check():
+    from experiments.packing.seam_contact import separation
+
+    sites = np.array([[0.0, 0.0, 0.0], [0.0401, 0.0, 0.0]])
+    r = np.stack([np.eye(3)] * 2)
+    sizes = np.full((2, 3), 0.02)
+    assert separation(sites, r, sizes) == pytest.approx(0.0001)
+    r[1, :2, :2] = np.array([[1, -1], [1, 1]]) / np.sqrt(2)
+    assert separation(sites, r, sizes) == pytest.approx(0.0401 - 0.02 * (1 + np.sqrt(2)))
+    sites[1, 2] = 0.05
+    assert separation(sites, r, sizes) == pytest.approx(0.01)

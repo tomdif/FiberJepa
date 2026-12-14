@@ -34,9 +34,10 @@ def rounded(x):
     return round(float(x), 6)
 
 
-def record(n, m, g, t, i, tape, start):
+def record(n, m, g, t, i, tape, start, targets=None):
     x = tape
-    targets = score_sites.sites(n)[int(x["seed"]), start]
+    if targets is None:
+        targets = score_sites.sites(n)[int(x["seed"]), start]
     settle = np.linalg.norm(x["goal"] * 0.1 + visual.ORIGIN - targets, axis=1) * 1000
     v = errors(x, targets)
     goal, scene, chosen, final = v.values()

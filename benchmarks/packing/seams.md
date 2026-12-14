@@ -24,3 +24,26 @@ The **primary** comparison is the change in success percentage points between Cl
 Replay every action stream without using the policy. Recompute each visual estimate from the freshly rendered RGB frames during replay and match it to the stored observation. Reconstruct every planned burst, including any unused suffix on group 42. Match initial state and goal, physical sites and visible image identities between arms. The counts refer to masked policy inputs. The renderer produces all four views even in the two-view control.
 
 [Lock](seams.json) · [Runner](../../experiments/packing/seam_study.py) · [Pilot](../../experiments/packing/seam_pilot.py)
+
+## Fresh results
+
+**The filter raised two-camera success from 379/400 to 399/400.** On the same 400 starts it recovered 20 failures and lost no successes. The paired change was **+5.00 percentage points** [3.00, 7.25]. It saved 49.74 commands [30.05, 72.04] per attempt. Filtering with four views recovered three starts. Its +0.75-point interval [0.00, 1.75] includes zero.
+
+| Views | Filter | First hit, 95% Wilson interval | By 750 | Grasp misses | Commands | Chosen locations off by >10 mm |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Two | Off | 379/400 [92.11%, 96.54%] | 377 | 447 | 231,160 | 409/3,369 |
+| Two | On | 399/400 [98.60%, 99.96%] | 396 | 82 | 211,263 | 35/2,965 |
+| Four | Off | 396/400 [97.46%, 99.61%] | 396 | 67 | 213,106 | 25/2,997 |
+| Four | On | 399/400 [98.60%, 99.96%] | 398 | 74 | 210,833 | 26/2,957 |
+
+Both filtered observers solved the same 399 starts. All six goal estimates with errors above 10 mm across the two original conditions disappeared with the filter. On four views, live large errors and detected grasp misses increased slightly. This is narrow evidence for separating thin markings from colored surfaces under known lighting and calibration.
+
+We checked the actual starts against the earlier 400, replayed all **866,362 commands**, re-rendered every scan and goal, and reproduced every optical estimate. All 200 first-group episodes also reproduced the proposals from arm measurements and optical estimates. The [report](../../experiments/packing/seam_report.py) regenerated these statistics from the public download.
+
+## The shared failure
+
+All four arms timed out on task 2, group 6174731, index 2. On substep 22 of command 28, MuJoCo 3.3.7 reported a contact distance of −74.489 mm between cubes 2 and 7. Each cube is 40 mm wide. We examined the recorded box poses on the three face axes of each box and the nine edge cross products. The smallest overlap was about **0.0000005 mm**. The contact record lists a normal force of 324.87 N. The translational velocity vector of cube 2 changed by 6.30 m/s in one 2 ms physics step. Its center went from x = 441 mm to x = 1,025 mm by the next camera scan.
+
+The gripper was moving toward another object. No finger made contact with cube 2 at that step. Holding a vertical arm command from the same reset also reproduced the displacement, while a zero command for 96 steps left the pair in place. The [substep check](../../experiments/packing/seam_contact.py) verifies the command-level positions against ordinary replay and stores the poses, extents, forces and contact pairs. This is a reproducible inconsistency on this setup. We have not located its cause inside the physics engine. **The miss still counts.** Once the block left the camera region, the controller repeatedly tried to grasp its stale location.
+
+[1,600 trials](seams_results.csv) · [Paired intervals](seams_results.json) · [Substep data](seam_contact.json) · [Action archive](../artifacts/packing-seams.json) · [Reproduction](../../docs/packing.md#filtering-thin-markings)

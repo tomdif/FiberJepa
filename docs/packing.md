@@ -244,3 +244,14 @@ python tools/artifacts.py fetch multimodal-motor packing-kinetic-8 packing-kinet
 python -m experiments.packing.planner_latency
 python -m experiments.packing.planner_latency --measure local-times.json
 ```
+
+## Filtering thin markings
+
+Check the [fresh two- and four-view test](../benchmarks/packing/seams.md#fresh-results) with the packing dependencies.
+
+```bash
+python tools/artifacts.py fetch packing-seams
+python -m experiments.packing.seam_report
+```
+
+To replay the recorded commands, fetch `multimodal-motor`, follow the simulator and renderer setup above, and run `python -m experiments.packing.seam_study replay --workers 4`. That step checks optical estimates on every scan and action generation on group 42. Use `python -m experiments.packing.seam_contact` to audit the four-way failure, including a comparison of ordinary and single-substep runs. Use `python -m experiments.packing.seam_pilot --workers 4` for the 23 previously known timeouts. To run the 400 new starts with fresh actions, use a clean checkout with the motor weights alone. Run `python -m experiments.packing.seam_study run --workers 4` before replay.
