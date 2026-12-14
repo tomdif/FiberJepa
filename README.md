@@ -16,6 +16,8 @@ fiber-jepa predict examples/forecast.json --compact
 
 [**Can a spoken instruction turn inside Fiber-JEPA?**](benchmarks/multimodal/geometry.md) Three coordinates changed quarter-turn success from 64.54% to 96.88% on additional recordings. A four-word lookup reached 98.28%. The finer-angle test exposed a limit. A [shared displacement map](benchmarks/multimodal/potential.md) handles image goals, programs, text and speech on a subsequent development test. A simple statistic still wins on images.
 
+**[From one cube to sixteen](benchmarks/packing/kinetic.md#sixteen-cubes)** · Using a single motor checkpoint and a hand-written pick-and-place planner, Fiber reached every target on 2,000/2,000 simulated starts. It received object positions and goals, with eight actions per observation. The numeric control tied on success and saved 11.77 commands per full sixteen-cube rearrangement. [Move a placed cube mid-task](benchmarks/packing/recovery.md#results) · [Watch a related planner in action](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-cubes.html) · [What matches W0](benchmarks/packing/kinetic.md#five-sizes-together)
+
 ## How the visual controller plans
 
 The visual controllers below are earlier, separate models. A robot can reach the same point by taking many paths. In a pushing task, one path misses the object, one slides it, and another spins it. Fiber-JEPA learns how a control moves the part of the scene the robot can influence directly. It uses that response to construct plans, then predicts what else will move along each path.

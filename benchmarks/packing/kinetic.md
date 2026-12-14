@@ -60,3 +60,29 @@ The shared model saved 7.99 commands [4.98, 10.96] per start compared with the t
 Joint saved 15.90 commands [12.51, 18.87] per start versus the three-cube specialist. **Numeric saved 9.27 [6.29, 12.64] versus Joint** and Physical saved 4.25 [0.62, 7.92]. The more accurate eight-step prediction on the [fixed FIR trajectories](../multimodal/motor.md#transfer-to-sixteen-cubes) did not translate into faster control here. These 1,200 trials account for 1,084,385 replayed commands and another 150 reconstructed episodes.
 
 [Report](kinetic12.json) · [Trial records](kinetic12.csv) · [Inputs, proposals and replay receipts](../artifacts/packing-kinetic-12.json)
+
+## Sixteen cubes
+
+The three shared controllers all completed 400/400 starts at this size. Every comparison includes 320 full rearrangements plus 80 easier starts. The easier task has fewer objects to move. The harder tasks leave little slack for an inefficient controller.
+
+| Model | By 1,500 | Full rearrangements by 1,500 | Commands, all 400 | Arm observations | Detected misses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Joint | 200 | 120 | 567,510 | 71,117 | 7 |
+| Numeric | 202 | 122 | 563,569 | 70,627 | 5 |
+| Physical | 202 | 122 | 565,858 | 70,892 | 3 |
+
+**The primary comparison failed.** Joint needed 11.77 more commands per full rearrangement than Numeric [8.98, 14.67]. Joint also used 4.90 more [2.49, 7.39] than Physical. The same Joint system saved 28.96 [25.74, 32.26] relative to the three-cube specialist, 656.34 [627.93, 685.14] relative to the fitted linear response and 782.69 [753.37, 811.28] relative to the static gain. The last three comparisons change more than the loss. The first two give no evidence here for extra efficiency from predicting a joint embedding.
+
+[Detailed results](kinetic16.json) · [All 1,200 trials](kinetic16.csv) · [Full traces and verification records](../artifacts/packing-kinetic-16.json) · [Reproduction](../../docs/packing.md#shared-motor-transfer)
+
+## Five sizes together
+
+| Motor model | First hit | By half of the budget | Total commands | Observations |
+| --- | ---: | ---: | ---: | ---: |
+| Joint | 2,000/2,000 | 1,790 | 1,305,973 | 164,135 |
+| Numeric | 2,000/2,000 | 1,796 | 1,298,591 | 163,242 |
+| Physical | 2,000/2,000 | 1,793 | 1,302,712 | 163,700 |
+
+All 3,907,276 commands were replayed through the simulator. All proposals, including unused suffixes, were separately reconstructed on 750 episodes. On [400 of the eight-cube starts](recovery.md#results), moving a placed cube at command 200 tested the need for feedback. Both live methods restored every placement. Blindly replaying Joint's original actions restored none.
+
+[W0's published logs](https://github.com/Skalvv12/w0/tree/bc42ea1298456a30eeb7e9664aea786e4ac87869/results) give **348/400 at eight and 108/400 at sixteen**. This project uses W0's public twelve- and sixteen-cube environments, the same first-hit goal convention and the same deadlines. We cannot replay W0's policy or reconstruct its evaluation starts from those logs. Explicit object handling, the grasp routine, training sources and search differ. The local controls isolate the motor objective more closely than that comparison.
