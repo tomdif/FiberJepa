@@ -55,3 +55,5 @@ GripJEPA used fewer actions than affine control on 393 starts and more on seven.
 The 400 distinct starts contain only **five distinct board and goal pairs**. The intervals measure sensitivity to resets within those five tasks. They say little about a new wiring pattern, noisy sensing or a different puzzle. All 334,786 simulator commands were replayed independently.
 
 [1,600 trials](lights.csv) · [Fit, actions and receipts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-lights.zip) · [Detailed results](lights_results.json) · [Reproduction](../../docs/packing.md#lights-out)
+
+The [exhaustive follow-up](distance.md#results) recovers the exact shortest set for every 4 × 6 relative board directly from these operators. The bit table also succeeds on all 16,777,216. This calculation covers logical changes only.
