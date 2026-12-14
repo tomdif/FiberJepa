@@ -84,3 +84,32 @@ On each of four sets of recorded trajectories, give all four estimators the exac
 The table weights each interval equally. Giving each episode equal weight, Full's mean error exceeded Checked's by 0.17 to 0.18 mm on the four sources. Each paired interval excludes zero. The gap runs the other way on the 106 intervals flagged by the Full controller as grasp misses. Full averaged 110.98 mm, Checked 115.94 mm and Intent 164.24 mm. A controller flag is an imperfect measurement. These intervals are rare, depend on the policy and can repeat within one failure. Further improvement will need to handle the common successful transports as well.
 
 [2,800 trials](memory12_results.csv) · [Per-task results and intervals](memory12_results.json) · [Matched errors](updates12.json) · [Per-episode totals](updates12.csv) · [Action and scan archive](../artifacts/packing-memory-12.json) · [Reproduction](../../docs/packing.md#missing-camera-observations)
+
+## Sixteen cubes
+
+Under sparse observation **all three motion updates solved 400/400**. Keeping the old position solved 275/400. Full gained 31.25 success points [28.50, 33.75] and saved 697.09 commands [678.85, 715.22] compared with Still. The registered comparison against Checked was inconclusive. Full saved **−0.68 commands** [−2.61, 1.37]. With every image available all three methods also solved every attempt. This result has a ceiling at the standard 3,000-command limit. Even the fastest condition by half-budget success solved fewer than half by command 1,500.
+
+| Scene frames | Update | Solved /400 | By 1,500 | Commands | Missed grasps | Delivered scenes | Updates used |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | Still | 400 | 180 | 567,306 | 16 | 7,251 | 8 |
+| All | Checked | 400 | 180 | 567,306 | 16 | 7,251 | 8 |
+| All | Full | 400 | 180 | 567,047 | 11 | 7,246 | 3 |
+| Every fourth | Still | 275 | 82 | 847,104 | 5,624 | 3,453 | 9,788 |
+| Every fourth | Intent | 400 | 182 | 568,512 | 56 | 1,925 | 5,372 |
+| Every fourth | Checked | 400 | 181 | 567,996 | 55 | 1,918 | 5,370 |
+| Every fourth | Full | 400 | 180 | 568,267 | 55 | 1,919 | 5,370 |
+
+All sparse updates for Full, Intent and Checked came from entirely missing frames. Still had 105 additional misses in delivered scenes. The initial views, target images, physical start positions and first proposals matched. Replay verified 4,253,538 commands. The planner reconstruction checks passed.
+
+### Matched movements with sixteen cubes
+
+| Recorded controller | Pairs | Still mm | Intent mm | Checked mm | Full mm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Still, all | 6,851 | 242.37 | 2.28 | 2.61 | 3.02 |
+| Checked, sparse | 6,888 | 241.04 | 4.05 | 2.63 | 3.09 |
+| Full, sparse | 6,889 | 241.05 | 3.89 | 2.60 | 3.07 |
+| Intent, sparse | 6,897 | 240.82 | 4.23 | 2.83 | 3.27 |
+
+The learned update again had higher average error than Checked on the same movements. With equal episode weights, its excess was 0.29 to 0.35 mm across the four sources. Each paired interval excludes zero. On the 55 flagged misses in Full's sparse histories the corresponding interval-weighted errors were 38.45 mm for Full, 48.97 for Checked and 211.17 for Intent. In contrast, Intent had the smallest error on the 16 flagged intervals in Still's full-camera histories. A grasp flag alone cannot reliably select the best estimator.
+
+[2,800 trials](memory16_results.csv) · [Per-task results and intervals](memory16_results.json) · [Matched errors](updates16.json) · [Per-episode totals](updates16.csv) · [Action and scan archive](../artifacts/packing-memory-16.json) · [Reproduction](../../docs/packing.md#missing-camera-observations)

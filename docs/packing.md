@@ -346,6 +346,8 @@ python -m experiments.packing.memory_report 12
 python -m experiments.packing.common_updates 12
 ```
 
+For sixteen cubes, fetch `packing-memory-16` instead of `packing-memory-12` and use `16` for both analyses.
+
 To regenerate, use the simulator and renderer from the camera section. Keep the published registration and fetch `multimodal-motor` and `packing-coupling` into a checkout with no existing sparse-camera trial data. Retain the earlier camera and filter result CSVs from Git for overlap checks. Each invocation accepts `--sizes 12` or `--sizes 16`.
 
 ```bash

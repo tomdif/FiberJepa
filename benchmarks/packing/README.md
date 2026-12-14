@@ -8,7 +8,7 @@
 
 **[Sixteen cubes from four cameras](cameras.md#sixteen-cubes)** · With arm measurements and RGB goals the shared motor model, detector and planner solved all 320 full scrambles. Using only two cameras missed one. [An optical repair on eight cubes](seams.md#fresh-results) also helped on that start when tried after scoring.
 
-[Fresh starts with twelve and sixteen cubes](seam_counts.md#twelve-cubes) · [What to remember when an image goes missing](memory.md#twelve-cubes) · [Precision at contact](contact_switch.md#results)
+[Fresh starts with twelve and sixteen cubes](seam_counts.md#twelve-cubes) · [What to remember when an image goes missing](memory.md#sixteen-cubes) · [Precision at contact](contact_switch.md#results)
 
 ## All five sizes
 

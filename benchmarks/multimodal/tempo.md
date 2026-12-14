@@ -57,3 +57,11 @@ Use all 128 pairs of independent starts crossed with all 24 phrase families. Wit
 **Secondary comparisons.** Remove the video, reverse which style is shown, replace it with wrist evidence, substitute raw inputs and assign one field to each sensor explicitly. Score direct spoken and written requests, including their refusals, with emphasis on Separate versus Complete for the two missing combinations. Score movement recognition independently of language, including the same new camera with and without correction. These additional comparisons are descriptive.
 
 The phrase layout and the choice of which stream supplies which part of the instruction are given. A deployment would have to discover those roles, segment a continuous demonstration, handle uncertainty and recognize when the command should be rejected.
+
+## Development results
+
+The [training archive](../artifacts/multimodal-tempo.json) includes all 48 fitted readouts, optimizer traces, 256 teaching and 64 development recordings, the text and speech features and the exact synthetic waveform hashes. Add [the shared motor system](../artifacts/multimodal-motor.json) for the frozen weights.
+
+On 64 development recordings, the hand-designed timing moments on the measured wrist coordinates reached 64 correct choices. On video, uncorrected distances between memory slots gave 40, local features 49 and pixels 42. Joint gave 54, 58 and 57 correct choices in seed order, compared with 17, 20 and 21 using shuffled wrist targets. Detail gave 63, 63 and 62. Simple gave 64, 64 and 63. Detail was selected on this small development split. Every learned filter had access to measured wrist travel during training.
+
+On the 80 development requests, averaged over the three fits, Complete reached 67.08% on speech and 67.08% on writing. Speech-only training reached 63.44% on speech and writing-only training reached 72.08% on writing. Separate reached 57.19% on speech and 61.67% on writing. This split includes only the four taught motion categories plus refusals.
