@@ -253,7 +253,14 @@ def validate(arm, d, parent):
     others = j[:, None] != np.arange(N)
     np.testing.assert_array_equal(d["start"][others], d["post"][others])
     shift = np.linalg.norm((d["start"] - d["post"])[r, j, :2], axis=1)
-    p.check(((shift >= 0.08 - 1e-10) & (shift <= 0.15 + 1e-10)).all(), "Wrong shift")
+    # Projection onto a closed rectangle is non-expanding between
+    # projected points. The actual start can be outside that rectangle.
+    xy = d["start"][r, j, :2]
+    dest = d["post"][r, j, :2]
+    lo, hi = np.array([0.310, -0.240]), np.array([0.535, 0.240])
+    gap = np.linalg.norm(xy - np.clip(xy, lo, hi), axis=1)
+    np.testing.assert_allclose(dest, np.clip(dest, lo, hi), atol=1e-12, rtol=0)
+    p.check(((shift >= 0.08 - 1e-10) & (shift <= 0.15 + gap + 1e-10)).all(), "Wrong shift")
     grouped = [trial.split_arrays(d, k, n) for k, n in VAR.items()]
     old = trial.split_arrays(parent, "actions", "length")
     prior = trial.split_arrays(parent, "inputs", "queries")
