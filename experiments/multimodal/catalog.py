@@ -25,6 +25,7 @@ RELEASED = (
     "paths",
     "sphere",
     "continual",
+    "caption_scale",
 )
 
 
