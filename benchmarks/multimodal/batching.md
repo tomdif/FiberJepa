@@ -54,3 +54,30 @@ python -m experiments.multimodal.mixed models/multimodal/cross_small.pt --device
 ```
 
 These checks require the corresponding [development data](data.md). The unit tests use generated fixtures.
+
+## Every subset in one call
+
+Seven input types give 127 distinct nonempty sets. We generated **one row per set**, including irregular clocks, missing measurements, mono and stereo sound, different history lengths, incomplete actuator sets, optional goals and programs. Each row asked the same 11 questions, including a duplicate and queries at 0, 1, 4 and 8. Instrumentation counted one encoder invocation and one visit to the first shared decoder block per batched call.
+
+The following maximum absolute differences cover both numeric predictions and embeddings. The tolerance was 0.0001 in FP32. We compare the 1,397 forecasts against separate calls, against the reversed batch order, against explicit masked observations in place of missing streams and against chronological streaming with one observation per chunk. The last two controls change the last four commands and remove all programs and goals. Check the first at horizons up to four, and the second at time zero.
+
+| Model | Device | Separate calls | Reordered | Explicit masks | Stream | Changed suffix | Time zero |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `shared12_s0` | [M3 Max CPU](shared_call/shared12_s0/cpu.json) | 0.00000674 | 0 | 0 | 0.00000238 | 0 | 0 |
+| `shared12_s0` | [RTX PRO 6000](shared_call/shared12_s0/cuda.json) | 0.00000525 | 0 | 0.00000274 | 0.00000477 | 0 | 0 |
+
+**Real observations.** Each of 32 additional GPU batches held one row from each of the 12 development collections. We retained the original 11 source windows and replaced the text-only fixture with a [SpokenCOCO](spoken.md) question. Rotate the withheld input among picture, voice and written caption. All 384 rows were evaluated separately as well. Across 1,536 queries the largest absolute difference was **0.00000358**. These checks concern repeated execution of one network. The sensors in different rows did not come from the same event.
+
+[Experiment](../../experiments/multimodal/shared_call.py) · [Numerical checks](../../experiments/multimodal/shared_call_check.py) · [Tests](../../tests/test_shared_call.py)
+
+```bash
+# Verify the published records without an accelerator or recordings
+python -m experiments.multimodal.shared_call_check shared12_s0
+python -m pytest -q tests/test_shared_call.py
+
+# Rerun on CPU after fetching multimodal-twelve
+python -m experiments.multimodal.shared_call models/multimodal/shared12_s0.pt \
+  --output scratch/my-batch-check
+# For the full recorded check, prepare the development data, then add
+# --device cuda --batches 32
+```
