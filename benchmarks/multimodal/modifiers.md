@@ -28,3 +28,22 @@ Use disjoint training, development and test expressions. Reserve the three reque
 The test separates three things that can easily be confused. Identifying a new way of asking for an edit is learned. Predicting which curve will reach the destination is learned. The timing law is **designed**, so a correct response to a manual field change only verifies that mechanism. A hard intermediate decision lets us inspect and intervene on exactly what reaches that mechanism. It says little about the meaning of arbitrary hidden coordinates. It offers no evidence of whole-network interpretability, open-vocabulary speech recognition, safe operation or transfer to a physical robot.
 
 The editable interface is related to [concept bottleneck models](https://proceedings.mlr.press/v119/koh20a.html). We use discrete decisions to limit the information passed to the next stage. Continuous readouts can [carry extra information](https://arxiv.org/abs/2504.14094). Learning from [comparative language about robot trajectories](https://arxiv.org/abs/2410.06401) is also established work.
+
+## Development choices and additional training controls
+
+We chose `balanced`, seed 431, on the two development voices before opening test scores. The earlier [phrase plan](https://github.com/tomdif/FiberJepa/blob/d9360ca/benchmarks/multimodal/modifiers.md) specified 840 training phrases. During development, we found that its requests to smooth a movement averaged four words longer than ordinary movements. We added a separate [training set](../../experiments/multimodal/modifier_balance.py) of 1,680 synthetic directives, including 720 pairs matched in word count, plus 240 declines. Exclude normalized matches to **all** previously listed phrases. Many of the new commands sound formulaic. This change also expanded the vocabulary. It leaves the development and test cases fixed.
+
+| Training phrases | Input to readout | Extra pairing loss | Speech / 56 | Writing / 28 |
+| --- | --- | ---: | ---: | ---: |
+| Original | Mean memory and key | No | 29 | 17 |
+| Original | Also local features | No | 33 | 19 |
+| Original | Also local features | Yes | 33 | 19 |
+| **Length matched** | **Also local features** | **No** | **47** | **25** |
+| Length matched | Also local features | Yes | 45 | 24 |
+| Both sets | Also local features | Yes | 43 | 26 |
+
+The selected [readout](../../fiberjepa/modifier.py) adds 145,030 trainable parameters. It retains both the memory and a summary of local audio or text tokens before attention. A single shared classifier receives one input at a time. We train on 48 expressions per update, one written version and one randomly chosen rendering per expression. Optimize the sum of cross-entropies for pace and steadiness, masking steadiness on declines. The optional pairing term adds 0.4 times the mean cosine distance between representations before the final layer. Use AdamW for 1,050 updates, cosine decay from 0.002 to 0.0001 and gradient clipping at 1.
+
+**Additional question fixed after these six development results.** Can training with both types of input help either in isolation? Use the selected recipe and seeds 431, 744 and 1193. Compare against a speech-only version replacing every written request with a different voice of the same request. Compare against a text-only version replacing the voice with a second copy of the written request. Resample dropout independently. Fit normalization using only permitted inputs. Match the sentence schedule, update count and batch size. Use the same two-field measurement at test. Average the within-seed differences in exact decisions. Resample phrases within class, keeping all four voices and all training seeds together. These contrasts concern the **small readout**, with a shared backbone already trained on both sensors. See the [separate experiment on the entire encoder](teaching.md).
+
+The optional language model comparison uses a fixed seven-choice prompt. The local Qwen2.5 0.5B scored 6/28 on written development requests. We also include a larger Qwen3 4B model using the same prompt and output constraint. Neither language model is trained here or sent the image, audio or destination. These are local uses of two specific configurations, with no claim about the general ability of either model.
