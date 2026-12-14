@@ -298,3 +298,20 @@ python -m experiments.packing.press_study replay --workers 4
 python -m experiments.packing.press_study proposals --workers 4
 python -m experiments.packing.press_report
 ```
+
+## Larger scenes
+
+For [the larger visual replication](../benchmarks/packing/seam_counts.md) the scoring script first checks the registered program, seeds, actual pose targets, scan masks and replay receipts. Each size can be verified separately.
+
+```bash
+python tools/artifacts.py fetch packing-seams-12
+python -m experiments.packing.seam_comparison 12
+```
+
+To regenerate from an empty results directory on the same simulator stack, retain the locks, fetch `multimodal-motor`, then run the following. The `--sizes` option accepts 12 and 16.
+
+```bash
+python -m experiments.packing.seam_counts run --workers 4 --sizes 12
+python -m experiments.packing.seam_counts replay --workers 4 --sizes 12
+python -m experiments.packing.seam_comparison 12
+```

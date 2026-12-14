@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-284 ZIP archives contain **126,102 files** including **622 PyTorch checkpoints**. Downloading all of them takes 17,712.0 MB. The installed files occupy 24.19 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+285 ZIP archives contain **126,602 files** including **622 PyTorch checkpoints**. Downloading all of them takes 17,798.0 MB. The installed files occupy 24.27 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -186,6 +186,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [packing-precontact](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-precontact.zip) | 0.9 | 2 | Early images for each episode and press-aligned observations for a further 512 games, stored as optical votes with RGB digests, wrist observations and evaluation references. Add packing-sensors and packing-lights | [SHA-256](packing-precontact.json) |
 | [packing-press](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-press.zip) | 78.1 | 640 | 1,600 visual switch episodes, independent physics and command reconstruction receipts, arm and change logs, image hashes and all optical votes. Add packing-lights and packing-sensors for scoring, multimodal-motor for execution | [SHA-256](packing-press.json) |
 | [packing-recovery](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-recovery.zip) | 72.8 | 480 | 1,600 eight-cube trials after moving a cube at command 200. Assignments, displaced states, motor observations, actions and independent replay. Add packing-kinetic-8 for original episodes | [SHA-256](packing-recovery.json) |
+| [packing-seams-12](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-seams-12.zip) | 86.0 | 500 | 1,600 new 12-cube trials including optical pose estimates, image hashes, complete action streams, independent replay and proposal reconstruction for the first group | [SHA-256](packing-seams-12.json) |
 | [packing-seams](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-seams.zip) | 50.8 | 500 | 1,600 new eight-cube episodes. Four camera and preprocessing conditions, independent image re-estimation, optical poses, action and replay data | [SHA-256](packing-seams.json) |
 | [packing-sensors](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-sensors.zip) | 0.3 | 4 | Independent RGB contact sensors and their test streams. Two fitted models and vote counts, wrist observations and scoring references for 136 development and evaluation episodes | [SHA-256](packing-sensors.json) |
 | [packing-supports](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-supports.zip) | 21.5 | 840 | Two support rules, 1,000 native tower starts and 400 noisy goal starts, all command sequences and playback receipts | [SHA-256](packing-supports.json) |
