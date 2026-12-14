@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-246 ZIP archives contain **112,287 files** including **549 PyTorch checkpoints**. Downloading all of them takes 13,788.2 MB. The installed files occupy 19.86 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+247 ZIP archives contain **113,727 files** including **549 PyTorch checkpoints**. Downloading all of them takes 13,820.6 MB. The installed files occupy 19.89 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -147,6 +147,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [packing-2](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-2.zip) | 6.4 | 600 | Five controllers on 400 common 2-cube starts, all 2,000 action tapes, selections, proposed moves, terminal observations and replay digests. Add multi-models to run policies | [SHA-256](packing-2.json) |
 | [packing-4](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-4.zip) | 12.5 | 600 | Five controllers on 400 common 4-cube starts, all 2,000 action tapes, selections, proposed moves, terminal observations and replay digests. Add multi-models to run policies | [SHA-256](packing-4.json) |
 | [packing-8](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-8.zip) | 22.8 | 600 | Five controllers on 400 common 8-cube starts, all 2,000 action tapes, selections, proposed moves, terminal observations and replay digests. Add multi-models to run policies | [SHA-256](packing-8.json) |
+| [packing-columns](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-columns.zip) | 32.4 | 1,440 | Ordered support projection and height-only control, 2,400 paired starts, all observations at reset and termination, actions and independent replay | [SHA-256](packing-columns.json) |
 | [packing-dense-16](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-dense-16.zip) | 29.3 | 240 | Fresh layouts with 16 cubes, both response models, 800 rollouts with grading traces and replay checks | [SHA-256](packing-dense-16.json) |
 | [packing-dense-24](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-dense-24.zip) | 44.9 | 240 | Fresh layouts with 24 cubes, both response models, 800 rollouts with grading traces and replay checks | [SHA-256](packing-dense-24.json) |
 | [packing-dense-32](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-dense-32.zip) | 66.6 | 240 | Fresh layouts with 32 cubes, both response models, 800 rollouts with grading traces and replay checks | [SHA-256](packing-dense-32.json) |

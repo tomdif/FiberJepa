@@ -46,3 +46,21 @@ The repair changed only five native requests. It saved 1,997 commands over 1,000
 python tools/artifacts.py fetch packing-supports
 python -m experiments.packing.support_report
 ```
+
+## Whole-column results
+
+| Input panel | Ordered column | Gap repair | Saved / lost starts | Difference in points, paired 95% interval | Commands saved per start, 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ordinary goal | 2,000/2,000 | 1,996/2,000 | 4 / 0 | +0.20 [0.05, 0.40] | 1.23 [0.23, 2.56] |
+| Added vertical error | 400/400 | 393/400 | 7 / 0 | +1.75 [0.50, 3.25] | 11.34 [3.10, 21.19] |
+
+Rebuilding a column changed the requested coordinates on every start, including tiny differences that do not affect task success. On ordinary goals it saved 2,454 commands. On perturbed goals it saved 4,537. Independent replay reproduced all 1,629,543 commands. The 11 discordant pairs favored the new rule. With just four such pairs on the ordinary input, an exact two-sided sign test conditional on discordance gives `p = 0.125`, despite the positive percentile interval. The corresponding noisy result is `p = 0.015625`. Treat the ordinary improvement as uncertain.
+
+The test reuses the same four-cube task structure. Complete success on this stream still leaves uncertainty about future failures. A one-sided 95% binomial lower bound is 99.85% for the ordinary panel if resets are independent. The [32-object follow-up](precision.md) separately asks whether rebuilding stacks improves accuracy **after release**.
+
+[All 2,400 pairs](columns.csv) · [Estimates and checks](columns_results.json) · [Download all 4,800 trajectories](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-columns.zip)
+
+```bash
+python tools/artifacts.py fetch packing-columns
+python -m experiments.packing.support_report --columns
+```
