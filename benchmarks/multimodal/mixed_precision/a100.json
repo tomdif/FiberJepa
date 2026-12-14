@@ -1,0 +1,1148 @@
+{
+  "protocol": {
+    "parent": {
+      "model": "shared12_s0",
+      "sha256": "bbc8b5d0767c3c0a2332c1e308867d9d2943f4d4969cb29eb511178357ff46be",
+      "count": 6,
+      "seed": 728341,
+      "microbatch": 7,
+      "tile": 11,
+      "sources": [
+        "pusht",
+        "tworoom",
+        "reacher",
+        "cube",
+        "libero",
+        "droid",
+        "shear",
+        "soundact",
+        "cria",
+        "speech",
+        "wisdm",
+        "spoken",
+        "bridge"
+      ],
+      "inputs": "3d1b3aa401bc1d2c90805cf69dd4da03b1c28a6cd6259f65c1736bde4efc883d",
+      "captions": "40269882f81854b8409972a1b266970179c05970b7968e41f08a2510850f4fec",
+      "code": {
+        "mixed_update.py": "3d12c959f33a47c4fac93255661edfc92f80da247a376e21b3b477e8d1f0e1c5",
+        "mixed.py": "d2f98424b9a33dbd2594549bf8fefd5e56b8093e7f9c522957974797737bd69f",
+        "streams.py": "8fa4c208988568d8816c469b4a5bd19d24e7ff75b8061d2423372ce2aafed1dd",
+        "spoken.py": "88a47e7e0a86d1d0cd49388c8295f7ae85c6bff125b993bcfb3b34c87d14f9eb",
+        "bridge.py": "860ced7768ec4cd17d9a78c6d280ac0654669d0c49e6f74e4468c94e98b83eea"
+      },
+      "backbone": {
+        "fiber/multimodal/__init__.py": "a44ae037d2090a7aed9df60382925f2d4713143662aad9ecdfac4d81ff3b3178",
+        "fiber/multimodal/actions.py": "558bfb48e5afc8969ce8f0f45501e06deb026ea0aa490634b17bdbbfda1ed729",
+        "fiber/multimodal/adaptive.py": "fe2094f00eb86e57f1a134ed844aec004f27ed56a769351dfdab4e378b62896f",
+        "fiber/multimodal/batching.py": "a8ea1e02ef73994b0a8c6da9d3c88819f847f620ed96fb3eee3b0e4250bc7b14",
+        "fiber/multimodal/context.py": "5626ade13938babd77a389e5946dce200c97afd1981061767b322b2424358f9c",
+        "fiber/multimodal/dynamics.py": "0776244e5eccc5c407240da28ba741295bb4f3774d07a3b6c045527a822643f6",
+        "fiber/multimodal/features.py": "95810e429cfbd501cb6d073733eb0022a56e1cfde202bbf27fb7c3a7259b9d06",
+        "fiber/multimodal/inference.py": "9f23aebb9d3567d86743e62b3ca662ee9f3e7d6f9ae51cc171f85bc9e21b40bf",
+        "fiber/multimodal/layers.py": "48129974679990013266f47d8fba610d5b621df55b49bd8781d32d2095a669cf",
+        "fiber/multimodal/model.py": "0fee44736630d8788c3af612983a0e6410090f1d025c1af59ba795aa75937325",
+        "fiber/multimodal/online.py": "ae49f6b5f7c8674dfe3d6b46e3636055f30c77a4a9fd741540519707a708dda5",
+        "fiber/multimodal/paths.py": "0d8da74c74bac6619eb7e01d7c93c4a011042a682007439047df24b78c55d1be",
+        "fiber/multimodal/refinement.py": "945803cc85f4f0e838334214819f53448669432e2a6d52751a6747470d78e1f2",
+        "fiber/multimodal/response.py": "ae2438aa174980da4e1031cae540bfa94121020a61dae62e18f28091be2aa255",
+        "fiber/multimodal/signals.py": "58b3167b0ca4c266c3d754dcd7449f47fbbfb29a3c6c4412534385525360271b",
+        "fiber/multimodal/stereo.py": "7129d4299d1a8af3b61cb3f2af2d7fda21013cb8c1cc9c429fc6cd2cf2848ae7",
+        "fiber/multimodal/streaming.py": "d1ae57c01c83c4fa3870db4bd87b4c63c9d58365709385448b66b0945184e342",
+        "fiber/multimodal/temporal.py": "eef255af6151df3db21722d0763119978f125ac6e66f80ee805378a0fbaecf34",
+        "fiber/multimodal/utterance.py": "2bc54a60791d4dd73e8b58c3842f6f9e3aee26a43b04d1d5414787c6a9b648f8",
+        "experiments/multimodal/download.py": "62ffb42ebae2dcf6ffa41312a5cea5ce6ecaf7e03a0a4966a205075b7e83c19d",
+        "experiments/multimodal/robot_data.py": "cc0ef62887cc6b2f16238f64f9f7fb1c3c46a7fe289b2120cdf46bea68b9b9e9",
+        "experiments/multimodal/objective.py": "b310b8de756cda26905fb566926fc3801cafe40d28fbf7de90b52321e833414f",
+        "experiments/multimodal/streams.py": "8fa4c208988568d8816c469b4a5bd19d24e7ff75b8061d2423372ce2aafed1dd",
+        "experiments/multimodal/train.py": "83353c2c25f93a01a12ff41c018a3c7b17ad3aef5b236f2d005add3cc2c3e10f",
+        "experiments/multimodal/intent.py": "465d1796b1ac44105b144af12f8e656ed04ccf48df39546fca45d42055d60e31",
+        "experiments/multimodal/storage.py": "ac7bc05d69102c107a6c41c4d85ffcb829081ed4a82501df996127defc2b5bf2"
+      }
+    },
+    "eps": [
+      1e-08,
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001
+    ],
+    "edges": [
+      1e-08,
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001
+    ],
+    "lr": 0.00015,
+    "weight_decay": 0.01,
+    "methods": [
+      "dense",
+      "sliced",
+      "tiled",
+      "replay"
+    ],
+    "implementation": "5917d092f9cd0f9fa5a5d9725fbf113272a0462dfa5b3ce86ec45a1d70f26d41"
+  },
+  "inputs": "9ac56e047082516f15b1fe09ee7dc4be8b0812025f4e92a015127e275d7e7eb1",
+  "source": "8393fa13b5ead1409fc4a5ce122680343614c0883e997174fb6986ab9627ad4d",
+  "host": "a100",
+  "torch": "2.8.0+cu128",
+  "device": "NVIDIA A100-SXM4-80GB",
+  "results": {
+    "fp32": {
+      "measurements": {
+        "dense": {
+          "loss": 0.5296229720115662,
+          "norm": 2.9273910522460938,
+          "active": 4411440,
+          "peak": 6633244160,
+          "update_norm": 0.309265673160553,
+          "approximation": {
+            "maximum": 1.6356287144977206e-07,
+            "relative": 1.903976414865698e-05,
+            "cosine": 0.9999999998194684
+          }
+        },
+        "sliced": {
+          "loss": 0.5296230316162109,
+          "norm": 2.9273905754089355,
+          "active": 4411440,
+          "peak": 3310403072,
+          "update_norm": 0.3092656433582306,
+          "approximation": {
+            "maximum": 1.6356224614034326e-07,
+            "relative": 1.9039887087802532e-05,
+            "cosine": 0.9999999998194689
+          }
+        },
+        "tiled": {
+          "loss": 0.5296230316162109,
+          "norm": 2.9273908138275146,
+          "active": 4411440,
+          "peak": 3310403072,
+          "update_norm": 0.309265673160553,
+          "approximation": {
+            "maximum": 1.635625978773747e-07,
+            "relative": 1.9041412320260077e-05,
+            "cosine": 0.9999999998194385
+          }
+        },
+        "replay": {
+          "loss": 0.5296230316162109,
+          "norm": 2.9273908138275146,
+          "active": 4411440,
+          "peak": 425806848,
+          "update_norm": 0.309265673160553,
+          "approximation": {
+            "maximum": 1.6356267604097875e-07,
+            "relative": 1.904118101227659e-05,
+            "cosine": 0.9999999998194469
+          }
+        }
+      },
+      "changes": {
+        "dense_to_sliced": {
+          "gradient": {
+            "maximum": 3.0919909477233887e-07,
+            "relative": 1.6215070145778597e-06,
+            "cosine": 0.9999999999984774
+          },
+          "step": {
+            "maximum": 1.106318086385727e-05,
+            "relative": 0.00010192000869796451,
+            "cosine": 0.9999999948074303
+          },
+          "bins": [
+            {
+              "coordinates": 139868,
+              "flips": 3,
+              "zero_crossings": 0,
+              "squared_difference": 8.265937011216926e-10
+            },
+            {
+              "coordinates": 4528,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 1.6897204197928116e-10
+            },
+            {
+              "coordinates": 26558,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 1.5259054906346855e-12
+            },
+            {
+              "coordinates": 193394,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 2.0498539736622996e-14
+            },
+            {
+              "coordinates": 1417912,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 3.595172518182691e-14
+            },
+            {
+              "coordinates": 2487234,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 5.0845095964278616e-14
+            },
+            {
+              "coordinates": 141946,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 1.1482698387916884e-14
+            }
+          ],
+          "sign": {
+            "coordinates": 3,
+            "flips": 3,
+            "zero_crossings": 0,
+            "squared_difference": 3.073337591363856e-12
+          },
+          "zero": {
+            "coordinates": 0,
+            "flips": 0,
+            "zero_crossings": 0,
+            "squared_difference": 0.0
+          },
+          "sweep": [
+            {
+              "eps": 1e-08,
+              "shift": 0.3098375921025438,
+              "projection": 0.16403046249789408,
+              "maximum": 1.106294840145365e-05,
+              "relative": 0.00010191315006441925,
+              "cosine": 0.9999999948069042
+            },
+            {
+              "eps": 1e-07,
+              "shift": 0.30881196356070867,
+              "projection": 0.1639730686017617,
+              "maximum": 2.2711277503107385e-06,
+              "relative": 3.815535281431746e-05,
+              "cosine": 0.9999999992721189
+            },
+            {
+              "eps": 1e-06,
+              "shift": 0.303022511137627,
+              "projection": 0.1634124958277144,
+              "maximum": 7.530307660690521e-07,
+              "relative": 1.3192532479882634e-05,
+              "cosine": 0.9999999999130305
+            },
+            {
+              "eps": 1e-05,
+              "shift": 0.2751571447724014,
+              "projection": 0.158456659057513,
+              "maximum": 1.9845370088721032e-07,
+              "relative": 4.74064570347837e-06,
+              "cosine": 0.9999999999888106
+            },
+            {
+              "eps": 0.0001,
+              "shift": 0.18792740380096526,
+              "projection": 0.12864353014259877,
+              "maximum": 2.7109911836911516e-08,
+              "relative": 2.1510492972391134e-06,
+              "cosine": 0.9999999999977321
+            },
+            {
+              "eps": 0.001,
+              "shift": 0.06802699990750997,
+              "projection": 0.057640302643946796,
+              "maximum": 4.616752609124813e-09,
+              "relative": 1.5518457851098308e-06,
+              "cosine": 0.9999999999988249
+            }
+          ]
+        },
+        "sliced_to_tiled": {
+          "gradient": {
+            "maximum": 8.381903171539307e-08,
+            "relative": 6.829475457830173e-07,
+            "cosine": 0.9999999999995648
+          },
+          "step": {
+            "maximum": 5.487352609634399e-06,
+            "relative": 5.558500947924448e-05,
+            "cosine": 0.9999999984564284
+          },
+          "bins": [
+            {
+              "coordinates": 139869,
+              "flips": 1,
+              "zero_crossings": 0,
+              "squared_difference": 2.6044801477110404e-10
+            },
+            {
+              "coordinates": 4527,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 3.5762115064738774e-11
+            },
+            {
+              "coordinates": 26559,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 2.9801907012197643e-13
+            },
+            {
+              "coordinates": 193395,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 1.2139622413456482e-14
+            },
+            {
+              "coordinates": 1417908,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 3.347140328337011e-14
+            },
+            {
+              "coordinates": 2487237,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 4.3821425285537783e-14
+            },
+            {
+              "coordinates": 141945,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 1.0684569946663495e-14
+            }
+          ],
+          "sign": {
+            "coordinates": 1,
+            "flips": 1,
+            "zero_crossings": 0,
+            "squared_difference": 2.216810090528709e-11
+          },
+          "zero": {
+            "coordinates": 0,
+            "flips": 0,
+            "zero_crossings": 0,
+            "squared_difference": 0.0
+          },
+          "sweep": [
+            {
+              "eps": 1e-08,
+              "shift": 0.3098375836765367,
+              "projection": 0.1640304791693506,
+              "maximum": 5.488679114621552e-06,
+              "relative": 5.557400760910702e-05,
+              "cosine": 0.9999999984558143
+            },
+            {
+              "eps": 1e-07,
+              "shift": 0.308811960932284,
+              "projection": 0.16397308527473423,
+              "maximum": 1.4893090426726787e-06,
+              "relative": 1.914596903732397e-05,
+              "cosine": 0.9999999998167598
+            },
+            {
+              "eps": 1e-06,
+              "shift": 0.3030225124307458,
+              "projection": 0.16341251249960992,
+              "maximum": 2.58117500360402e-07,
+              "relative": 6.388553524699698e-06,
+              "cosine": 0.9999999999796376
+            },
+            {
+              "eps": 1e-05,
+              "shift": 0.27515714864061336,
+              "projection": 0.1584566756306947,
+              "maximum": 1.2711414907986122e-07,
+              "relative": 2.310021300441228e-06,
+              "cosine": 0.9999999999973719
+            },
+            {
+              "eps": 0.0001,
+              "shift": 0.18792741171001645,
+              "projection": 0.1286435449373486,
+              "maximum": 1.758207565015447e-08,
+              "relative": 1.0408654496842245e-06,
+              "cosine": 0.9999999999995033
+            },
+            {
+              "eps": 0.001,
+              "shift": 0.06802700448494521,
+              "projection": 0.057640309211366585,
+              "maximum": 3.2540342958681335e-09,
+              "relative": 7.301772510863632e-07,
+              "cosine": 0.9999999999997611
+            }
+          ]
+        },
+        "tiled_to_replay": {
+          "gradient": {
+            "maximum": 4.470348358154297e-08,
+            "relative": 1.7116340136049416e-07,
+            "cosine": 0.999999999999784
+          },
+          "step": {
+            "maximum": 7.264316082000732e-07,
+            "relative": 5.385807942826157e-06,
+            "cosine": 0.9999999999867726
+          },
+          "bins": [
+            {
+              "coordinates": 139868,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 2.275011908589001e-12
+            },
+            {
+              "coordinates": 4529,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 4.3477627471266193e-13
+            },
+            {
+              "coordinates": 26558,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 8.1643273854026e-15
+            },
+            {
+              "coordinates": 193393,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 4.988178085171759e-15
+            },
+            {
+              "coordinates": 1417910,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 2.522458166516852e-14
+            },
+            {
+              "coordinates": 2487237,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 2.9259606703805697e-14
+            },
+            {
+              "coordinates": 141945,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 7.218659992539378e-15
+            }
+          ],
+          "sign": {
+            "coordinates": 0,
+            "flips": 0,
+            "zero_crossings": 0,
+            "squared_difference": 0.0
+          },
+          "zero": {
+            "coordinates": 0,
+            "flips": 0,
+            "zero_crossings": 0,
+            "squared_difference": 0.0
+          },
+          "sweep": [
+            {
+              "eps": 1e-08,
+              "shift": 0.3098375841775157,
+              "projection": 0.1640304769737866,
+              "maximum": 7.254148674855029e-07,
+              "relative": 5.319404634188213e-06,
+              "cosine": 0.9999999999859032
+            },
+            {
+              "eps": 1e-07,
+              "shift": 0.3088119610285277,
+              "projection": 0.16397308307916997,
+              "maximum": 2.2434933395407402e-07,
+              "relative": 2.0754183106493687e-06,
+              "cosine": 0.9999999999979097
+            },
+            {
+              "eps": 1e-06,
+              "shift": 0.3030225124248212,
+              "projection": 0.16341251030333376,
+              "maximum": 3.61035140074829e-08,
+              "relative": 7.29887569150561e-07,
+              "cosine": 0.99999999999978
+            },
+            {
+              "eps": 1e-05,
+              "shift": 0.27515714802018026,
+              "projection": 0.15845667345045836,
+              "maximum": 1.748394925358594e-08,
+              "relative": 2.6745424312238076e-07,
+              "cosine": 1.0000000000000004
+            },
+            {
+              "eps": 0.0001,
+              "shift": 0.18792741071663163,
+              "projection": 0.12864354299482353,
+              "maximum": 4.08321584585079e-09,
+              "relative": 1.3022578259768351e-07,
+              "cosine": 1.000000000000052
+            },
+            {
+              "eps": 0.001,
+              "shift": 0.06802700392746165,
+              "projection": 0.057640308271243314,
+              "maximum": 7.557917931026704e-10,
+              "relative": 1.1869183597679691e-07,
+              "cosine": 1.0000000000000246
+            }
+          ]
+        },
+        "dense_to_replay": {
+          "gradient": {
+            "maximum": 3.0547380447387695e-07,
+            "relative": 1.708579000839919e-06,
+            "cosine": 0.9999999999983251
+          },
+          "step": {
+            "maximum": 1.3968907296657562e-05,
+            "relative": 0.00011662700725147315,
+            "cosine": 0.9999999932003458
+          },
+          "bins": [
+            {
+              "coordinates": 139868,
+              "flips": 2,
+              "zero_crossings": 0,
+              "squared_difference": 1.0912646401094135e-09
+            },
+            {
+              "coordinates": 4528,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 2.1255969644398058e-10
+            },
+            {
+              "coordinates": 26558,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 1.8254208122707346e-12
+            },
+            {
+              "coordinates": 193394,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 2.2318850174447456e-14
+            },
+            {
+              "coordinates": 1417912,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 3.553744263787425e-14
+            },
+            {
+              "coordinates": 2487234,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 5.153027489135625e-14
+            },
+            {
+              "coordinates": 141946,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 9.301526503573674e-15
+            }
+          ],
+          "sign": {
+            "coordinates": 2,
+            "flips": 2,
+            "zero_crossings": 0,
+            "squared_difference": 5.659793814172254e-12
+          },
+          "zero": {
+            "coordinates": 0,
+            "flips": 0,
+            "zero_crossings": 0,
+            "squared_difference": 0.0
+          },
+          "sweep": [
+            {
+              "eps": 1e-08,
+              "shift": 0.3098375921025438,
+              "projection": 0.16403046249789408,
+              "maximum": 1.3969006567926973e-05,
+              "relative": 0.00011662685430630966,
+              "cosine": 0.9999999931991393
+            },
+            {
+              "eps": 1e-07,
+              "shift": 0.30881196356070867,
+              "projection": 0.1639730686017617,
+              "maximum": 2.117296075895958e-06,
+              "relative": 4.201804232337308e-05,
+              "cosine": 0.9999999991172959
+            },
+            {
+              "eps": 1e-06,
+              "shift": 0.303022511137627,
+              "projection": 0.1634124958277144,
+              "maximum": 7.45806093397541e-07,
+              "relative": 1.439087372567319e-05,
+              "cosine": 0.999999999896505
+            },
+            {
+              "eps": 1e-05,
+              "shift": 0.2751571447724014,
+              "projection": 0.158456659057513,
+              "maximum": 1.0944437180750222e-07,
+              "relative": 5.143098501933125e-06,
+              "cosine": 0.9999999999868179
+            },
+            {
+              "eps": 0.0001,
+              "shift": 0.18792740380096526,
+              "projection": 0.12864353014259877,
+              "maximum": 2.5198129071204637e-08,
+              "relative": 2.347233822093791e-06,
+              "cosine": 0.9999999999973062
+            },
+            {
+              "eps": 0.001,
+              "shift": 0.06802699990750997,
+              "projection": 0.057640302643946796,
+              "maximum": 4.544739784639122e-09,
+              "relative": 1.686883490456781e-06,
+              "cosine": 0.9999999999986098
+            }
+          ]
+        }
+      }
+    },
+    "bf16": {
+      "measurements": {
+        "dense": {
+          "loss": 0.5290984511375427,
+          "norm": 2.9198131561279297,
+          "active": 4411440,
+          "peak": 4843370496,
+          "update_norm": 0.30920204520225525,
+          "approximation": {
+            "maximum": 1.6815888867003216e-07,
+            "relative": 1.9035450996772795e-05,
+            "cosine": 0.9999999998195437
+          }
+        },
+        "sliced": {
+          "loss": 0.5293931365013123,
+          "norm": 2.922267198562622,
+          "active": 4411440,
+          "peak": 2751827456,
+          "update_norm": 0.3092643618583679,
+          "approximation": {
+            "maximum": 1.6481466174017405e-07,
+            "relative": 1.9036232737367825e-05,
+            "cosine": 0.9999999998195441
+          }
+        },
+        "tiled": {
+          "loss": 0.529393196105957,
+          "norm": 2.922252893447876,
+          "active": 4411440,
+          "peak": 2751827456,
+          "update_norm": 0.30926552414894104,
+          "approximation": {
+            "maximum": 1.6481566562486644e-07,
+            "relative": 1.9035884841147455e-05,
+            "cosine": 0.999999999819543
+          }
+        },
+        "replay": {
+          "loss": 0.529393196105957,
+          "norm": 2.922252893447876,
+          "active": 4411440,
+          "peak": 325298176,
+          "update_norm": 0.30926552414894104,
+          "approximation": {
+            "maximum": 1.6481566562486644e-07,
+            "relative": 1.903614967727327e-05,
+            "cosine": 0.9999999998195388
+          }
+        }
+      },
+      "changes": {
+        "dense_to_sliced": {
+          "gradient": {
+            "maximum": 0.004062056541442871,
+            "relative": 0.01449334176625217,
+            "cosine": 0.9998954126048414
+          },
+          "step": {
+            "maximum": 0.00029995664954185486,
+            "relative": 0.12307053342268265,
+            "cosine": 0.9924283673054368
+          },
+          "bins": [
+            {
+              "coordinates": 142024,
+              "flips": 106,
+              "zero_crossings": 2254,
+              "squared_difference": 5.214080322320553e-05
+            },
+            {
+              "coordinates": 3712,
+              "flips": 555,
+              "zero_crossings": 4,
+              "squared_difference": 3.863256658702944e-05
+            },
+            {
+              "coordinates": 25456,
+              "flips": 5577,
+              "zero_crossings": 41,
+              "squared_difference": 0.0004761573945602464
+            },
+            {
+              "coordinates": 191503,
+              "flips": 9267,
+              "zero_crossings": 73,
+              "squared_difference": 0.0008162003551392611
+            },
+            {
+              "coordinates": 1418424,
+              "flips": 781,
+              "zero_crossings": 6,
+              "squared_difference": 6.99533002099176e-05
+            },
+            {
+              "coordinates": 2487511,
+              "flips": 4,
+              "zero_crossings": 0,
+              "squared_difference": 3.5913008621361976e-07
+            },
+            {
+              "coordinates": 142810,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 2.498982521328757e-14
+            }
+          ],
+          "sign": {
+            "coordinates": 16290,
+            "flips": 16290,
+            "zero_crossings": 0,
+            "squared_difference": 0.0013990421072606085
+          },
+          "zero": {
+            "coordinates": 2378,
+            "flips": 0,
+            "zero_crossings": 2378,
+            "squared_difference": 5.196209328350935e-05
+          },
+          "sweep": [
+            {
+              "eps": 1e-08,
+              "shift": 0.3097741300004538,
+              "projection": 0.1644512683375938,
+              "maximum": 0.00029995685007437904,
+              "relative": 0.12307052863881408,
+              "cosine": 0.992428368100243
+            },
+            {
+              "eps": 1e-07,
+              "shift": 0.30878847653741187,
+              "projection": 0.16439388856955586,
+              "maximum": 0.00029956911923647266,
+              "relative": 0.11215592012105209,
+              "cosine": 0.9937111066834989
+            },
+            {
+              "eps": 1e-06,
+              "shift": 0.30304493243082653,
+              "projection": 0.1638332866812014,
+              "maximum": 0.00029575200640737597,
+              "relative": 0.0800517580936624,
+              "cosine": 0.9967958497440497
+            },
+            {
+              "eps": 1e-05,
+              "shift": 0.27523556653364073,
+              "projection": 0.15887547379883035,
+              "maximum": 0.00026365913961523725,
+              "relative": 0.03992871115823945,
+              "cosine": 0.9992028154209995
+            },
+            {
+              "eps": 0.0001,
+              "shift": 0.1880793835838261,
+              "projection": 0.12902787043052846,
+              "maximum": 0.00015200290005587525,
+              "relative": 0.01952577911938466,
+              "cosine": 0.9998093553688172
+            },
+            {
+              "eps": 0.001,
+              "shift": 0.06813852860369506,
+              "projection": 0.05785014418136354,
+              "maximum": 5.227495603660643e-05,
+              "relative": 0.014286650635161232,
+              "cosine": 0.9998979531216012
+            }
+          ]
+        },
+        "sliced_to_tiled": {
+          "gradient": {
+            "maximum": 0.0005021095275878906,
+            "relative": 0.0017944952216937876,
+            "cosine": 0.9999983898987043
+          },
+          "step": {
+            "maximum": 0.0002996772527694702,
+            "relative": 0.03242009563967169,
+            "cosine": 0.9994744706393561
+          },
+          "bins": [
+            {
+              "coordinates": 139900,
+              "flips": 26,
+              "zero_crossings": 121,
+              "squared_difference": 3.0842762429868313e-06
+            },
+            {
+              "coordinates": 4488,
+              "flips": 356,
+              "zero_crossings": 28,
+              "squared_difference": 2.2813183963618095e-05
+            },
+            {
+              "coordinates": 26477,
+              "flips": 751,
+              "zero_crossings": 66,
+              "squared_difference": 6.196165561325724e-05
+            },
+            {
+              "coordinates": 192519,
+              "flips": 145,
+              "zero_crossings": 13,
+              "squared_difference": 1.2863271095120016e-05
+            },
+            {
+              "coordinates": 1415678,
+              "flips": 2,
+              "zero_crossings": 0,
+              "squared_difference": 1.7816080858161535e-07
+            },
+            {
+              "coordinates": 2489627,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 1.257764178520652e-13
+            },
+            {
+              "coordinates": 142751,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 1.2486335868657243e-14
+            }
+          ],
+          "sign": {
+            "coordinates": 1280,
+            "flips": 1280,
+            "zero_crossings": 0,
+            "squared_difference": 9.57085621358281e-05
+          },
+          "zero": {
+            "coordinates": 228,
+            "flips": 0,
+            "zero_crossings": 228,
+            "squared_difference": 4.400709440565181e-06
+          },
+          "sweep": [
+            {
+              "eps": 1e-08,
+              "shift": 0.30983653454174853,
+              "projection": 0.16438739700063326,
+              "maximum": 0.0002996778237936956,
+              "relative": 0.032420087173883796,
+              "cosine": 0.9994744709131514
+            },
+            {
+              "eps": 1e-07,
+              "shift": 0.3088168406704421,
+              "projection": 0.16433000221857985,
+              "maximum": 0.00029680920863661014,
+              "relative": 0.024463892605821068,
+              "cosine": 0.9997007598510932
+            },
+            {
+              "eps": 1e-06,
+              "shift": 0.30304415003823937,
+              "projection": 0.16376937495868205,
+              "maximum": 0.00027088935266719727,
+              "relative": 0.01265571788964384,
+              "cosine": 0.9999199163604839
+            },
+            {
+              "eps": 1e-05,
+              "shift": 0.2752236448047399,
+              "projection": 0.15881186195079328,
+              "maximum": 0.0001447394289119565,
+              "relative": 0.005074548341863181,
+              "cosine": 0.9999871244579
+            },
+            {
+              "eps": 0.0001,
+              "shift": 0.1880540549271308,
+              "projection": 0.12896976580235492,
+              "maximum": 3.111897848250755e-05,
+              "relative": 0.002362880485291743,
+              "cosine": 0.9999972083946405
+            },
+            {
+              "eps": 0.001,
+              "shift": 0.068120792343632,
+              "projection": 0.05782116759274368,
+              "maximum": 6.476998620475981e-06,
+              "relative": 0.001750075766759574,
+              "cosine": 0.9999984686164394
+            }
+          ]
+        },
+        "tiled_to_replay": {
+          "gradient": {
+            "maximum": 1.30385160446167e-08,
+            "relative": 1.7062276314303066e-08,
+            "cosine": 1.0000000000011549
+          },
+          "step": {
+            "maximum": 5.960464477539063e-08,
+            "relative": 2.9851444010620226e-07,
+            "cosine": 1.0000000000012266
+          },
+          "bins": [
+            {
+              "coordinates": 139881,
+              "flips": 0,
+              "zero_crossings": 1,
+              "squared_difference": 5.6900369968049605e-16
+            },
+            {
+              "coordinates": 4406,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 2.255140518769849e-16
+            },
+            {
+              "coordinates": 26604,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 1.4602530373308917e-16
+            },
+            {
+              "coordinates": 192400,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 7.165284634884622e-17
+            },
+            {
+              "coordinates": 1415785,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 1.3373549094313972e-16
+            },
+            {
+              "coordinates": 2489597,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 7.352902644459686e-15
+            },
+            {
+              "coordinates": 142767,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 5.574853221472584e-17
+            }
+          ],
+          "sign": {
+            "coordinates": 0,
+            "flips": 0,
+            "zero_crossings": 0,
+            "squared_difference": 0.0
+          },
+          "zero": {
+            "coordinates": 1,
+            "flips": 0,
+            "zero_crossings": 1,
+            "squared_difference": 3.469446951953614e-16
+          },
+          "sweep": [
+            {
+              "eps": 1e-08,
+              "shift": 0.309837673895621,
+              "projection": 0.1643872816412378,
+              "maximum": 1.8671509180551332e-08,
+              "relative": 7.887119544859046e-08,
+              "cosine": 1.0000000000000477
+            },
+            {
+              "eps": 1e-07,
+              "shift": 0.30881773600518764,
+              "projection": 0.16432988643600632,
+              "maximum": 1.0765702308153401e-08,
+              "relative": 7.139786771878529e-08,
+              "cosine": 1.0000000000000329
+            },
+            {
+              "eps": 1e-06,
+              "shift": 0.30304399095838125,
+              "projection": 0.16376925864360908,
+              "maximum": 9.64852429879016e-09,
+              "relative": 5.3387416428794594e-08,
+              "cosine": 1.0000000000000389
+            },
+            {
+              "eps": 1e-05,
+              "shift": 0.27522314512076423,
+              "projection": 0.15881176247785583,
+              "maximum": 2.6347351902445413e-09,
+              "relative": 2.0947226626131858e-08,
+              "cosine": 1.0000000000000608
+            },
+            {
+              "eps": 0.0001,
+              "shift": 0.18805373378475548,
+              "projection": 0.12896976050590683,
+              "maximum": 4.1564891377918536e-10,
+              "relative": 9.830882193783279e-09,
+              "cosine": 1.0000000000000613
+            },
+            {
+              "eps": 0.001,
+              "shift": 0.06812073079303632,
+              "projection": 0.057821409995886835,
+              "maximum": 8.811387942664383e-11,
+              "relative": 9.812138209976799e-09,
+              "cosine": 1.0000000000000246
+            }
+          ]
+        },
+        "dense_to_replay": {
+          "gradient": {
+            "maximum": 0.004062056541442871,
+            "relative": 0.014501043317713546,
+            "cosine": 0.9998952964330392
+          },
+          "step": {
+            "maximum": 0.00029995664954185486,
+            "relative": 0.12294469164648332,
+            "cosine": 0.9924438722094624
+          },
+          "bins": [
+            {
+              "coordinates": 142024,
+              "flips": 108,
+              "zero_crossings": 2255,
+              "squared_difference": 5.217330228218295e-05
+            },
+            {
+              "coordinates": 3712,
+              "flips": 556,
+              "zero_crossings": 2,
+              "squared_difference": 3.86601398647957e-05
+            },
+            {
+              "coordinates": 25456,
+              "flips": 5600,
+              "zero_crossings": 30,
+              "squared_difference": 0.0004780302670554179
+            },
+            {
+              "coordinates": 191503,
+              "flips": 9208,
+              "zero_crossings": 85,
+              "squared_difference": 0.0008117490701924689
+            },
+            {
+              "coordinates": 1418424,
+              "flips": 778,
+              "zero_crossings": 1,
+              "squared_difference": 6.959076754070275e-05
+            },
+            {
+              "coordinates": 2487511,
+              "flips": 3,
+              "zero_crossings": 0,
+              "squared_difference": 2.6917953032242264e-07
+            },
+            {
+              "coordinates": 142810,
+              "flips": 0,
+              "zero_crossings": 0,
+              "squared_difference": 2.3230297224483367e-14
+            }
+          ],
+          "sign": {
+            "coordinates": 16253,
+            "flips": 16253,
+            "zero_crossings": 0,
+            "squared_difference": 0.0013963563857322626
+          },
+          "zero": {
+            "coordinates": 2373,
+            "flips": 0,
+            "zero_crossings": 2373,
+            "squared_difference": 5.180844288570062e-05
+          },
+          "sweep": [
+            {
+              "eps": 1e-08,
+              "shift": 0.3097741300004538,
+              "projection": 0.1644512683375938,
+              "maximum": 0.00029995685014428764,
+              "relative": 0.12294467829696651,
+              "cosine": 0.9924438740647958
+            },
+            {
+              "eps": 1e-07,
+              "shift": 0.30878847653741187,
+              "projection": 0.16439388856955586,
+              "maximum": 0.00029956911993434746,
+              "relative": 0.11206014037713886,
+              "cosine": 0.99372186184798
+            },
+            {
+              "eps": 1e-06,
+              "shift": 0.30304493243082653,
+              "projection": 0.1638332866812014,
+              "maximum": 0.0002957520132667506,
+              "relative": 0.07997355633725299,
+              "cosine": 0.9968021052132812
+            },
+            {
+              "eps": 1e-05,
+              "shift": 0.27523556653364073,
+              "projection": 0.15887547379883035,
+              "maximum": 0.00026365925990007007,
+              "relative": 0.03989972754300465,
+              "cosine": 0.999203970964532
+            },
+            {
+              "eps": 0.0001,
+              "shift": 0.1880793835838261,
+              "projection": 0.12902787043052846,
+              "maximum": 0.00015200304597999266,
+              "relative": 0.019525443065679878,
+              "cosine": 0.9998093618372534
+            },
+            {
+              "eps": 0.001,
+              "shift": 0.06813852860369506,
+              "projection": 0.05785014418136354,
+              "maximum": 5.2275116927389764e-05,
+              "relative": 0.01428678549267743,
+              "cosine": 0.9998979513378392
+            }
+          ]
+        }
+      }
+    }
+  }
+}

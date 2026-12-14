@@ -81,3 +81,24 @@ python -m experiments.multimodal.mixed_update verify
 ```
 
 To repeat the measurements on the two hosts, prepare the [original training observations](data.md), [SpokenCOCO](spoken.md), [Bridge](bridge.md) and `multimodal-twelve` checkpoint. Use `a100` or `rtx` in place of `verify` with an empty `--folder`. Combine both records in one directory and run `verify --folder` on it.
+
+## Why did BF16 change the first step?
+
+We reran the same update in four ways, changing one part at a time. The largest difference appeared **before recomputation**, when the encoder and decoder received smaller, differently padded batches. Each measurement below compares two fresh runs from the same starting weights. Vector distances do not add across rows.
+
+| BF16 comparison | A100 gradient | A100 first step | RTX gradient | RTX first step |
+| --- | ---: | ---: | ---: | ---: |
+| All 96 histories at once → groups of seven, dense scoring, keep all graphs | 1.449% | 12.307% | 1.296% | 11.098% |
+| Same groups → score in tiles, keep all graphs | 0.179% | 3.242% | 0.199% | 3.279% |
+| Same groups and tiles → replay each group | 0.000002% | 0.000030% | 0.080% | 0.695% |
+| End to end, full batch → replay | 1.450% | 12.294% | 1.315% | 11.103% |
+
+With fresh moments, the first AdamW step depends on `g / (abs(g) + eps)` for each clipped gradient coordinate, plus decay. Even a small gradient can produce a large first step when its magnitude is well above `eps`. A change in sign then reverses that contribution. Moving between the full and replayed BF16 updates flipped 16,253 of 4,411,440 active coordinates on A100 and 13,234 on RTX. Those coordinates accounted for **96.27% and 95.59%** of the squared step differences. We counted transitions to or from an exact zero separately. The corresponding FP32 runs had two and three strict sign flips.
+
+As a sensitivity check, we calculated the first step from the same clipped gradients with six denominator floors. Changing `eps` from 10⁻⁸ to 10⁻⁵ reduced relative differences to 3.99% and 3.29%, but also reduced the total step norm from 0.310 to 0.275 on each device. These calculations precede parameter rounding. We checked the formula against the actual 10⁻⁸ optimizer step. We have no multi-step quality evidence for switching floors. For reproducibility, record batch layout and arithmetic precision alongside the examples and weights.
+
+[Measurement code](../../experiments/multimodal/mixed_precision.py) · [A100 results and ranges](mixed_precision/a100.json) · [RTX results and ranges](mixed_precision/rtx.json)
+
+```bash
+python -m experiments.multimodal.mixed_precision verify
+```
