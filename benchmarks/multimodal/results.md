@@ -69,7 +69,7 @@ All rows use the same eight-sample horizon in each source's own clock. Translati
 | CRIA, five new tasks, known program | 782 | 0.752 | **0.405** | 0.933 |
 | CRIA, five new tasks, passive | 782 | 0.947 | **0.442** | 0.933 |
 
-Simply copying the requested setpoint gave 4.10 cm on the original CRIA test. Removing measured force changed the full model's error from 0.688 to 0.682 cm. The interval for full minus hidden was −0.006 to +0.019 cm. Measured force did not demonstrate a benefit here. Normalized eight-step force and torque error rose from 0.440 to 0.623 on the new tasks. A [separate readout study](refinement.md) addresses this precision gap.
+Simply copying the requested setpoint gave 4.10 cm on the original CRIA test. Removing measured force changed the full model's error from 0.688 to 0.682 cm. The interval for full minus hidden was −0.006 to +0.019 cm. Measured force did not demonstrate a benefit here. Normalized eight-step force and torque error rose from 0.440 to 0.623 on the new tasks. A [separate readout study](refinement.md) reduced the eleven-source CRIA error to **0.416 cm** and the per-episode SoundAct error to **2.95 cm**. The underlying encoder was frozen.
 
 ### Other physical targets
 
