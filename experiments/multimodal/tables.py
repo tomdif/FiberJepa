@@ -47,6 +47,8 @@ def identity(name):
         return audit.record(adaptive_lock.LOCK)[name]["model"]
     if name == consolidation_lock.ORIGIN:
         return consolidation_lock.PARTIAL
+    if name in integration_lock.FOLLOWUP:
+        return audit.record(integration_lock.NEXT)[name]["model"]
     if name in integration_lock.PILOTS:
         return audit.record(integration_lock.LOCK)[name]["model"]
     if name in consolidation_lock.PILOTS:

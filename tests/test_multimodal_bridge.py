@@ -13,11 +13,13 @@ from experiments.multimodal import (
     bridge,
     bridge_data,
     bridge_eval,
+    bridge_mix,
     bridge_objective,
     bridge_overlap,
     bridge_report,
     continual,
     integrate,
+    narration_train,
     spoken,
     spoken_data,
 )
@@ -130,18 +132,40 @@ def test_reverse_and_repeat_keep_visual_gaps_and_clock():
 
 
 @pytest.mark.parametrize("mode", bridge_objective.MODES[1:])
-def test_insertion_and_shared_gradients(mode):
+def test_insertion_and_shared_gradients(mode, monkeypatch):
     base = small().eval()
     m = integrate.extend(base, "area", True).eval()
-    x, y, t = corpus().sample(8, 30, "cpu", grouped=mode != "plain")
+    ds = corpus()
+    audio = None
+    if mode in bridge_mix.FOLLOWUP:
+        bank = np.random.default_rng(50).integers(256, size=(10, 2, 4, 64, 64), dtype=np.uint8)
+        monkeypatch.setattr(narration_train, "load", lambda: bank)
+        sampler = bridge_mix.Sampler(ds, mode)
+        x, y, t, audio = sampler.sample(8, 30, "cpu")
+        if mode in ("spoken_future", "random_future"):
+            p, q, s = ds.sample(8, 30, "cpu")
+            assert torch.equal(s.values, t.values)
+            for target, reference in ((x, p), (y, q)):
+                for key in reference:
+                    assert torch.equal(target[key].values, reference[key].values)
+        assert len(np.unique(ds.clips["label"][sampler.select(8, 30)])) == 8
+    else:
+        x, y, t = ds.sample(8, 30, "cpu", grouped=mode != "plain")
     for a, b in zip(m.observe(x), base.observe(x), strict=True):
         assert torch.equal(a, b)
     with pytest.raises(ValueError):
         bridge_objective.loss(m, dict(x, text=t), y, t, mode)
-    loss, stats = bridge_objective.loss(m, x, y, t, mode)
+    loss, stats = bridge_objective.loss(m, x, y, t, mode, audio=audio)
     loss.backward()
     assert all(torch.isfinite(p.grad).all() for p in m.parameters() if p.grad is not None)
-    assert ("guided_error" in stats) == (mode == "future")
+    assert ("guided_error" in stats) == (mode == "future" or mode in bridge_mix.FOLLOWUP)
+    assert ("heard" in stats) == (mode in bridge_mix.NARRATED)
+    if audio is not None:
+        assert stats["voiced"] == 0.5
+        assert any(
+            p.grad is not None and p.grad.abs().sum() > 0
+            for p in m.encoder.sensors.audio.parameters()
+        )
     for module in (m.encoder.sensors.rgb, m.encoder.sensors.text, m.encoder.paths, m.decode):
         assert any(p.grad is not None and p.grad.abs().sum() > 0 for p in module.parameters())
 

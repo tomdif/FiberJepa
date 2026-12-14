@@ -10,11 +10,13 @@ from . import (
     audit,
     bridge,
     bridge_data,
+    bridge_mix,
     consolidate,
     consolidation_lock,
     continual_lock,
     freeze,
     integrate,
+    narration_train,
     practice_lock,
     spoken,
     spoken_data,
@@ -26,6 +28,9 @@ from .robot_data import ensure
 CODE = "65bfc0960e35327712f1ffc06eb7084f1682c89dfd31075c852cab9bef0e253f"
 PILOTS = {"ground_" + m: m for m in ("plain", "grouped", "future")}
 LOCK = freeze.ROOT / "grounding.json"
+FOLLOWUP = {"ground_" + m: m for m in bridge_mix.FOLLOWUP}
+NEXT = freeze.ROOT / "grounding_followup.json"
+SECOND = "c0fb74aec012b627fa98b50de00a7c1311c598276c1455101a0b659430e55e8a"
 
 
 def schedule(spec, trace, sources):
@@ -35,7 +40,8 @@ def schedule(spec, trace, sources):
     ensure(len(trace) == n, "Incomplete stage")
     directions = {a + "_to_" + b for a in spoken.MODALITIES for b in spoken.MODALITIES if a != b}
     active = spec["pairing"] != "none"
-    future = spec["pairing"] == "future"
+    future = spec["pairing"] == "future" or spec["pairing"] in bridge_mix.FOLLOWUP
+    narrated = spec["pairing"] in bridge_mix.NARRATED
     for i, (row, previous, goal) in enumerate(zip(trace, old, aux, strict=True)):
         j = i + 1
         ensure(
@@ -78,7 +84,18 @@ def schedule(spec, trace, sources):
                     "Gradient diagnostic",
                 )
         if active:
-            cost = row["instruction"] + 0.5 * row.get("anticipation", 0)
+            ensure(("heard" in row) == narrated, "Speech objective changed")
+            if narrated:
+                ensure(
+                    row["voiced"] == 0.5
+                    and all(
+                        0 <= row[k] <= 1
+                        for k in ("heard_text", "heard_scene", "word_audio", "motion_audio")
+                    )
+                    and row["heard"] >= 0,
+                    "Invalid recorded speech update",
+                )
+            cost = row["instruction"] + 0.5 * (row.get("anticipation", 0) + row.get("heard", 0))
             ensure(
                 abs(row["demonstration"] - cost) < 1e-5
                 and all(0 <= row[k] <= 1 for k in ("motion_text", "image_text", "text_image")),
@@ -164,7 +181,9 @@ def verify(
     )
     ensure(
         all(spec[k] == v for k, v in expected.items())
-        and consolidation_lock.identify(spec["code"]) == implementation,
+        and consolidation_lock.identify(spec["code"]) == implementation
+        and spec.get("narration")
+        == (digest(narration_train.INDEX) if pairing in bridge_mix.NARRATED else None),
         "Undeclared setting",
     )
     if mode == "plain":
@@ -189,9 +208,23 @@ def pilots(write=False):
     return consolidation_lock.register(records, LOCK, write)
 
 
+def followup(write=False):
+    audit.start()
+    pack, _ = consolidation_lock.initial()
+    records = {k: verify(k, pack, m, implementation=SECOND) for k, m in FOLLOWUP.items()}
+    base = records["ground_random_future"]["config"]
+    for k, m in FOLLOWUP.items():
+        expected = dict(base, pairing=m)
+        if m in bridge_mix.NARRATED:
+            expected["narration"] = digest(narration_train.INDEX)
+        ensure(records[k]["config"] == expected, "Unmatched second round")
+    return consolidation_lock.register(records, NEXT, write)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write", action="store_true")
+    p.add_argument("--followup", action="store_true")
     args = p.parse_args()
-    for name, spec in pilots(args.write).items():
+    for name, spec in (followup if args.followup else pilots)(args.write).items():
         print(name, spec["model"])

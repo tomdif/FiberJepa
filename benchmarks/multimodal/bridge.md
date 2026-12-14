@@ -72,6 +72,8 @@ python tools/artifacts.py fetch multimodal-concepts multimodal-grounding
 python -m experiments.multimodal.bridge_report
 ```
 
+[Follow-up with balanced sampling and synthetic speech](narration.md)
+
 ## Scoring
 
 The [evaluator](../../experiments/multimodal/bridge_eval.py) ranks each description by cosine similarity to the predicted language embedding. All distinct normalized sentences in the partition compete. In the other direction, every demonstration carrying the sentence is a valid match. Give uniform credit within exact ties. Control inputs include just the primary camera, the final primary frame, both cameras, measured state, reversed readings, repeated final readings and one final snapshot of all streams. Keep the original timestamps and missingness for reversal and repetition. Also score the direct encoder similarities.

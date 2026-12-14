@@ -24,11 +24,13 @@ from . import (
     audit,
     bridge,
     bridge_data,
+    bridge_mix,
     bridge_objective,
     consensus,
     consolidate,
     continual,
     goal_learning,
+    narration_train,
     objective,
     spoken,
     spoken_data,
@@ -47,7 +49,15 @@ def code():
             "experiments/multimodal/" + k + ".py": digest(
                 Path("experiments/multimodal") / (k + ".py")
             )
-            for k in ("bridge", "bridge_objective", "bridge_data", "integrate")
+            for k in (
+                "bridge",
+                "bridge_objective",
+                "bridge_data",
+                "integrate",
+                "bridge_mix",
+                "narration_train",
+                "narration_data",
+            )
         },
     }
 
@@ -117,11 +127,15 @@ def step(model, optimizer, prior, images, demos, auxiliary, g, i, spec):
                 readout.parameters(), 1.0, error_if_nonfinite=True
             )
     if demos is not None:
-        clips = demos.sample(
-            spec["clips"], 1093207 + seed, device, grouped=spec["pairing"] != "plain"
-        )
+        if isinstance(demos, bridge_mix.Sampler):
+            *clips, audio = demos.sample(spec["clips"], 1093207 + seed, device)
+        else:
+            clips = demos.sample(
+                spec["clips"], 1093207 + seed, device, grouped=spec["pairing"] != "plain"
+            )
+            audio = None
         with torch.autocast(**cast):
-            cost, report = bridge_objective.loss(model, *clips, spec["pairing"])
+            cost, report = bridge_objective.loss(model, *clips, spec["pairing"], audio=audio)
         merge(params, cost, "clip", report, stats)
     stats["final_norm"] = torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
     values = torch.stack(list(stats.values())).float().tolist()
@@ -222,6 +236,8 @@ def fit(a):
         targets = consensus.build(images, a.mode, device)
         readout = consensus.Readout(model.config.latent, targets.words).to(device)
     demos = None if a.pairing == "none" else bridge.load("train", a.bridge)
+    if a.pairing in bridge_mix.FOLLOWUP:
+        demos = bridge_mix.Sampler(demos, a.pairing)
     all_weights = nn.ModuleList([model] + ([readout] if readout is not None else []))
     optimizer = continual.optimize(all_weights, device)
     spec = dict(
@@ -249,6 +265,8 @@ def fit(a):
         torch=str(torch.__version__),
         device=torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu",
     )
+    if a.pairing in bridge_mix.NARRATED:
+        spec["narration"] = digest(narration_train.INDEX)
     history = []
     if a.resume:
         loaded = torch.load(work, map_location="cpu", weights_only=True)

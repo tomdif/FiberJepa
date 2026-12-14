@@ -7,10 +7,10 @@ from torch.nn import functional as F
 
 from fiber.multimodal import Signal
 
-from . import bridge, objective
+from . import bridge, bridge_mix, objective
 from .robot_data import ensure
 
-MODES = ("none", "plain", "grouped", "future")
+MODES = ("none", "plain", "grouped", "future", *bridge_mix.FOLLOWUP)
 
 
 def future_loss(model, clips, text):
@@ -43,7 +43,30 @@ def future_loss(model, clips, text):
     return torch.stack(losses).mean(), metrics
 
 
-def loss(model, observations, complete, words, mode):
+def hear(model, mixed, picture, language, text, words):
+    """The description and the scene never enter the audio input."""
+    signal, use_voice = words
+    sound = model.observe({"audio": signal}, check=False)
+    key = model.encoder.embed(sound)
+    estimates = model.predict(sound, [("text", 0), ("rgb", 0)], check=False).latent
+    losses = []
+    metrics = {}
+    for name, predicted, target in (
+        ("heard_text", estimates[:, 0], text),
+        ("heard_scene", estimates[:, 1], picture),
+        ("word_audio", model.predict(language, [("audio", 0)], check=False).latent[:, 0], key),
+        ("motion_audio", model.predict(mixed, [("audio", 0)], check=False).latent[:, 0], key),
+    ):
+        value, hit, _ = objective.match(predicted, target)
+        metrics[name] = hit
+        losses.append(value)
+    extra = torch.stack(losses).mean() + 0.25 * objective.match(key, text)[0]
+    metrics["heard"] = extra
+    metrics["voiced"] = use_voice.float().mean()
+    return extra, torch.where(use_voice[:, None], key, text), metrics
+
+
+def loss(model, observations, complete, words, mode, *, audio=None):
     """Never observe the instruction when predicting the instruction."""
     ensure(
         mode in MODES[1:] and set(observations) == set(complete) == {"rgb", "wrist", "state"},
@@ -69,8 +92,14 @@ def loss(model, observations, complete, words, mode):
     language_loss = torch.stack(costs).mean() + 0.125 * direct
     metrics["instruction"] = language_loss
     total = language_loss
-    if mode == "future":
-        temporal, stats = future_loss(model, complete, text)
+    ensure((audio is not None) == (mode in bridge_mix.NARRATED), "Speech setting")
+    cue = text
+    if audio is not None:
+        value, cue, stats = hear(model, mixed, image, language, text, audio)
+        total = total + 0.5 * value
+        metrics.update(stats)
+    if mode == "future" or mode in bridge_mix.FOLLOWUP:
+        temporal, stats = future_loss(model, complete, cue)
         total = total + 0.5 * temporal
         metrics.update(stats, anticipation=temporal)
     return total, dict(metrics, demonstration=total)
