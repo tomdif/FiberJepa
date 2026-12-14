@@ -2,13 +2,13 @@
 
 One checkpoint reads any available combination of two camera views, measured robot state, contact or force, previous commands, speech and text. A shared predictor answers questions such as “Which instruction describes this scene?”, “Where will this arm be in eight samples?” or “Which command sequence is most likely to move the object?” Each output includes an embedding. The numeric readout also estimates physical quantities.
 
-[Model](../../fiber/multimodal/model.py) · [Command representation](../../fiber/multimodal/actions.py) · [Training objective](../../experiments/multimodal/objective.py) · [Data preparation](data.md) · [Tests](../../tests/test_multimodal.py)
+[Model](../../fiber/multimodal/model.py) · [Command representation](../../fiber/multimodal/actions.py) · [Training objective](../../experiments/multimodal/objective.py) · [Voice and action](voice.md) · [Data preparation](data.md) · [Tests](../../tests/test_multimodal.py)
 
 This is a research model. The earlier [visual controller results](../shared/README.md) belong to different checkpoints. The setting here is predictive learning from recorded demonstrations, speech and simulated interventions. No hardware control claim follows from these data.
 
 ## How the model works
 
-1. A shared camera encoder reads both 64 × 64 views. A second convolutional front end reads a log-mel spectrogram. A text front end reads UTF-8 bytes. A single numeric adapter reads both values and channel masks for robot state, contact, force and previous actions. The type and observation time label each token. Neither the benchmark nor the task number is an input.
+1. A shared camera encoder reads both 64 × 64 views. A second convolutional front end reads a log-mel spectrogram and, where available, a plane of stereo cues. A text front end reads UTF-8 bytes. A single numeric adapter reads both values and channel masks for robot state, contact, force and previous actions. The type and observation time label each token. Neither the benchmark nor the task number is an input.
 2. Learned slots attend to the visible observations. Self-attention operates on this fixed set of slots. A streaming inference path combines chunks with online softmax. Its accumulator size is independent of the number of input measurements. The timestamp origin must stay fixed.
 3. A request names a target and a delay. For each request the predictor receives only the prefix of commands up to that delay. Requests can share the same scene representation. They cannot transmit a later command to an earlier forecast.
 4. The model predicts a unit vector in a shared embedding space. The same encoder embeds the target independently. In training we match the two with a contrastive objective, cosine alignment and a penalty against underused dimensions. Both sides receive gradients. Text retrieval scores candidate strings with that same encoder. There is no fixed class head.
@@ -30,7 +30,7 @@ The endpoint-only control zeroes all nonconstant coefficients. On the synthetic 
 
 For N tokens and L slots, the first attention operation forms L × N scores per head. Each subsequent mixer forms L × L. Candidate search can reuse the observation read and limit the number of plans per call. These cost properties do not guarantee good predictions for longer horizons or unseen sensor types.
 
-The audio path covers one-second isolated words. The text path has a 96-byte limit. The two datasets with language have different pairings. Speech Commands supplies real recordings and transcripts. LIBERO supplies simulated robot videos with task descriptions. DROID supplies recorded real motion without motor commands in the copy used here. Additional time series come from physics simulations. No general conversation, free-form instruction following, or speech synchronized with real robot recordings is assumed.
+The audio paths cover one-second isolated words and 400 ms windows from synchronized stereo microphones. The text path has a 96-byte limit. The two datasets with language have different pairings. Speech Commands supplies real recordings and transcripts. LIBERO supplies simulated robot videos with task descriptions. DROID supplies recorded real motion without motor commands in the copy used here. SoundAct supplies synchronized stereo sound, wrist video and motion. CRIA supplies wrist video, arm and gripper measurements, force and torque, and logged controller setpoints. Additional time series come from physics simulations. No general conversation, free-form instruction following, or speech synchronized with real robot recordings is assumed.
 
 ## Run locally
 
@@ -66,15 +66,25 @@ python -m experiments.multimodal.train --name check --domains shear --device cpu
 python -m experiments.multimodal.evaluate models/multimodal/check.pt --domains shear --repacked
 ```
 
-After [preparing all inputs](data.md), a full reference run uses one optimizer over all eight sources. The training loop shuffles the sources within each 16-batch cycle. Restarts restore optimizer state and reconstruct sampling from the step and seed. The log retains every loss and pre-clipping gradient norm. An invalid update stops training.
+After [preparing the inputs](data.md), the original reference run uses one optimizer over the first eight sources. The training loop shuffles the sources within each 16-batch cycle. Restarts restore optimizer state and reconstruct sampling from the step and seed. The log retains every loss and pre-clipping gradient norm. An invalid update stops training.
 
 ```bash
 python -m experiments.multimodal.train --name reference_small --size small --seed 0 \
-    --steps 16384 --batch 128 --lr 0.0004 --report 256 --save 2048
+    --steps 16384 --batch 128 --lr 0.0004 --report 256 --save 2048 \
+    --domains pusht tworoom reacher cube libero droid shear speech
 python -m experiments.multimodal.evaluate models/multimodal/reference_small.pt --split dev
 ```
 
 Add `--resume` to the same training command after an interruption. Use a new name for an independent repeat. The local recovery file contains optimizer state. The final checkpoint contains only the model, calibration, fit settings and provenance. A test on a small CPU fit compares all tensors bit for bit across a simulated interruption. GPU runs can differ with hardware and runtime.
+
+The ten-source configuration adds SoundAct and CRIA. Use the same optimizer over a 20-batch cycle. The speech encoder shares both convolution weights and the prediction space with the robot microphone encoder. For mono speech its spatial plane is neutral. Use `--domains` to select a smaller mixture. Selecting SoundAct enables the two-plane front end.
+
+```bash
+python -m experiments.multimodal.train --name multisensory --size small --motion --steps 20480 \
+    --seed 0 --batch 128 --lr 0.0004 --report 256 --save 2048
+python -m experiments.multimodal.evaluate models/multimodal/multisensory.pt --split dev
+python -m experiments.multimodal.listening models/multimodal/multisensory.pt --split dev
+```
 
 ## Related work
 

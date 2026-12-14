@@ -21,6 +21,10 @@ TEMPERATURE = 0.07
 # One batch per entry in a permuted cycle. Within a robot batch, cameras,
 # sensors, labels and planned actions belong to the very same episode.
 MIX = (
+    "soundact",
+    "soundact",
+    "cria",
+    "cria",
     "pusht",
     "tworoom",
     "reacher",
@@ -68,7 +72,9 @@ def masks(history, random, cold=False):
     selected = {}
     has_image = "rgb" in history
     for name, s in history.items():
-        if name in ("rgb", "wrist"):
+        if name == "audio":
+            keep = random[:, 2] > 0.18
+        elif name in ("rgb", "wrist"):
             keep = random[:, 0] >= 0.22
             if "wrist" in history:
                 keep = keep & (random[:, 1] > 0.12 if name == "rgb" else random[:, 1] < 0.81)
@@ -92,6 +98,8 @@ def masks(history, random, cold=False):
                     retain[:, None]
                     | (torch.arange(valid.size(1), device=valid.device)[None] == valid.size(1) - 1)
                 )
+        if s.present is not None:
+            valid = valid & s.present
         selected[name] = Signal(s.values, valid, s.times)
     return selected
 
@@ -208,6 +216,6 @@ def batch_loss(model, ds, batch, generator, *, secondary=False, aggregate_only=F
     )
     if paired:
         random = random.repeat_interleave(2, dim=0)
-    if "audio" in window.history:
+    if "audio" in window.history and not window.future:
         return speech(model, ds, window, random)
     return physical(model, ds, window, random, secondary, aggregate_only)

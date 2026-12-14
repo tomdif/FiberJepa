@@ -116,6 +116,8 @@ def parse(name: str, signal: Signal, *, check: bool = True) -> Samples:
                 raise ValueError("Invalid or empty byte sequence")
         else:
             shape = (64, 64, 3) if name in IMAGE else (64, 64)
+            if name == "audio" and x.ndim == 5:
+                shape = (64, 64, 2)
             if x.shape[2:] != shape or x.dtype != torch.uint8:
                 raise ValueError(f"Expected uint8 [batch,time,{shape}] for {name}")
             x = x.masked_fill(~valid.reshape(b, t, *([1] * len(shape))), 0)

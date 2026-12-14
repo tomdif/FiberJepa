@@ -25,7 +25,8 @@ Use the [evaluation dependencies](../../requirements/evaluation.txt), the [speec
 ```bash
 python -m experiments.multimodal.speech_world dev
 python -m experiments.multimodal.train --name motion_small --size small --motion \
-    --seed 0 --steps 16384 --batch 128 --lr 0.0004 --report 256 --save 2048
+    --seed 0 --steps 16384 --batch 128 --lr 0.0004 --report 256 --save 2048 \
+    --domains pusht tworoom reacher cube libero droid shear speech
 python -m experiments.multimodal.speech_control models/multimodal/motion_small.pt
 ```
 

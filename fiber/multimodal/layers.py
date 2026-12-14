@@ -151,10 +151,11 @@ def differences(samples, previous=None):
 
 
 class Sensors(nn.Module):
-    def __init__(self, width, motion=False):
+    def __init__(self, width, motion=False, stereo=False):
         super().__init__()
         self.rgb = Patches(3, width)
-        self.audio = Patches(1, width)
+        self.stereo = stereo
+        self.audio = Patches(2 if stereo else 1, width)
         self.text = Phrases(width)
         self.vector = nn.Sequential(
             nn.Linear(2 * CHANNELS, width * 2),
@@ -186,7 +187,15 @@ class Sensors(nn.Module):
         elif name in IMAGE:
             y = self.rgb(x.permute(0, 3, 1, 2))
         elif name == "audio":
-            y = self.audio(x.unsqueeze(1))
+            if x.ndim == 4:
+                if not self.stereo:
+                    raise ValueError("Use a stereo-enabled checkpoint for two-plane audio")
+                x = x.permute(0, 3, 1, 2)
+            elif self.stereo:
+                x = torch.stack([x, torch.full_like(x, 128)], 1)
+            else:
+                x = x.unsqueeze(1)
+            y = self.audio(x)
         else:
             y, text_mask = self.text(x)
         mask = valid[:, :, None].expand(b, t, y.size(1))

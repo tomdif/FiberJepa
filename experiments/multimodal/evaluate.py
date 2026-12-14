@@ -22,7 +22,7 @@ from .robot_data import ensure, store
 from .train import setup
 
 VIEWS = ("rgb", "wrist")
-SETS = {"new_tasks": "libero", "new_surface": "shear"}
+SETS = {"new_tasks": "libero", "new_surface": "shear", "novel_contact": "cria"}
 SELECTION = 431955
 WINS = 4
 GALLERY = 32
@@ -99,7 +99,7 @@ def value_metrics(pred, w, tag, ds, buf):
             buf[f"{tag}_position"] = cpu(q[:, -1, 2])
             if tag == "all":
                 buf["cart_truth"] = cpu(y[:, -1, 2] * std[2] * 1000)
-        if ds.name == "droid" and name == "state":
+        if ds.name in ("droid", "soundact", "cria") and name == "state":
             native = error[:, -1, :3] * error.new_tensor(std[:3]) * 100
             buf[f"{tag}_cm"] = cpu(native.norm(dim=1))
 
@@ -117,7 +117,7 @@ def simple(w, ds, buf):
         buf["persist_" + name] = cpu(hold.square().mean(-1))
         buf["linear_" + name] = cpu(drift.square().mean(-1))
         buf["mean_" + name] = cpu(y.square().mean(-1))
-        if ds.name == "droid" and name == "state":
+        if ds.name in ("droid", "soundact", "cria") and name == "state":
             for tag, err in (("persist", hold), ("linear", drift)):
                 native = err[:, n - 1, :3] * err.new_tensor(ds.stats["state"][1][:3]) * 100
                 buf[tag + "_cm"] = cpu(native.norm(dim=-1))
@@ -164,6 +164,9 @@ def robot(model, ds, w, words, complete, other_plan, other_state):
         run("passive", mem, None)
         run("net", mem, w.plan, True)
         run("shuffled", mem, other_plan)
+    if "audio" in w.history:
+        silent = model.observe(only(w.history, set(w.history) - {"audio"}), check=False)
+        run("silent", silent, w.plan)
     if "touch" in w.history:
         missing = model.observe(only(w.history, set(w.history) - {"touch"}), check=False)
         run("blindforce", missing, w.plan)
@@ -260,7 +263,7 @@ def evaluate(model, ds, batch):
         complete = model.target({"text": Signal.now(encode_text(ds.labels, device=ds.device))})
     keys = torch.as_tensor(selected, device=ds.device)
     chunks = []
-    is_speech = "audio" in ds.data
+    is_speech = "audio" in ds.data and "state" not in ds.data
     group = "speaker" if is_speech else "episode"
     ids = ds.data[group].index_select(0, keys).cpu().numpy()
     cluster = ids // 2 if ds.name == "shear" else ids
@@ -309,7 +312,7 @@ def run(a):
     bundle = load_checkpoint(a.model, device=device)
     names = a.domains or list(bundle.calibration)
     if a.split == "extra":
-        names = list(SETS.values())
+        names = [n for n in SETS.values() if n in bundle.calibration]
     for name in names:
         split = a.split if a.split != "extra" else next(k for k, v in SETS.items() if v == name)
         ds = streams.load(

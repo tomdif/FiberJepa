@@ -35,6 +35,7 @@ class Config:
     max_steps: int = 64
     decoder_depth: int = 2
     motion: bool = False
+    stereo: bool = False
 
     def __post_init__(self):
         if (
@@ -51,6 +52,7 @@ class Config:
                 )
             )
             or self.width % self.heads
+            or type(self.stereo) is not bool
             or type(self.motion) is not bool
             or type(self.order) is not int
             or self.order < 0
@@ -77,7 +79,7 @@ class Encoder(nn.Module):
     def __init__(self, config: Config):
         super().__init__()
         d = config.width
-        self.sensors = Sensors(d, motion=config.motion)
+        self.sensors = Sensors(d, motion=config.motion, stereo=config.stereo)
         self.prior = parameter(1, 1, d)
         self.slots = parameter(1, config.slots, d)
         self.read = Block(d, config.heads, 1.0)

@@ -113,7 +113,7 @@ def fit(a):
             "BF16 requires CUDA hardware support",
         )
     sets = streams.load_train(a.domains, root=a.root, device=device, verify=not a.repacked)
-    config = replace(SIZES[a.size], motion=a.motion)
+    config = replace(SIZES[a.size], motion=a.motion, stereo="soundact" in a.domains)
     spec = metadata(a, sets, config, device)
     model = FiberJEPA(config).train().to(device)
     for conv in (model.encoder.sensors.rgb, model.encoder.sensors.audio):

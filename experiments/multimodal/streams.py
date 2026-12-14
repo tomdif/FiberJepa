@@ -16,7 +16,7 @@ from fiber.multimodal import Signal, encode_text
 from .download import digest
 from .robot_data import DOMAINS, HISTORY, WINDOW, ensure, valid_rows
 
-ROBOT = (*DOMAINS, "libero", "droid", "shear")
+ROBOT = (*DOMAINS, "libero", "droid", "shear", "soundact", "cria")
 ALL = (*ROBOT, "speech")
 HORIZONS = (1, 4, 8)
 DEFAULT = Path("scratch/joint")
@@ -83,7 +83,7 @@ class Dataset:
     def window(self, rows):
         """Build past signals and future targets through separate indexing paths."""
         x = self.data
-        if "audio" in x:
+        if "audio" in x and "state" not in x:
             return Window(
                 {"audio": Signal.now(x["audio"].index_select(0, rows))},
                 None,
@@ -101,6 +101,11 @@ class Dataset:
                 # Two images of history. Keep the exact timestamp of the older one.
                 history[k] = Signal(take(x[k], rows, self.history[::2]), times=self.history[::2])
                 future[k] = x[k].index_select(0, rows + WINDOW)
+        if "audio" in x:
+            stamp = self.history[::2]
+            history["audio"] = Signal(
+                take(x["audio"], rows, stamp), take(x["step"], rows, stamp) >= 2, times=stamp
+            )
         plan = None
         if "action" in x:
             history["action"] = Signal(take(x["action"], rows, self.past), times=self.past)
@@ -111,7 +116,8 @@ class Dataset:
 
 def load(name, split="train", *, root=DEFAULT, device="cpu", stats=None, verify=True):
     ensure(
-        name in ALL and split in ("train", "dev", "test", "new_tasks", "new_surface"),
+        name in ALL
+        and split in ("train", "dev", "test", "new_tasks", "new_surface", "novel_contact"),
         "Unknown split",
     )
     path = Path(root) / name / (split + ".npz")
