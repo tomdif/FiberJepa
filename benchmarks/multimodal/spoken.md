@@ -18,6 +18,12 @@ Use the 5,000 photographs in the provider's validation file as the final caption
 
 All speakers in the two evaluation partitions also occur in training. Report transfer to held-out images and recordings. Do not infer generalization to unseen speakers here. Also report text and audio queries restricted to sentences absent from training, with the same complete gallery. That restriction uses lowercase text with consecutive whitespace normalized. It does not identify paraphrases.
 
+### Checks on the converted data
+
+The [preprocessing record](spoken.json) lists the software versions, exact counts, source identities and SHA-256 digest of every converted array. We checked all 617,222 recordings. None consisted entirely of digital silence. The training partition contains about 708 hours of audio.
+
+We hashed the decoded 80 × 80 RGB values of each photo. The training partition contained 15 extra copies at this resolution. We kept them. Neither evaluation partition had an exact pixel match to a training photo or a repeated pixel array within the partition. This procedure does not detect visually similar scenes or near duplicates.
+
 ## Input contract
 
 - Resize each photograph to 80 × 80. The input to the shared image stem is a 64 × 64 crop.
