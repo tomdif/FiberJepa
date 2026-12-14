@@ -30,3 +30,28 @@ Compare the following methods on identical starts. Primary outcomes are full-boa
 | Affine | Same | Linear regression with lag |
 | Linear | Same | Static gain |
 | Bits | Empirical flip table and binary elimination | GripJEPA |
+
+## Results
+
+Every controller solved every board. Each executed 5,280 intended changes. No press missed or changed an unexpected light pattern. The hardest task required 24 presses. The four controllers all got 80/80 there. [W0's published breakdown](lights_reference.json) gives 60/80 on that task and 370/400 overall. Those are reported results on a different evaluation stream.
+
+| Planner and controller | Solved | Mean commands | Worst | Commands saved by Fiber, 95% paired interval |
+| --- | ---: | ---: | ---: | ---: |
+| Reflections with GripJEPA | 400/400 | 205.69 | 355 | — |
+| Reflections with affine control | 400/400 | 213.96 | 371 | 8.27 [7.86, 8.67] |
+| Reflections with static gain | 400/400 | 211.64 | 362 | 5.95 [5.26, 6.65] |
+| Binary elimination with GripJEPA | 400/400 | 205.69 | 355 | 0 [0, 0] |
+
+GripJEPA used fewer actions than affine control on 393 starts and more on seven. The two planners with GripJEPA issued **identical actions on all 400 starts**. In the learned coordinate system, conjugating each bit-flip table by the mixing matrix recovers its fitted reflection to absolute tolerance `1e-10`. The geometric model recovered the switch algebra. The command savings came from controlling the arm.
+
+| Task | Presses per episode | Mean commands with GripJEPA | All local methods, each | W0 reported |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 6 | 106.48 | 80/80 | 80/80 |
+| 2 | 8 | 153.84 | 80/80 | 80/80 |
+| 3 | 12 | 189.23 | 80/80 | 76/80 |
+| 4 | 16 | 236.06 | 80/80 | 74/80 |
+| 5 | 24 | 342.84 | 80/80 | 60/80 |
+
+The 400 distinct starts contain only **five distinct board and goal pairs**. The intervals measure sensitivity to resets within those five tasks. They say little about a new wiring pattern, noisy sensing or a different puzzle. All 334,786 simulator commands were replayed independently.
+
+[1,600 trials](lights.csv) · [Fit, actions and receipts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-lights.zip) · [Detailed results](lights_results.json) · [Reproduction](../../docs/packing.md#lights-out)

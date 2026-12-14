@@ -74,3 +74,25 @@ Replace `16` with any published size. To exercise only the new procedural enviro
 ## Files
 
 Within a count and controller, a file pair covers ten consecutive reset indices. The NPZ stores initial and terminal observations, XYZ goals, successes, counts and concatenated arrays. Split `actions` and `selection` at the cumulative lengths in `length`. For the standard comparison, split `moves` at the cumulative `n_moves`. A move records its starting command index, object, temporary-placement flag, source XYZ, destination XYZ and the two wrist angles. The procedural tests also record error, wrist height and finger closure after each command. The JSON binds the run to the design and the data. A separate `.replay` receipt records an independently verified outcome.
+
+## Lights Out
+
+The [4 × 6 study](../benchmarks/packing/lights.md#results) uses the same simulation environment. Recompute from the fitted operators and logged actions with NumPy. With the pinned W0 repository above, add `--source` to verify the [upstream task aggregates](../benchmarks/packing/lights_reference.json).
+
+```bash
+python tools/artifacts.py fetch packing-lights
+python tools/artifacts.py verify packing-lights
+python -m experiments.packing.lights_fit
+python -m experiments.packing.lights_report
+```
+
+To replay physics, work on a copy in an environment matching the original run. Execute `python -m experiments.packing.lights_study replay --workers 4`. To repeat the policies, also fetch `multi-models` and work in a clean directory with only `results/packing/lights/events.npz` and the corresponding `events.json` from the data archive. Run `python -m experiments.packing.lights_study run --workers 4` before replay.
+
+Recreate the offline fit in its own checkout. Linear algebra implementations can produce different hashes, even when their predictions agree. Compare the ranks, held-out change counts and operator diagnostics. The registered runs require the original weights.
+
+```bash
+mkdir -p sources/board
+curl -fL https://rail.eecs.berkeley.edu/datasets/ogbench/puzzle-4x6-play-v0.npz \
+  -o sources/board/puzzle-4x6-play-v0.npz
+python -m experiments.packing.lights_fit --fit
+```
