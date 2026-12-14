@@ -32,3 +32,27 @@ python -m experiments.multimodal.latency --host apple --out scratch/timing
 ```
 
 The check fails if the difference exceeds 0.0001 in any latent or numeric coordinate in the tested pairs. The [frozen configuration audit](../../experiments/multimodal/freeze.py) links the raw measurements to the trained weights.
+
+## Matched measurements on three devices
+
+The [complete table](latency/calls.csv) contains 21,600 ordinary calls across eight checkpoints plus 120 long-history calls on the primary model. Times below are median / p95 in milliseconds, with `unified_s0` fixed. Use these as measurements of this PyTorch program on the named machines. Small calls include Python and validation overhead. They cannot predict training throughput or the cost of executing a plan.
+
+| Workload | [M3 Max, one CPU thread](latency/apple/unified_s0.json) | [RTX PRO 6000](latency/rtx/unified_s0.json) | [A100 SXM4](latency/a100/unified_s0.json) |
+| --- | ---: | ---: | ---: |
+| Motion | 1.65 / 1.91 | 3.62 / 4.45 | 4.05 / 6.37 |
+| Speech | 2.49 / 2.82 | 4.31 / 5.53 | 4.70 / 7.24 |
+| All inputs | 6.17 / 6.64 | 9.24 / 11.91 | 10.29 / 18.23 |
+| Mixed batch | 23.01 / 24.11 | 12.40 / 16.05 | 13.79 / 24.61 |
+| Camera and plan | 2.38 / 2.63 | 5.46 / 6.72 | 5.94 / 9.82 |
+| 8 plans, one scene | 2.64 / 3.01 | 5.30 / 6.80 | 6.03 / 9.84 |
+| 64 plans, one scene | 3.60 / 4.03 | 5.50 / 6.97 | 5.99 / 10.72 |
+| 64 plans, repeated scene | 106.89 / 111.53 | 5.59 / 7.22 | 6.19 / 10.82 |
+| 512 plans, one scene | 15.02 / 15.62 | 19.25 / 24.60 | 23.31 / 31.32 |
+
+Reusing a scene across 64 plans had a much larger time benefit on CPU. On the RTX it reduced additional tensor allocation from 39.78 to 3.89 MiB. On the A100 it reduced allocation from 47.82 to 2.72 MiB. The largest difference between the two ways of calculating the 64 forecasts was below 0.000001 on every machine.
+
+### Storing a long sensor history
+
+A dense read of 65,536 six-axis samples used 251.15 MiB of additional GPU tensor memory on both accelerators. Reading 256 at a time used **1.66 MiB**, about 151 times less. The cost was repeated small calls and transfers. Median times went from 10.00 to 356.96 ms on the RTX, 17.66 to 420.95 ms on the A100 and 139.59 to 198.00 ms on the CPU. The largest coordinate difference at this length was below 0.000004. Five trials per method give only a rough estimate. The [streaming implementation](rolling.md) is most useful when memory is tight or observations arrive over time.
+
+Rebuild these numbers from the checked-in measurements with `python -m experiments.multimodal.latency_report`. The [retrieval experiment](predictor.md#search-cost-and-numerical-checks) measures a separate use of memory.

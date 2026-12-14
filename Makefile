@@ -27,6 +27,8 @@ evidence:
 	$(PYTHON) tools/check_standard.py
 	$(PYTHON) -m experiments.performance.catalog
 	$(PYTHON) -m experiments.multimodal.catalog
+	$(PYTHON) -m experiments.multimodal.latency_report
+	$(PYTHON) -m experiments.multimodal.search_report
 	$(PYTHON) -m experiments.multimodal.rolling_report
 	$(PYTHON) -m experiments.multimodal.gallery_memory
 	$(PYTHON) -m experiments.multimodal.gallery_parallel

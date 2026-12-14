@@ -1,0 +1,153 @@
+{
+  "device": "cuda",
+  "hardware": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.8.0+cu128",
+  "threads": 1,
+  "top": 10,
+  "tile": 4096,
+  "rows": 128,
+  "seed": 831041,
+  "trials": 5,
+  "runner": "82c11b00f393b32c9e2305e5067a68907a0afb23f09cb975d62b1c140d9a91e8",
+  "search": "ad16a045b159e2bf3ed788138d4b68aac5ba6de58c620cc89f370e936f2448a5",
+  "rows_synthetic": [
+    {
+      "n": 16384,
+      "shape": [
+        128,
+        16384,
+        128
+      ],
+      "inputs": [
+        "0ff44a97dfc5458b6042e044e8b65f1650aeaef16a299d2bd0bf08b23c8c6ad2",
+        "b3f940bdf6b0b65ad3126086df711556542c2fc3adb8a839664801b7021d619d"
+      ],
+      "dense": {
+        "ns": [
+          6611669,
+          1507720,
+          1510958,
+          1037900,
+          947946
+        ],
+        "median_ms": 1.50772,
+        "start_high_water_bytes": 839008256,
+        "high_water_bytes": 897204224,
+        "increase_bytes": 58195968,
+        "extra_device_bytes": 25327616
+      },
+      "blocked": {
+        "ns": [
+          17603196,
+          2777400,
+          2527660,
+          2405811,
+          2409177
+        ],
+        "median_ms": 2.52766,
+        "start_high_water_bytes": 933113856,
+        "high_water_bytes": 955133952,
+        "increase_bytes": 22020096,
+        "extra_device_bytes": 25334784
+      },
+      "top_one_changes": 0,
+      "rank_changes": 0,
+      "membership_changes": 0,
+      "max_score_error": 0.0,
+      "reference_indices": "774d9cb26d2e74ae9b71f8c59829dfb1d33dcc61ef184323a63524539638eb1a",
+      "blocked_indices": "774d9cb26d2e74ae9b71f8c59829dfb1d33dcc61ef184323a63524539638eb1a"
+    },
+    {
+      "n": 131072,
+      "shape": [
+        128,
+        131072,
+        128
+      ],
+      "inputs": [
+        "0ff44a97dfc5458b6042e044e8b65f1650aeaef16a299d2bd0bf08b23c8c6ad2",
+        "fe249f6d1d47b62b0dbc616ea3b06ef648c6533f7210a279330f86ac39eabcef"
+      ],
+      "dense": {
+        "ns": [
+          12536876,
+          8629404,
+          8585162,
+          8233026,
+          7857145
+        ],
+        "median_ms": 8.585162,
+        "start_high_water_bytes": 902291456,
+        "high_water_bytes": 958914560,
+        "increase_bytes": 56623104,
+        "extra_device_bytes": 201947136
+      },
+      "blocked": {
+        "ns": [
+          32572267,
+          23879099,
+          18600131,
+          18496952,
+          18123796
+        ],
+        "median_ms": 18.600131,
+        "start_high_water_bytes": 995176448,
+        "high_water_bytes": 1017196544,
+        "increase_bytes": 22020096,
+        "extra_device_bytes": 25334784
+      },
+      "top_one_changes": 0,
+      "rank_changes": 0,
+      "membership_changes": 0,
+      "max_score_error": 0.0,
+      "reference_indices": "ae30bc6d37172870bb4d59cb7529ab17d46daffa8be60a4cff276cb64a178c72",
+      "blocked_indices": "ae30bc6d37172870bb4d59cb7529ab17d46daffa8be60a4cff276cb64a178c72"
+    },
+    {
+      "n": 1048576,
+      "shape": [
+        128,
+        1048576,
+        128
+      ],
+      "inputs": [
+        "0ff44a97dfc5458b6042e044e8b65f1650aeaef16a299d2bd0bf08b23c8c6ad2",
+        "528acfdf098bad072d0cf4cc2f6078c45f0e467fd73ea4d7a3f9c7e1b80f8687"
+      ],
+      "dense": {
+        "ns": [
+          72881646,
+          65627280,
+          64675655,
+          69281513,
+          64971693
+        ],
+        "median_ms": 65.62728,
+        "start_high_water_bytes": 1373007872,
+        "high_water_bytes": 1431203840,
+        "increase_bytes": 58195968,
+        "extra_device_bytes": 1614903296
+      },
+      "blocked": {
+        "ns": [
+          161867456,
+          163996336,
+          148267074,
+          144942607,
+          150674143
+        ],
+        "median_ms": 150.674143,
+        "start_high_water_bytes": 1467002880,
+        "high_water_bytes": 1487450112,
+        "increase_bytes": 20447232,
+        "extra_device_bytes": 25334784
+      },
+      "top_one_changes": 0,
+      "rank_changes": 0,
+      "membership_changes": 0,
+      "max_score_error": 0.0,
+      "reference_indices": "157deced2a906615ccfc3092a8c861b33e9a3278b7275aebb6a12e10fbbe960a",
+      "blocked_indices": "157deced2a906615ccfc3092a8c861b33e9a3278b7275aebb6a12e10fbbe960a"
+    }
+  ]
+}

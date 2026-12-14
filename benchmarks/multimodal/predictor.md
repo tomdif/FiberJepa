@@ -119,6 +119,21 @@ python -m experiments.multimodal.search_check --host apple --out scratch/search
 python -m experiments.multimodal.search_check --host rtx --model models/multimodal/partial4096.pt --out scratch/search
 ```
 
+### Searching a million candidates on GPU
+
+Both methods start with the same host gallery. We time copying the necessary vectors and computing the ten highest scores for each of 128 queries. Peak figures are additional live PyTorch allocations on the GPU. Every ordered top-ten result matched across both searches at all three sizes.
+
+| Device | Candidates | Dense ms | Blocked ms | Dense MiB | Blocked MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [RTX PRO 6000](search/rtx.json) | 16,384 | 0.93 | 2.34 | 24.15 | 24.16 |
+| RTX PRO 6000 | 131,072 | 5.55 | 16.24 | 192.59 | 24.16 |
+| RTX PRO 6000 | 1,048,576 | 50.94 | 129.13 | 1,540.09 | 24.16 |
+| [A100 SXM4](search/a100.json) | 16,384 | 1.51 | 2.53 | 24.15 | 24.16 |
+| A100 SXM4 | 131,072 | 8.59 | 18.60 | 192.59 | 24.16 |
+| A100 SXM4 | 1,048,576 | 65.63 | 150.67 | 1,540.09 | 24.16 |
+
+On the [full SpokenCOCO test gallery](search/rtx_shared12_s0_val.json), the twelve-source checkpoint queried 25,035 recordings from 5,000 photographs. All 50,000 ranked positions matched, with maximum score discrepancy below 0.0000005. Extra GPU allocation fell from 493.81 to 28.65 MiB. This tests computational fidelity. See [caption accuracy](integration.md#what-did-the-new-training-cost) for whether the right answers were present at the top.
+
 ## Check for conflicting observations
 
 You can attach an [optional consistency check](relations.md#results) to the eleven-source model with `load_agreement`. Then `model.agreement(history)` returns an intact score and one score per supplied input type in canonical order. Provide at least three visible input streams per example. The scores are advisory and do not affect the other methods. The check produces frequent false alarms in unfamiliar rooms.
