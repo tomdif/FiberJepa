@@ -1,0 +1,49 @@
+# Eight actions before the next observation
+
+The [earlier comparison](README.md) let the local controller see the state at every step. W0 reports [eight-step action chunks](https://w0-world-model.pages.dev/technical-note.html). Its [public verifier](https://github.com/Skalvv12/w0/blob/bc42ea1298456a30eeb7e9664aea786e4ac87869/verify_remote.py) executes a complete response unless the episode ends. We now remove seven out of eight observations and ask whether a learned prediction is worth using between them.
+
+## Information available
+
+The [planner](../../experiments/packing/chunk.py) gets one state and one requested XYZ table, with no simulator handle or task identifier. It commits to eight five-dimensional actions before any of them is executed. Termination and success are checked after each action. Stop on the first simultaneous hit, even before release. Discard the unused suffix at termination and preserve it in the archive. A phase transition within a burst is allowed. A choice of another object waits for a new observation. If the hand finishes withdrawing early, fill the remaining slots with zero commands. The single-step control has no such wait.
+
+At a boundary, form a local state of the arm and selected object. The learned forecast recursively updates all 24 entries. Only the evolving arm channels enter inner-loop feedback. The chosen cube's predicted state can affect the next forecast. The static forecast integrates the same four-coordinate command gain used to initialize the neural controller, rotates the heading and holds the remaining observations fixed. The inverse correction uses three predictions per command to reduce the difference between requested and predicted local motion. Both choices can be switched independently.
+
+## Controls
+
+| Arm | Action calculation | Forecast until the next observation | Learned coefficients or model parameters |
+| --- | --- | --- | ---: |
+| Fiber | GripJEPA correction | GripJEPA | 199,032 |
+| Inverse | GripJEPA correction | Static gain | 199,032 |
+| Forward | Invert static gain | GripJEPA | 199,032 |
+| Gain | Invert static gain | Static gain | 16 |
+| State | Physical prediction correction | Physical prediction | 199,032 |
+| FIR | Invert current response | Four-command finite impulse response | 84 |
+| Single | GripJEPA correction | Actual new observation at each step | 199,032 |
+
+All rows use the same [object selection](../../experiments/packing/routes.py), [transport](../../experiments/packing/transport.py), goals and action limits as the original count study. The four gain and GripJEPA combinations use the same frozen file, regardless of which parts are actually used. Its static gain is a fixed buffer. State uses the separate checkpoint trained without direct supervision on the predicted embedding. Architecture size counts model parameters, including branches unused by a given prediction.
+
+The [finite impulse response](../../experiments/packing/impulse.py) is a strong linear control fitted on the same public three-cube play source. Use the current and three previous five-dimensional commands plus an intercept to predict three wrist displacements and yaw change. With past commands known, invert the current four motor coefficients, conditioning on the chosen gripper command. Like Gain, this keeps unpredicted channels fixed for one burst. The fit uses 2,991,000 transitions with valid history. On 299,100 validation transitions the one-step errors average 1.28 mm and 0.00220 radians. [Coefficients](impulse.json)
+
+## Development exposure
+
+On an initial affine experiment, treating accumulated rollout error as instantaneous wrist velocity caused a nonfinite prediction. Replacing it by average measured motion across the last observation interval avoided the divergence but remained a weak control. We fitted FIR as an alternative that never needs to estimate velocity from a predicted pose. The pilot below uses one development start per task at four, eight and sixteen cubes, group 42 and index 4. We also used ten two-cube development resets to exercise replay and reconstruction. No pilot contributes to evaluation.
+
+| Eight-action pilot | Solved out of 15 | Missed grasps detected | Commands | Commands on five 16-cube starts |
+| --- | ---: | ---: | ---: | ---: |
+| Fiber | 15 | 1 | 11,442 | 7,315 |
+| State | 15 | 1 | 11,465 | 7,322 |
+| Forward | 15 | 1 | 12,330 | 7,958 |
+| Inverse | 15 | 62 | 15,501 | 9,909 |
+| Gain | 13 | 97 | 16,261 | 10,131 |
+| FIR | 15 | 81 | 15,310 | 9,840 |
+| Earlier affine with interval velocity | 3 | 187 | 24,310 | 12,745 |
+
+## Registered comparison
+
+Evaluate the seven controls on all five sizes. Use a fresh reset stream independent of development and the original evaluation, five tasks and 80 starts per task per size. The primary contrast is **commands saved by Fiber against Inverse on the 320 complete sixteen-cube rearrangements**. Both receive the same sparse observations and use the same neural inverse correction. The difference is whether the network also forecasts sensor values within a burst. Count every executed command and charge every timeout the full limit. Use 20,000 paired resamples stratified by task for 95% percentile intervals. Report first-hit rates, half-budget rates, detected misses, commands and observation counts. A detected miss is a trigger in the controller, potentially based on a predicted hand opening. It is not an independent measurement of contact.
+
+Keep all other comparisons secondary, including the embedding-loss control, which can show whether this specific training objective is necessary. Compare the upstream published aggregates descriptively. Matching the length of a burst leaves other differences in planning, training and execution in place. There is no paired W0 experiment.
+
+Save all inputs at query time, complete proposals, predicted wrist traces and all actions. For Single, keep the action history and the first and final observations. Run every action history through the simulator with the policy absent. Check every sparse observation, stop and terminal state. As a separate test, reconstruct complete proposals offline from the sparse observations for the first group, all five tasks, all six chunked arms and every size.
+
+[Lock](chunks.json) · [Runner and reconstruction](../../experiments/packing/chunk_study.py)
