@@ -10,7 +10,7 @@ import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
 
-from . import paths, refinement, response, temporal
+from . import adaptive, paths, refinement, response, temporal
 from .actions import COORDINATES, ActionCondition
 from .layers import Block, Sensors, parameter
 from .signals import (
@@ -65,7 +65,7 @@ class Config:
             or self.paths not in paths.MODES
             or type(self.response) is not bool
             or type(self.aggregate) is not bool
-            or self.refinement not in refinement.MODES
+            or self.refinement not in (*refinement.MODES, "adaptive")
             or (self.refinement != "none" and not self.response)
             or self.coordinates not in COORDINATES
             or (self.coordinates != "fiber" and (self.aggregate or not self.motion))
@@ -95,7 +95,9 @@ class Encoder(nn.Module):
     def __init__(self, config: Config):
         super().__init__()
         d = config.width
-        self.keep_history = config.response
+        self.adaptive = config.refinement == "adaptive"
+        self.keep_history = config.response and not self.adaptive
+        self.keep_window = config.temporal or self.adaptive
         self.sensors = Sensors(d, motion=config.motion, stereo=config.stereo)
         self.prior = parameter(1, 1, d)
         self.slots = parameter(1, config.slots, d)
@@ -116,6 +118,11 @@ class Encoder(nn.Module):
             with torch.random.fork_rng(devices=[]):
                 torch.random.default_generator.manual_seed(torch.initial_seed() ^ 0x170911A3)
                 self.paths = paths.ObservationPaths(d, config.slots, config.paths)
+
+    def pack_trace(self, history, window, zero):
+        if self.adaptive:
+            return response.taps(window, zero, temporal.WINDOW)
+        return response.taps(history, zero)
 
     def _tokens(self, name, media, history):
         if self.paths is not None and history is not None:
@@ -142,7 +149,7 @@ class Encoder(nn.Module):
         zero = torch.zeros(b, CHANNELS, device=device)
         hidden = torch.zeros_like(zero, dtype=torch.bool)
         history = {} if self.keep_history else None
-        history64 = {} if self.temporal is not None else None
+        history64 = {} if self.keep_window else None
         measured = {} if self.paths is not None else None
         anchors = []
         visible = []
@@ -182,7 +189,7 @@ class Encoder(nn.Module):
             self.finish(slots),
             torch.stack(anchors, 1),
             torch.stack(visible, 1),
-            response.taps(history, zero),
+            self.pack_trace(history, history64, zero),
         )
 
     def embed(self, memory: Memory) -> Tensor:
@@ -220,11 +227,11 @@ class FiberJEPA(nn.Module):
         nn.init.normal_(self.numeric[-1].weight, std=0.002)
         nn.init.zeros_(self.numeric[-1].bias)
         self.response = response.Response(d, config.order) if config.response else None
-        self.refiner = (
-            refinement.Refiner(config.latent, config.order, config.refinement)
-            if config.refinement != "none"
-            else None
-        )
+        self.refiner = None
+        if self.encoder.adaptive:
+            self.refiner = adaptive.Adaptive(config.latent, config.order)
+        elif config.refinement != "none":
+            self.refiner = refinement.Refiner(config.latent, config.order, config.refinement)
 
     def observe(self, inputs: Context, *, check: bool = True) -> Memory:
         return self.encoder(inputs, check=check)
@@ -307,12 +314,15 @@ class FiberJEPA(nn.Module):
             q = layer(q, memory.slots)
         q = self.finish(q)
         change = self.numeric(q).float()
+        trace = memory.trace
+        if self.encoder.adaptive:
+            trace = trace[:, :, -response.TAPS :]
         if self.response is not None:
-            change = change + self.response(q, memory.trace, coeff)
+            change = change + self.response(q, trace, coeff)
         latent = unit(self.project(q))
         if self.refiner is not None:
             features = refinement.read(
-                memory.trace,
+                trace,
                 kinds,
                 steps,
                 visible,
@@ -325,7 +335,11 @@ class FiberJEPA(nn.Module):
                 channels,
                 cue,
             )
-            change = self.refiner(features)
+            if self.encoder.adaptive:
+                if any(name in ("state", "touch") and h > 0 for name, h in requests):
+                    change = self.refiner(features, memory.trace, kinds, steps)
+            else:
+                change = self.refiner(features)
         return Forecast(latent, anchor + change)
 
     def forward(

@@ -59,7 +59,7 @@ def read_chunks(encoder, chunks):
     stream = None
     previous = {}
     history = {} if encoder.keep_history else None
-    history64 = {} if encoder.temporal is not None else None
+    history64 = {} if encoder.keep_window else None
     measured = {} if encoder.paths is not None else None
     device = encoder.prior.device
     block = encoder.read
@@ -103,4 +103,6 @@ def read_chunks(encoder, chunks):
         slots = encoder.paths(slots, measured)
     for layer in encoder.trunk:
         slots = layer(slots)
-    return Memory(encoder.finish(slots), anchors, visible, response.taps(history, anchors))
+    return Memory(
+        encoder.finish(slots), anchors, visible, encoder.pack_trace(history, history64, anchors)
+    )

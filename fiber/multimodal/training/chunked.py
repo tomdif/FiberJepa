@@ -110,7 +110,7 @@ def observe_chunked(
     hidden = torch.zeros_like(zero, dtype=torch.bool)
     anchors, visible = [], []
     history = {} if encoder.keep_history else None
-    history64 = {} if encoder.temporal is not None else None
+    history64 = {} if encoder.keep_window else None
     measured = {}
     for name in STREAMS:
         anchor, seen = zero, hidden
@@ -154,5 +154,5 @@ def observe_chunked(
         encoder.finish(slots),
         torch.stack(anchors, 1),
         torch.stack(visible, 1),
-        response.taps(history, zero),
+        encoder.pack_trace(history, history64, zero),
     )

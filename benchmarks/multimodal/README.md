@@ -8,7 +8,7 @@ One checkpoint reads any available combination of two camera views, measured rob
 
 This is a research model. The earlier [visual controller results](../shared/README.md) belong to different checkpoints. The setting here is predictive learning from recorded demonstrations, speech and simulated interventions. No hardware control claim follows from these data.
 
-[Eleven-source evaluation plan](protocol.md) · [External phone transfer](external.md) · [Unfamiliar sensors](outside.md) · [Four sizes](scale.md) · [Matched order and stability tests](interventions.md) · [First development results](development.md) · [First six development checkpoints](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-development.zip) · [Checksums and individual files](../artifacts/multimodal-development.json). Fetch with `python tools/artifacts.py fetch multimodal-development`. This archive contains eight- and nine-source experiments. It does not include raw footage or audio.
+[Eleven-source evaluation plan](protocol.md) · [External phone transfer](external.md) · [Unfamiliar sensors](outside.md) · [Shared dynamics](dynamics.md) · [Four sizes](scale.md) · [Matched order and stability tests](interventions.md) · [First development results](development.md) · [First six development checkpoints](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-development.zip) · [Checksums and individual files](../artifacts/multimodal-development.json). Fetch with `python tools/artifacts.py fetch multimodal-development`. This archive contains eight- and nine-source experiments. It does not include raw footage or audio.
 
 ## Run the released checkpoint
 

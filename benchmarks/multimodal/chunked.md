@@ -4,6 +4,8 @@
 
 [Implementation](../../fiber/multimodal/training/chunked.py) · [Measurement](../../experiments/multimodal/chunked_check.py) · [CPU](chunked/cpu.json) · [A100](chunked/a100.json) · [RTX](chunked/rtx.json) · [Gradient tests](../../tests/test_multimodal_chunked.py)
 
+The three measurements were repeated after adding optional [longer numeric history](dynamics.md) to the same training interface. Peak allocations for this original model did not change. The [first measurements](https://github.com/tomdif/FiberJepa/tree/c4ae2fc/benchmarks/multimodal/chunked) remain in the history.
+
 ## What changed
 
 Split each sensor's **time** axis before its first learned layer. Accumulate attention against the same slots, with a running maximum, denominator and weighted sum. Keep the prior observation token in the initial attention state. Every observation still competes in the same softmax. The slot trunk and predictor run once.

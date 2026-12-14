@@ -29,13 +29,13 @@ def append(history, name: str, data: Samples):
     history[name] = block[:, -TAPS:].clone()
 
 
-def taps(history, ref):
+def taps(history, ref, length=TAPS):
     if history is None:
         return ref.new_empty(len(ref), 0)
-    missing = ref.new_zeros(len(ref), TAPS, 2 * CHANNELS + 1)
+    missing = ref.new_zeros(len(ref), length, 2 * CHANNELS + 1)
     return torch.stack(
         [
-            F.pad(history[k], (0, 0, TAPS - history[k].size(1), 0)) if k in history else missing
+            F.pad(history[k], (0, 0, length - history[k].size(1), 0)) if k in history else missing
             for k in NUMERIC
         ],
         1,
