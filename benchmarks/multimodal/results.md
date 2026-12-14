@@ -2,7 +2,7 @@
 
 **One 4,436,016-parameter checkpoint chose the right path for 1,006 of 1,024 spoken decisions, recognized 10,294 of 11,005 isolated words, and used microphone history to improve arm-motion forecasts in 30 of 32 recordings.** It struggled to recognize new instructions among familiar alternatives. Specialist linear fits won several physical forecasting tasks and the phone activity test.
 
-[Run this checkpoint](README.md#run-the-released-checkpoint) · [Registered questions](protocol.md) · [Frozen weights and training traces](frozen/shared.json) · [All primary scores](scores/unified_s0.json) · [Three seeds and control](scores/shared.csv) · [Ranges](scores/shared_seeds.json) · [Paired comparisons](scores/paired) · [Data](data.md)
+[Changing a direction inside the predictor](geometry.md) · [Run this checkpoint](README.md#run-the-released-checkpoint) · [Registered questions](protocol.md) · [Frozen weights and training traces](frozen/shared.json) · [All primary scores](scores/unified_s0.json) · [Three seeds and control](scores/shared.csv) · [Ranges](scores/shared_seeds.json) · [Paired comparisons](scores/paired) · [Data](data.md)
 
 Every primary number on this page uses the final `unified_s0`. Comparison rows identify the other fits. The model uses shared weights, stream-specific input layers and calibration supplied by the measurement source. Training uses labeled pairs and physical targets as well as latent prediction. No benchmark name, per-task checkpoint, task classifier, ensemble or adaptation enters inference. These are internal tests on held-out recordings and simulated interventions. Some tasks use public data with our own inputs, splits or evaluation rules. None measures deployment on a robot.
 

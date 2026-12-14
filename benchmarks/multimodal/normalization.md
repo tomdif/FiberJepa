@@ -20,3 +20,19 @@ For a matrix X of standardized written requests and a matrix Y of the same reque
 Use the previous seeds 431, 744 and 1193. The primary change is separate minus common normalization in exact speech accuracy on a new set of 84 directives. Report the same difference for writing. Score the two rotation controls separately. Also compare against the single-input fits on their respective sensors. Call a change a remedy only if speech improves with a lower paired interval above zero and the change on writing has a lower bound above −2 percentage points. All comparisons reuse the same underlying test requests. The 95% percentile intervals resample requests within class, with all seeds and voices kept together, for 20,000 draws. They describe these examples and fits.
 
 The extra phrasing and voices are a new internal stress test. The model developer knows the vocabulary and the earlier mistakes. No evaluation prompt may appear in the training lists or earlier evaluation lists after punctuation and case normalization. Use the fixed readouts on the original voices and words as well. These earlier scores remain exploratory. The paired controller is unchanged, so no additional simulated trials are required.
+
+## Results
+
+[Complete metrics and paired intervals](scores/modifiers/normalization.json) · [Weights, phrase scores and transforms](../artifacts/multimodal-modifier-norm.json)
+
+| Normalization or control | Speech | Writing |
+| --- | ---: | ---: |
+| One set of statistics | 53.87% | 55.95% |
+| Separate statistics | 52.28% | 55.95% |
+| Matched rotation | 54.66% | 57.94% |
+| Shuffled rotation | 50.69% | 60.32% |
+| Train on the evaluated sensor alone | 56.25% | 59.13% |
+
+The prespecified remedy failed. Separate statistics changed speech accuracy by −1.59 percentage points (95% paired interval −3.87 to +0.69). The estimate for writing was unchanged (−4.76 to +4.76). Adding a fitted rotation to the separate statistics gained 0.79 points on speech relative to the common baseline (−2.08 to +3.57). The shuffled fit's higher written accuracy makes a favorable reading of small differences especially risky. A shared encoder does not automatically produce interchangeable inputs for a downstream classifier.
+
+The test uses 84 phrases, four synthetic renderings per phrase, and the same three fitted seeds. These are exact matches for a seven-way instruction, including declines. The [geometry analysis](shape.md#results) uses the six motion categories only.

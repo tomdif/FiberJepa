@@ -6,6 +6,8 @@
 
 **[Fiber-JEPA Multimodal](benchmarks/multimodal/README.md) uses one 4.44M-parameter network for vision, speech, text, robot and human motion, actions, sound and contact.** On [held-out tests](benchmarks/multimodal/results.md), the same weights selected 1,006 of 1,024 simulated paths from spoken cues and improved arm forecasts with microphone input in 30 of 32 real recordings. Unfamiliar task descriptions and wearable activity recognition remain weak. [Run the CPU demo](benchmarks/multimodal/README.md#run-the-released-checkpoint) · [Download weights](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal.zip) · [Inspect the full comparison](benchmarks/multimodal/scores/shared.csv) · [Replay the spoken decisions](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-listen.html)
 
+[**Can a spoken instruction turn inside Fiber-JEPA?**](benchmarks/multimodal/geometry.md) Three coordinates changed quarter-turn success from 64.54% to 96.88% on additional recordings. A four-word lookup reached 98.28%. The finer-angle test exposed a limit.
+
 ## How the visual controller plans
 
 The visual controllers below are earlier, separate models. A robot can reach the same point by taking many paths. In a pushing task, one path misses the object, one slides it, and another spins it. Fiber-JEPA learns how a control moves the part of the scene the robot can influence directly. It uses that response to construct plans, then predicts what else will move along each path.

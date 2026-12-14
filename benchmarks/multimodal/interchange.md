@@ -17,3 +17,15 @@ The intervention is on the goal query alone. Recompute the complete numerical he
 **Transfer.** Without changing any axes, apply the same intervention to the first valid observation in each of the 64 existing PushT test episodes. Assign two of the same recording groups to each episode in order and test all four directions. PushT was a training source. The plane fit used TwoRoom only. Score agreement of the predicted two-coordinate direction with the donor (largest signed coordinate of displacement in image units), including baseline donor accuracy. This check has no execution or task success metric. Report both domains even if the effect reverses.
 
 The test supplies a donor and the known opposite relation. It is a diagnostic intervention. A successful change establishes a steering effect under the tested intervention. It cannot establish a unique or exhaustive representation. [Makelov, Lange and Nanda](https://arxiv.org/abs/2311.17030) show why a successful subspace intervention alone can mislead about how an unedited network computes an answer.
+
+## Results
+
+[TwoRoom execution](scores/geometry/overlap_tworoom.json) · [PushT forecasts](scores/geometry/overlap_pusht.json) · [Trial archive](../artifacts/multimodal-overlap.json) · [Analysis](../../experiments/multimodal/overlap_report.py)
+
+**Changing only the motor plane did almost nothing.** In TwoRoom the derivative edit reached the opposite target on 1, 3 and 3 of 512 decisions. The PCA edit succeeded on 1, 3 and 4. The primary difference was −0.07 percentage points (95% paired interval −0.20 to 0.00). The unedited speech policy reached that target on six decisions across the three fits. Its normal target was reached on 1,523.
+
+Replacing the other 190 coordinates produced 1,536 opposite successes out of 1,536. Copying the entire opposite word did the same. The random edit matched in length hit the opposite goal five times. The derivative change accounted for about 9% of the total projected shift toward the opposite word at the output. Its complement accounted for about 91%. These fractions are slopes of the displacement changes onto the full donor change. Nonlinearity means that they need not sum to one.
+
+Across the 64 PushT episodes, interchanging the two coordinates gave 97/1,536 forecasts in the donor direction. With the full written donor it was 1,398/1,536. These are signs of forecast displacements in native image units. No PushT object was controlled here.
+
+The [restricted-plane follow-up](overlap.md#results) reuses these cases. The failure here is important because a good spatial analogy on a projection did not mean a policy would follow changes to that projection.

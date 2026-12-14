@@ -17,3 +17,21 @@ A positive result would localize the computation in this trained model. These fo
 ### Follow-up on the hidden space
 
 The first checkpoint missed almost every completion at full width. Before extracting any subspaces, take exactly two principal components of each scene's eight **motor-conditioned** forecast vectors, without speech, written instructions, curve labels, target coordinates or decoded positions. Apply the orthogonal projection to all the hidden vectors in the same layer. Measure the spoken-to-written missing command and direct choice of motor program in those coordinates. Compare with dimensions three and four and with keeping the full vector. Report both the final predicted latent and the preceding decoder state. Also examine axes shared across scenes, fitted on development rooms only. This is exploratory. A plane with a useful compass is allowed to carry very little of the total variation.
+
+## Results
+
+[Full-width and per-scene results](scores/geometry/compass.json) · [Numerical archive](../artifacts/multimodal-compass.json) · [Scoring code](../../experiments/multimodal/compass_report.py)
+
+A command was easy to match to its written version. It was hard to predict from the other three commands. Here are the totals across the same 2,048 comparisons per run, 1,024 human clips from 229 speakers and two views per start. Three fits reuse the same cases. No voting occurs.
+
+| Representation | Direct speech → text / 6,144 | Missing word / 6,144 |
+| --- | ---: | ---: |
+| Original 128-dimensional key | 6,086 | 0 |
+| Predicted state key | 5,984 | 29 |
+| Preceding 192-dimensional decoder | 6,068 | 0 |
+| Two largest local motor axes in that decoder | 5,626 | 1,290 |
+| Numerical position | 5,991 | **4,703** |
+
+The primary contrast improved by just 0.47 percentage points (95% interval +0.26 to +0.72). Leaving out every group touching a given speaker in turn gave +0.37 to +0.49. Even a wrong pairing scored 284 completions on the state key. The weak gain is **not evidence of a working compass** there. One can recognize four categories encoded as unrelated points.
+
+At the numerical output, the first seed completed 1,625/2,048. The next two completed 1,547 and 1,531. Both wrong pairings together were right three times across all three runs. Across the 1,024 executed decisions per fit, the ordinary displacement dot product reached 3,017/3,072 combined. Completing the numerical effect before that decision reached 2,583/3,072. Matching the unedited spoken state key directly to a predicted motor state by distance gave 611/3,072. Nearest movement and largest progress are different decisions. The mixed per-room projections motivated the [fixed development-plane test](plane.md#results).

@@ -14,3 +14,23 @@ Use the unmodified twelve-source encoder. It never saw the timing labels during 
 For language, treat one complete request as the unit, averaging different synthesized voices **after encoding**. For physical sensors use one independent room start, averaging its four queries after encoding. To estimate a squared distance, subtract condition B from condition A per unit, and average dot products across distinct units. Use distinct phrases for the two channels in an additional split-half check. Fitting or averaging over a command requires labels. This is a geometry study and cannot replace blind recognition on individual commands.
 
 This study draws on [representational similarity analysis](https://doi.org/10.3389/neuro.06.004.2008) and the [Platonic representation theorem](https://arxiv.org/abs/2610.39302). Our encoder shares weights and uses paired training. Agreement may come from supervision, identical words across voice and text, duration cues or the construction of the six goals. A six-point resemblance cannot establish a uniquely identifiable or fully interpretable hidden space.
+
+## Results
+
+[Fresh phrasing](scores/geometry/timing_fresh.json) · [Earlier phrasing](scores/geometry/timing_test.json) · [Motion features](../artifacts/multimodal-command-shape.json) · [Scoring code](../../experiments/multimodal/command_shape_report.py)
+
+With identical wording in both sensors, the six spoken and written group centers had similar distances. This failed a stronger check using **different wording**. It also failed to match the physical separation of the movements.
+
+| Frozen unit keys on 72 fresh motion phrases | Correlation of distance estimates |
+| --- | ---: |
+| Written and synthesized speech | **0.845** |
+| Written and position history | −0.022 |
+| Speech and position history | −0.088 |
+| Action and position history | 0.947 |
+| Speech and recording duration | 0.849 |
+
+Only 4 of the 720 possible label correspondences scored as high as the actual text–speech pairing (p = 0.0056, Holm-adjusted 0.0167). The original 60 phrases gave 0.475 (42/720, p = 0.0583). Duration alone correlated about as well with the speech shape as the text did. Removing linear effects of character count, word count and recording length reduced the new text–speech correlation to 0.329 (135/720). This is a descriptive sensitivity check.
+
+Across the 924 equal splits of 12 phrases per class, the mean correlation fell from about 0.65 for the same wording to 0.32 for the other half. Using the older phrases in one modality and fresh phrases in the other gave −0.065 and −0.057. Aligning on five labels and predicting the sixth found the right voice category from writing in two of twelve attempts and the right written category from voice in three. Both language channels found the correct position category twice. Six choices give two expected hits by chance. No evidence here supports reading off a general concept of speed across all sensors.
+
+Positions followed the duration reference (0.978). With duration removed by resampling, their distances followed smoothing (0.980). These are real differences in the generated paths. The durations, smoothing rules, rest padding and category labels are supplied by the experiment. They limit how far a conclusion can extend. The [direction test](compass.md) uses human recordings and a different spatial prediction.

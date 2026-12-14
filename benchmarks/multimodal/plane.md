@@ -17,3 +17,22 @@ For each model, use all eight program forecasts from each of the 128 **developme
 **Secondary comparison.** Follow the trained network's own numerical head back toward its inputs. For each development program, compute the gradient of each of its first two output coordinates with respect to the decoder, average over programs and scenes, then orthonormalize the two vectors. This is a readout-guided search in the hidden space. Report the projection separately. Exclude the parallel response branch from this gradient. Also report the mean gradient including this branch and random orthogonal axes. These controls are diagnostic and do not redefine the primary result. Include the original predicted positions, whose two dimensions have explicit spatial supervision.
 
 Every projection is applied symmetrically across modalities without fitting a language map. For a useful plane we want the correct arithmetic to beat both wrong completions, remain consistent across training seeds, and help select actions. No absolute threshold for a breakthrough is defined. Results on the same few named directions are insufficient to claim more general grounding.
+
+## Results
+
+[Scores by layer, method, direction and checkpoint](scores/geometry/plane.json) · [Frames and test cases](../artifacts/multimodal-compass.json)
+
+The fixed motor derivative projection recovered 592, 314 and 542 of 1,024 missing words from speech for the three fits. Motor PCA recovered 370, 161 and 263. The earlier parent recovered 278 and 106, respectively. There were 512 additional human recordings and 97 speakers, with two layouts per start.
+
+The average advantage was **+21.29 percentage points** (95% interval +17.77 to +24.77). Removing each speaker's complete sets of starts gave +20.30 to +22.46. In the derivative plane, the two wrong pairings scored 8 and 22 of 3,072. When choosing real programs by projected dot product, the derivative plane had 1,116/1,536 successes versus 532 for PCA. Unmodified numerical outputs gave 1,523/1,536.
+
+| Missing spoken command matched against writing | Across three fits |
+| --- | ---: |
+| Unprojected 192-dimensional decoder | 0.07% |
+| Per-model motor PCA | 25.85% |
+| Motor derivative | 47.14% |
+| Gradient of numerical head alone | 52.80% |
+| Gradient including response | 61.49% |
+| Original position prediction | 78.65% |
+
+The derivative projection of the 128-dimensional state key was weak (394/3,072). Useful structure in an earlier layer does not guarantee the final latent retains it in an accessible form. [Interchanging the two axes](interchange.md#results) tests whether the policy uses them.

@@ -15,3 +15,40 @@ For angle θ rotate the first two coordinates in the fixed inferred frame in the
 Repeat the circle test using the actual written word and using a motor-conditioned eight-step state forecast as sources. Assess the same hidden edit applied directly to motor forecasts with their response branch and plan preserved. Report separately whether a direction generalizes to motors and whether it generalizes to new linguistic forms. The motor test supplies an original action in its own coordinates. The new target program is hidden from every policy until comparing candidate scores. This is a benchmark for geometric control, not a recommendation for hardware use.
 
 The first simulation-only dry run sampled some starts too close to the outer border for a full 40-pixel movement. It failed the one-target-per-program check before encoding any command. We placed the center 51 pixels from the central wall, aligned it with the doorway, and required all 8 steps of every open-space trajectory to equal free motion within 0.0001 pixels. No decisions were measured before this correction. The door benchmark is unchanged.
+
+## Results
+
+[All outcomes and intervals](scores/geometry/compass_transfer.json) · [Downloadable traces](../artifacts/multimodal-compass-transfer.json) · [Rebuild the scores](../../experiments/multimodal/transfer_report.py) · [Sealed inputs](frozen/compass_transfer.json)
+
+**The third sign transferred on quarter turns. The continuous motion hypothesis failed.** The additional 368 recordings came from 75 speakers. They had no recording in common with the earlier quarter-turn test. This was the unused end of a speaker-balanced list. The same speaker could occur in both studies. Scoring used a single frozen network at a time. Means average three independent fits on the same cases.
+
+### Through a door
+
+| Quarter-turn rule | Seed 0 / 736 | Seed 42 / 736 | Seed 3072 / 736 | Mean |
+| --- | ---: | ---: | ---: | ---: |
+| Inferred diagonals | 379 | 543 | 503 | 64.54% |
+| Inferred diagonals and sign | 692 | 729 | 718 | **96.88%** |
+| Inferred cycle reversed | 3 | 0 | 5 | 0.36% |
+| Rotate the numerical output | 718 | 711 | 688 | 95.88% |
+| Nearest center then replace | 708 | 734 | 728 | **98.28%** |
+| Ask with a recording of the target | 734 | 728 | 736 | 99.55% |
+
+The primary paired change was **+32.34 percentage points** (95% interval +30.34 to +34.38). The difference versus rotating the output was +1.00 point (−0.41 to +2.49). The difference versus replacing by a neighboring center was −1.40 points (−2.49 to −0.54). The method won the comparison with the two-coordinate version, tied within uncertainty with a simpler physical calculation, and lost to a discrete control.
+
+The original motor plane improved from 61.10% to 89.81% with the third sign. The gradient plane with that sign scored 97.06%. Supplying the written target and swapping all three coordinates scored 99.41%. Half turns were identical with and without the sign change. The earlier eleven-source network also gave 677/736 after the sign change, compared with 407/736 without it. The effect predates the additional caption training.
+
+### Between the four directions
+
+Each entry below uses the 4,416 oblique requests for each source and seed. In every row **all sixteen paths** compete. Success requires getting within eight pixels. Neighboring endpoints are about 15.6 pixels apart. The rows share simulated paths. Each source starts with a cardinal direction. Only the **requested angle** is intermediate.
+
+| Input to edit | Three-coordinate interpolation | Final motion rotated | Closed vocabulary and known directions | Mean angular error of hidden edit |
+| --- | ---: | ---: | ---: | ---: |
+| Human speech | 26.51% | 48.35% | 92.32% | 22.62° |
+| Written word | 28.96% | 52.25% | 92.72% | 19.17° |
+| Original motor forecast | 1.18% | 92.39% | 55.03% | 87.55° |
+
+For speech, leaving the third coordinate fixed scored 21.12% and rounding the angle scored 16.75%. Interpolation gained 5.39 points over leaving it fixed (4.25 to 6.51) but lost 65.81 points to the closed vocabulary (−67.27 to −64.28). Supplying the actual candidate endpoints lifted interpolation only to 27.63%, while lookup reached 99.55%. The large difference survives perfect forecasts. Reusing a subspace derived from written requests directly on motor-conditioned predictions was particularly ineffective.
+
+The successful sign flip is discrete. Multiplying one coordinate by cos(2θ) loses that coordinate at 45°. Two such edits cannot reproduce the sign change of a 90° turn. This is one mathematical limit of the tested operation. It does not prove that any specific alternative would work. Four direction names, an explicit angle, familiar scenes and a fixed simulator are far from open-ended language or real robot control.
+
+Intervals resample 92 start and utterance groups jointly across methods and seeds, 20,000 times. They do not estimate training variance or variability across independently sampled speakers. [Reproduction instructions](geometry.md#reproduction) include individual turns, controller choices, images and actual paths.
