@@ -75,6 +75,8 @@ evidence:
 	$(PYTHON) -m experiments.shared.outline_retain --offline
 	$(PYTHON) -m experiments.shared.outline_pilot verify
 	$(PYTHON) -m experiments.shared.silhouette_probe verify
+	$(PYTHON) -m experiments.shared.silhouette_cases audit
+	$(PYTHON) -m experiments.shared.silhouette_retain --offline
 	$(PYTHON) -m experiments.shared.reversal_cases verify
 	$(PYTHON) -m experiments.shared.adapt_report
 	$(PYTHON) -m experiments.shared.v2_fit verify
