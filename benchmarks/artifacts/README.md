@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-272 ZIP archives contain **122,218 files** including **612 PyTorch checkpoints**. Downloading all of them takes 16,705.8 MB. The installed files occupy 23.07 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+273 ZIP archives contain **122,698 files** including **612 PyTorch checkpoints**. Downloading all of them takes 16,778.6 MB. The installed files occupy 23.14 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -176,6 +176,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [packing-kinetic-8](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-kinetic-8.zip) | 67.7 | 375 | Single-cube to 8-cube transfer. Joint, Physical and Numeric in 1,200 matched eight-action trials including plans, observations, commands and independent replay | [SHA-256](packing-kinetic-8.json) |
 | [packing-lights](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-lights.zip) | 6.4 | 482 | 4x6 Lights Out with reversible operators, learned poses, 1,600 episodes including all decisions, intermediary light states, commands and replay checks | [SHA-256](packing-lights.json) |
 | [packing-precision](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-precision.zip) | 136.6 | 480 | 32 cubes, ten millimetres, four controllers on 400 further matched layouts, all commands, requested and scoring geometry, and independent replay | [SHA-256](packing-precision.json) |
+| [packing-recovery](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-recovery.zip) | 72.8 | 480 | 1,600 eight-cube trials after moving a cube at command 200. Assignments, displaced states, motor observations, actions and independent replay. Add packing-kinetic-8 for original episodes | [SHA-256](packing-recovery.json) |
 | [packing-supports](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-supports.zip) | 21.5 | 840 | Two support rules, 1,000 native tower starts and 400 noisy goal starts, all command sequences and playback receipts | [SHA-256](packing-supports.json) |
 | [packing-withdraw](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-withdraw.zip) | 65.8 | 240 | 400 further paired 32-cube starts, original and raised withdrawals, grading traces and replay receipts | [SHA-256](packing-withdraw.json) |
 | [paired-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paired-runs.zip) | 113.5 | 16 | Matched eight-cube runs, including action arrays, call times, goal and initial hashes | [SHA-256](paired-runs.json) |

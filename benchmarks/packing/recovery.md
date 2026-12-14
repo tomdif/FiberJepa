@@ -26,3 +26,24 @@ These are the same previously studied layouts and weights with a new interventio
 ### Validation amendment
 
 The [initial check](https://github.com/tomdif/FiberJepa/commit/74db890) assumed clipping could never lengthen the offset. It stopped after 30 of the 160 ten-episode blocks. On task 3, group 100, index 8 in the demo condition, the cube started at x = 535.929 mm, outside the helper's destination rectangle. A 150 mm y offset also moved x by 0.929 mm, for a horizontal distance of 150.00288 mm. We now check that the endpoint is in the rectangle and the distance is at most 150 mm plus the start's distance from that rectangle. The 80 mm minimum is unchanged. We restart from the beginning and compare the original 30 blocks against the rerun. Selection, motion, endpoints, scores and comparisons are unchanged. [Revised lock](recovery.json) · [Runner](../../experiments/packing/recovery.py)
+
+## Results
+
+**Joint restored the displaced cube and solved all eight placements on 400/400 trials** (95% Wilson interval 99.05% to 100%). Replaying the same originally successful actions solved 0/400. The median horizontal displacement was 140.41 mm. The shortest and longest were 84.94 and 150.72 mm. All 400 selected placements went from successful to unsuccessful at the intervention.
+
+| After command 200 | Moved a placed cube | Chosen cube returned | All eight solved | Median to first return | Mean to finish |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Joint | 400 | 400 | 400 | 141 | 412.78 |
+| Numeric | 400 | 400 | 400 | 141 | 408.46 |
+| Tape | 400 | 0 | 0 | — | 1,300.00 |
+| Joint with unmodified demo | 223 | 400 | 400 | 134.5 | 374.62 |
+
+Times count commands **after** the intervention, with timeouts charged at 1,300. The full task cost Joint an additional **84.51 commands** [80.29, 89.03] over the undisturbed runs. Its completion advantage over Tape was 100 percentage points [100, 100]. Every pair had the same sign and magnitude, so that bootstrap interval cannot quantify uncertainty outside these runs. **Numeric was 4.33 commands faster** [1.17, 7.72] with the same success count. Feedback and replanning matter. Either learned controller supplies them.
+
+On three Joint trials the cube briefly left its target again after first returning. All three recovered by the simultaneous first hit. The score allows a moving or held cube. Joint first returned in 43 to 700 commands and finished in 113 to 892.
+
+The unmodified helper actually broke an existing placement on **223 of 400** starts. Joint completed 223/223 on that subset. On the other 177 the chosen cube was already outside its target. We keep these in the demonstration total and exclude them from the verified comparison. This observation applies to the public helper in our environment with permuted identities. It does not identify which assignments the W0 evaluation used.
+
+All 1,600 action streams and interventions were replayed independently. The 30 ten-episode arrays saved before the validation correction were byte-identical to the new arrays. Every result and interval was also regenerated from the published archives.
+
+[All trials](recovery_results.csv) · [Counts by task and intervals](recovery_results.json) · [Actions, object traces and replay records](../artifacts/packing-recovery.json) · [Reproduction](../../docs/packing.md#displaced-cubes)

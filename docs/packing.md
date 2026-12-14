@@ -155,3 +155,25 @@ python -m experiments.packing.precision_report
 ```
 
 In a fresh simulation checkout with `multi-models`, run `python -m experiments.packing.precision run --workers 4` and then `python -m experiments.packing.precision replay --workers 4` before the report. To replay existing trajectories anew in a separate checkout, omit the `.replay` receipts from that copy of the downloaded data. Do not overwrite the model or the protocol hashes.
+
+## Shared motor transfer
+
+The [five-size study](../benchmarks/packing/kinetic.md) uses a single motor file from the seven-system experiment. For the eight-cube report, including the comparison with published linear and specialist trajectories, run the following commands in the packing environment. Substitute another available size in both commands to check it.
+
+```bash
+python tools/artifacts.py fetch packing-kinetic-8
+python -m experiments.packing.kinetic_report 8
+```
+
+To regenerate the original actions in a fresh checkout, follow the simulator setup above. Download the weights but omit the trial archive. Use `python tools/artifacts.py fetch multimodal-motor multimodal-motor-training` followed by `python -m experiments.packing.kinetic_study run --sizes 8 --workers 4`. Then repeat with `replay` and `proposals` in place of `run`. To replay just the released trajectories in a separate checkout use both weight archives, the recorded data and a copy without `.replay` or `.reconstructed` files. The last command checks group 42 for every task and method.
+
+## Displaced cubes
+
+Use the same environment. The [intervention](../benchmarks/packing/recovery.md#results) depends on the undisturbed eight-cube trajectories. Its report verifies the weights, source and episode hashes. No physics or external repository is needed to recalculate the summary.
+
+```bash
+python tools/artifacts.py fetch multimodal-motor multimodal-motor-training packing-kinetic-8 packing-recovery
+python -m experiments.packing.recovery_report
+```
+
+For physics replay, check out the pinned W0 source as above. Use `python -m experiments.packing.recovery replay --workers 4`. For a fresh policy execution omit `packing-recovery` in a separate checkout and run `python -m experiments.packing.recovery run --workers 4` before replay. The first 200 actions come from the original Joint trial. The intervention archive records every subsequent action, the new initial state, the selected cube and its distance to the scoring goal after every command.
