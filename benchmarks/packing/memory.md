@@ -36,3 +36,5 @@ Period 1 supplies every requested image. Period 4 supplies the initial scene and
 Replay the full action streams with the policy removed, regenerate every delivered image and recalculate priors, support estimates and object assignments. Reconstruct complete proposed bursts and intended poses independently in the first group. Only the evaluator reads actual cube positions.
 
 [Registration](memory.json) · [Observer](../../experiments/packing/object_memory.py) · [Execution and replay](../../experiments/packing/memory_study.py)
+
+[Stability study with 240 fits](height.md#fresh-results) · [Inspect the model](../../fiberjepa/attachment.py)
