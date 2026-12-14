@@ -67,3 +67,18 @@ W0's column is computed from the author's [public log](https://github.com/Skalvv
 All **3,164,765 commands** in these 2,000 runs were independently replayed without the controller. Every initial observation, goal, terminal observation, first hit and episode length matched. The [next study](dense.md) uses fresh layouts and checks the hand and the blocks after release.
 
 [Episode data](cube16.csv) · [Per-task and per-seed results](cube16.json) · [Upstream counts](reference.json) · [Download all actions](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-16.zip) · [Checksums](../artifacts/packing-16.json) · [Reproduce](../../docs/packing.md)
+
+## Twelve-cube results
+
+The same controller reached simultaneous placement on **400 of 400** starts. Its earlier basic version solved 389. The difference is +2.75 points (paired interval +1.25 to +4.50). All three other responses with the new planner also reached 400. Over these 400 starts, GripJEPA used fewer commands than its basic version every time. The mean saving was 546.19 commands (+522.93 to +571.88). The difference from affine feedback was much smaller at 3.73 commands (+1.93 to +5.94).
+
+| Response with new planner | Success | Mean commands | Missed grasps |
+| --- | ---: | ---: | ---: |
+| GripJEPA | 400 / 400 | 884.39 | 0 |
+| Affine | 400 / 400 | 888.12 | 3 |
+| Physical prediction | 400 / 400 | 886.10 | 0 |
+| Static gain | 400 / 400 | 979.87 | 0 |
+
+The [upstream twelve-cube evaluation](https://github.com/Skalvv12/w0/blob/bc42ea1298456a30eeb7e9664aea786e4ac87869/results/zeroshot_8c_on_cube_12_custom_8seed.json) reports 248 of 400 overall and 172 of 320 on full scrambles. The comparison limits above apply. We independently replayed all 2,027,629 actions from our five controllers.
+
+[Episode data](cube12.csv) · [Per-task and per-seed results](cube12.json) · [Action archive](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-12.zip) · [Checksums](../artifacts/packing-12.json)
