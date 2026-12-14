@@ -10,7 +10,7 @@ This plan follows the development pilot and the earlier forecast benchmarks. The
 
 **The primary comparison failed.** With the combined decision rule, long-distance practice and slot differences solved **143/256** held-out starts. The parent solved **167/256**. That is −9.38 percentage points with a 95% matched interval of −15.23 to −3.52. The new policy gained 27 starts and lost 51. Simply repeating the original training gave 181 successes.
 
-**The same trained weights did much better when we took the actions they proposed directly.** This was a secondary comparison among six rules. It needs a separate replication. We keep the original primary comparison above.
+**The same trained weights did much better when we took the actions they proposed directly.** This was a secondary comparison among six rules. We reserved [new episodes for replication](reach.md). We keep the original primary comparison above.
 
 | Fit, test starts | Combined / 256 | Direct inverse / 256 | Repeat mean / 256 | Image score / 256 | Fixed mean / 256 |
 | --- | ---: | ---: | ---: | ---: | ---: |
