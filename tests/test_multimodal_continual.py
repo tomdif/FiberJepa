@@ -103,6 +103,15 @@ def test_first_order_protection_and_unused_parameters():
     assert l.grad.sum() > 0 and r.grad.sum() < 0 and h.grad is None
 
 
+def test_install_preserves_convolution_strides():
+    w = torch.nn.Parameter(torch.zeros(8, 3, 5, 5).to(memory_format=torch.channels_last))
+    g = torch.arange(w.numel(), dtype=torch.float32).view_as(w)
+    w.grad = g.clone(memory_format=torch.channels_last)
+    c.install([w], [None], True)
+    assert w.grad.stride() == w.stride()
+    torch.testing.assert_close(w.grad, g / g.norm())
+
+
 def environment(tmp_path):
     file = tmp_path / "shear" / "train.npz"
     store(file, **shear.generate(32, 17))

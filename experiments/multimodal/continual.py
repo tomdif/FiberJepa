@@ -73,7 +73,10 @@ def install(params, old, project):
 
     merged, stats = combine(flat(1), flat(2), project)
     for (p, _, _), v in zip(live, merged.split([q[0].numel() for q in live]), strict=True):
-        p.grad = v.view_as(p)
+        # The fused CUDA optimizer needs the same per-parameter memory
+        # format as the weights. Convolution kernels use channels-last.
+        weight = v.view_as(p)
+        p.grad = weight if weight.stride() == p.stride() else torch.empty_like(p).copy_(weight)
     return stats
 
 
