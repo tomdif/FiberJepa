@@ -85,7 +85,7 @@ def intervals(x):
 def study(which, index):
     fits = tables.NAMES[which]
     frozen = audit.record(freeze.ROOT / (which + ".json"))
-    order = {"refinement": "refinement", "continual": "continual"}.get(which, "train")
+    order = which if which in ("refinement", "continual", "practice") else "train"
     records = frozen.get("models", frozen)
     ensure(tuple(records) == fits, "Missing or reordered models")
     rows = []

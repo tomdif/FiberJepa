@@ -310,6 +310,37 @@ class FiberJEPA(nn.Module):
             self.observe(inputs, check=kwargs.get("check", True)), requests, plan, **kwargs
         )
 
+    def inverse(
+        self,
+        memory: Memory,
+        goal: Memory,
+        requests: Sequence[Request],
+        *,
+        slot_differences: bool = True,
+        check: bool = True,
+    ) -> Forecast:
+        """Given a desired observation, estimate what could lead to it.
+
+        The goal is independently encoded, can use other sensors, and never
+        supplies physical anchors, channel masks or history to the decoder.
+        Append the differences between corresponding slots to the context
+        only for this inverse query. No new learned weights or task labels.
+        This is separate from forecasting the effect of an issued plan.
+        """
+        if not requests or any(type(h) is not int or h <= 0 for _, h in requests):
+            raise ValueError("Inverse queries require positive horizons")
+        if (
+            goal.slots.shape != memory.slots.shape
+            or goal.slots.device != memory.slots.device
+            or type(slot_differences) is not bool
+        ):
+            raise ValueError("Use paired scene and goal memories")
+        cue = self.encoder.embed(goal)
+        if slot_differences:
+            difference = goal.slots - memory.slots
+            memory = memory._replace(slots=torch.cat((memory.slots, difference), dim=1))
+        return self.predict(memory, requests, cue=cue, check=check)
+
     def candidates(
         self,
         memory: Memory,
