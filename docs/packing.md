@@ -257,3 +257,26 @@ python -m experiments.packing.seam_report
 ```
 
 To replay the recorded commands, fetch `multimodal-motor`, follow the simulator and renderer setup above, and run `python -m experiments.packing.seam_study replay --workers 4`. That step checks optical estimates on every scan and action generation on group 42. Use `python -m experiments.packing.seam_contact` to audit the four-way failure, including a comparison of ordinary and single-substep runs. Use `python -m experiments.packing.seam_pilot --workers 4` for the 23 previously known timeouts. To run the 400 new starts with fresh actions, use a clean checkout with the motor weights alone. Run `python -m experiments.packing.seam_study run --workers 4` before replay.
+## Cross-camera switches
+
+The [event test](../benchmarks/packing/sensors.md#results) uses two independently fitted optical sensors. The public files contain their fitted pixels, sign tables, training votes, held-out votes, contact positions, evaluation references and hashes. Verify the complete rank and action results without MuJoCo, CUDA or the source images in the packing environment.
+
+```bash
+python tools/artifacts.py fetch packing-lights packing-sensors
+python -m experiments.packing.event_fit
+python -m experiments.packing.event_report
+python -m experiments.packing.event_errors
+```
+
+In `sensors_results.csv` each method has 1,835 comparisons. Columns `a` and `b` are event row indices in the source archive. Bit `j` in the unsigned integers `required` and `predicted` marks press `j` in the evaluation order. The ordering used in the prediction comes from nearest wrist centers. Only the evaluator converts the plan to numerical reference order.
+
+To regenerate the pixels use [the source play log](https://rail.eecs.berkeley.edu/datasets/ogbench/puzzle-4x6-play-v0.npz) in `sources/board/`. Its SHA-256 is `8d3de9cad77874484367d492540baac385cb487cf94b2649547770bf7d0b6c9f`. Use the pinned Linux rendering environment with EGL described above. Byte-exact RGB checks can depend on the GPU and graphics driver. To check in place, keep the published sensor archive. To refit in a fresh directory, fetch only `packing-lights` and use the same commands.
+
+```bash
+python -m experiments.packing.event_frames extract a b dev_a dev_b
+python -m experiments.packing.event_fit --fit
+python -m experiments.packing.event_capture development
+python -m experiments.packing.event_capture test
+python -m experiments.packing.event_report
+python -m experiments.packing.event_errors
+```

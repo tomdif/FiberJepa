@@ -22,6 +22,8 @@ fiber-jepa predict examples/forecast.json --compact
 
 [Reach image goals with two cameras](benchmarks/packing/seams.md#fresh-results) · [Keep all 32 placements within a centimetre](benchmarks/packing/parking.md#results) · [Time an eight-action plan](benchmarks/packing/kinetic.md#eight-action-planner-latency) · [Solve every Lights Out board difference](benchmarks/packing/distance.md#results)
 
+**[Can two cameras learn the same commands from different games?](benchmarks/packing/sensors.md#results)** In a separate structured model, each press becomes one coordinate. Squared Euclidean distance counts the fewest presses connecting two boards. Given wrist locations and event times, carrying visual evidence through each action raised exact cross-camera plans from 1,102 to 1,820 out of 1,835. This offline switch test assumes independent, reversible effects.
+
 ## How the visual controller plans
 
 The visual controllers below are earlier, separate models. A robot can reach the same point by taking many paths. In a pushing task, one path misses the object, one slides it, and another spins it. Fiber-JEPA learns how a control moves the part of the scene the robot can influence directly. It uses that response to construct plans, then predicts what else will move along each path.

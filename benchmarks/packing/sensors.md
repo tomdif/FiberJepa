@@ -53,3 +53,26 @@ Use the complete episodes 400–527. Give even episodes to A and the next odd ep
 Also test each sensor against independently specified numerical goals. Count correct absolute boards, wrist classification errors, action sets, shortest lengths and optimal first moves. Include a deliberately mismatched contact order. Compare Carry against First and Pair as secondary tests. A gain against Single need not mean new evidence improves over dead reckoning. All of these are offline tests. The procedures do not advance the physics or try to press a target button.
 
 [Optical fit](../../fiberjepa/switch_vision.py) · [Causal update](../../fiberjepa/event_history.py) · [Training checksums and alignment](sensors_fit.json) · [Held-out lock](sensors.json) · [Renderer](../../experiments/packing/event_frames.py) · [Test streams](../../experiments/packing/event_capture.py)
+## Results
+
+**1,820 of 1,835 complete solutions were correct** from one rig's board to the other. Carry improved over a single snapshot in all 64 pairs of held-out games. Giving each pair equal weight, the gain was **39.14 percentage points** [36.99, 41.25]. The solution must take one entire board to the other with the minimum number of presses. Many wrong solutions would still start with a useful first move.
+
+| Evidence after each press | Exact sets | Mean across pairs | Optimal first action | Correct length | Perfect pairs of games |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Carry | 1,820 | 99.18% | 1,832 | 1,825 | 51 |
+| Current event pair | 1,561 | 85.06% | 1,746 | 1,618 | 0 |
+| First picture, then wrist alone | 1,485 | 80.92% | 1,740 | 1,561 | 46 |
+| Single picture | 1,102 | 60.04% | 1,533 | 1,219 | 0 |
+| Last visible value | 677 | 36.89% | 1,336 | 875 | 0 |
+| Accumulate with no update | 2 | 0.11% | 911 | 218 | 0 |
+| Carry with incorrect actions | 0 | 0% | 892 | 226 | 0 |
+
+An observation is a synchronized pair of pictures on each side. Relative to using only the current event pair, history added 14.13 points [12.81, 15.41]. Relative to propagating only the first picture, continued observation added 18.26 [10.84, 26.35]. With the correct action histories but the wrong correspondence between rigs, **0/1,835** complete answers were correct. This task rewards matching the **effect of an action** across sensors.
+
+All 1,845 contacts on A and 1,862 on B were assigned correctly. None of the evaluated configurations matched the training or development comparison set. With a numerical goal, A returned 1,827 correct sets out of the same 1,835 cases and B returned 1,828. On the full unpaired streams the post-contact board was exact 1,837/1,845 times on A and 1,855/1,862 times on B. A simple sign update sufficed once enough evidence arrived. There is no comparison to another neural JEPA on this new test.
+
+### Fifteen wrong solutions
+
+All 15 errors occurred on the **first two events** of an episode, 13 on the first and two on the second. Across the two sensors these errors involved 17 mistaken light values. Nine were ties with no net vote. A sign error before inversion can change many coordinates after it. The 15 errors together produced 161 extra or missing presses in the proposed sets. They were retained in every table. [Detailed errors](sensors_misses.json) · [Diagnostic code](../../experiments/packing/event_errors.py)
+
+[All 12,845 decisions](sensors_results.csv) · [All streams, intervals and comparisons](sensors_results.json) · [Sensor files and votes](../artifacts/packing-sensors.json) · [Rebuild the test](../../docs/packing.md#cross-camera-switches)
