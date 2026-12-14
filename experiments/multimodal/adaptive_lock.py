@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import math
+from dataclasses import asdict, replace
 
 import numpy as np
 import torch
@@ -129,7 +130,8 @@ def verify(name, base, m, receipt, *, implementation=CODE):
         if k not in ("count", "sha256", "config"):
             ensure(child.info[k] == v, "Modified ancestry")
     ensure(
-        child.info["config"] == dict(base.info["config"], refinement="adaptive"), "Configuration"
+        child.info["config"] == asdict(replace(base.model.config, refinement="adaptive")),
+        "Configuration",
     )
     state = child.model.state_dict()
     earlier = base.model.state_dict()
