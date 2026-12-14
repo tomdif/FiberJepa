@@ -1,0 +1,94 @@
+{
+  "runtime": "2.8.0+cu128",
+  "parameters": 1135776,
+  "tensors": 163,
+  "steps": 24,
+  "rows_per_step": 32,
+  "batches": 48,
+  "examples_per_batch": 16,
+  "sources": {
+    "speech": "62843c35d659f9acf1bde84cea2db86466f2f72aeb2bc07a390915506244ab49",
+    "shear": "cc086f066ddcaf74910232dab57bc21b60fa9a3836e5d8c18b55c6344814f088",
+    "wisdm": "5d587d00395fa0d48f86826a2fb817f10522d2874847672ddc8694eb6e0c90e9",
+    "soundact": "5ea37c5c10e3e12bb76e53675ce4fdf70f996102a89d5408672aae5cbb7fca60",
+    "cria": "154cd80a15bd7fb4b95d89134da21492c15ea893817ace3b4e6eacc9bda4422e"
+  },
+  "mixed_steps": 19,
+  "combinations": {
+    "cria + cria": 1,
+    "cria + shear": 1,
+    "cria + soundact": 1,
+    "cria + speech": 2,
+    "cria + wisdm": 2,
+    "shear + soundact": 1,
+    "shear + speech": 5,
+    "shear + wisdm": 1,
+    "soundact + soundact": 1,
+    "soundact + speech": 3,
+    "soundact + wisdm": 1,
+    "speech + speech": 2,
+    "speech + wisdm": 2,
+    "wisdm + wisdm": 1
+  },
+  "clipped_steps": 23,
+  "gradient_max": 37.03409194946289,
+  "loss": {
+    "speech": {
+      "steps": 16,
+      "window": 8,
+      "first": 6.119442164897919,
+      "last": 5.7150081396102905
+    },
+    "shear": {
+      "steps": 8,
+      "window": 4,
+      "first": 4.409382700920105,
+      "last": 4.356297135353088
+    },
+    "wisdm": {
+      "steps": 8,
+      "window": 4,
+      "first": 5.813456892967224,
+      "last": 5.2819870710372925
+    },
+    "soundact": {
+      "steps": 8,
+      "window": 4,
+      "first": 3.9592851996421814,
+      "last": 3.941169500350952
+    },
+    "cria": {
+      "steps": 8,
+      "window": 4,
+      "first": 3.844829738140106,
+      "last": 3.788665235042572
+    }
+  },
+  "runs": {
+    "serial75": {
+      "weights": "2539710fffa369d636781a780d46d4cff608de5854476d3af0cd71dfbd514ab3",
+      "log": "aadaa792fd2c492451a0a63aa408c33d39ad5ea33d0b6c2a649609fd312d736f",
+      "tensors": "c752420aeac667f7a2f8cba8b04ba914844813e33a74ee9344558fd317387538",
+      "steps_by_worker_count": {
+        "1": 24
+      }
+    },
+    "gloo75": {
+      "weights": "cb1bff1e58aff403a6c05b12b5d0da95eb1b8123804c440035bd59273b4e862b",
+      "log": "b2fad79c411caa2e2737b879f7aaa0671c9d096cca04b23af2112dc7d5f1dad1",
+      "tensors": "c752420aeac667f7a2f8cba8b04ba914844813e33a74ee9344558fd317387538",
+      "steps_by_worker_count": {
+        "2": 24
+      }
+    },
+    "restart75": {
+      "weights": "6a57d7697bd44311ab4969358e2349a4f967c9c5fc9a84a588265f59761b24cf",
+      "log": "a3e44c3da235f501ebaa63ed1740610e93eb6c975d7ef8c9739fb2e9f2d6e7b9",
+      "tensors": "c752420aeac667f7a2f8cba8b04ba914844813e33a74ee9344558fd317387538",
+      "steps_by_worker_count": {
+        "1": 12,
+        "2": 12
+      }
+    }
+  }
+}

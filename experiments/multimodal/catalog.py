@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 
-from . import audit, freeze, protocol, tables
+from . import audit, freeze, parallel_check, protocol, tables
 from .robot_data import ensure
 
 # Only completed studies belong here. A fit can be registered before reporting.
@@ -131,6 +131,7 @@ def study(which, index):
 def main():
     protocol.check()
     index = inventory()
+    parallel_check.verify(index)
     fits = sum(study(w, index) for w in RELEASED)
     for name, r in audit.record(tables.FOLDER / "external.json")["models"].items():
         ensure(

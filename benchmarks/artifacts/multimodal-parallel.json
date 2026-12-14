@@ -1,0 +1,61 @@
+{
+  "title": "CPU training check on five shared sources. Short serial, two-worker and two-to-one recovery fits with all individual batch losses and weights",
+  "tag": "research-v1",
+  "asset": "multimodal-parallel.zip",
+  "sha256": "3605a7b76f5f550b1ccf25eecff0003a140a3ab4ef5c1cab3961bf8080099f03",
+  "bytes": 12650889,
+  "expanded_bytes": 13823682,
+  "files": {
+    "models/multimodal/gloo75.pt": {
+      "sha256": "cb1bff1e58aff403a6c05b12b5d0da95eb1b8123804c440035bd59273b4e862b",
+      "bytes": 4592080,
+      "fit": {
+        "seed": 0,
+        "step": 23,
+        "steps": 24,
+        "variant": "fiber",
+        "count": 1135776,
+        "bs": 16,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/restart75.pt": {
+      "sha256": "6a57d7697bd44311ab4969358e2349a4f967c9c5fc9a84a588265f59761b24cf",
+      "bytes": 4597899,
+      "fit": {
+        "seed": 0,
+        "step": 23,
+        "steps": 24,
+        "variant": "fiber",
+        "count": 1135776,
+        "bs": 16,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/serial75.pt": {
+      "sha256": "2539710fffa369d636781a780d46d4cff608de5854476d3af0cd71dfbd514ab3",
+      "bytes": 4597730,
+      "fit": {
+        "seed": 0,
+        "step": 23,
+        "steps": 24,
+        "variant": "fiber",
+        "count": 1135776,
+        "bs": 16,
+        "lr": 0.0004
+      }
+    },
+    "results/multimodal/train/gloo75.json": {
+      "sha256": "b2fad79c411caa2e2737b879f7aaa0671c9d096cca04b23af2112dc7d5f1dad1",
+      "bytes": 11991
+    },
+    "results/multimodal/train/restart75.json": {
+      "sha256": "a3e44c3da235f501ebaa63ed1740610e93eb6c975d7ef8c9739fb2e9f2d6e7b9",
+      "bytes": 11991
+    },
+    "results/multimodal/train/serial75.json": {
+      "sha256": "aadaa792fd2c492451a0a63aa408c33d39ad5ea33d0b6c2a649609fd312d736f",
+      "bytes": 11991
+    }
+  }
+}

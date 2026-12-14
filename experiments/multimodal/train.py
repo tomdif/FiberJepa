@@ -96,7 +96,11 @@ def metadata(a, ds, config, device):
     )
 
 
-def fit(a):
+def fit(a, *, replicas=None):
+    leader = replicas is None or replicas.leader
+    count_per_step = 1 if replicas is None else replicas.count
+    if replicas is None and int(os.environ.get("WORLD_SIZE", "1")) > 1:
+        raise ValueError("Use experiments.multimodal.distributed for multi-process training")
     ensure(
         a.steps >= 1
         and a.batch >= 2
@@ -141,6 +145,8 @@ def fit(a):
         coordinates=a.coordinates,
     )
     spec = metadata(a, sets, config, device)
+    if replicas is not None:
+        replicas.configure(spec, a, sets)
     model = FiberJEPA(config).train().to(device)
     for conv in (model.encoder.sensors.rgb, model.encoder.sensors.audio):
         conv.to(memory_format=torch.channels_last)
@@ -180,31 +186,36 @@ def fit(a):
         ensure(start == len(rows) and 0 < start <= a.steps, "Inconsistent recovery")
         print("Recovered", start, flush=True)
         del snapshot
+    if replicas is not None:
+        replicas.verify_model(model, start, restart if a.resume else None)
     g = torch.Generator(device=device)
-    plan = order(a.seed, a.steps, list(sets))
+    plan = order(a.seed, a.steps * count_per_step, list(sets))
     origin = time.perf_counter()
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
     for i in range(start, a.steps):
-        source, secondary = plan[i]
-        g.manual_seed((a.seed * 10000019 + 971431 + i) % (2**63 - 1))
+        source, secondary = plan[i * count_per_step]
         lr = schedule(i, a.steps, a.lr)
         for group in optimizer.param_groups:
             group["lr"] = lr
         optimizer.zero_grad(set_to_none=True)
-        with torch.autocast(
-            device_type=device.type, dtype=torch.bfloat16, enabled=a.precision == "bf16"
-        ):
-            loss, metrics = objective.batch_loss(
-                model,
-                sets[source],
-                a.batch,
-                g,
-                secondary=secondary,
-                aggregate_only=a.aggregate_only,
-                reciprocal=a.reciprocal,
-            )
-        loss.backward()
+        if replicas is not None:
+            metrics = replicas.backward(model, sets, plan, i, g, a)
+        else:
+            g.manual_seed((a.seed * 10000019 + 971431 + i) % (2**63 - 1))
+            with torch.autocast(
+                device_type=device.type, dtype=torch.bfloat16, enabled=a.precision == "bf16"
+            ):
+                loss, metrics = objective.batch_loss(
+                    model,
+                    sets[source],
+                    a.batch,
+                    g,
+                    secondary=secondary,
+                    aggregate_only=a.aggregate_only,
+                    reciprocal=a.reciprocal,
+                )
+            loss.backward()
         norm = torch.nn.utils.clip_grad_norm_(
             model.parameters(), max_norm=a.clip, error_if_nonfinite=True
         )
@@ -234,11 +245,13 @@ def fit(a):
         )
         if probe:
             row["relative_update"] = ratio
+        if replicas is not None:
+            row.update(replicas.description(plan, i))
         rows.append(row)
-        if step % a.report == 0 or step == a.steps or step in (1, 16):
+        if leader and (step % a.report == 0 or step == a.steps or step in (1, 16)):
             recent = rows[max(start, step - a.report) :]
             elapsed = time.perf_counter() - origin
-            speed = (step - start) * a.batch / max(elapsed, 1e-5)
+            speed = (step - start) * a.batch * count_per_step / max(elapsed, 1e-5)
             peak = torch.cuda.max_memory_allocated(device) / 2**30 if device.type == "cuda" else 0
             print(
                 "step",
@@ -255,7 +268,7 @@ def fit(a):
                 round(peak, 3),
                 flush=True,
             )
-        if step % a.save == 0 or step == a.stop:
+        if leader and (step % a.save == 0 or step == a.stop):
             store(
                 restart,
                 dict(
@@ -267,7 +280,13 @@ def fit(a):
                 ),
             )
         if step == a.stop and step < a.steps:
+            if replicas is not None:
+                replicas.verify_model(model, step)
             print("Stopped at requested training boundary", step, flush=True)
+            return
+    if replicas is not None:
+        replicas.verify_model(model, a.steps)
+        if not leader:
             return
     weights = {k: v.detach().cpu().contiguous() for k, v in model.state_dict().items()}
     ensure(all(torch.isfinite(v).all() for v in weights.values()), "Invalid final weights")
