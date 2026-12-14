@@ -1,0 +1,100 @@
+{
+  "registration": "8917ffefce630281dca2ef65f981058d1e017d1f5a96c1071e25af9ccb39dc01",
+  "image_probe": {
+    "full": 29.38505424060874,
+    "pair": 31.472391869883044,
+    "difference": -2.0873376292743067,
+    "ci95": [
+      -2.430027448226421,
+      -1.6957393109103875
+    ]
+  },
+  "audio_to_rgb": {
+    "missing": "text",
+    "method": "predict",
+    "source": "audio",
+    "target": "rgb",
+    "subset": "recordings",
+    "seed": "mean",
+    "full": 0.8787697223886557,
+    "pair": 0.8521403368617269,
+    "n": 25035,
+    "units": 5000,
+    "equal": false,
+    "strata": 1,
+    "difference": 0.02662938552693006,
+    "ci95": [
+      -0.07589382454242131,
+      0.13177861193195556
+    ],
+    "higher": 351,
+    "lower": 326,
+    "ties": 4323
+  },
+  "text_to_audio": {
+    "missing": "rgb",
+    "method": "predict",
+    "source": "text",
+    "target": "audio",
+    "subset": "recordings",
+    "seed": "mean",
+    "full": 70.83949137873643,
+    "pair": 91.32148325677386,
+    "n": 25035,
+    "units": 5000,
+    "equal": false,
+    "strata": 1,
+    "difference": -20.48199187803793,
+    "ci95": [
+      -20.88028541872503,
+      -20.07240885456104
+    ],
+    "higher": 154,
+    "lower": 4454,
+    "ties": 392
+  },
+  "flickr_audio_to_rgb": {
+    "missing": "text",
+    "method": "predict",
+    "source": "audio",
+    "target": "rgb",
+    "subset": "recordings",
+    "seed": "mean",
+    "full": 1.1866666666666665,
+    "pair": 0.98,
+    "n": 5000,
+    "units": 1000,
+    "equal": false,
+    "strata": 1,
+    "difference": 0.2066666666666668,
+    "ci95": [
+      -0.040000000000000105,
+      0.4599999999999993
+    ],
+    "higher": 84,
+    "lower": 73,
+    "ties": 843
+  },
+  "flickr_text_to_audio": {
+    "missing": "rgb",
+    "method": "predict",
+    "source": "text",
+    "target": "audio",
+    "subset": "recordings",
+    "seed": "mean",
+    "full": 73.36,
+    "pair": 93.04,
+    "n": 5000,
+    "units": 1000,
+    "equal": false,
+    "strata": 1,
+    "difference": -19.680000000000085,
+    "ci95": [
+      -20.566666666666766,
+      -18.786666666666697
+    ],
+    "higher": 23,
+    "lower": 888,
+    "ties": 89
+  }
+}

@@ -70,3 +70,31 @@ python -m pytest -q tests/test_association.py tests/test_describe.py
 python -m experiments.multimodal.association_eval \
   models/multimodal/unified_s0.pt models/multimodal/shared12_s0.pt
 ```
+
+## Results
+
+The primary model found the right written sentence for **57.05%** of Flickr queries with a picture and two recordings. Adding the two scores gave 49.92%. The paired advantage was +7.13 points (95% interval +5.75 to +8.50). The model exceeded the single-input ceiling by 7.05 points (+5.21 to +8.88). The identity of the picture had to matter because both pictures received the same two choices.
+
+There were 499 disjoint picture pairs and 4,990 queries for each target. The gallery contained all 5,000 rows. The fixed `shared12_s0` identified the correct audio partner 73.39% of the time. Both photographs in a trial received a correct written result only 32.46% of the time. Picking the right partner remains an important source of error.
+
+| Inference rule | Two voices → writing | Two written options → voice |
+| --- | ---: | ---: |
+| Picture only | 0.62% | 0.38% |
+| Options only | 42.02% | 41.88% |
+| Add scores | 49.92% | 38.92% |
+| Concatenate histories | 10.78% | 7.29% |
+| Forward selection | 56.59% | 59.30% |
+| Reverse selection | 57.13% | 59.30% |
+| Observed cosine selection | 56.59% | 58.62% |
+| **Reciprocal selection** | **57.05%** | **59.22%** |
+| Supply the right partner | 76.27% | 73.45% |
+| Supply the wrong partner | 0.00% | 0.00% |
+
+Selection matters more here than the particular choice of score. For the primary query, the reciprocal advantage over observed cosine was 0.46 points (−0.10 to +1.04). Reverse selection scored slightly higher. The data do not establish that both directions of prediction are necessary.
+
+[Every model, rule, partner test and interval](scores/association/continual_flickr.json) · [Development](scores/association/continual_dev.json) · [Download](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-association.zip) · [Checksums](../artifacts/multimodal-association.json)
+
+```bash
+python tools/artifacts.py fetch multimodal-association-preview multimodal-association
+python -m experiments.multimodal.association_report continual
+```

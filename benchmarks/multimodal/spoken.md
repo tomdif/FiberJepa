@@ -48,3 +48,27 @@ python -m pytest -q tests/test_multimodal_utterance.py
 ```
 
 The two teams' data are available from [MIT](https://sls.csail.mit.edu/downloads/placesaudio/downloads.cgi) and [COCO](https://cocodataset.org/#download). The code checks the SHA-256 of each source before reading it and compares the output to the archived manifest. FFT libraries, image codecs and numerical differences can change the resulting digests.
+
+## Results
+
+**The model is much better at finding the words in a recording than finding the corresponding picture.** The same `shared12_s0` made every prediction below on 5,000 held-out photographs and 25,035 human descriptions. A hit at one means the first retrieved item was acceptable. The model never generates the sentence or the image.
+
+| Query → target | Recall at 1 | At 5 | At 10 |
+| --- | ---: | ---: | ---: |
+| Voice → photo | 0.80% | 3.47% | 6.08% |
+| Photo → voice | 0.82% | 3.90% | 7.06% |
+| Writing → photo | 1.41% | 6.02% | 10.30% |
+| Photo → writing | 1.23% | 5.54% | 9.58% |
+| Voice → writing | 70.98% | 88.74% | 92.33% |
+| Writing → voice | 70.96% | 89.08% | 92.73% |
+
+With both a photo and its spoken description available, finding the right written sentence improved from 70.98% to **74.22%**. The paired difference was +3.24 points (95% interval +2.81 to +3.67). Supplying a different photo reduced the result to 62.39%. A picture can help disambiguate the words. Supplying a photograph alongside writing slightly reduced writing-to-recording retrieval by 0.26 points (−0.48 to −0.04). Giving both speech and text when retrieving photographs produced 1.30%, an inconclusive −0.10 points versus text alone.
+
+On the 23,498 queries whose normalized sentences were absent from training, voice-to-photo recall at one was 0.79% and voice-to-text was 71.04%. The gallery retained all familiar items. The [matched training comparisons](teaching.md#held-out-object-probe) show that a third input helping at prediction time can coexist with a cost from including that input in training. See the [retention results](continuation.md#results) for the cost of the captions-only fit.
+
+[Every model and query](scores/spoken/val.csv) · [Paired differences](scores/spoken/val_paired.json) · [Three fits](scores/spoken/val_seeds.csv) · [Rank archive](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-spoken.zip) · [Checksums](../artifacts/multimodal-spoken.json)
+
+```bash
+python tools/artifacts.py fetch multimodal-spoken
+python -m experiments.multimodal.spoken_report --split val
+```

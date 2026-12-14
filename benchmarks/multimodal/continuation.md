@@ -60,3 +60,73 @@ For paired changes in the number of inputs, keep the definition of a correct ans
 python -m experiments.multimodal.spoken_keys
 python -m pytest -q tests/test_multimodal_spoken_eval.py tests/test_multimodal_spoken_report.py
 ```
+
+## Results
+
+**Keeping the old tasks in training made the biggest difference to retention.** With only caption updates, choosing the correct room path dropped from 1,006 of 1,024 decisions to 100. With rehearsal and projection it remained 1,006. Adding the gradients directly gave 1,007. These are separate final checkpoints, each evaluated on every task. The seed-zero comparison below uses an identical parent and the same draws from the new collection.
+
+| Held-out measure | Parent | Caption updates only | Rehearsal, sum | Rehearsal, projection |
+| --- | ---: | ---: | ---: | ---: |
+| Spoken path choice | 98.24% | 9.77% | 98.34% | 98.24% |
+| All four choices at a start | 96.09% | 0.00% | 95.70% | 95.31% |
+| Isolated spoken word | 93.54% | 28.84% | 95.06% | 95.03% |
+| LIBERO, 32 familiar descriptions | 95.47% | 3.28% | 95.16% | 95.00% |
+| LIBERO, eight new descriptions | 40.22% | 7.07% | 23.68% | 21.12% |
+| LIBERO, new tasks among all 40 | 1.86% | 2.41% | 2.64% | 2.72% |
+| Cart order | 74.40% | 62.76% | 74.84% | 74.79% |
+| Cart position RMSE, mm ↓ | 10.72 | 23.81 | 10.28 | 10.27 |
+| DROID translation, cm ↓ | 6.55 | 11.41 | 6.42 | 6.43 |
+| SoundAct translation, cm ↓ | 3.70 | 15.13 | 3.57 | 3.51 |
+| CRIA translation with setpoints, cm ↓ | 0.688 | 1.619 | 0.631 | 0.633 |
+| CRIA, passive, cm ↓ | 0.916 | 3.048 | 0.813 | 0.807 |
+| Phone activity | 17.25% | 5.78% | 18.35% | 17.25% |
+
+The room score is a controlled choice with one of four familiar spoken words, an image and position, and eight candidate paths. All four at a start means both door positions and both directions. The LIBERO tests measure instruction retrieval from recorded observations. Each physical translation estimate uses four windows per episode at horizon eight. [Definitions and original baselines](results.md)
+
+The projection model improved DROID by 0.123 cm (paired 95% interval 0.065 to 0.185 cm), cart RMSE by 0.444 mm (0.346 to 0.541) and isolated word recognition by 1.49 points (0.91 to 2.11). It still trailed the separate position regression on DROID and CRIA. Its eight-way LIBERO transfer **fell 19.10 points** (14.91 to 23.37 points lost). Seeing all 40 labels exposed poor transfer in both the parent and the new model. The 0.85 point change in that test has an interval from −0.31 to +2.02. A correct familiar instruction does not imply recognition of a new one.
+
+Projection made little difference to most of these comparisons. Relative to projection, summing improved the point estimate for DROID by 0.008 cm (interval −0.010 to +0.025) and familiar instruction retrieval by 0.16 points (−0.63 to +0.94). The [new-only fit](scores/spoken/val.csv) itself learned more of the new task. For example, top-one speech-to-photo recall was 1.88% with only caption updates and 0.80% with the projected update. These retention results establish a tradeoff. The rehearsal conditions also perform more computation. A comparison to the parent includes both new data and additional practice on old data.
+
+### Repeated fits
+
+| Mean across seeds 0, 42 and 3072 | Parent | With rehearsal and projection |
+| --- | ---: | ---: |
+| Spoken path choice | 98.34% | 98.40% |
+| All four choices at a start | 95.83% | 95.83% |
+| Spoken word | 93.35% | 94.88% |
+| LIBERO, familiar | 95.89% | 95.89% |
+| LIBERO, eight new descriptions | 37.24% | 28.39% |
+| LIBERO, new tasks among all 40 | 3.47% | 2.33% |
+| DROID translation, cm ↓ | 6.54 | 6.44 |
+| SoundAct translation, cm ↓ | 3.70 | 3.34 |
+| CRIA translation with setpoints, cm ↓ | 0.697 | 0.651 |
+
+The control variants have only one seed. The three projected repeats share their evaluation panels. This table averages metrics with equal weight across fits. It never combines predictions.
+
+### Optimization record
+
+Every fit completed all 26,624 updates. Below are averages of the new-data loss over the first and final 512 batches. For the bridge, the loss omits several terms. Because the new-only run has no rehearsal gradient, its gradient angle is undefined. Other rows count negative inner products before projection. The last two columns are percentages of the parameter norm, sampled at 418 updates per run.
+
+| Fit | Early loss | Final loss | Conflicting steps | Median update | Max sampled |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Projected, seed 0 | 8.688 | 3.649 | 10,660 | 0.03243% | 0.06248% |
+| Projected, seed 42 | 8.751 | 3.621 | 10,830 | 0.03313% | 0.06061% |
+| Projected, seed 3072 | 8.832 | 3.561 | 10,328 | 0.03296% | 0.06071% |
+| Sum | 8.675 | 3.646 | 10,772 | 0.03268% | 0.06294% |
+| New only | 8.468 | 2.883 | — | 0.03118% | 0.05747% |
+| Bridge | 7.107 | 2.379 | 10,590 | 0.03248% | 0.06288% |
+
+The training record shows completion for these seeds, widths and budgets. The frequency of gradient conflict alone is a poor guide to whether projection will beat summing.
+
+### Evidence and replay
+
+[All tasks](scores/continual.csv) · [Three seeds](scores/continual_seeds.json) · [Paired with parent](scores/paired/shared12_s0_vs_unified_s0.json) · [Sum comparison](scores/paired/shared12_sum_vs_shared12_s0.json) · [New data only](scores/paired/shared12_new_vs_shared12_s0.json) · [Other checkpoints and training traces](../artifacts/multimodal-continual.json) · [External phone](../artifacts/multimodal-continual-external.json)
+
+Run the [parent reconstruction](results.md#verify-the-evidence) first, then
+
+```bash
+python tools/artifacts.py fetch multimodal-twelve multimodal-continual multimodal-continual-external
+python -m experiments.multimodal.tables continual
+```
+
+See [spoken captions](spoken.md#results), [Flickr8k](flickr.md#results), the [two-description test](association.md#results) and the [fixed-encoder object probe](teaching.md#held-out-object-probe) for different ways of measuring what the model learned.

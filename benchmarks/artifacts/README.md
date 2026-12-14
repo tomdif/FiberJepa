@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-240 ZIP archives contain **110,173 files** including **540 PyTorch checkpoints**. Downloading all of them takes 13,418.5 MB. The installed files occupy 19.38 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+241 ZIP archives contain **110,245 files** including **549 PyTorch checkpoints**. Downloading all of them takes 13,619.6 MB. The installed files occupy 19.69 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -120,6 +120,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [multimodal-sphere-external](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-sphere-external.zip) | 0.4 | 6 | MotionSense transfer of the sphere study under the original fixed protocol. Numeric predictions for all three seeds, including the sensor sign control | [SHA-256](multimodal-sphere-external.json) |
 | [multimodal-sphere](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-sphere.zip) | 114.7 | 496 | Alternative embedding loss on eleven sources. Three fits without contrastive negatives and one blended fit, weights, learning curves and evaluation ledgers | [SHA-256](multimodal-sphere.json) |
 | [multimodal-spoken](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-spoken.zip) | 7.6 | 28 | Full gallery and development rankings in 21 directions with description, image and speech context changes, including the eleven-source reference. Numeric results only | [SHA-256](multimodal-spoken.json) |
+| [multimodal-teaching](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-teaching.zip) | 201.1 | 72 | Nine matched two-view continuations. All weights, per-update logs, SpokenCOCO and Flickr ledgers and COCO object probes. Add multimodal-spoken, multimodal-objects, multimodal-flickr, multimodal-twelve and multimodal-continual to compare | [SHA-256](multimodal-teaching.json) |
 | [multimodal-temporal-external](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-temporal-external.zip) | 0.4 | 6 | MotionSense transfer of the temporal study under the original fixed protocol. Numeric predictions for all three seeds, including the sensor sign control | [SHA-256](multimodal-temporal-external.json) |
 | [multimodal-temporal](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-temporal.zip) | 86.7 | 372 | Three fits with a shared temporal residual on numeric sensors. Final parameters, training logs and ledgers across every partition | [SHA-256](multimodal-temporal.json) |
 | [multimodal-transverse](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-transverse.zip) | 4.5 | 72 | 18 shared command maps with motion-preserving corrections and matched controls. Folded weights, optimizer diagnostics and pilot vectors. Requires multimodal-integral and multimodal-radial for scoring | [SHA-256](multimodal-transverse.json) |

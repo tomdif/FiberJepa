@@ -108,3 +108,31 @@ python -m experiments.multimodal.object_probe \
 ```
 
 The object membership flags are transformations of [MS COCO](https://cocodataset.org/) instance annotations. Credit goes to the COCO Consortium and [Lin et al.](https://arxiv.org/abs/1405.0312), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [data credits](../../THIRD_PARTY.md).
+
+## Held-out object probe
+
+What did learning captions do for recognizing objects? In a frozen image-only linear probe, the original `unified_s0` scored 9.49% mean average precision. The full `shared12_s0` scored 28.59%, a gain of 19.09 points (paired 95% interval +18.40 to +20.10). This compares **the entire continuation** with its starting point. The extra photo and caption data, rehearsal and additional optimizer steps changed together. The probe alone uses COCO object labels.
+
+### What happened when one input was removed during training?
+
+The more specific comparison changes which members of the new caption triples are used while keeping the other training exposures fixed. None of the three primary comparisons demonstrated a gain from including the extra input. Two showed clear losses.
+
+| Extra training input | Measurement at test time | Two-view training | Full training | Full minus pair, points (95% interval) |
+| --- | --- | ---: | ---: | ---: |
+| Voice | Object mAP from photo | 31.47% | 29.39% | −2.09 (−2.43 to −1.70) |
+| Writing | Photo rank one from voice | 0.85% | 0.88% | +0.03 (−0.08 to +0.13) |
+| Photo | Recording rank one from writing | 91.32% | 70.84% | −20.48 (−20.88 to −20.07) |
+
+The first row fell in all three seeds. The image-only probe scores were 28.59, 29.32 and 30.25 with all inputs, against 31.38, 31.32 and 31.72 with the same training photographs and writing but without new speech. On Flickr8k the writing-to-recording difference also remained large, −19.68 points (−20.57 to −18.79). Including writing when learning from voice and images produced an inconclusive +0.21 points on Flickr8k (−0.04 to +0.46).
+
+This helps separate two questions. **When the photograph is available at inference**, it can help choose which sentence was spoken. **During training**, including photographs in this recipe impaired the model's ability to match speech to writing when the photograph was absent. One possible explanation is that a picture and a sentence need to agree about their meaning, while speech and writing can agree on every word. The experiment does not isolate that cause. Extra objectives also dilute the weight of the existing ones.
+
+[Registered checkpoints](frozen/teaching.json) · [Primary estimates](scores/teaching/primary.json) · [COCO directions and seeds](scores/teaching/val.csv) · [Flickr directions and seeds](scores/teaching/flickr.csv) · [Probe scores](scores/objects/teaching.csv) · [Comparison to starting model](scores/objects/continual.json) · [Weights, training traces and ledgers](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-teaching.zip) · [Checksums](../artifacts/multimodal-teaching.json)
+
+```bash
+python tools/artifacts.py fetch multimodal multimodal-shared multimodal-controls multimodal-twelve multimodal-continual
+python tools/artifacts.py fetch multimodal-spoken multimodal-flickr multimodal-objects multimodal-teaching
+python -m experiments.multimodal.teaching_lock
+python -m experiments.multimodal.object_report continual
+python -m experiments.multimodal.teaching_report
+```
