@@ -105,3 +105,30 @@ done
 ```
 
 [Evaluation](../../experiments/multimodal/motor_evaluate.py) · [Analysis](../../experiments/multimodal/motor_report.py) · [Try one pair](trajectory.md) · [Use the forecast for control](../packing/kinetic.md)
+
+## Transfer to sixteen cubes
+
+**Mean wrist error dropped from 18.43 to 5.18 mm** when the shared motor pathway replaced the parent forecast. The parent and the three new variants see the same two previous commands and current arm observation. The predictor is given the eight upcoming actions. It receives no object coordinates, task, goal or choice of cube. In this table the independent FIR controller chose every action. Each of the 320 full rearrangements at each size has equal weight.
+
+| Cubes | Bursts | Parent | Joint | Numeric | Physical | FIR | Specialist | Episode records |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 2 | 8,018 | 17.06 | 5.01 | 5.55 | 5.39 | 6.85 | 1.88 | [CSV](scores/motor/transfer2.csv) · [Report](scores/motor/transfer2.json) |
+| 4 | 17,569 | 18.86 | 5.25 | 5.61 | 5.59 | 7.47 | 2.00 | [CSV](scores/motor/transfer4.csv) · [Report](scores/motor/transfer4.json) |
+| 8 | 32,197 | 16.91 | 4.89 | 5.13 | 5.10 | 6.88 | 1.94 | [CSV](scores/motor/transfer8.csv) · [Report](scores/motor/transfer8.json) |
+| 12 | 56,828 | 17.50 | 4.93 | 5.27 | 5.21 | 7.11 | 1.95 | [CSV](scores/motor/transfer12.csv) · [Report](scores/motor/transfer12.json) |
+| 16 | 93,141 | 18.43 | 5.18 | 5.54 | 5.47 | 7.65 | 2.01 | [CSV](scores/motor/transfer16.csv) · [Report](scores/motor/transfer16.json) |
+
+The first four columns of forecasts are controlled for inputs. The [specialist](../packing/forecast.md#results) has a selected cube, different arm features, a separate training corpus of three-cube play and a recurrent rollout of one-step predictions. FIR uses three past commands. All entries are errors in mm at the next observation, including all complete bursts from episodes that timed out. The observations are from the [sparse controller study](../packing/chunks.md). This is a fixed-action experiment. The [actual control test](../packing/kinetic.md) asks a different question.
+
+* On the registered sixteen-cube test, Joint improved on the parent by **13.26 mm** [13.20, 13.31]. The three Joint fits scored 4.890, 5.275 and 5.359 mm. The fit packaged in the public download is the first one.
+* Against Numeric, Joint improved by 0.360 mm [0.344, 0.376]. Against Physical the saving was 0.295 mm [0.282, 0.308]. The specialist was still 3.166 mm closer [3.146, 3.187]. On the gripper channel, Numeric was more accurate than Joint, 0.364 vs 0.423 in observation units.
+* On commands issued by the specialist itself, Joint improved on its parent by 12.398 mm [12.351, 12.445]. Its comparison with Physical **reversed**, with 0.067 mm more error [0.057, 0.077]. The size and even direction of the embedding effect therefore depend on which states and plans are tested.
+
+For replication, first follow the [forecast instructions](../packing/forecast.md#recompute). The example below uses all five sizes. It checks the identity and length of every matched start.
+
+```bash
+python tools/artifacts.py fetch multimodal-thirteen multimodal-motor-training
+python -m experiments.packing.motor_transfer 2 4 8 12 16
+```
+
+[Computation](../../experiments/packing/motor_transfer.py) · [Past action and boundary tests](../../tests/test_motor_transfer.py)

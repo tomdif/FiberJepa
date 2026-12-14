@@ -66,3 +66,23 @@ python -m experiments.multimodal.instrument_report
 ### Independent simulation check
 
 Freeze the shipping [5.24M checkpoint](../artifacts/multimodal-motor.json), with motor seed 0, and the two public interfaces. Generate 16,384 new sliding pairs per friction range with the existing [simulator](../../experiments/multimodal/shear.py) at seeds 907311 and 907312 in that order. Compare the original absent-contact path, the layout repair and measured force on the identical programs. Primary measure is the paired difference in correct order, layout minus absent, in each range. Report the measured-force gap and cart position RMSE in millimetres as secondary results. Use paired 95% intervals over 20,000 resamples of complete pairs. Include ties with half credit. Keep the original training distribution, higher-friction range and two-command history. No tuning or additional support data.
+
+### New pairs with the released checkpoint
+
+The repair replicated on **32,768 new pairs**, with no retraining or lookup. Each of the 65,536 simulated trajectories was predicted with three input conditions. We ran inference twice from the released weights and compared all the resulting positions exactly.
+
+| Friction | Absent | Layout | Measured | Layout gain in points [95%] | RMSE in mm, absent / layout / measured |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Familiar | 50.45% | 90.39% | 94.16% | +39.94 [39.07, 40.82] | 38.16 / 7.31 / 3.17 |
+| Higher | 55.81% | 86.77% | 91.39% | +30.96 [30.04, 31.87] | 42.95 / 10.12 / 6.50 |
+
+Measured force still improved the ordering by 3.77 [3.36, 4.19] and 4.62 [4.16, 5.08] points respectively. The repair protects against dropping a sensor. It cannot recover all the information in the observation. These are fresh samples from two known simulated distributions.
+
+[Counts and intervals](scores/motor/resample.json) · [Every predicted and actual cart position](../artifacts/multimodal-motor-resample.json) · [Generator, inference and statistics](../../experiments/multimodal/resample.py)
+
+```bash
+python tools/artifacts.py fetch multimodal-motor-resample
+python -m experiments.multimodal.resample
+```
+
+For a fresh prediction run start in a separate checkout, fetch only `multimodal-motor` and run `python -m experiments.multimodal.resample --predict --write`. Compare the counts and estimates to the archived report. Exact output bytes may differ between platforms.

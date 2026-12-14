@@ -119,3 +119,29 @@ Fiber reached every goal in the [twelve-cube extension](README.md#twelve-cube-re
 **All twelve objects had to move on 320 starts.** Of these, Fiber finished 318 by halfway, Inverse 52 and FIR 69. Replacing the static forecast with a learned one while keeping the neural inverse saved **374.39 commands per start** [354.74, 394.82]. Against FIR the saving was 365.36 [345.20, 385.42]. State used 0.21 fewer commands on average than Fiber, with an interval spanning a tie. Observing every step instead of every eight saved 48.24 commands [45.92, 50.49].
 
 [2,800 episodes](chunks12.csv) · [Estimates](chunks12.json) · [Download data](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-chunks-12.zip) · [Audit instructions](../../docs/packing.md#eight-action-bursts)
+
+## Sixteen cubes
+
+Across the five tasks in [W0's largest released cube environment](https://github.com/Skalvv12/w0/blob/bc42ea1298456a30eeb7e9664aea786e4ac87869/envs/cube16_env.py), Fiber solved **400/400**. We replayed all 4,737,457 commands across the seven arms. The corresponding [published W0 result](https://github.com/Skalvv12/w0/blob/bc42ea1298456a30eeb7e9664aea786e4ac87869/results/zeroshot_8c_on_cube_16_custom_8seed.json) is 108/400 using a frozen eight-cube model. Both systems use eight actions per observation and the same time limit. Our system uses an engineered task planner and a three-cube dynamics model. Different starts, task knowledge and training preclude a causal comparison between systems.
+
+| Method | All 400 | Full 320 | By step 1,500 of 400 | Actions | Observations | Detected misses |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fiber | 400 | 320 | 158 | 576,994 | 72,312 | 2 |
+| State | 400 | 320 | 158 | 576,681 | 72,271 | 2 |
+| Forward | 400 | 320 | 123 | 641,286 | 80,327 | 2 |
+| Inverse | 390 | 310 | 83 | 769,853 | 96,425 | 3,111 |
+| Gain | 327 | 247 | 80 | 831,472 | 104,074 | 5,361 |
+| FIR | 376 | 296 | 89 | 791,378 | 99,091 | 4,427 |
+| Single | 400 | 320 | 238 | 549,793 | 549,793 | 2 |
+
+**Holding neural action correction fixed, a learned forecast saved 581.15 commands [559.57, 603.45] per full rearrangement.** Each of the 320 full scrambles required moving every cube. Fiber used 1,704 commands on average compared with 2,285 for Inverse, counting every timeout. By 1,500 commands, 78 full scrambles had finished under Fiber, three under Inverse.
+
+Averaging over both ways of choosing actions, switching on learned forecasting saved 574.05 [554.52, 593.31] commands. Averaging over both forecasts, switching on neural correction saved 179.68 [161.90, 196.67]. The interaction estimate of 14.20 [−19.67, 49.39] is inconclusive. Against the fitted FIR response, Fiber saved 627.38 [598.92, 656.26]. Against Single, Fiber used 86.83% fewer observations and 82.82 more commands [80.60, 85.34].
+
+The same architecture without the embedding loss used 1.04 fewer commands on average per full scramble [−0.79, 3.04]. The [forecast study on identical commands](forecast.md#results) finds limited, action-dependent differences. The strongest result here is the value of predicting how the hand will move during an observation gap. The evidence for this particular embedding loss is much weaker.
+
+[2,800 episodes](chunks16.csv) · [Estimates](chunks16.json) · [All actions](../artifacts/packing-chunks-16.json) · [Audit instructions](../../docs/packing.md#eight-action-bursts)
+
+## Scope
+
+There were **14,000 episodes**, 2,000 distinct size and start combinations and seven controllers each. Every one of the 10,869,122 actions was replayed. For 1,500 episodes we also rebuilt every proposal using just the recorded sparse inputs and policy. The Fiber and State rows each hit all 2,000 goals across the five sizes. The five tasks per size repeat with randomized initial conditions. There is no evidence of perfect reliability on arbitrary new layouts. In particular, the official episode can end with a cube still in the gripper. [Released and settled objects](precision.md#results) use a different test.

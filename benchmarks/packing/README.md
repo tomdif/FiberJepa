@@ -4,6 +4,8 @@
 
 [Sixteen cubes](#sixteen-cube-results) · [Twelve cubes](#twelve-cube-results) · [The timeout](supports.md) · [Eight actions per observation](chunks.md) · [Independent replay](../../docs/packing.md) · [Beyond first placement](dense.md) · [One-centimetre placement](precision.md#results) · [Lights Out](lights.md#results)
 
+**[Eight commands between observations](chunks.md#sixteen-cubes)** · On a separate reset stream the specialist and its direct state control each reached 2,000 of 2,000 goals. Forecasting motion between measurements saved 581 commands per full sixteen-cube rearrangement. The [embedding loss had mixed effects](forecast.md#results). The [shared multimodal model](kinetic.md) uses the same planner with a different learned response.
+
 ## All five sizes
 
 The cells count successes in **400 starts per column and controller**. Each row uses one motion model at every size. The test stops on the first simultaneous placement, which can precede release. The four new-planner controllers used the same decision logic.

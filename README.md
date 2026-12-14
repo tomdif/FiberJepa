@@ -232,6 +232,8 @@ In [two PAARBench maze experiments](benchmarks/paarbench/maze/README.md), changi
 
 [**Replay the same arm with two planners**](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-cubes.html) · The [16-cube comparison](benchmarks/packing/README.md#watch-one-matched-episode) holds the 199,032-parameter model fixed. A [harder release test](benchmarks/packing/dense.md#twenty-four-and-thirty-two-cubes) checks 32 cubes after the hand moves away.
 
+With [eight commands per observation](benchmarks/packing/chunks.md#sixteen-cubes), GripJEPA and its direct state-prediction control each reached 2,000 of 2,000 first placements across five cube counts. The controller uses simulator state, explicit XYZ goals and a programmed rearrangement rule. A learned wrist forecast saved 581 commands per full sixteen-cube scramble. The [effect of the embedding objective](benchmarks/packing/forecast.md#results) depended on which controller supplied the actions.
+
 The [benchmark index](benchmarks/README.md) also covers the four H-JEPA environments, [two through sixteen cubes with state inputs](benchmarks/packing/README.md#all-five-sizes), visual control of up to eight cubes, a simulated precision test and batch-one latency. On the matched eight-cube experiment, all four controllers solved every task. A fitted affine response used slightly fewer commands than the neural controller.
 
 ## A mobile robot in a simulated home
