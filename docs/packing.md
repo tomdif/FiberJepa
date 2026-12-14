@@ -315,3 +315,23 @@ python -m experiments.packing.seam_counts run --workers 4 --sizes 12
 python -m experiments.packing.seam_counts replay --workers 4 --sizes 12
 python -m experiments.packing.seam_comparison 12
 ```
+
+## Simulated button loads
+
+To audit the [contact experiment](../benchmarks/packing/contact_switch.md#results) without running a simulator, install the packing dependencies, then run the commands below. The report reads both arms' recorded observations, change times, command traces, independent receipts and 2 ms contact loads.
+
+```bash
+python tools/artifacts.py fetch packing-lights packing-sensors packing-contact-official packing-contact-random
+python -m experiments.packing.contact_report
+python -m experiments.packing.contact_tail
+```
+
+Use the pinned simulator stack and fetch `multimodal-motor` to reconstruct each proposal and replay each command under the load instrument. Start in an empty `results/packing/contact_switch` directory for a complete rerun. To recheck only physics and decisions from the release, skip `run`.
+
+```bash
+python -m experiments.packing.contact_switch run --workers 4
+python -m experiments.packing.contact_switch replay --workers 4
+python -m experiments.packing.contact_switch proposals --workers 4
+python -m experiments.packing.contact_report
+python -m experiments.packing.contact_tail
+```

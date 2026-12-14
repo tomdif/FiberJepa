@@ -56,3 +56,5 @@ The learned motor used 38,420 approach commands, 26,640 descent commands and 24,
 The gripper contact channel at the recorded moment of a change averaged 0.822 for Carry and 0.685 for Linear. Its ceiling was reached on 59.04% and 43.19% of changes respectively, weighting episodes equally. The simulator clips this signal to [0, 1]. It is a sample at the end of a control step, with no reading of the true peak inside that step. The slower approach provided no clear contact advantage. This phase analysis is exploratory.
 
 [All 1,600 runs](press_results.csv) · [Comparisons](press_results.json) · [Motion details](press_motion.json) · [Scoring code](../../experiments/packing/press_report.py) · [Traces and votes](../artifacts/packing-press.json) · [Reproduction](../../docs/packing.md#visual-press-execution)
+
+[Follow-up on 800 further boards](contact_switch.md#results) with the wrist motion limited by observed press heights and an independent 2 ms measurement of simulated button loads.
