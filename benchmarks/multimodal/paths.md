@@ -27,3 +27,31 @@ python -m pytest -q tests/test_multimodal_paths.py
 ```
 
 These tests cover exact insertion, a square in both directions, translations, clock changes, dropped points, fixed storage, arbitrary partitions, the rolling cache, heterogeneous queries, prefix causality and finite gradients.
+
+## Results
+
+**The primary phone comparison was inconclusive.** For seed 0, adding path areas to the original encoder changed accuracy by −0.31 percentage points [−2.62, 2.16]. Against the endpoints-only fit, the change was −0.92 [−2.47, 0.63]. On a watch, the area fit scored 3.60 points lower than the endpoints fit [−5.56, −1.60]. Even though both added terms can describe order, their usefulness on measured histories remains uncertain.
+
+| Seed | Phone, original → areas | Watch, original → areas |
+| --- | ---: | ---: |
+| 0 | 17.25 → 16.94 | 16.42 → 16.33 |
+| 42 | 18.46 → 18.16 | 18.68 → 18.14 |
+| 3072 | 16.59 → 20.19 | 14.75 → 15.59 |
+| Mean | 17.44 → 18.43 | 16.62 → 16.69 |
+| Endpoints only, seed 0 | 17.86 | 19.92 |
+| Separate temporal fit, three-seed mean | 23.62 | 22.75 |
+
+Each entry gives percent correct with equal weight for the nine held-out people. One seed accounts for the improvement in the phone mean. On the separate [MotionSense transfer](external.md) study, the mean on five candidate labels changed from 81.68% to 81.30%, and the mean on all 18 from 55.73% to 58.02%. The [temporal encoder](temporal.md) had larger improvements in every one of these four comparisons.
+
+All four fits reached 26,624 updates. Across the three area fits, word recognition changed from 93.35% to 93.37%, spoken path decisions from 98.34% to 97.85%, and mean arm-position error per SoundAct recording from 35.56 to 34.71 mm. The [combined training study](integration.md) still includes the area term as specified. Its comparison with the base fit changes both the temporal and area terms together. It cannot isolate the contribution of either change.
+
+[All measurements](scores/paths.csv) · [Seeds](scores/paths_seeds.json) · [Paired primary comparison](scores/paired/path_s0_vs_unified_s0.json) · [Endpoints comparison](scores/paired/path_s0_vs_path_end0.json) · [External transfer](scores/external_paths.json) · [Stability](training/paths.csv) · [Frozen weights](frozen/paths.json) · [Model files](../artifacts/multimodal-paths.json) · [External records](../artifacts/multimodal-paths-external.json)
+
+```bash
+python tools/artifacts.py fetch multimodal multimodal-development multimodal-interventions
+python tools/artifacts.py fetch multimodal-controls multimodal-size multimodal-shared multimodal-external
+python tools/artifacts.py fetch multimodal-paths multimodal-paths-external
+python -m experiments.multimodal.tables paths
+python -m experiments.multimodal.external_more paths
+python -m experiments.multimodal.stability paths --verify-traces
+```

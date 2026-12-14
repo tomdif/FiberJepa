@@ -152,7 +152,7 @@ On ten sources Small improved on Micro in speech and sound-conditioned motion. B
 | Base | 17,086,608 | 93.94% | 98.54% | 74.38% | 3.34 | 0.637 | 0.991 |
 | Small with command means | 4,436,016 | 93.38% | 73.44% | 50.00% | 3.54 | 0.713 | 0.906 |
 
-The [time-series follow-up](temporal.md) improves activity recognition across the three training seeds on WISDM phones, WISDM watches and the separate MotionSense population. The dedicated feature classifier still has the higher mean accuracy. The scores above remain those of the original models.
+The [time-series follow-up](temporal.md) improves activity recognition across the three training seeds on WISDM phones, WISDM watches and the separate MotionSense population. The dedicated feature classifier still has the higher mean accuracy. The scores above remain those of the original models. The [observation path experiment](paths.md#results) also summarized sensor histories, but its primary comparison was inconclusive.
 
 The [shared sensor readout](dynamics.md) kept the earlier retrieval scores intact. It improved short-horizon watch forecasting on all nine held-out participants. Its eight-step phone error was higher than that of its immediate parent.
 
