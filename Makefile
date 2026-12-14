@@ -87,6 +87,7 @@ evidence:
 	$(PYTHON) -m experiments.shared.rare check
 	$(PYTHON) -m experiments.shared.turn_report
 	$(PYTHON) -m experiments.shared.public_limits
+	$(PYTHON) -m experiments.shared.pickup_replay verify
 	$(PYTHON) -m experiments.shared.turn_repeat_report
 	$(PYTHON) -m experiments.shared.contact_report
 	$(PYTHON) -m experiments.shared.contact_report sparse

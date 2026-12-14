@@ -17,7 +17,7 @@ Every row contains the same 50 starts per task and three fits or solver seeds pe
 | FourRoom | 105 | **150** | 0 | 0 | +100.0 [100.0, 100.0] |
 | FourRoom | 210 | **150** | 140 | 64 | +6.7 [2.7, 11.3] |
 
-**Cube illustrates a real tradeoff.** H-JEPA had already solved 79 of its 82 successful attempts by move 15. Unified solved its first at move 17 and its last at move 26. Its median was 22. A client requiring a successful pickup by move 15 would choose H-JEPA between these two controllers, even though Unified eventually completed every pickup. The [earlier specialist](../../hjepa/stride/README.md) tested a faster grasp with a separate model.
+**Cube illustrates a real tradeoff.** H-JEPA had already solved 79 of its 82 successful attempts by move 15. Unified solved its first at move 17 and its last at move 26. Its median was 22. [Replaying the motions](../pickup/README.md) showed that by move 15 all 150 had registered gripper contact and only 29 had lifted the cube by a centimeter. A client requiring a successful pickup by move 15 would choose H-JEPA between these two controllers, even though Unified eventually completed every pickup. The [earlier specialist](../../hjepa/stride/README.md) tested a faster grasp with a separate model.
 
 On FourRoom the [stronger HWM L3 reference](../../hjepa/README.md) solved 148 of 150 by the full deadline. The two extra successes for Unified amount to +1.33 points with a 95% interval of 0.00 to 3.33. All 150 Unified attempts finished by 105 and none of the HWM attempts did. Saturation can make the full-deadline score less informative than time to goal.
 
