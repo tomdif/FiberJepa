@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 
 from . import audit, evidence, protocol
@@ -70,11 +71,36 @@ def limit_identity(name):
     return run["checkpoint"]
 
 
+TEMPORAL = ("temporal_s0", "temporal_s42", "temporal_s3072")
+TEMPORAL_CODE = "77e8bc9f18220ed237bf631956e6097631ba3c6cd449fa24edeedd29b74b1ce8"
+
+
+def temporal_identity(name):
+    matched = name.replace("temporal_", "unified_")
+    protocol.check_fit(matched)
+    ref, run = (audit.record(audit.ROOT / "train" / (n + ".json")) for n in (matched, name))
+    expected = ref["training"].copy()
+    expected["config"] = dict(
+        expected["config"], temporal=True, coordinates="fiber", refinement="none"
+    )
+    expected["sources"] = run["training"]["sources"]
+    source = hashlib.sha256(json.dumps(expected["sources"], sort_keys=True).encode()).hexdigest()
+    ensure(source == TEMPORAL_CODE and run["count"] == 4692756, "Unregistered temporal fit")
+    ensure(run["training"] == expected, "Changed temporal recipe")
+    for i, j in zip(run["trace"], ref["trace"], strict=True):
+        ensure(
+            all(i[k] == j[k] for k in ("step", "lr", "source", "secondary")),
+            "Changed data schedule",
+        )
+    return run["checkpoint"]
+
+
 GROUPS = {
     "size": protocol.SCALING,
     "shared": (protocol.PRIMARY, *protocol.REPEATS, protocol.MEAN),
     "ordered": protocol.ORDERED,
     "limits": tuple(LIMITS),
+    "temporal": TEMPORAL,
     "scale": tuple(k for k in SCALE if k != "unified_s42"),
 }
 ROOT = audit.PAPER / "frozen"
@@ -83,6 +109,8 @@ ROOT = audit.PAPER / "frozen"
 def lock(name):
     if name in GROUPS["scale"]:
         sha = scale_identity(name)
+    elif name in TEMPORAL:
+        sha = temporal_identity(name)
     elif name in LIMITS:
         sha = limit_identity(name)
     else:

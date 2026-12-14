@@ -4,7 +4,11 @@
 
 [Run the multimodal checkpoint](benchmarks/multimodal/README.md#run-the-released-checkpoint) · [What sets Fiber apart](docs/differences.md) · [All benchmarks](benchmarks/README.md) · [Model size and latency](benchmarks/performance/README.md) · [Weights and trial data](benchmarks/artifacts/README.md) · [Method](docs/method.md) · [Model card](MODEL_CARD.md) · [Corrections](docs/release-audit.md) · [Training](docs/push-t-pro.md) · [Evidence](benchmarks/pusht-pro/README.md) · [JEPA research index](docs/survey/README.md) · [Related work and licenses](docs/related-work.md)
 
-A robot can reach the same point by taking many paths. In a pushing task, one path misses the object, one slides it, and another spins it. Fiber-JEPA learns how a control moves the part of the scene the robot can influence directly. It uses that response to construct plans, then predicts what else will move along each path.
+**[Fiber-JEPA Multimodal](benchmarks/multimodal/README.md) uses one 4.44M-parameter network for vision, speech, text, robot and human motion, actions, sound and contact.** On [held-out tests](benchmarks/multimodal/results.md), the same weights selected 1,006 of 1,024 simulated paths from spoken cues and improved arm forecasts with microphone input in 30 of 32 real recordings. Unfamiliar task descriptions and wearable activity recognition remain weak. [Run the CPU demo](benchmarks/multimodal/README.md#run-the-released-checkpoint) · [Download weights](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal.zip) · [Inspect the full comparison](benchmarks/multimodal/scores/shared.csv)
+
+## How the visual controller plans
+
+The visual controllers below are earlier, separate models. A robot can reach the same point by taking many paths. In a pushing task, one path misses the object, one slides it, and another spins it. Fiber-JEPA learns how a control moves the part of the scene the robot can influence directly. It uses that response to construct plans, then predicts what else will move along each path.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/paths.svg">

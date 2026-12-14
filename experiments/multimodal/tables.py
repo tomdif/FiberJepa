@@ -223,6 +223,8 @@ def partners(name):
         primary = "shared12_s0"
         seniors = "unified_" + label if label in ("s42", "s3072") else BASE
         return [seniors] + ([] if primary == name else [primary])
+    if name in freeze.TEMPORAL:
+        return [name.replace("temporal_", "unified_")]
     if name == BASE:
         return ["joint_small"]
     if name in NAMES["scale"]:
@@ -282,8 +284,12 @@ def group(which, names, write=False):
             intervals(k, alt, write)
     rows = [dict(name=k, part=s, **brief[k][s]) for k in names for s in PARTS]
     setfile(FOLDER / (which + ".csv"), csv_text(rows), write)
-    if which in ("shared", "continual"):
-        seeds = REPEATS if which == "shared" else ("shared12_s0", "shared12_s42", "shared12_s3072")
+    if which in ("shared", "continual", "temporal"):
+        seeds = {
+            "shared": REPEATS,
+            "temporal": freeze.TEMPORAL,
+            "continual": ("shared12_s0", "shared12_s42", "shared12_s3072"),
+        }[which]
         result = dict(names=seeds, metrics=variation([brief[k] for k in seeds]))
         setfile(FOLDER / (which + "_seeds.json"), result, write)
     return brief

@@ -1,5 +1,7 @@
 # Fiber-JEPA Multimodal
 
+**[Read the held-out results](results.md)** · [Download and run the model](#run-the-released-checkpoint) · [Three-seed comparison](scores/shared.csv) · [Data and controls](#training-on-eleven-sources)
+
 One checkpoint reads any available combination of two camera views, measured robot state, contact or force, previous commands, phone or watch motion, speech and text. A shared predictor answers questions such as “Which instruction describes this scene?”, “Where will this arm be in eight samples?” or “Which command sequence is most likely to move the object?” Each output includes an embedding. The numeric readout also estimates physical quantities.
 
 [Mixed inputs in one call](batching.md) · [Timing protocol](timing.md) · [Model](../../fiber/multimodal/model.py) · [Command representation](../../fiber/multimodal/actions.py) · [Training objective](../../experiments/multimodal/objective.py) · [Voice and action](voice.md) · [Data preparation](data.md) · [Tests](../../tests/test_multimodal.py)
@@ -51,7 +53,9 @@ The endpoint-only control zeroes all nonconstant coefficients. On the synthetic 
 
 For N tokens and L slots, the first attention operation forms L × N scores per head. Each subsequent mixer forms L × L. Candidate search can reuse the observation read and limit the number of plans per call. These cost properties do not guarantee good predictions for longer horizons or unseen sensor types.
 
-The audio paths cover one-second isolated words and 400 ms windows from synchronized stereo microphones. The text path has a 96-byte limit. Language pairings depend on the data. WISDM links human motion to written activity names. Speech Commands supplies real recordings and transcripts. LIBERO supplies simulated robot videos with task descriptions. DROID supplies recorded real motion without motor commands in the copy used here. SoundAct supplies synchronized stereo sound, wrist video and motion. CRIA supplies wrist video, arm and gripper measurements, force and torque, and logged controller setpoints. Additional time series come from physics simulations. No general conversation, free-form instruction following, or speech synchronized with real robot recordings is assumed.
+The eleven-source model covers one-second isolated words and 400 ms windows from synchronized stereo microphones. The text path reads 96 bytes per observation. The [caption extension](spoken.md) can group multiple observations into one query. Language pairings depend on the data. WISDM links human motion to written activity names. Speech Commands supplies real recordings and transcripts. LIBERO supplies simulated robot videos with task descriptions. DROID supplies recorded real motion without motor commands in the copy used here. SoundAct supplies synchronized stereo sound, wrist video and motion. CRIA supplies wrist video, arm and gripper measurements, force and torque, and logged controller setpoints. Additional time series come from physics simulations. No general conversation, free-form instruction following, or speech synchronized with real robot recordings is assumed.
+
+[Four sizes on the full mixture](scale.md) · [Gradient norm study](limits.md) · [Time-series extension](temporal.md)
 
 ### Training on eleven sources
 
