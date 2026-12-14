@@ -46,6 +46,32 @@ Use the last update. The primary development measure is top-one retrieval of the
 
 Use future prediction in a longer study if it improves prefix forecasting without a clear loss of instruction matching. Prefer the simpler sampling rule for indistinguishable results. Keep the test sessions out of all three development runs. A later full model needs its own locked comparison against its parent and a control that repeats training without new demonstrations.
 
+### Pilot results on the 72 development sessions
+
+| Starting point or fit | Rank 1, all | Rank 1, new sentence | Exact sentence in training | Assign two clips | State, no cue | State, text cue | State, wrong text |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `partial4096` | 0.08% | 0.14% | 0.00% | 49.11% | 0.6841 | 0.6914 | 0.6883 |
+| `ground_plain` | **27.93%** | **5.91%** | 53.90% | 72.43% | 0.6630 | 0.6660 | 0.6700 |
+| `ground_grouped` | 21.99% | 2.11% | 45.44% | **74.94%** | 0.6671 | 0.6693 | 0.6711 |
+| `ground_future` | 20.24% | 2.81% | 40.80% | 71.07% | **0.3934** | **0.3927** | 0.3945 |
+
+Rank one asks for the exact description among 786 phrasings, using 1,314 recordings. The two text subsets keep the whole gallery. Familiarity is defined against the Bridge training partition even for the starting checkpoint. State scores are mean absolute errors in standardized coordinates, eight samples ahead. Repeating the latest measurement scores 0.6939. No physical distance can summarize a mixture of positions, angles and gripper readings.
+
+The ordinary sampler recovered **367 descriptions**. Only **42 of 711** recordings with new sentences succeeded, versus 325 of 603 with familiar text. Using the primary camera alone gave 24.73% and one still image gave 0.38%. Reversing the recordings still gave 26.48%. These results leave room for recognizing objects and settings without learning much about the direction of motion.
+
+Grouping lost 5.94 percentage points compared with ordinary sampling, with a descriptive session interval of −12.64 to −0.57. Adding future prediction to grouped training changed retrieval by −1.75 points [−5.89, +1.95] and substantially reduced state error. The cue contribution itself is unresolved. The change in error with the correct cue versus no cue was −0.00064 [−0.00585, +0.00540]. Replacing the cue by another sentence changed little overall. A wrong cue was more harmful on the subset where a same-session alternative was available.
+
+On the previous 1,024-image development gallery, predicted speech-to-text matching went from 61.33% to 63.69%, 63.01% and 63.77% respectively. Speech-to-image remained below 1% for all four checkpoints. This is a short transfer study starting partway through the larger run.
+
+**Decision.** Continue with hidden-future prediction. Compare it under ordinary and equal-per-sentence sampling. Retain the ordinary sampling control to distinguish the effect of changing the examples from the effect of predicting the suffix.
+
+[Robot results](scores/grounding/dev.csv) · [Paired comparisons](scores/grounding/dev.json) · [Earlier captions](scores/grounding/spoken_dev.csv) · [Weights and ledgers](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-grounding.zip) · [Manifest](../artifacts/multimodal-grounding.json)
+
+```bash
+python tools/artifacts.py fetch multimodal-concepts multimodal-grounding
+python -m experiments.multimodal.bridge_report
+```
+
 ## Scoring
 
 The [evaluator](../../experiments/multimodal/bridge_eval.py) ranks each description by cosine similarity to the predicted language embedding. All distinct normalized sentences in the partition compete. In the other direction, every demonstration carrying the sentence is a valid match. Give uniform credit within exact ties. Control inputs include just the primary camera, the final primary frame, both cameras, measured state, reversed readings, repeated final readings and one final snapshot of all streams. Keep the original timestamps and missingness for reversal and repetition. Also score the direct encoder similarities.

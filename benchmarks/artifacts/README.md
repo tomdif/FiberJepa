@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-184 ZIP archives contain **102,162 files** including **369 PyTorch checkpoints**. Downloading all of them takes 11,426.6 MB. The installed files occupy 17.07 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+185 ZIP archives contain **102,182 files** including **372 PyTorch checkpoints**. Downloading all of them takes 11,480.2 MB. The installed files occupy 17.13 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -66,6 +66,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [multimodal-development](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-development.zip) | 86.1 | 158 | Multimodal development. Six checkpoints including the two pilot fits, complete training curves, corrected development evaluations, nine separate linear controls and stereo interventions | [SHA-256](multimodal-development.json) |
 | [multimodal-external](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-external.zip) | 0.4 | 6 | Phone transfer on 360 previously unseen MotionSense trials with three trained models and independent linear controls. Participant, activity, sample index, choices and errors | [SHA-256](multimodal-external.json) |
 | [multimodal-goals-dev](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-goals-dev.zip) | 0.8 | 48 | Image-goal pilot with the eleven-source primary model. Six rules on four domains, including all 1,536 native action traces and replay receipts | [SHA-256](multimodal-goals-dev.json) |
+| [multimodal-grounding](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-grounding.zip) | 53.6 | 20 | Three joint learning pilots on BridgeData and all twelve preceding sources. Weights, traces, individual held-out development queries, language and state prediction controls. Add multimodal-concepts for the common intermediate parent | [SHA-256](multimodal-grounding.json) |
 | [multimodal-interventions](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-interventions.zip) | 118.4 | 225 | Five development fits. Matched action-order interventions, optimizer changes, a larger model and initial phone motion controls | [SHA-256](multimodal-interventions.json) |
 | [multimodal-limits](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-limits.zip) | 55.9 | 248 | Two full training controls with larger global gradient limits. All parameters, training traces, test predictions and transfer controls | [SHA-256](multimodal-limits.json) |
 | [multimodal-ordered](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-ordered.zip) | 83.8 | 372 | Alternative ordered commands with the same number of learned parameters. Three complete fits and all individual predictions | [SHA-256](multimodal-ordered.json) |

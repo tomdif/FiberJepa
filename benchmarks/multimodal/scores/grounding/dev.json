@@ -1,0 +1,6868 @@
+{
+  "runs": {
+    "partial4096": {
+      "protocol": {
+        "split": "dev",
+        "source": "3d1b3aa401bc1d2c90805cf69dd4da03b1c28a6cd6259f65c1736bde4efc883d",
+        "batch": 32,
+        "lead": 8,
+        "views": [
+          "full",
+          "primary",
+          "still",
+          "cameras",
+          "pose",
+          "reverse",
+          "repeat",
+          "last"
+        ],
+        "loader": "860ced7768ec4cd17d9a78c6d280ac0654669d0c49e6f74e4468c94e98b83eea",
+        "evaluator": "2bff6c2e68fefa1bc4685ff8ad1022b1582eba6e64afb077870be9b3391d78e6",
+        "ranks": "c0f8d53bdd5b0900abe041376180de27506304d74a9acf0a9d95075d2215f803"
+      },
+      "model": "783aa4a56b2a7b927675989c582bb090f38aef741f11708408e32638e9fb031f",
+      "sha256": "0a1c3e241775f43cfc3077c2bd5cc17f9287e9f116ced6b88ec5e019db53a9d4"
+    },
+    "ground_plain": {
+      "protocol": {
+        "split": "dev",
+        "source": "3d1b3aa401bc1d2c90805cf69dd4da03b1c28a6cd6259f65c1736bde4efc883d",
+        "batch": 32,
+        "lead": 8,
+        "views": [
+          "full",
+          "primary",
+          "still",
+          "cameras",
+          "pose",
+          "reverse",
+          "repeat",
+          "last"
+        ],
+        "loader": "860ced7768ec4cd17d9a78c6d280ac0654669d0c49e6f74e4468c94e98b83eea",
+        "evaluator": "2bff6c2e68fefa1bc4685ff8ad1022b1582eba6e64afb077870be9b3391d78e6",
+        "ranks": "c0f8d53bdd5b0900abe041376180de27506304d74a9acf0a9d95075d2215f803"
+      },
+      "model": "fae5c97a1a809c0d69f5a02227cc08770352c5be83bf26068f41c70f03649fe8",
+      "sha256": "a30998edc9c8226f769aa1ec080d3f9c12a20b06ca77d0dbf94302ebd8618902"
+    },
+    "ground_grouped": {
+      "protocol": {
+        "split": "dev",
+        "source": "3d1b3aa401bc1d2c90805cf69dd4da03b1c28a6cd6259f65c1736bde4efc883d",
+        "batch": 32,
+        "lead": 8,
+        "views": [
+          "full",
+          "primary",
+          "still",
+          "cameras",
+          "pose",
+          "reverse",
+          "repeat",
+          "last"
+        ],
+        "loader": "860ced7768ec4cd17d9a78c6d280ac0654669d0c49e6f74e4468c94e98b83eea",
+        "evaluator": "2bff6c2e68fefa1bc4685ff8ad1022b1582eba6e64afb077870be9b3391d78e6",
+        "ranks": "c0f8d53bdd5b0900abe041376180de27506304d74a9acf0a9d95075d2215f803"
+      },
+      "model": "d82fe92cfc700b9973c9bc21e3d0b21d6ea8a8d34ca4dfa952a2b57c5d1c29e9",
+      "sha256": "b92ff1f6ad28f523224feb8ed4d6a2d3e2d7a2bc969819686a1d92eb1584ed41"
+    },
+    "ground_future": {
+      "protocol": {
+        "split": "dev",
+        "source": "3d1b3aa401bc1d2c90805cf69dd4da03b1c28a6cd6259f65c1736bde4efc883d",
+        "batch": 32,
+        "lead": 8,
+        "views": [
+          "full",
+          "primary",
+          "still",
+          "cameras",
+          "pose",
+          "reverse",
+          "repeat",
+          "last"
+        ],
+        "loader": "860ced7768ec4cd17d9a78c6d280ac0654669d0c49e6f74e4468c94e98b83eea",
+        "evaluator": "2bff6c2e68fefa1bc4685ff8ad1022b1582eba6e64afb077870be9b3391d78e6",
+        "ranks": "c0f8d53bdd5b0900abe041376180de27506304d74a9acf0a9d95075d2215f803"
+      },
+      "model": "edc1fc9bee31bfe58e567650135c8e70d646c86b8f11e38d581436f690cc452e",
+      "sha256": "487e827fbd3d45063ceeb1867f2073db96686b76474ee443e1b117add9f30e36"
+    }
+  },
+  "draws": 20000,
+  "seed": 182904,
+  "comparisons": {
+    "ground_plain_vs_partial4096": {
+      "all": {
+        "full": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 27.853881278538818,
+          "ci95": [
+            18.33779761904762,
+            38.42245022511759
+          ],
+          "higher": 46,
+          "lower": 1,
+          "ties": 25
+        },
+        "primary": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 24.65753424657534,
+          "ci95": [
+            15.944105463800062,
+            34.412724238694814
+          ],
+          "higher": 44,
+          "lower": 1,
+          "ties": 27
+        },
+        "still": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.228310502283105,
+          "ci95": [
+            -0.15128879350329427,
+            0.654139597115884
+          ],
+          "higher": 5,
+          "lower": 2,
+          "ties": 65
+        },
+        "cameras": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 25.799086757990864,
+          "ci95": [
+            16.62611093735174,
+            36.04868798415128
+          ],
+          "higher": 44,
+          "lower": 1,
+          "ties": 27
+        },
+        "pose": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 7.4581430745814306,
+          "ci95": [
+            3.6067396793083852,
+            12.359711190175954
+          ],
+          "higher": 22,
+          "lower": 1,
+          "ties": 49
+        },
+        "reverse": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 26.17960426179604,
+          "ci95": [
+            16.94428610206298,
+            36.52316722213282
+          ],
+          "higher": 45,
+          "lower": 1,
+          "ties": 26
+        },
+        "repeat": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 21.385083713850836,
+          "ci95": [
+            13.567070951827361,
+            30.223592906707786
+          ],
+          "higher": 43,
+          "lower": 0,
+          "ties": 29
+        },
+        "last": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 2.89193302891933,
+          "ci95": [
+            1.655622910219804,
+            4.499667925306091
+          ],
+          "higher": 22,
+          "lower": 0,
+          "ties": 50
+        },
+        "direct_primary": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 24.124809741248097,
+          "ci95": [
+            15.424335539517598,
+            33.97048125407904
+          ],
+          "higher": 42,
+          "lower": 1,
+          "ties": 29
+        },
+        "direct_full": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 27.77777777777778,
+          "ci95": [
+            18.141584695858143,
+            38.46720844518722
+          ],
+          "higher": 45,
+          "lower": 1,
+          "ties": 26
+        },
+        "error_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.021136737796279226,
+          "ci95": [
+            -0.030114315121285876,
+            -0.012503290478122821
+          ],
+          "higher": 21,
+          "lower": 51,
+          "ties": 0
+        },
+        "state_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.380517503805175,
+          "ci95": [
+            -1.1599053856371475,
+            0.34072276418159225
+          ],
+          "higher": 8,
+          "lower": 11,
+          "ties": 53
+        },
+        "rgb_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.36986301369863,
+          "ci95": [
+            0.6925207756232687,
+            2.0893612714813043
+          ],
+          "higher": 18,
+          "lower": 2,
+          "ties": 52
+        },
+        "error_guided": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.025387181370687295,
+          "ci95": [
+            -0.03588894851500256,
+            -0.015156824192952736
+          ],
+          "higher": 18,
+          "lower": 54,
+          "ties": 0
+        },
+        "state_guided": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.076103500761035,
+          "ci95": [
+            -0.7537846398800373,
+            0.6359553633813635
+          ],
+          "higher": 6,
+          "lower": 9,
+          "ties": 57
+        },
+        "rgb_guided": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.36986301369863,
+          "ci95": [
+            0.7194244604316548,
+            2.0516717325227964
+          ],
+          "higher": 21,
+          "lower": 3,
+          "ties": 48
+        },
+        "error_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.018281101733348848,
+          "ci95": [
+            -0.02928829429708279,
+            -0.007112713191011512
+          ],
+          "higher": 20,
+          "lower": 52,
+          "ties": 0
+        },
+        "state_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.76103500761035,
+          "ci95": [
+            -1.616632842999061,
+            0.0
+          ],
+          "higher": 4,
+          "lower": 12,
+          "ties": 56
+        },
+        "rgb_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.2937595129375952,
+          "ci95": [
+            0.5839416058394161,
+            2.0569620253164556
+          ],
+          "higher": 17,
+          "lower": 1,
+          "ties": 54
+        },
+        "error_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 72
+        },
+        "state_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -1.21765601217656,
+          "ci95": [
+            -2.6424442609413705,
+            0.15397052355675966
+          ],
+          "higher": 8,
+          "lower": 18,
+          "ties": 46
+        },
+        "rgb_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 5.707762557077626,
+          "ci95": [
+            2.9956573214164406,
+            8.445973385666365
+          ],
+          "higher": 36,
+          "lower": 16,
+          "ties": 20
+        }
+      },
+      "novel": {
+        "full": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 5.766526019690577,
+          "ci95": [
+            1.2269938650306749,
+            13.841807909604519
+          ],
+          "higher": 14,
+          "lower": 1,
+          "ties": 26
+        },
+        "primary": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 5.485232067510548,
+          "ci95": [
+            0.9510815734169367,
+            13.55434449663058
+          ],
+          "higher": 12,
+          "lower": 1,
+          "ties": 28
+        },
+        "still": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.14064697609001406,
+          "ci95": [
+            -0.30864197530864196,
+            0.6430868167202572
+          ],
+          "higher": 2,
+          "lower": 1,
+          "ties": 38
+        },
+        "cameras": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 5.485232067510548,
+          "ci95": [
+            0.9510815734169367,
+            13.55434449663058
+          ],
+          "higher": 12,
+          "lower": 1,
+          "ties": 28
+        },
+        "pose": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.5625879043600562,
+          "ci95": [
+            0.0,
+            1.2139605462822458
+          ],
+          "higher": 5,
+          "lower": 1,
+          "ties": 35
+        },
+        "reverse": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 5.063291139240507,
+          "ci95": [
+            0.4418099714112449,
+            13.202319216364153
+          ],
+          "higher": 11,
+          "lower": 3,
+          "ties": 27
+        },
+        "repeat": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 5.20393811533052,
+          "ci95": [
+            1.1126178334106012,
+            12.049939461760006
+          ],
+          "higher": 12,
+          "lower": 1,
+          "ties": 28
+        },
+        "last": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.6877637130801686,
+          "ci95": [
+            0.5154639175257731,
+            3.5450516986706058
+          ],
+          "higher": 8,
+          "lower": 0,
+          "ties": 33
+        },
+        "direct_primary": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 4.922644163150492,
+          "ci95": [
+            0.702222568038199,
+            12.38532110091743
+          ],
+          "higher": 10,
+          "lower": 1,
+          "ties": 30
+        },
+        "direct_full": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 4.0787623066104075,
+          "ci95": [
+            0.6944203652334721,
+            9.722267849321065
+          ],
+          "higher": 10,
+          "lower": 1,
+          "ties": 30
+        },
+        "error_passive": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.023209719803773177,
+          "ci95": [
+            -0.034806513924750086,
+            -0.012089172003704607
+          ],
+          "higher": 10,
+          "lower": 31,
+          "ties": 0
+        },
+        "error_guided": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.017694410888198897,
+          "ci95": [
+            -0.02902222168119596,
+            -0.0069337744812076356
+          ],
+          "higher": 7,
+          "lower": 34,
+          "ties": 0
+        },
+        "error_swapped": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.01624240199568394,
+          "ci95": [
+            -0.02979402687161837,
+            -0.0023963304319038893
+          ],
+          "higher": 7,
+          "lower": 34,
+          "ties": 0
+        },
+        "error_persist": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 41
+        }
+      },
+      "seen": {
+        "full": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 53.8971807628524,
+          "ci95": [
+            39.64273966165413,
+            66.4866507132132
+          ],
+          "higher": 33,
+          "lower": 0,
+          "ties": 30
+        },
+        "primary": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 47.2636815920398,
+          "ci95": [
+            33.92857142857143,
+            59.78530170802541
+          ],
+          "higher": 33,
+          "lower": 0,
+          "ties": 30
+        },
+        "still": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.33167495854063017,
+          "ci95": [
+            -0.30349013657056145,
+            1.060639581657278
+          ],
+          "higher": 3,
+          "lower": 1,
+          "ties": 59
+        },
+        "cameras": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 49.75124378109453,
+          "ci95": [
+            35.55212693238524,
+            62.64860801440055
+          ],
+          "higher": 33,
+          "lower": 0,
+          "ties": 30
+        },
+        "pose": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 15.58872305140962,
+          "ci95": [
+            8.034188034188034,
+            24.60070236827425
+          ],
+          "higher": 17,
+          "lower": 0,
+          "ties": 46
+        },
+        "reverse": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 51.07794361525705,
+          "ci95": [
+            36.969367588932805,
+            63.76418700256148
+          ],
+          "higher": 37,
+          "lower": 0,
+          "ties": 26
+        },
+        "repeat": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 40.46434494195688,
+          "ci95": [
+            27.894536177043914,
+            53.016799623289536
+          ],
+          "higher": 33,
+          "lower": 0,
+          "ties": 30
+        },
+        "last": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 4.311774461028192,
+          "ci95": [
+            2.181789861229114,
+            6.954928081072241
+          ],
+          "higher": 15,
+          "lower": 0,
+          "ties": 48
+        },
+        "direct_primary": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 46.766169154228855,
+          "ci95": [
+            33.11995698924731,
+            59.74539002460102
+          ],
+          "higher": 34,
+          "lower": 0,
+          "ties": 29
+        },
+        "direct_full": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 55.72139303482587,
+          "ci95": [
+            40.90116678233052,
+            68.6302220709606
+          ],
+          "higher": 37,
+          "lower": 0,
+          "ties": 26
+        },
+        "error_passive": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.01869247542923458,
+          "ci95": [
+            -0.03071868260097497,
+            -0.007598083329556509
+          ],
+          "higher": 17,
+          "lower": 46,
+          "ties": 0
+        },
+        "error_guided": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.03445776149183055,
+          "ci95": [
+            -0.051908762496735456,
+            -0.01762025335351969
+          ],
+          "higher": 17,
+          "lower": 46,
+          "ties": 0
+        },
+        "error_swapped": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.020684941722535877,
+          "ci95": [
+            -0.03761454415898671,
+            -0.004577740282715939
+          ],
+          "higher": 20,
+          "lower": 43,
+          "ties": 0
+        },
+        "error_persist": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 63
+        }
+      },
+      "assigned": {
+        "full": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 23.318679262931436,
+          "ci95": [
+            17.8655358601092,
+            28.027525898720167
+          ],
+          "higher": 34,
+          "lower": 4,
+          "ties": 1
+        },
+        "primary": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 15.826396034047335,
+          "ci95": [
+            8.90300119574239,
+            24.1637519838591
+          ],
+          "higher": 29,
+          "lower": 9,
+          "ties": 1
+        },
+        "still": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 3.292489009447197,
+          "ci95": [
+            -1.6579723159105701,
+            7.885780060735975
+          ],
+          "higher": 24,
+          "lower": 12,
+          "ties": 3
+        },
+        "cameras": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 15.358712936114493,
+          "ci95": [
+            8.19250391130297,
+            23.776806441033962
+          ],
+          "higher": 29,
+          "lower": 9,
+          "ties": 1
+        },
+        "pose": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 19.586568141427364,
+          "ci95": [
+            13.677354079591852,
+            25.51615733261699
+          ],
+          "higher": 34,
+          "lower": 2,
+          "ties": 3
+        },
+        "reverse": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 23.08483771396502,
+          "ci95": [
+            17.113320380611185,
+            29.116555578676078
+          ],
+          "higher": 34,
+          "lower": 4,
+          "ties": 1
+        },
+        "repeat": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 7.4735759049668005,
+          "ci95": [
+            3.7641959928129127,
+            10.25871857230369
+          ],
+          "higher": 31,
+          "lower": 8,
+          "ties": 0
+        },
+        "last": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.03741464783462156,
+          "ci95": [
+            -3.192224443124698,
+            4.144526003195299
+          ],
+          "higher": 22,
+          "lower": 16,
+          "ties": 1
+        },
+        "direct_primary": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 16.10700589280703,
+          "ci95": [
+            10.114429358461033,
+            23.030368849647463
+          ],
+          "higher": 31,
+          "lower": 7,
+          "ties": 1
+        },
+        "direct_full": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 20.774483210176786,
+          "ci95": [
+            14.918694497256084,
+            25.98770517959543
+          ],
+          "higher": 32,
+          "lower": 7,
+          "ties": 0
+        }
+      },
+      "instructions": {
+        "from_text": {
+          "n": 786,
+          "units": 786,
+          "equal": false,
+          "strata": 1,
+          "difference": 4.961832061068702,
+          "ci95": [
+            3.435114503816794,
+            6.488549618320611
+          ],
+          "higher": 39,
+          "lower": 0,
+          "ties": 747
+        }
+      },
+      "same_session_swap": {
+        "error_passive": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.031834927113098765,
+          "ci95": [
+            -0.0433740357038391,
+            -0.020675992349677114
+          ],
+          "higher": 7,
+          "lower": 32,
+          "ties": 0
+        },
+        "error_guided": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.035249646492857445,
+          "ci95": [
+            -0.04811444041025316,
+            -0.023529687253708517
+          ],
+          "higher": 3,
+          "lower": 36,
+          "ties": 0
+        },
+        "error_swapped": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.03080623578791053,
+          "ci95": [
+            -0.04425977307100297,
+            -0.018423622753005076
+          ],
+          "higher": 6,
+          "lower": 33,
+          "ties": 0
+        },
+        "error_persist": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 39
+        }
+      }
+    },
+    "ground_grouped_vs_ground_plain": {
+      "all": {
+        "full": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -5.936073059360733,
+          "ci95": [
+            -12.643678160919535,
+            -0.5673386195153036
+          ],
+          "higher": 16,
+          "lower": 21,
+          "ties": 35
+        },
+        "primary": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -5.6316590563165905,
+          "ci95": [
+            -11.72143065850583,
+            -0.6442376521116677
+          ],
+          "higher": 13,
+          "lower": 20,
+          "ties": 39
+        },
+        "still": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.45662100456621,
+          "ci95": [
+            -0.13850895762656515,
+            1.2583287174799676
+          ],
+          "higher": 5,
+          "lower": 2,
+          "ties": 65
+        },
+        "cameras": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -5.859969558599695,
+          "ci95": [
+            -12.142938682322246,
+            -0.8539931535855488
+          ],
+          "higher": 13,
+          "lower": 17,
+          "ties": 42
+        },
+        "pose": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -5.93607305936073,
+          "ci95": [
+            -9.761637462222428,
+            -2.821009397484501
+          ],
+          "higher": 2,
+          "lower": 21,
+          "ties": 49
+        },
+        "reverse": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -5.251141552511415,
+          "ci95": [
+            -11.37419828844981,
+            -0.45384921492550595
+          ],
+          "higher": 16,
+          "lower": 24,
+          "ties": 32
+        },
+        "repeat": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -3.50076103500761,
+          "ci95": [
+            -9.52032912115371,
+            1.627906976744184
+          ],
+          "higher": 16,
+          "lower": 24,
+          "ties": 32
+        },
+        "last": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.5220700152207,
+          "ci95": [
+            -1.358917158118998,
+            5.377230360514309
+          ],
+          "higher": 10,
+          "lower": 14,
+          "ties": 48
+        },
+        "direct_primary": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -6.2404870624048705,
+          "ci95": [
+            -12.457946503819246,
+            -1.0588745532293078
+          ],
+          "higher": 13,
+          "lower": 20,
+          "ties": 39
+        },
+        "direct_full": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -4.566210045662103,
+          "ci95": [
+            -9.830787816673288,
+            -0.27850815895750636
+          ],
+          "higher": 20,
+          "lower": 23,
+          "ties": 29
+        },
+        "error_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.004134995857968726,
+          "ci95": [
+            -0.000487901275000066,
+            0.008915117568438881
+          ],
+          "higher": 43,
+          "lower": 29,
+          "ties": 0
+        },
+        "state_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -0.608175622926003,
+            0.59881360873758
+          ],
+          "higher": 6,
+          "lower": 7,
+          "ties": 59
+        },
+        "rgb_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -0.8943125790828569,
+            0.9103668022595988
+          ],
+          "higher": 12,
+          "lower": 13,
+          "ties": 47
+        },
+        "error_guided": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.003302451102644488,
+          "ci95": [
+            -0.002559969540538001,
+            0.009174846920721251
+          ],
+          "higher": 45,
+          "lower": 27,
+          "ties": 0
+        },
+        "state_guided": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.15220700152207,
+          "ci95": [
+            -0.6598240469208211,
+            0.3060502348644531
+          ],
+          "higher": 3,
+          "lower": 4,
+          "ties": 65
+        },
+        "rgb_guided": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.076103500761035,
+          "ci95": [
+            -0.8245915701942842,
+            0.6902155325545732
+          ],
+          "higher": 10,
+          "lower": 12,
+          "ties": 50
+        },
+        "error_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.001094178743352714,
+          "ci95": [
+            -0.0045378679728093,
+            0.006673883116514408
+          ],
+          "higher": 41,
+          "lower": 31,
+          "ties": 0
+        },
+        "state_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -0.36792435961207715,
+            0.373134328358209
+          ],
+          "higher": 3,
+          "lower": 3,
+          "ties": 66
+        },
+        "rgb_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.15220700152207,
+          "ci95": [
+            -0.9638554216867469,
+            0.6238893940784367
+          ],
+          "higher": 10,
+          "lower": 12,
+          "ties": 50
+        },
+        "error_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 72
+        },
+        "state_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -0.6083765936883292,
+            0.5961283598686893
+          ],
+          "higher": 7,
+          "lower": 6,
+          "ties": 59
+        },
+        "rgb_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -3.881278538812785,
+          "ci95": [
+            -6.739167532274818,
+            -1.0400854280457583
+          ],
+          "higher": 14,
+          "lower": 34,
+          "ties": 24
+        }
+      },
+      "novel": {
+        "full": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -3.79746835443038,
+          "ci95": [
+            -12.054185967391588,
+            0.8608630584277419
+          ],
+          "higher": 8,
+          "lower": 7,
+          "ties": 26
+        },
+        "primary": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -4.360056258790436,
+          "ci95": [
+            -12.443872469359727,
+            0.14514315489249627
+          ],
+          "higher": 5,
+          "lower": 9,
+          "ties": 27
+        },
+        "still": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.2812939521800281,
+          "ci95": [
+            -0.27548209366391185,
+            0.8559201141226819
+          ],
+          "higher": 3,
+          "lower": 1,
+          "ties": 37
+        },
+        "cameras": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -4.360056258790436,
+          "ci95": [
+            -12.443872469359727,
+            0.14514315489249627
+          ],
+          "higher": 5,
+          "lower": 9,
+          "ties": 27
+        },
+        "pose": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.42194092827004215,
+          "ci95": [
+            -1.1347517730496453,
+            0.28328611898017
+          ],
+          "higher": 2,
+          "lower": 5,
+          "ties": 34
+        },
+        "reverse": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -3.797468354430379,
+          "ci95": [
+            -11.976185877093739,
+            0.9584773950719935
+          ],
+          "higher": 9,
+          "lower": 8,
+          "ties": 24
+        },
+        "repeat": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -3.79746835443038,
+          "ci95": [
+            -10.77360472425315,
+            0.41325167800556806
+          ],
+          "higher": 8,
+          "lower": 11,
+          "ties": 22
+        },
+        "last": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.9845288326300984,
+          "ci95": [
+            -2.9570520550698416,
+            0.43797221155077337
+          ],
+          "higher": 3,
+          "lower": 7,
+          "ties": 31
+        },
+        "direct_primary": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -4.0787623066104075,
+          "ci95": [
+            -11.582638733497426,
+            0.26247581404492565
+          ],
+          "higher": 4,
+          "lower": 7,
+          "ties": 30
+        },
+        "direct_full": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -1.9690576652601968,
+          "ci95": [
+            -7.782736599355467,
+            1.6923076923076923
+          ],
+          "higher": 9,
+          "lower": 5,
+          "ties": 27
+        },
+        "error_passive": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.003160177596603253,
+          "ci95": [
+            -0.003316171687809438,
+            0.009840732644594702
+          ],
+          "higher": 21,
+          "lower": 20,
+          "ties": 0
+        },
+        "error_guided": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0041940831991881256,
+          "ci95": [
+            -0.0020797717776048497,
+            0.010822066771378796
+          ],
+          "higher": 26,
+          "lower": 15,
+          "ties": 0
+        },
+        "error_swapped": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0015919963588388875,
+          "ci95": [
+            -0.004752070168063133,
+            0.008256980778155528
+          ],
+          "higher": 24,
+          "lower": 17,
+          "ties": 0
+        },
+        "error_persist": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 41
+        }
+      },
+      "seen": {
+        "full": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -8.45771144278607,
+          "ci95": [
+            -19.26789800096339,
+            0.7704234467730062
+          ],
+          "higher": 10,
+          "lower": 14,
+          "ties": 39
+        },
+        "primary": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -7.13101160862355,
+          "ci95": [
+            -16.317663256482987,
+            1.3619119207640578
+          ],
+          "higher": 11,
+          "lower": 14,
+          "ties": 38
+        },
+        "still": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.6633499170812603,
+          "ci95": [
+            -0.3502626970227671,
+            2.3255813953488373
+          ],
+          "higher": 2,
+          "lower": 1,
+          "ties": 60
+        },
+        "cameras": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -7.628524046434492,
+          "ci95": [
+            -17.53867120954003,
+            0.8287579376905626
+          ],
+          "higher": 11,
+          "lower": 11,
+          "ties": 41
+        },
+        "pose": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -12.437810945273634,
+          "ci95": [
+            -19.308432846123313,
+            -6.329113924050633
+          ],
+          "higher": 0,
+          "lower": 16,
+          "ties": 47
+        },
+        "reverse": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -6.965174129353235,
+          "ci95": [
+            -16.26423395445135,
+            0.8721247588097883
+          ],
+          "higher": 9,
+          "lower": 18,
+          "ties": 36
+        },
+        "repeat": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -3.1509121061359835,
+          "ci95": [
+            -13.92420807355627,
+            6.0284133433123
+          ],
+          "higher": 11,
+          "lower": 16,
+          "ties": 36
+        },
+        "last": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 4.477611940298508,
+          "ci95": [
+            -1.3514085151140989,
+            12.379568718841249
+          ],
+          "higher": 7,
+          "lower": 8,
+          "ties": 48
+        },
+        "direct_primary": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -8.789386401326698,
+          "ci95": [
+            -18.998316062176166,
+            0.5814235719123941
+          ],
+          "higher": 9,
+          "lower": 15,
+          "ties": 39
+        },
+        "direct_full": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -7.628524046434492,
+          "ci95": [
+            -16.635186599530694,
+            0.1538940809968811
+          ],
+          "higher": 13,
+          "lower": 19,
+          "ties": 31
+        },
+        "error_passive": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.005284408434802157,
+          "ci95": [
+            -0.00013112040940619068,
+            0.011007092561186548
+          ],
+          "higher": 41,
+          "lower": 22,
+          "ties": 0
+        },
+        "error_guided": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.002251123705227065,
+          "ci95": [
+            -0.008017554825758588,
+            0.01257514342034276
+          ],
+          "higher": 40,
+          "lower": 23,
+          "ties": 0
+        },
+        "error_swapped": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0005071997638982362,
+          "ci95": [
+            -0.00874437031934685,
+            0.009792063446190047
+          ],
+          "higher": 36,
+          "lower": 27,
+          "ties": 0
+        },
+        "error_persist": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 63
+        }
+      },
+      "assigned": {
+        "full": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 2.5161350668786775,
+          "ci95": [
+            0.6329556124666944,
+            5.019229640362835
+          ],
+          "higher": 27,
+          "lower": 8,
+          "ties": 4
+        },
+        "primary": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.2346833785426892,
+          "ci95": [
+            -0.4387512877771649,
+            3.4066360255629062
+          ],
+          "higher": 23,
+          "lower": 13,
+          "ties": 3
+        },
+        "still": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.9727808437003049,
+          "ci95": [
+            -5.44546559688114,
+            3.4838116389048293
+          ],
+          "higher": 21,
+          "lower": 16,
+          "ties": 2
+        },
+        "cameras": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.300159012253288,
+          "ci95": [
+            -0.34518341952420567,
+            3.4636803526513145
+          ],
+          "higher": 23,
+          "lower": 13,
+          "ties": 3
+        },
+        "pose": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 3.105415770274067,
+          "ci95": [
+            1.136434988119064,
+            5.218593374878133
+          ],
+          "higher": 29,
+          "lower": 7,
+          "ties": 3
+        },
+        "reverse": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.0756711252455364,
+          "ci95": [
+            -0.8202203949775718,
+            3.4946309275327887
+          ],
+          "higher": 24,
+          "lower": 12,
+          "ties": 3
+        },
+        "repeat": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -1.9268543634833102,
+          "ci95": [
+            -6.880313855364497,
+            1.720846316629362
+          ],
+          "higher": 18,
+          "lower": 18,
+          "ties": 3
+        },
+        "last": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.9447198578243388,
+          "ci95": [
+            -1.19160174978607,
+            3.044470450946521
+          ],
+          "higher": 19,
+          "lower": 16,
+          "ties": 4
+        },
+        "direct_primary": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.0476101393695592,
+          "ci95": [
+            -0.6223568242588229,
+            2.958531406954036
+          ],
+          "higher": 22,
+          "lower": 12,
+          "ties": 5
+        },
+        "direct_full": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 3.039940136563468,
+          "ci95": [
+            1.0889493306415134,
+            5.64301439546912
+          ],
+          "higher": 27,
+          "lower": 8,
+          "ties": 4
+        }
+      },
+      "instructions": {
+        "from_text": {
+          "n": 786,
+          "units": 786,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.8905852417302795,
+          "ci95": [
+            -2.162849872773537,
+            0.38167938931297707
+          ],
+          "higher": 10,
+          "lower": 17,
+          "ties": 759
+        }
+      },
+      "same_session_swap": {
+        "error_passive": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.008684294309162732,
+          "ci95": [
+            0.003047351289321626,
+            0.01467963863660759
+          ],
+          "higher": 29,
+          "lower": 10,
+          "ties": 0
+        },
+        "error_guided": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.007874814404750574,
+          "ci95": [
+            0.0020915434337476667,
+            0.014198078893209395
+          ],
+          "higher": 28,
+          "lower": 11,
+          "ties": 0
+        },
+        "error_swapped": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0068396148147273905,
+          "ci95": [
+            0.0009553426616068062,
+            0.013159504269700011
+          ],
+          "higher": 28,
+          "lower": 11,
+          "ties": 0
+        },
+        "error_persist": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 39
+        }
+      }
+    },
+    "ground_future_vs_ground_grouped": {
+      "all": {
+        "full": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -1.750380517503805,
+          "ci95": [
+            -5.890568719217857,
+            1.9475920820851684
+          ],
+          "higher": 22,
+          "lower": 18,
+          "ties": 32
+        },
+        "primary": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.076103500761035,
+          "ci95": [
+            -2.676191929006562,
+            2.623502828604257
+          ],
+          "higher": 16,
+          "lower": 10,
+          "ties": 46
+        },
+        "still": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 2.43531202435312,
+          "ci95": [
+            0.858034321372855,
+            4.392618223631265
+          ],
+          "higher": 16,
+          "lower": 5,
+          "ties": 51
+        },
+        "cameras": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.76103500761035,
+          "ci95": [
+            -3.8390739216730396,
+            1.6536249239286183
+          ],
+          "higher": 13,
+          "lower": 13,
+          "ties": 46
+        },
+        "pose": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.228310502283105,
+          "ci95": [
+            -1.7458258652713436,
+            2.827146559350719
+          ],
+          "higher": 5,
+          "lower": 5,
+          "ties": 62
+        },
+        "reverse": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -3.1963470319634704,
+          "ci95": [
+            -7.174341325342142,
+            0.1679296403700031
+          ],
+          "higher": 14,
+          "lower": 24,
+          "ties": 34
+        },
+        "repeat": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.532724505327245,
+          "ci95": [
+            -3.3310779551237553,
+            4.609129794283998
+          ],
+          "higher": 20,
+          "lower": 17,
+          "ties": 35
+        },
+        "last": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 10.426179604261796,
+          "ci95": [
+            4.014378794418996,
+            18.104197714853445
+          ],
+          "higher": 27,
+          "lower": 12,
+          "ties": 33
+        },
+        "direct_primary": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.21765601217656,
+          "ci95": [
+            -1.5060349000017277,
+            4.85438793896496
+          ],
+          "higher": 21,
+          "lower": 13,
+          "ties": 38
+        },
+        "direct_full": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -2.89193302891933,
+          "ci95": [
+            -7.115938333339258,
+            1.2175819607222
+          ],
+          "higher": 17,
+          "lower": 21,
+          "ties": 34
+        },
+        "error_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.2737338247960688,
+          "ci95": [
+            -0.31044469735398766,
+            -0.23380348492639252
+          ],
+          "higher": 9,
+          "lower": 63,
+          "ties": 0
+        },
+        "state_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 21.765601217656013,
+          "ci95": [
+            16.76296472674724,
+            27.01172195201922
+          ],
+          "higher": 54,
+          "lower": 1,
+          "ties": 17
+        },
+        "rgb_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 25.038051750380518,
+          "ci95": [
+            20.60263394997655,
+            29.856191103455256
+          ],
+          "higher": 67,
+          "lower": 0,
+          "ties": 5
+        },
+        "error_guided": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.2765976643515014,
+          "ci95": [
+            -0.31132218185460736,
+            -0.23848870042958323
+          ],
+          "higher": 7,
+          "lower": 65,
+          "ties": 0
+        },
+        "state_guided": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 22.450532724505326,
+          "ci95": [
+            17.47797426644281,
+            27.654529347910806
+          ],
+          "higher": 57,
+          "lower": 2,
+          "ties": 13
+        },
+        "rgb_guided": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 25.038051750380518,
+          "ci95": [
+            20.748747778112097,
+            29.74369747899159
+          ],
+          "higher": 68,
+          "lower": 0,
+          "ties": 4
+        },
+        "error_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.2765779680083198,
+          "ci95": [
+            -0.3108673992960262,
+            -0.23865578178461577
+          ],
+          "higher": 7,
+          "lower": 65,
+          "ties": 0
+        },
+        "state_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 21.385083713850836,
+          "ci95": [
+            16.527586080277516,
+            26.44213277051425
+          ],
+          "higher": 53,
+          "lower": 1,
+          "ties": 18
+        },
+        "rgb_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 25.11415525114155,
+          "ci95": [
+            20.713827993004493,
+            29.928172386272944
+          ],
+          "higher": 70,
+          "lower": 1,
+          "ties": 1
+        },
+        "error_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 72
+        },
+        "state_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 4.10958904109589,
+          "ci95": [
+            2.4613220815752466,
+            5.935421683396981
+          ],
+          "higher": 30,
+          "lower": 6,
+          "ties": 36
+        },
+        "rgb_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 17.960426179604262,
+          "ci95": [
+            13.787758356339943,
+            22.47582305485787
+          ],
+          "higher": 55,
+          "lower": 6,
+          "ties": 11
+        }
+      },
+      "novel": {
+        "full": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.7032348804500703,
+          "ci95": [
+            -0.7440753406429637,
+            2.384500745156483
+          ],
+          "higher": 8,
+          "lower": 6,
+          "ties": 27
+        },
+        "primary": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.4219409282700421,
+          "ci95": [
+            -0.6738544474393531,
+            1.6344826329704314
+          ],
+          "higher": 4,
+          "lower": 4,
+          "ties": 33
+        },
+        "still": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.5625879043600562,
+          "ci95": [
+            -0.6700167504187604,
+            2.4578184291783045
+          ],
+          "higher": 2,
+          "lower": 3,
+          "ties": 36
+        },
+        "cameras": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.5625879043600562,
+          "ci95": [
+            -0.5625879043600562,
+            1.7931034482758619
+          ],
+          "higher": 5,
+          "lower": 4,
+          "ties": 32
+        },
+        "pose": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.2812939521800281,
+          "ci95": [
+            -0.2554278416347382,
+            0.8836850130983851
+          ],
+          "higher": 3,
+          "lower": 1,
+          "ties": 37
+        },
+        "reverse": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.1406469760900142,
+          "ci95": [
+            -1.2839260240472794,
+            1.0243418450273036
+          ],
+          "higher": 6,
+          "lower": 8,
+          "ties": 27
+        },
+        "repeat": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.42194092827004226,
+          "ci95": [
+            -1.015228426395939,
+            1.925925925925926
+          ],
+          "higher": 10,
+          "lower": 8,
+          "ties": 23
+        },
+        "last": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.5625879043600562,
+          "ci95": [
+            -0.881057268722467,
+            2.55381711841698
+          ],
+          "higher": 4,
+          "lower": 4,
+          "ties": 33
+        },
+        "direct_primary": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.5625879043600562,
+          "ci95": [
+            -0.5128369704749679,
+            1.7544452347083874
+          ],
+          "higher": 8,
+          "lower": 5,
+          "ties": 28
+        },
+        "direct_full": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.42194092827004226,
+          "ci95": [
+            -1.6949705713147762,
+            1.0463378176382658
+          ],
+          "higher": 4,
+          "lower": 7,
+          "ties": 30
+        },
+        "error_passive": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.2992068833990745,
+          "ci95": [
+            -0.3358714086315014,
+            -0.25925613459807206
+          ],
+          "higher": 1,
+          "lower": 40,
+          "ties": 0
+        },
+        "error_guided": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.3141593948468455,
+          "ci95": [
+            -0.3473738437031805,
+            -0.27881674423481295
+          ],
+          "higher": 0,
+          "lower": 41,
+          "ties": 0
+        },
+        "error_swapped": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.31345512959054495,
+          "ci95": [
+            -0.34531645008004475,
+            -0.27988844423040066
+          ],
+          "higher": 0,
+          "lower": 41,
+          "ties": 0
+        },
+        "error_persist": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 41
+        }
+      },
+      "seen": {
+        "full": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -4.643449419568824,
+          "ci95": [
+            -12.535644051130776,
+            3.1088082901554404
+          ],
+          "higher": 14,
+          "lower": 12,
+          "ties": 37
+        },
+        "primary": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.3316749585406287,
+          "ci95": [
+            -5.984280705787686,
+            5.182412739034613
+          ],
+          "higher": 12,
+          "lower": 7,
+          "ties": 44
+        },
+        "still": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 4.643449419568822,
+          "ci95": [
+            1.685371750090335,
+            8.288847651226925
+          ],
+          "higher": 14,
+          "lower": 2,
+          "ties": 47
+        },
+        "cameras": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -2.321724709784412,
+          "ci95": [
+            -8.618391078284803,
+            2.631578947368424
+          ],
+          "higher": 8,
+          "lower": 10,
+          "ties": 45
+        },
+        "pose": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.16583747927031503,
+          "ci95": [
+            -4.1308851830268205,
+            5.88235294117647
+          ],
+          "higher": 2,
+          "lower": 4,
+          "ties": 57
+        },
+        "reverse": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -6.799336650082916,
+          "ci95": [
+            -14.449998075738915,
+            0.2952558794078341
+          ],
+          "higher": 8,
+          "lower": 17,
+          "ties": 38
+        },
+        "repeat": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.6633499170812573,
+          "ci95": [
+            -7.363496979479707,
+            9.271742675095307
+          ],
+          "higher": 13,
+          "lower": 13,
+          "ties": 37
+        },
+        "last": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 22.056384742951906,
+          "ci95": [
+            9.131728191723457,
+            36.013602961041755
+          ],
+          "higher": 23,
+          "lower": 8,
+          "ties": 32
+        },
+        "direct_primary": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.9900497512437831,
+          "ci95": [
+            -3.747876913332088,
+            9.830508474576266
+          ],
+          "higher": 13,
+          "lower": 9,
+          "ties": 41
+        },
+        "direct_full": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -5.80431177446103,
+          "ci95": [
+            -14.390810584326026,
+            3.0509121490490267
+          ],
+          "higher": 14,
+          "lower": 16,
+          "ties": 33
+        },
+        "error_passive": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.24369842733879354,
+          "ci95": [
+            -0.3047526174706797,
+            -0.17897949748843894
+          ],
+          "higher": 8,
+          "lower": 55,
+          "ties": 0
+        },
+        "error_guided": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.23230845973758774,
+          "ci95": [
+            -0.2917536580814157,
+            -0.17211253547739552
+          ],
+          "higher": 7,
+          "lower": 56,
+          "ties": 0
+        },
+        "error_swapped": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.23309594166509862,
+          "ci95": [
+            -0.2928047356662687,
+            -0.1719250638756764
+          ],
+          "higher": 7,
+          "lower": 56,
+          "ties": 0
+        },
+        "error_persist": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 63
+        }
+      },
+      "assigned": {
+        "full": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -3.87241605088392,
+          "ci95": [
+            -6.145157242614761,
+            -2.1179704551058256
+          ],
+          "higher": 8,
+          "lower": 28,
+          "ties": 3
+        },
+        "primary": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.6079880273126892,
+          "ci95": [
+            -3.247302949658602,
+            1.867447199368231
+          ],
+          "higher": 19,
+          "lower": 17,
+          "ties": 3
+        },
+        "still": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.8698905621550845,
+          "ci95": [
+            -3.5590037731034845,
+            1.7708826959824353
+          ],
+          "higher": 16,
+          "lower": 23,
+          "ties": 0
+        },
+        "cameras": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.6360490131886554,
+          "ci95": [
+            -3.2699037134092643,
+            1.8293283221730892
+          ],
+          "higher": 19,
+          "lower": 17,
+          "ties": 3
+        },
+        "pose": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -5.397062950144981,
+          "ci95": [
+            -8.823813551776327,
+            -2.3459945135830718
+          ],
+          "higher": 7,
+          "lower": 30,
+          "ties": 2
+        },
+        "reverse": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -4.143672247684971,
+          "ci95": [
+            -7.01603826997677,
+            -1.2106354512147484
+          ],
+          "higher": 10,
+          "lower": 27,
+          "ties": 2
+        },
+        "repeat": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 5.125806753343943,
+          "ci95": [
+            -0.17942371136205001,
+            11.995046605762854
+          ],
+          "higher": 20,
+          "lower": 17,
+          "ties": 2
+        },
+        "last": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -1.3375736600879207,
+          "ci95": [
+            -5.800888092337792,
+            2.8129923667684333
+          ],
+          "higher": 16,
+          "lower": 21,
+          "ties": 2
+        },
+        "direct_primary": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -1.3562809840052314,
+          "ci95": [
+            -4.613210887905215,
+            1.3377150765342745
+          ],
+          "higher": 15,
+          "lower": 21,
+          "ties": 3
+        },
+        "direct_full": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -4.106257599850338,
+          "ci95": [
+            -6.993639508315987,
+            -1.8753649614725483
+          ],
+          "higher": 6,
+          "lower": 30,
+          "ties": 3
+        }
+      },
+      "instructions": {
+        "from_text": {
+          "n": 786,
+          "units": 786,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.2722646310432566,
+          "ci95": [
+            -0.12722646310432614,
+            2.67175572519084
+          ],
+          "higher": 22,
+          "lower": 12,
+          "ties": 752
+        }
+      },
+      "same_session_swap": {
+        "error_passive": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.3411658713084773,
+          "ci95": [
+            -0.366924399199734,
+            -0.3156761620461065
+          ],
+          "higher": 0,
+          "lower": 39,
+          "ties": 0
+        },
+        "error_guided": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.3524137250928642,
+          "ci95": [
+            -0.3732570744217727,
+            -0.33077384127970133
+          ],
+          "higher": 0,
+          "lower": 39,
+          "ties": 0
+        },
+        "error_swapped": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.35168940753676153,
+          "ci95": [
+            -0.37261799700356646,
+            -0.32978666807399104
+          ],
+          "higher": 0,
+          "lower": 39,
+          "ties": 0
+        },
+        "error_persist": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 39
+        }
+      }
+    },
+    "ground_future_vs_partial4096": {
+      "all": {
+        "full": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 20.167427701674274,
+          "ci95": [
+            12.132298555516881,
+            29.653675477522658
+          ],
+          "higher": 44,
+          "lower": 1,
+          "ties": 27
+        },
+        "primary": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 19.101978691019784,
+          "ci95": [
+            11.18721458719513,
+            28.489648058245415
+          ],
+          "higher": 39,
+          "lower": 1,
+          "ties": 32
+        },
+        "still": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 3.1202435312024352,
+          "ci95": [
+            1.4032343965563472,
+            5.204468896304096
+          ],
+          "higher": 16,
+          "lower": 1,
+          "ties": 55
+        },
+        "cameras": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 19.17808219178082,
+          "ci95": [
+            11.256339101916078,
+            28.547586185997567
+          ],
+          "higher": 40,
+          "lower": 1,
+          "ties": 31
+        },
+        "pose": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.750380517503805,
+          "ci95": [
+            0.14891755752934085,
+            4.55476072355671
+          ],
+          "higher": 7,
+          "lower": 1,
+          "ties": 64
+        },
+        "reverse": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 17.732115677321154,
+          "ci95": [
+            9.739764122973066,
+            27.06423709777814
+          ],
+          "higher": 35,
+          "lower": 3,
+          "ties": 34
+        },
+        "repeat": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 18.41704718417047,
+          "ci95": [
+            10.661276861513972,
+            27.56757777414877
+          ],
+          "higher": 38,
+          "lower": 1,
+          "ties": 33
+        },
+        "last": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 14.840182648401825,
+          "ci95": [
+            8.002622730329524,
+            22.913434381472403
+          ],
+          "higher": 32,
+          "lower": 0,
+          "ties": 40
+        },
+        "direct_primary": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 19.101978691019784,
+          "ci95": [
+            11.192358476057487,
+            28.490950363196102
+          ],
+          "higher": 42,
+          "lower": 1,
+          "ties": 29
+        },
+        "direct_full": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 20.319634703196346,
+          "ci95": [
+            12.035629286818207,
+            29.939716920963544
+          ],
+          "higher": 39,
+          "lower": 0,
+          "ties": 33
+        },
+        "error_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.2907355667343793,
+          "ci95": [
+            -0.3266709987230377,
+            -0.25044112816877084
+          ],
+          "higher": 9,
+          "lower": 63,
+          "ties": 0
+        },
+        "state_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 21.385083713850836,
+          "ci95": [
+            16.56098890649762,
+            26.473101792287522
+          ],
+          "higher": 52,
+          "lower": 1,
+          "ties": 19
+        },
+        "rgb_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 26.40791476407915,
+          "ci95": [
+            21.908325459382848,
+            31.269492602679854
+          ],
+          "higher": 69,
+          "lower": 0,
+          "ties": 3
+        },
+        "error_guided": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.2986823946195442,
+          "ci95": [
+            -0.33703695146051843,
+            -0.2564490725382552
+          ],
+          "higher": 8,
+          "lower": 64,
+          "ties": 0
+        },
+        "state_guided": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 22.22222222222222,
+          "ci95": [
+            17.279854199683044,
+            27.378190255220414
+          ],
+          "higher": 56,
+          "lower": 1,
+          "ties": 15
+        },
+        "rgb_guided": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 26.331811263318116,
+          "ci95": [
+            22.02894684517497,
+            31.05275209255444
+          ],
+          "higher": 70,
+          "lower": 0,
+          "ties": 2
+        },
+        "error_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.29376489099831593,
+          "ci95": [
+            -0.33157559084425436,
+            -0.25215460708173626
+          ],
+          "higher": 9,
+          "lower": 63,
+          "ties": 0
+        },
+        "state_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 20.624048706240487,
+          "ci95": [
+            15.751088057290286,
+            25.635158593057458
+          ],
+          "higher": 51,
+          "lower": 5,
+          "ties": 16
+        },
+        "rgb_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 26.25570776255708,
+          "ci95": [
+            21.907009094944613,
+            31.05642041745725
+          ],
+          "higher": 71,
+          "lower": 0,
+          "ties": 1
+        },
+        "error_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 72
+        },
+        "state_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 2.89193302891933,
+          "ci95": [
+            1.3550027532147837,
+            4.572730273088711
+          ],
+          "higher": 27,
+          "lower": 9,
+          "ties": 36
+        },
+        "rgb_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 19.786910197869105,
+          "ci95": [
+            15.802052818043816,
+            24.036891186702746
+          ],
+          "higher": 56,
+          "lower": 3,
+          "ties": 13
+        }
+      },
+      "novel": {
+        "full": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 2.672292545710267,
+          "ci95": [
+            1.2250992280526298,
+            4.360902255639097
+          ],
+          "higher": 13,
+          "lower": 1,
+          "ties": 27
+        },
+        "primary": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.5471167369901546,
+          "ci95": [
+            0.2898550724637681,
+            3.1056339263782116
+          ],
+          "higher": 7,
+          "lower": 1,
+          "ties": 33
+        },
+        "still": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.9845288326300985,
+          "ci95": [
+            -0.15015015015015015,
+            2.849012513191617
+          ],
+          "higher": 3,
+          "lower": 1,
+          "ties": 37
+        },
+        "cameras": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.6877637130801686,
+          "ci95": [
+            0.4573170731707318,
+            3.1636863823933976
+          ],
+          "higher": 8,
+          "lower": 1,
+          "ties": 32
+        },
+        "pose": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.42194092827004226,
+          "ci95": [
+            -0.1418439716312057,
+            1.0852765769461357
+          ],
+          "higher": 4,
+          "lower": 1,
+          "ties": 36
+        },
+        "reverse": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.1251758087201125,
+          "ci95": [
+            0.1327977215805213,
+            2.222222222222222
+          ],
+          "higher": 10,
+          "lower": 3,
+          "ties": 28
+        },
+        "repeat": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.8284106891701828,
+          "ci95": [
+            0.7102272727272726,
+            3.2116788321167884
+          ],
+          "higher": 11,
+          "lower": 1,
+          "ties": 29
+        },
+        "last": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.2658227848101267,
+          "ci95": [
+            0.13315579227696406,
+            3.106508875739645
+          ],
+          "higher": 4,
+          "lower": 0,
+          "ties": 37
+        },
+        "direct_primary": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.4064697609001409,
+          "ci95": [
+            0.420153376035729,
+            2.5806451612903225
+          ],
+          "higher": 9,
+          "lower": 1,
+          "ties": 31
+        },
+        "direct_full": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.6877637130801686,
+          "ci95": [
+            0.6675567423230975,
+            3.056768558951965
+          ],
+          "higher": 9,
+          "lower": 0,
+          "ties": 32
+        },
+        "error_passive": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.3192564256062444,
+          "ci95": [
+            -0.3534258003123621,
+            -0.28052915001174955
+          ],
+          "higher": 0,
+          "lower": 41,
+          "ties": 0
+        },
+        "error_guided": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.3276597225358563,
+          "ci95": [
+            -0.3661367208131765,
+            -0.2861338755346617
+          ],
+          "higher": 0,
+          "lower": 41,
+          "ties": 0
+        },
+        "error_swapped": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.32810553522739,
+          "ci95": [
+            -0.3648260526916152,
+            -0.2892699521715571
+          ],
+          "higher": 0,
+          "lower": 41,
+          "ties": 0
+        },
+        "error_persist": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 41
+        }
+      },
+      "seen": {
+        "full": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 40.79601990049751,
+          "ci95": [
+            25.736298109615127,
+            56.03887366367922
+          ],
+          "higher": 32,
+          "lower": 0,
+          "ties": 31
+        },
+        "primary": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 39.800995024875625,
+          "ci95": [
+            24.870466321243523,
+            55.08996338533124
+          ],
+          "higher": 32,
+          "lower": 0,
+          "ties": 31
+        },
+        "still": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 5.638474295190713,
+          "ci95": [
+            2.2387798768395784,
+            9.69403502141596
+          ],
+          "higher": 14,
+          "lower": 1,
+          "ties": 48
+        },
+        "cameras": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 39.800995024875625,
+          "ci95": [
+            25.0,
+            54.85638069181161
+          ],
+          "higher": 32,
+          "lower": 0,
+          "ties": 31
+        },
+        "pose": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 3.316749585406302,
+          "ci95": [
+            0.0,
+            9.274925287977744
+          ],
+          "higher": 3,
+          "lower": 0,
+          "ties": 60
+        },
+        "reverse": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 37.3134328358209,
+          "ci95": [
+            22.049421717712573,
+            52.69360269360269
+          ],
+          "higher": 25,
+          "lower": 0,
+          "ties": 38
+        },
+        "repeat": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 37.97678275290215,
+          "ci95": [
+            23.326474800562508,
+            52.73376848143203
+          ],
+          "higher": 27,
+          "lower": 0,
+          "ties": 36
+        },
+        "last": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 30.845771144278604,
+          "ci95": [
+            17.814462527400497,
+            44.25435047133156
+          ],
+          "higher": 28,
+          "lower": 0,
+          "ties": 35
+        },
+        "direct_primary": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 39.96683250414594,
+          "ci95": [
+            25.121876582100466,
+            55.17256773399013
+          ],
+          "higher": 33,
+          "lower": 0,
+          "ties": 30
+        },
+        "direct_full": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 42.28855721393035,
+          "ci95": [
+            27.541518065926233,
+            57.26079575862991
+          ],
+          "higher": 31,
+          "lower": 0,
+          "ties": 32
+        },
+        "error_passive": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.25710649433322597,
+          "ci95": [
+            -0.3194835321797427,
+            -0.19144037026904678
+          ],
+          "higher": 9,
+          "lower": 54,
+          "ties": 0
+        },
+        "error_guided": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.2645150975241912,
+          "ci95": [
+            -0.3303483568779658,
+            -0.19814246846492245
+          ],
+          "higher": 8,
+          "lower": 55,
+          "ties": 0
+        },
+        "error_swapped": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.25327368362373626,
+          "ci95": [
+            -0.31926200976719427,
+            -0.18693046569530558
+          ],
+          "higher": 9,
+          "lower": 54,
+          "ties": 0
+        },
+        "error_persist": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 63
+        }
+      },
+      "assigned": {
+        "full": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 21.962398278926194,
+          "ci95": [
+            16.51332905463275,
+            26.83018330105067
+          ],
+          "higher": 34,
+          "lower": 4,
+          "ties": 1
+        },
+        "primary": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 16.453091385277336,
+          "ci95": [
+            11.045319396150436,
+            22.75641807934676
+          ],
+          "higher": 33,
+          "lower": 5,
+          "ties": 1
+        },
+        "still": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.4498176035918076,
+          "ci95": [
+            -2.0103379435469306,
+            5.670985985954448
+          ],
+          "higher": 23,
+          "lower": 14,
+          "ties": 2
+        },
+        "cameras": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 16.022822935179125,
+          "ci95": [
+            10.310435678832361,
+            22.412212212212207
+          ],
+          "higher": 33,
+          "lower": 5,
+          "ties": 1
+        },
+        "pose": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 17.29492096155645,
+          "ci95": [
+            9.547302239729126,
+            24.360601187770445
+          ],
+          "higher": 31,
+          "lower": 5,
+          "ties": 3
+        },
+        "reverse": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 20.016836591525582,
+          "ci95": [
+            14.58876352801725,
+            25.34582978234787
+          ],
+          "higher": 32,
+          "lower": 7,
+          "ties": 0
+        },
+        "repeat": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 10.672528294827433,
+          "ci95": [
+            6.013221984467416,
+            14.251282271986142
+          ],
+          "higher": 30,
+          "lower": 8,
+          "ties": 1
+        },
+        "last": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.35543915442896035,
+          "ci95": [
+            -3.26694171342394,
+            2.458630270909972
+          ],
+          "higher": 21,
+          "lower": 16,
+          "ties": 2
+        },
+        "direct_primary": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 15.798335048171358,
+          "ci95": [
+            11.428563987320112,
+            20.548954140782367
+          ],
+          "higher": 36,
+          "lower": 3,
+          "ties": 0
+        },
+        "direct_full": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 19.708165746889918,
+          "ci95": [
+            13.793719324620525,
+            25.08525425914637
+          ],
+          "higher": 34,
+          "lower": 4,
+          "ties": 1
+        }
+      },
+      "instructions": {
+        "from_text": {
+          "n": 786,
+          "units": 786,
+          "equal": false,
+          "strata": 1,
+          "difference": 5.343511450381679,
+          "ci95": [
+            3.816793893129771,
+            6.997455470737914
+          ],
+          "higher": 42,
+          "lower": 0,
+          "ties": 744
+        }
+      },
+      "same_session_swap": {
+        "error_passive": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.36431650411241334,
+          "ci95": [
+            -0.3863332660274405,
+            -0.3410513929162651
+          ],
+          "higher": 0,
+          "lower": 39,
+          "ties": 0
+        },
+        "error_guided": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.3797885571809711,
+          "ci95": [
+            -0.40581610514204797,
+            -0.35365905237000134
+          ],
+          "higher": 0,
+          "lower": 39,
+          "ties": 0
+        },
+        "error_swapped": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.3756560285099447,
+          "ci95": [
+            -0.4014587688435017,
+            -0.3498223136578163
+          ],
+          "higher": 0,
+          "lower": 39,
+          "ties": 0
+        },
+        "error_persist": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 39
+        }
+      }
+    },
+    "partial4096_inputs": {
+      "all": {
+        "full_vs_primary": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -0.21897810218978103,
+            0.2240519831076665
+          ],
+          "higher": 1,
+          "lower": 1,
+          "ties": 70
+        },
+        "full_vs_still": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.076103500761035,
+          "ci95": [
+            -0.3527336860670194,
+            0.16488386266491414
+          ],
+          "higher": 1,
+          "lower": 2,
+          "ties": 69
+        },
+        "full_vs_cameras": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -0.21897810218978103,
+            0.2240519831076665
+          ],
+          "higher": 1,
+          "lower": 1,
+          "ties": 70
+        },
+        "full_vs_pose": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -0.22744503411675512,
+            0.22354694485842028
+          ],
+          "higher": 1,
+          "lower": 1,
+          "ties": 70
+        },
+        "full_vs_reverse": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.228310502283105,
+          "ci95": [
+            -0.5037783375314862,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 3,
+          "ties": 69
+        },
+        "full_vs_repeat": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 72
+        },
+        "full_vs_last": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.076103500761035,
+          "ci95": [
+            0.0,
+            0.24732069249793898
+          ],
+          "higher": 1,
+          "lower": 0,
+          "ties": 71
+        },
+        "full_vs_direct_primary": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -0.21897810218978103,
+            0.2240519831076665
+          ],
+          "higher": 1,
+          "lower": 1,
+          "ties": 70
+        },
+        "full_vs_direct_full": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.076103500761035,
+          "ci95": [
+            -0.35875566981083445,
+            0.16103059581320447
+          ],
+          "higher": 1,
+          "lower": 2,
+          "ties": 69
+        },
+        "error_guided_vs_error_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0073022803284314985,
+          "ci95": [
+            0.0011545256976262074,
+            0.013387904360340982
+          ],
+          "higher": 48,
+          "lower": 24,
+          "ties": 0
+        },
+        "state_guided_vs_state_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.532724505327245,
+          "ci95": [
+            -1.1263073209975865,
+            0.0
+          ],
+          "higher": 3,
+          "lower": 9,
+          "ties": 60
+        },
+        "rgb_guided_vs_rgb_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.076103500761035,
+          "ci95": [
+            -0.16406890894175552,
+            0.34722222222222227
+          ],
+          "higher": 2,
+          "lower": 1,
+          "ties": 69
+        },
+        "error_guided_vs_error_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0030839587451421124,
+          "ci95": [
+            -0.0008584431926450003,
+            0.007316143710049604
+          ],
+          "higher": 36,
+          "lower": 36,
+          "ties": 0
+        },
+        "state_guided_vs_state_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.380517503805175,
+          "ci95": [
+            -0.9143807148794678,
+            0.07874326237611438
+          ],
+          "higher": 3,
+          "lower": 8,
+          "ties": 61
+        },
+        "rgb_guided_vs_rgb_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -0.22172949002217296,
+            0.22421943914325257
+          ],
+          "higher": 1,
+          "lower": 1,
+          "ties": 70
+        },
+        "error_guided_vs_error_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.0024894622050143367,
+          "ci95": [
+            -0.02004448096792732,
+            0.015042604240600388
+          ],
+          "higher": 41,
+          "lower": 31,
+          "ties": 0
+        },
+        "state_guided_vs_state_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -6.773211567732115,
+          "ci95": [
+            -8.919803600654664,
+            -4.836306621907734
+          ],
+          "higher": 0,
+          "lower": 38,
+          "ties": 34
+        },
+        "rgb_guided_vs_rgb_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -20.395738203957382,
+          "ci95": [
+            -24.06508262461497,
+            -16.943766087199258
+          ],
+          "higher": 1,
+          "lower": 65,
+          "ties": 6
+        }
+      },
+      "novel": {
+        "full_vs_primary": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -0.410958904109589,
+            0.424929178470255
+          ],
+          "higher": 1,
+          "lower": 1,
+          "ties": 39
+        },
+        "full_vs_still": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -0.43541364296081275,
+            0.4243281471004243
+          ],
+          "higher": 1,
+          "lower": 1,
+          "ties": 39
+        },
+        "full_vs_cameras": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -0.410958904109589,
+            0.424929178470255
+          ],
+          "higher": 1,
+          "lower": 1,
+          "ties": 39
+        },
+        "full_vs_pose": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -0.4076086956521739,
+            0.42796005706134094
+          ],
+          "higher": 1,
+          "lower": 1,
+          "ties": 39
+        },
+        "full_vs_reverse": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.42194092827004226,
+          "ci95": [
+            -0.8917481801637852,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 3,
+          "ties": 38
+        },
+        "full_vs_repeat": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 41
+        },
+        "full_vs_last": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.14064697609001406,
+          "ci95": [
+            0.0,
+            0.4709761262995748
+          ],
+          "higher": 1,
+          "lower": 0,
+          "ties": 40
+        },
+        "full_vs_direct_primary": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -0.410958904109589,
+            0.424929178470255
+          ],
+          "higher": 1,
+          "lower": 1,
+          "ties": 39
+        },
+        "full_vs_direct_full": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -0.4076086956521739,
+            0.42796005706134094
+          ],
+          "higher": 1,
+          "lower": 1,
+          "ties": 39
+        },
+        "error_guided_vs_error_passive": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.011879464754187774,
+          "ci95": [
+            0.004187479495347632,
+            0.019501580465807907
+          ],
+          "higher": 29,
+          "lower": 12,
+          "ties": 0
+        },
+        "error_guided_vs_error_swapped": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0012198903996282207,
+          "ci95": [
+            -0.00298233320518797,
+            0.005412237494646706
+          ],
+          "higher": 20,
+          "lower": 21,
+          "ties": 0
+        },
+        "error_guided_vs_error_persist": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.011487927466334757,
+          "ci95": [
+            -0.03522619145207694,
+            0.011694108910492121
+          ],
+          "higher": 19,
+          "lower": 22,
+          "ties": 0
+        }
+      },
+      "seen": {
+        "full_vs_primary": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 63
+        },
+        "full_vs_still": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.16583747927031509,
+          "ci95": [
+            -0.5357142857142857,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 1,
+          "ties": 62
+        },
+        "full_vs_cameras": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 63
+        },
+        "full_vs_pose": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 63
+        },
+        "full_vs_reverse": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 63
+        },
+        "full_vs_repeat": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 63
+        },
+        "full_vs_last": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 63
+        },
+        "full_vs_direct_primary": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 0,
+          "ties": 63
+        },
+        "full_vs_direct_full": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.16583747927031509,
+          "ci95": [
+            -0.5848238760964912,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 1,
+          "ties": 62
+        },
+        "error_guided_vs_error_passive": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0019053016771657383,
+          "ci95": [
+            -0.006560271765449163,
+            0.010919474485316953
+          ],
+          "higher": 40,
+          "lower": 23,
+          "ties": 0
+        },
+        "error_guided_vs_error_swapped": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.005281890077911799,
+          "ci95": [
+            -0.002898180961098848,
+            0.013765731973814177
+          ],
+          "higher": 30,
+          "lower": 33,
+          "ties": 0
+        },
+        "error_guided_vs_error_persist": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.008120668476243487,
+          "ci95": [
+            -0.013301487128812003,
+            0.029193302639231526
+          ],
+          "higher": 33,
+          "lower": 30,
+          "ties": 0
+        }
+      },
+      "assigned": {
+        "full_vs_primary": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.16836591525581923,
+          "ci95": [
+            -4.609924497780002,
+            4.608402009746757
+          ],
+          "higher": 16,
+          "lower": 21,
+          "ties": 2
+        },
+        "full_vs_still": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -3.5076232344962985,
+          "ci95": [
+            -7.924395006582074,
+            1.5211787360065718
+          ],
+          "higher": 17,
+          "lower": 22,
+          "ties": 0
+        },
+        "full_vs_cameras": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.7108783088579151,
+          "ci95": [
+            -5.136475539040683,
+            4.073612606340434
+          ],
+          "higher": 14,
+          "lower": 23,
+          "ties": 2
+        },
+        "full_vs_pose": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.9914881676176213,
+          "ci95": [
+            -3.275307393585187,
+            1.2430645728891152
+          ],
+          "higher": 14,
+          "lower": 23,
+          "ties": 2
+        },
+        "full_vs_reverse": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.8707323917313667,
+          "ci95": [
+            -1.2091174278977315,
+            4.602006903602763
+          ],
+          "higher": 17,
+          "lower": 20,
+          "ties": 2
+        },
+        "full_vs_repeat": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -3.7975867552146605,
+          "ci95": [
+            -7.485008442974838,
+            -0.009721296587755026
+          ],
+          "higher": 14,
+          "lower": 24,
+          "ties": 1
+        },
+        "full_vs_last": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -4.789074922832287,
+          "ci95": [
+            -7.764572689296825,
+            -1.5120640811998252
+          ],
+          "higher": 13,
+          "lower": 25,
+          "ties": 1
+        },
+        "full_vs_direct_primary": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -4.210679137130962,
+            4.311298144241949
+          ],
+          "higher": 20,
+          "lower": 17,
+          "ties": 2
+        },
+        "full_vs_direct_full": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -2.0578056309044914,
+          "ci95": [
+            -4.978339483364999,
+            0.38265301901544735
+          ],
+          "higher": 17,
+          "lower": 21,
+          "ties": 1
+        }
+      },
+      "same_session_swap": {
+        "error_guided_vs_error_passive": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.014138427542972454,
+          "ci95": [
+            0.007184551244553816,
+            0.021293101440312
+          ],
+          "higher": 32,
+          "lower": 7,
+          "ties": 0
+        },
+        "error_guided_vs_error_swapped": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0018631975907267284,
+          "ci95": [
+            -0.000871873040375784,
+            0.0047550412402451005
+          ],
+          "higher": 21,
+          "lower": 18,
+          "ties": 0
+        },
+        "error_guided_vs_error_persist": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.023545123472726193,
+          "ci95": [
+            -0.04492839328986491,
+            -0.002490810384318556
+          ],
+          "higher": 17,
+          "lower": 22,
+          "ties": 0
+        }
+      }
+    },
+    "ground_plain_inputs": {
+      "all": {
+        "full_vs_primary": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 3.196347031963473,
+          "ci95": [
+            0.9145993429112381,
+            5.705716415416841
+          ],
+          "higher": 16,
+          "lower": 7,
+          "ties": 49
+        },
+        "full_vs_still": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 27.549467275494678,
+          "ci95": [
+            18.04626901188813,
+            37.97683560098114
+          ],
+          "higher": 45,
+          "lower": 1,
+          "ties": 26
+        },
+        "full_vs_cameras": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 2.054794520547948,
+          "ci95": [
+            0.35460992907801464,
+            3.977724741447891
+          ],
+          "higher": 14,
+          "lower": 9,
+          "ties": 49
+        },
+        "full_vs_pose": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 20.395738203957382,
+          "ci95": [
+            12.461736032941204,
+            29.46897104391495
+          ],
+          "higher": 45,
+          "lower": 7,
+          "ties": 20
+        },
+        "full_vs_reverse": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.4459665144596678,
+          "ci95": [
+            0.07892504213982951,
+            2.9748743996126517
+          ],
+          "higher": 13,
+          "lower": 9,
+          "ties": 50
+        },
+        "full_vs_repeat": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 6.4687975646879785,
+          "ci95": [
+            2.9060967512620746,
+            10.699250453298944
+          ],
+          "higher": 22,
+          "lower": 7,
+          "ties": 43
+        },
+        "full_vs_last": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 25.038051750380518,
+          "ci95": [
+            15.848440926061276,
+            35.117919060371555
+          ],
+          "higher": 40,
+          "lower": 6,
+          "ties": 26
+        },
+        "full_vs_direct_primary": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 3.729071537290718,
+          "ci95": [
+            1.1894428608552468,
+            6.833776359771264
+          ],
+          "higher": 19,
+          "lower": 4,
+          "ties": 49
+        },
+        "full_vs_direct_full": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -2.063510266491916,
+            2.064909448159262
+          ],
+          "higher": 12,
+          "lower": 10,
+          "ties": 50
+        },
+        "error_guided_vs_error_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0030518367540234292,
+          "ci95": [
+            -0.007207775799405497,
+            0.013540216299070708
+          ],
+          "higher": 39,
+          "lower": 33,
+          "ties": 0
+        },
+        "state_guided_vs_state_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.228310502283105,
+          "ci95": [
+            -0.8090704187116456,
+            0.33530185315391836
+          ],
+          "higher": 6,
+          "lower": 9,
+          "ties": 57
+        },
+        "rgb_guided_vs_rgb_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.076103500761035,
+          "ci95": [
+            -0.4158047398480011,
+            0.5751258087706688
+          ],
+          "higher": 6,
+          "lower": 5,
+          "ties": 61
+        },
+        "error_guided_vs_error_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.004022120892196335,
+          "ci95": [
+            -0.009571601394890323,
+            0.0013756734670309313
+          ],
+          "higher": 34,
+          "lower": 38,
+          "ties": 0
+        },
+        "state_guided_vs_state_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.30441400304414,
+          "ci95": [
+            -0.16891891891891891,
+            0.8628127696289903
+          ],
+          "higher": 6,
+          "lower": 3,
+          "ties": 63
+        },
+        "rgb_guided_vs_rgb_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.076103500761035,
+          "ci95": [
+            -0.462607287853764,
+            0.6064702799024826
+          ],
+          "higher": 7,
+          "lower": 6,
+          "ties": 59
+        },
+        "error_guided_vs_error_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.027876643575701632,
+          "ci95": [
+            -0.05228560779362673,
+            -0.0036516878599950745
+          ],
+          "higher": 33,
+          "lower": 39,
+          "ties": 0
+        },
+        "state_guided_vs_state_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -5.6316590563165905,
+          "ci95": [
+            -7.685953756452432,
+            -3.752011616280908
+          ],
+          "higher": 4,
+          "lower": 36,
+          "ties": 32
+        },
+        "rgb_guided_vs_rgb_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -24.733637747336378,
+          "ci95": [
+            -28.602469929712843,
+            -21.03264264980994
+          ],
+          "higher": 0,
+          "lower": 64,
+          "ties": 8
+        }
+      },
+      "novel": {
+        "full_vs_primary": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.2812939521800284,
+          "ci95": [
+            -0.3984196193947624,
+            0.9790209790209787
+          ],
+          "higher": 4,
+          "lower": 2,
+          "ties": 35
+        },
+        "full_vs_still": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 5.625879043600563,
+          "ci95": [
+            1.1904368748820533,
+            13.679483171116285
+          ],
+          "higher": 14,
+          "lower": 1,
+          "ties": 26
+        },
+        "full_vs_cameras": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.2812939521800284,
+          "ci95": [
+            -0.3984196193947624,
+            0.9790209790209787
+          ],
+          "higher": 4,
+          "lower": 2,
+          "ties": 35
+        },
+        "full_vs_pose": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 5.20393811533052,
+          "ci95": [
+            0.5311908863220858,
+            13.389243760575862
+          ],
+          "higher": 14,
+          "lower": 5,
+          "ties": 22
+        },
+        "full_vs_reverse": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.2812939521800284,
+          "ci95": [
+            -0.4037685060565275,
+            0.9762900976290095
+          ],
+          "higher": 4,
+          "lower": 2,
+          "ties": 35
+        },
+        "full_vs_repeat": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.5625879043600561,
+          "ci95": [
+            -0.684931506849315,
+            2.095808383233533
+          ],
+          "higher": 6,
+          "lower": 5,
+          "ties": 30
+        },
+        "full_vs_last": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 4.219409282700422,
+          "ci95": [
+            0.0,
+            12.069029754869206
+          ],
+          "higher": 10,
+          "lower": 4,
+          "ties": 27
+        },
+        "full_vs_direct_primary": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.8438818565400845,
+          "ci95": [
+            0.12194010609607914,
+            1.734166785173531
+          ],
+          "higher": 6,
+          "lower": 1,
+          "ties": 34
+        },
+        "full_vs_direct_full": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.687763713080169,
+          "ci95": [
+            0.0,
+            4.3317244224422415
+          ],
+          "higher": 7,
+          "lower": 2,
+          "ties": 32
+        },
+        "error_guided_vs_error_passive": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.017394773669762054,
+          "ci95": [
+            0.006021135049823398,
+            0.02863588099391212
+          ],
+          "higher": 30,
+          "lower": 11,
+          "ties": 0
+        },
+        "error_guided_vs_error_swapped": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.0002321184928867348,
+          "ci95": [
+            -0.006630947465940912,
+            0.005652374882470889
+          ],
+          "higher": 24,
+          "lower": 17,
+          "ties": 0
+        },
+        "error_guided_vs_error_persist": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.029182338354533655,
+          "ci95": [
+            -0.06010619257780092,
+            0.0009482238318634341
+          ],
+          "higher": 13,
+          "lower": 28,
+          "ties": 0
+        }
+      },
+      "seen": {
+        "full_vs_primary": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 6.633499170812601,
+          "ci95": [
+            1.8264423557644236,
+            11.170287055747055
+          ],
+          "higher": 12,
+          "lower": 5,
+          "ties": 46
+        },
+        "full_vs_still": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 53.39966832504146,
+          "ci95": [
+            39.240459995922684,
+            65.90636810442221
+          ],
+          "higher": 32,
+          "lower": 0,
+          "ties": 31
+        },
+        "full_vs_cameras": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 4.145936981757875,
+          "ci95": [
+            0.5905221756415999,
+            7.816117383785977
+          ],
+          "higher": 10,
+          "lower": 7,
+          "ties": 46
+        },
+        "full_vs_pose": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 38.308457711442784,
+          "ci95": [
+            25.08875341854424,
+            50.76054503669943
+          ],
+          "higher": 32,
+          "lower": 2,
+          "ties": 29
+        },
+        "full_vs_reverse": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 2.819237147595355,
+          "ci95": [
+            -0.1529169246355666,
+            5.762711864406783
+          ],
+          "higher": 9,
+          "lower": 7,
+          "ties": 47
+        },
+        "full_vs_repeat": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 13.432835820895523,
+          "ci95": [
+            6.677796803652967,
+            20.443009315845796
+          ],
+          "higher": 16,
+          "lower": 2,
+          "ties": 45
+        },
+        "full_vs_last": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 49.58540630182421,
+          "ci95": [
+            35.777818152454785,
+            61.74787057478823
+          ],
+          "higher": 30,
+          "lower": 2,
+          "ties": 31
+        },
+        "full_vs_direct_primary": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 7.13101160862355,
+          "ci95": [
+            1.79640718562874,
+            13.029827315541597
+          ],
+          "higher": 13,
+          "lower": 3,
+          "ties": 47
+        },
+        "full_vs_direct_full": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -1.9900497512437831,
+          "ci95": [
+            -5.460773044199953,
+            1.1009275350604202
+          ],
+          "higher": 6,
+          "lower": 9,
+          "ties": 48
+        },
+        "error_guided_vs_error_passive": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.013859984385430235,
+          "ci95": [
+            -0.02483016650492588,
+            -0.001014765666830079
+          ],
+          "higher": 29,
+          "lower": 34,
+          "ties": 0
+        },
+        "error_guided_vs_error_swapped": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.008490929691382876,
+          "ci95": [
+            -0.018633462110701927,
+            0.0012530217710072836
+          ],
+          "higher": 23,
+          "lower": 40,
+          "ties": 0
+        },
+        "error_guided_vs_error_persist": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.026337093015587065,
+          "ci95": [
+            -0.061057504573899,
+            0.006653471056526899
+          ],
+          "higher": 28,
+          "lower": 35,
+          "ties": 0
+        }
+      },
+      "assigned": {
+        "full_vs_primary": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 7.3239173136282805,
+          "ci95": [
+            4.66650262794273,
+            10.021971685803328
+          ],
+          "higher": 31,
+          "lower": 7,
+          "ties": 1
+        },
+        "full_vs_still": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 16.51856701898794,
+          "ci95": [
+            11.907769515161506,
+            21.289378796786202
+          ],
+          "higher": 34,
+          "lower": 4,
+          "ties": 1
+        },
+        "full_vs_cameras": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 7.249088017959027,
+          "ci95": [
+            4.564467375412009,
+            9.964954220447629
+          ],
+          "higher": 31,
+          "lower": 7,
+          "ties": 1
+        },
+        "full_vs_pose": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 2.7406229538864513,
+          "ci95": [
+            -0.3347568508014103,
+            5.4491456932042155
+          ],
+          "higher": 20,
+          "lower": 15,
+          "ties": 4
+        },
+        "full_vs_reverse": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 2.104573940697785,
+          "ci95": [
+            -0.07268771919371307,
+            4.107832140330548
+          ],
+          "higher": 20,
+          "lower": 17,
+          "ties": 2
+        },
+        "full_vs_repeat": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 12.047516602749974,
+          "ci95": [
+            8.952597317264132,
+            14.908044008007353
+          ],
+          "higher": 32,
+          "lower": 6,
+          "ties": 1
+        },
+        "full_vs_last": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 18.492189692264528,
+          "ci95": [
+            13.040645345999623,
+            23.240595922823715
+          ],
+          "higher": 33,
+          "lower": 5,
+          "ties": 1
+        },
+        "full_vs_direct_primary": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 7.211673370124405,
+          "ci95": [
+            4.552239920317224,
+            10.015726480118921
+          ],
+          "higher": 31,
+          "lower": 7,
+          "ties": 1
+        },
+        "full_vs_direct_full": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.486390421850158,
+          "ci95": [
+            -1.155917236531968,
+            1.8579036004556895
+          ],
+          "higher": 15,
+          "lower": 18,
+          "ties": 6
+        }
+      },
+      "same_session_swap": {
+        "error_guided_vs_error_passive": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.010723708163213774,
+          "ci95": [
+            -0.0017721266515341866,
+            0.02351166273103981
+          ],
+          "higher": 26,
+          "lower": 13,
+          "ties": 0
+        },
+        "error_guided_vs_error_swapped": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.0025802131142201867,
+          "ci95": [
+            -0.00567758028590021,
+            0.0004214501857495085
+          ],
+          "higher": 20,
+          "lower": 19,
+          "ties": 0
+        },
+        "error_guided_vs_error_persist": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.05879476996558364,
+          "ci95": [
+            -0.08762825285582224,
+            -0.030257557807140793
+          ],
+          "higher": 10,
+          "lower": 29,
+          "ties": 0
+        }
+      }
+    },
+    "ground_grouped_inputs": {
+      "all": {
+        "full_vs_primary": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 2.89193302891933,
+          "ci95": [
+            0.0,
+            5.877797505022651
+          ],
+          "higher": 20,
+          "lower": 13,
+          "ties": 39
+        },
+        "full_vs_still": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 21.15677321156773,
+          "ci95": [
+            12.980071814232081,
+            30.309993916265682
+          ],
+          "higher": 44,
+          "lower": 3,
+          "ties": 25
+        },
+        "full_vs_cameras": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.97869101978691,
+          "ci95": [
+            -0.25842026625930414,
+            4.3731839726158395
+          ],
+          "higher": 18,
+          "lower": 14,
+          "ties": 40
+        },
+        "full_vs_pose": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 20.395738203957382,
+          "ci95": [
+            12.507434644786672,
+            29.20597190943859
+          ],
+          "higher": 44,
+          "lower": 1,
+          "ties": 27
+        },
+        "full_vs_reverse": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.76103500761035,
+          "ci95": [
+            -0.8814102564102562,
+            2.6435326209083394
+          ],
+          "higher": 14,
+          "lower": 14,
+          "ties": 44
+        },
+        "full_vs_repeat": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 4.033485540334855,
+          "ci95": [
+            0.7200414530270944,
+            7.936601527403405
+          ],
+          "higher": 21,
+          "lower": 10,
+          "ties": 41
+        },
+        "full_vs_last": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 17.579908675799086,
+          "ci95": [
+            10.053157592054339,
+            26.17223853326741
+          ],
+          "higher": 39,
+          "lower": 6,
+          "ties": 27
+        },
+        "full_vs_direct_primary": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 4.033485540334855,
+          "ci95": [
+            0.08367851287913078,
+            8.521317433856131
+          ],
+          "higher": 22,
+          "lower": 15,
+          "ties": 35
+        },
+        "full_vs_direct_full": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -1.36986301369863,
+          "ci95": [
+            -4.857645734109273,
+            1.384090089379305
+          ],
+          "higher": 14,
+          "lower": 17,
+          "ties": 41
+        },
+        "error_guided_vs_error_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.002219291998699191,
+          "ci95": [
+            -0.010071878149618404,
+            0.014606183743737152
+          ],
+          "higher": 43,
+          "lower": 29,
+          "ties": 0
+        },
+        "state_guided_vs_state_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.380517503805175,
+          "ci95": [
+            -0.9084715075281111,
+            0.143371746810447
+          ],
+          "higher": 3,
+          "lower": 7,
+          "ties": 62
+        },
+        "rgb_guided_vs_rgb_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -0.4732048081091989,
+            0.4750593824228029
+          ],
+          "higher": 5,
+          "lower": 5,
+          "ties": 62
+        },
+        "error_guided_vs_error_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.0018138485329045606,
+          "ci95": [
+            -0.0067597088533708355,
+            0.0029806635992152258
+          ],
+          "higher": 33,
+          "lower": 39,
+          "ties": 0
+        },
+        "state_guided_vs_state_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.15220700152207,
+          "ci95": [
+            -0.21459996064783501,
+            0.5376344086021506
+          ],
+          "higher": 4,
+          "lower": 2,
+          "ties": 66
+        },
+        "rgb_guided_vs_rgb_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.15220700152207,
+          "ci95": [
+            -0.21598661156098872,
+            0.5196797813743611
+          ],
+          "higher": 4,
+          "lower": 2,
+          "ties": 66
+        },
+        "error_guided_vs_error_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.024574192473057144,
+          "ci95": [
+            -0.048004994197090194,
+            -0.0012551482592677832
+          ],
+          "higher": 32,
+          "lower": 40,
+          "ties": 0
+        },
+        "state_guided_vs_state_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -5.78386605783866,
+          "ci95": [
+            -7.745412138305303,
+            -4.002645861601092
+          ],
+          "higher": 3,
+          "lower": 40,
+          "ties": 29
+        },
+        "rgb_guided_vs_rgb_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -20.928462709284627,
+          "ci95": [
+            -24.806246204408247,
+            -17.356584143709657
+          ],
+          "higher": 1,
+          "lower": 65,
+          "ties": 6
+        }
+      },
+      "novel": {
+        "full_vs_primary": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.8438818565400843,
+          "ci95": [
+            -0.31796502384737696,
+            1.9817397049678689
+          ],
+          "higher": 11,
+          "lower": 6,
+          "ties": 24
+        },
+        "full_vs_still": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.5471167369901546,
+          "ci95": [
+            0.569780306622412,
+            2.533532041728763
+          ],
+          "higher": 12,
+          "lower": 2,
+          "ties": 27
+        },
+        "full_vs_cameras": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.8438818565400843,
+          "ci95": [
+            -0.31796502384737696,
+            1.9817397049678689
+          ],
+          "higher": 11,
+          "lower": 6,
+          "ties": 24
+        },
+        "full_vs_pose": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.8284106891701828,
+          "ci95": [
+            0.890207715133531,
+            2.83162629874653
+          ],
+          "higher": 13,
+          "lower": 1,
+          "ties": 27
+        },
+        "full_vs_reverse": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.28129395218002806,
+          "ci95": [
+            -0.7575757575757576,
+            1.3245232585973015
+          ],
+          "higher": 6,
+          "lower": 5,
+          "ties": 30
+        },
+        "full_vs_repeat": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.5625879043600561,
+          "ci95": [
+            -0.43733374475963505,
+            1.602136181575434
+          ],
+          "higher": 7,
+          "lower": 4,
+          "ties": 30
+        },
+        "full_vs_last": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.4064697609001406,
+          "ci95": [
+            0.43288483850443515,
+            2.42914979757085
+          ],
+          "higher": 11,
+          "lower": 2,
+          "ties": 28
+        },
+        "full_vs_direct_primary": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.1251758087201125,
+          "ci95": [
+            0.0,
+            2.206896551724138
+          ],
+          "higher": 11,
+          "lower": 4,
+          "ties": 26
+        },
+        "full_vs_direct_full": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.1406469760900142,
+          "ci95": [
+            -1.0494752623688153,
+            0.8197001637101635
+          ],
+          "higher": 3,
+          "lower": 5,
+          "ties": 33
+        },
+        "error_guided_vs_error_passive": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.018428679272346926,
+          "ci95": [
+            0.004546132930554112,
+            0.032392683193282576
+          ],
+          "higher": 32,
+          "lower": 9,
+          "ties": 0
+        },
+        "error_guided_vs_error_swapped": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0023699683474625033,
+          "ci95": [
+            -0.0014056827803031996,
+            0.005983672127080069
+          ],
+          "higher": 23,
+          "lower": 18,
+          "ties": 0
+        },
+        "error_guided_vs_error_persist": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.02498825515534553,
+          "ci95": [
+            -0.0554626610367499,
+            0.00530079304181662
+          ],
+          "higher": 14,
+          "lower": 27,
+          "ties": 0
+        }
+      },
+      "seen": {
+        "full_vs_primary": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 5.306799336650081,
+          "ci95": [
+            -0.7663202947470557,
+            10.974069189532415
+          ],
+          "higher": 14,
+          "lower": 11,
+          "ties": 38
+        },
+        "full_vs_still": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 44.27860696517413,
+          "ci95": [
+            30.722891566265066,
+            56.810978261875434
+          ],
+          "higher": 34,
+          "lower": 1,
+          "ties": 28
+        },
+        "full_vs_cameras": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 3.316749585406298,
+          "ci95": [
+            -1.447069344833424,
+            7.899238143533268
+          ],
+          "higher": 12,
+          "lower": 12,
+          "ties": 39
+        },
+        "full_vs_pose": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 42.288557213930346,
+          "ci95": [
+            29.257261479423047,
+            54.6738916798352
+          ],
+          "higher": 34,
+          "lower": 0,
+          "ties": 29
+        },
+        "full_vs_reverse": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.3266998341625202,
+          "ci95": [
+            -2.0124098738753724,
+            5.2113540136524525
+          ],
+          "higher": 9,
+          "lower": 9,
+          "ties": 45
+        },
+        "full_vs_repeat": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 8.126036484245436,
+          "ci95": [
+            0.9493670886075943,
+            15.746461523597887
+          ],
+          "higher": 18,
+          "lower": 8,
+          "ties": 37
+        },
+        "full_vs_last": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 36.650082918739635,
+          "ci95": [
+            22.737266039098554,
+            49.9006637159634
+          ],
+          "higher": 31,
+          "lower": 4,
+          "ties": 28
+        },
+        "full_vs_direct_primary": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 7.462686567164178,
+          "ci95": [
+            -0.9109490455987107,
+            16.013643776485775
+          ],
+          "higher": 14,
+          "lower": 12,
+          "ties": 37
+        },
+        "full_vs_direct_full": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -2.81923714759536,
+          "ci95": [
+            -9.926149113282666,
+            3.1983745517770266
+          ],
+          "higher": 11,
+          "lower": 12,
+          "ties": 40
+        },
+        "error_guided_vs_error_passive": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.016893269115005327,
+          "ci95": [
+            -0.031040294795190985,
+            -0.000801340777835605
+          ],
+          "higher": 34,
+          "lower": 29,
+          "ties": 0
+        },
+        "error_guided_vs_error_swapped": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.006747005750054047,
+          "ci95": [
+            -0.016330149288530986,
+            0.0027946670635599622
+          ],
+          "higher": 24,
+          "lower": 39,
+          "ties": 0
+        },
+        "error_guided_vs_error_persist": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.02408596931036,
+          "ci95": [
+            -0.054858937999923106,
+            0.006520418069945813
+          ],
+          "higher": 25,
+          "lower": 38,
+          "ties": 0
+        }
+      },
+      "assigned": {
+        "full_vs_primary": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 8.60536900196427,
+          "ci95": [
+            5.88475840139185,
+            11.572517647544759
+          ],
+          "higher": 30,
+          "lower": 5,
+          "ties": 4
+        },
+        "full_vs_still": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 20.007482929566923,
+          "ci95": [
+            15.126855492292282,
+            24.970496253939103
+          ],
+          "higher": 33,
+          "lower": 3,
+          "ties": 3
+        },
+        "full_vs_cameras": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 8.465064072584417,
+          "ci95": [
+            5.732937702366081,
+            11.415301064064918
+          ],
+          "higher": 30,
+          "lower": 5,
+          "ties": 4
+        },
+        "full_vs_pose": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 2.1513422504910618,
+          "ci95": [
+            -0.40895417466722844,
+            4.649030451952177
+          ],
+          "higher": 22,
+          "lower": 14,
+          "ties": 3
+        },
+        "full_vs_reverse": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 3.545037882330926,
+          "ci95": [
+            1.738894212271154,
+            5.084887623906039
+          ],
+          "higher": 25,
+          "lower": 10,
+          "ties": 4
+        },
+        "full_vs_repeat": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 16.490506033111963,
+          "ci95": [
+            11.015580382187501,
+            23.683398097721323
+          ],
+          "higher": 35,
+          "lower": 2,
+          "ties": 2
+        },
+        "full_vs_last": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 20.063604901318865,
+          "ci95": [
+            15.072801765546396,
+            25.226682819651252
+          ],
+          "higher": 36,
+          "lower": 1,
+          "ties": 2
+        },
+        "full_vs_direct_primary": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 8.680198297633524,
+          "ci95": [
+            5.748057839281165,
+            11.851950971440443
+          ],
+          "higher": 30,
+          "lower": 6,
+          "ties": 3
+        },
+        "full_vs_direct_full": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.037414647834632664,
+          "ci95": [
+            -1.4201821926041738,
+            1.0602049166966885
+          ],
+          "higher": 12,
+          "lower": 18,
+          "ties": 9
+        }
+      },
+      "same_session_swap": {
+        "error_guided_vs_error_passive": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.009914228258801616,
+          "ci95": [
+            -0.0024112863178291253,
+            0.02227374161181132
+          ],
+          "higher": 28,
+          "lower": 11,
+          "ties": 0
+        },
+        "error_guided_vs_error_swapped": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.001545013524197003,
+          "ci95": [
+            -0.0047356757890486875,
+            0.0016882162732816531
+          ],
+          "higher": 16,
+          "lower": 23,
+          "ties": 0
+        },
+        "error_guided_vs_error_persist": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.05091995556083306,
+          "ci95": [
+            -0.07769767983375249,
+            -0.023976123428966968
+          ],
+          "higher": 11,
+          "lower": 28,
+          "ties": 0
+        }
+      }
+    },
+    "ground_future_inputs": {
+      "all": {
+        "full_vs_primary": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.06544901065449,
+          "ci95": [
+            0.0,
+            2.159494073253761
+          ],
+          "higher": 17,
+          "lower": 9,
+          "ties": 46
+        },
+        "full_vs_still": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 16.971080669710805,
+          "ci95": [
+            8.885573598065015,
+            26.40468102579415
+          ],
+          "higher": 37,
+          "lower": 6,
+          "ties": 29
+        },
+        "full_vs_cameras": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.989345509893455,
+          "ci95": [
+            0.0,
+            2.0344401681406246
+          ],
+          "higher": 17,
+          "lower": 9,
+          "ties": 46
+        },
+        "full_vs_pose": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 18.41704718417047,
+          "ci95": [
+            10.795445363460068,
+            27.564115113547377
+          ],
+          "higher": 41,
+          "lower": 1,
+          "ties": 30
+        },
+        "full_vs_reverse": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 2.207001522070015,
+          "ci95": [
+            1.146953405017921,
+            3.416162008281573
+          ],
+          "higher": 21,
+          "lower": 3,
+          "ties": 48
+        },
+        "full_vs_repeat": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.750380517503805,
+          "ci95": [
+            0.4424778761061926,
+            3.143118749119591
+          ],
+          "higher": 23,
+          "lower": 8,
+          "ties": 41
+        },
+        "full_vs_last": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 5.403348554033485,
+          "ci95": [
+            1.5371318799415694,
+            9.953387354373678
+          ],
+          "higher": 32,
+          "lower": 12,
+          "ties": 28
+        },
+        "full_vs_direct_primary": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.06544901065449,
+          "ci95": [
+            -0.22091717739143518,
+            2.3678084995927042
+          ],
+          "higher": 19,
+          "lower": 11,
+          "ties": 42
+        },
+        "full_vs_direct_full": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.228310502283105,
+          "ci95": [
+            -3.5330842992133293,
+            2.5604933990101415
+          ],
+          "higher": 16,
+          "lower": 11,
+          "ties": 45
+        },
+        "error_guided_vs_error_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.0006445475567334324,
+          "ci95": [
+            -0.005853226391518185,
+            0.005396805694149834
+          ],
+          "higher": 31,
+          "lower": 41,
+          "ties": 0
+        },
+        "state_guided_vs_state_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.30441400304414,
+          "ci95": [
+            -0.9407168620899191,
+            1.6067399623201017
+          ],
+          "higher": 17,
+          "lower": 13,
+          "ties": 42
+        },
+        "rgb_guided_vs_rgb_passive": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0,
+          "ci95": [
+            -1.8166820600524693,
+            1.7735527891734764
+          ],
+          "higher": 22,
+          "lower": 21,
+          "ties": 29
+        },
+        "error_guided_vs_error_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.0018335448760861683,
+          "ci95": [
+            -0.0066483179432812334,
+            0.002886117453295477
+          ],
+          "higher": 32,
+          "lower": 40,
+          "ties": 0
+        },
+        "state_guided_vs_state_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.21765601217656,
+          "ci95": [
+            -0.2976245878098064,
+            2.73972602739726
+          ],
+          "higher": 22,
+          "lower": 12,
+          "ties": 38
+        },
+        "rgb_guided_vs_rgb_swapped": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.07610350076103778,
+          "ci95": [
+            -1.4757690969918655,
+            1.6935538508610914
+          ],
+          "higher": 21,
+          "lower": 24,
+          "ties": 27
+        },
+        "error_guided_vs_error_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.30117185682455855,
+          "ci95": [
+            -0.34678327582329277,
+            -0.25252653922392004
+          ],
+          "higher": 10,
+          "lower": 62,
+          "ties": 0
+        },
+        "state_guided_vs_state_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": 12.557077625570775,
+          "ci95": [
+            8.566960636424158,
+            16.783883572178684
+          ],
+          "higher": 43,
+          "lower": 9,
+          "ties": 20
+        },
+        "rgb_guided_vs_rgb_persist": {
+          "n": 1314,
+          "units": 72,
+          "equal": false,
+          "strata": 1,
+          "difference": -13.850837138508371,
+          "ci95": [
+            -17.28227298145997,
+            -10.545897168088432
+          ],
+          "higher": 10,
+          "lower": 45,
+          "ties": 17
+        }
+      },
+      "novel": {
+        "full_vs_primary": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.1251758087201125,
+          "ci95": [
+            0.27433902700264956,
+            2.024950295521861
+          ],
+          "higher": 10,
+          "lower": 2,
+          "ties": 29
+        },
+        "full_vs_still": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.6877637130801686,
+          "ci95": [
+            0.1426533523537804,
+            3.303329416372893
+          ],
+          "higher": 11,
+          "lower": 2,
+          "ties": 28
+        },
+        "full_vs_cameras": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.9845288326300984,
+          "ci95": [
+            0.13661202185792365,
+            1.8867924528301887
+          ],
+          "higher": 9,
+          "lower": 2,
+          "ties": 30
+        },
+        "full_vs_pose": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 2.250351617440225,
+          "ci95": [
+            0.7621757768973629,
+            3.9671682626538987
+          ],
+          "higher": 11,
+          "lower": 2,
+          "ties": 28
+        },
+        "full_vs_reverse": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.1251758087201125,
+          "ci95": [
+            0.1377363102072368,
+            2.3077200577200556
+          ],
+          "higher": 8,
+          "lower": 2,
+          "ties": 31
+        },
+        "full_vs_repeat": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.8438818565400842,
+          "ci95": [
+            -0.13870107104330398,
+            1.9005847953216373
+          ],
+          "higher": 8,
+          "lower": 3,
+          "ties": 30
+        },
+        "full_vs_last": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.5471167369901546,
+          "ci95": [
+            -0.12870012870012867,
+            3.259259259259259
+          ],
+          "higher": 12,
+          "lower": 4,
+          "ties": 25
+        },
+        "full_vs_direct_primary": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 1.2658227848101264,
+          "ci95": [
+            0.2563938618925833,
+            2.36440673984137
+          ],
+          "higher": 11,
+          "lower": 3,
+          "ties": 27
+        },
+        "full_vs_direct_full": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.9845288326300984,
+          "ci95": [
+            0.0,
+            1.9417475728155342
+          ],
+          "higher": 8,
+          "lower": 2,
+          "ties": 31
+        },
+        "error_guided_vs_error_passive": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.003476167824575882,
+          "ci95": [
+            -0.0023142410779858845,
+            0.011332557433518478
+          ],
+          "higher": 25,
+          "lower": 16,
+          "ties": 0
+        },
+        "error_guided_vs_error_swapped": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.0016657030911619297,
+          "ci95": [
+            -0.0017838354154026946,
+            0.005513800072942418
+          ],
+          "higher": 18,
+          "lower": 23,
+          "ties": 0
+        },
+        "error_guided_vs_error_persist": {
+          "n": 711,
+          "units": 41,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.33914765000219105,
+          "ci95": [
+            -0.3880101866584664,
+            -0.2842216674209798
+          ],
+          "higher": 2,
+          "lower": 39,
+          "ties": 0
+        }
+      },
+      "seen": {
+        "full_vs_primary": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.995024875621886,
+          "ci95": [
+            -1.1864708724183777,
+            3.091229943115726
+          ],
+          "higher": 9,
+          "lower": 8,
+          "ties": 46
+        },
+        "full_vs_still": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 34.99170812603648,
+          "ci95": [
+            19.12868811698836,
+            51.00510111039066
+          ],
+          "higher": 27,
+          "lower": 4,
+          "ties": 32
+        },
+        "full_vs_cameras": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.995024875621886,
+          "ci95": [
+            -0.8333333333333306,
+            2.9940119760479
+          ],
+          "higher": 10,
+          "lower": 8,
+          "ties": 45
+        },
+        "full_vs_pose": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 37.479270315091206,
+          "ci95": [
+            23.20524465235825,
+            52.444035408086606
+          ],
+          "higher": 31,
+          "lower": 0,
+          "ties": 32
+        },
+        "full_vs_reverse": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 3.482587064676612,
+          "ci95": [
+            1.5761758639896808,
+            5.702930378917002
+          ],
+          "higher": 13,
+          "lower": 1,
+          "ties": 49
+        },
+        "full_vs_repeat": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 2.819237147595355,
+          "ci95": [
+            0.16180576250450746,
+            5.627725932603983
+          ],
+          "higher": 16,
+          "lower": 6,
+          "ties": 41
+        },
+        "full_vs_last": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 9.950248756218905,
+          "ci95": [
+            1.7774250440917114,
+            19.555577956989247
+          ],
+          "higher": 21,
+          "lower": 8,
+          "ties": 34
+        },
+        "full_vs_direct_primary": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.8291873963515717,
+          "ci95": [
+            -1.650165016501648,
+            3.196380216629497
+          ],
+          "higher": 9,
+          "lower": 8,
+          "ties": 46
+        },
+        "full_vs_direct_full": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -1.6583747927031545,
+          "ci95": [
+            -8.333596713021496,
+            4.468147684605752
+          ],
+          "higher": 9,
+          "lower": 10,
+          "ties": 44
+        },
+        "error_guided_vs_error_passive": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.005503301513799519,
+          "ci95": [
+            -0.013253139193439076,
+            0.003393986608792204
+          ],
+          "higher": 24,
+          "lower": 39,
+          "ties": 0
+        },
+        "error_guided_vs_error_swapped": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.005959523822543167,
+          "ci95": [
+            -0.014887543884335101,
+            0.0030530591692848495
+          ],
+          "higher": 27,
+          "lower": 36,
+          "ties": 0
+        },
+        "error_guided_vs_error_persist": {
+          "n": 603,
+          "units": 63,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.25639442904794774,
+          "ci95": [
+            -0.32962381308856226,
+            -0.18688730531898845
+          ],
+          "higher": 8,
+          "lower": 55,
+          "ties": 0
+        }
+      },
+      "assigned": {
+        "full_vs_primary": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 5.340940978393038,
+          "ci95": [
+            2.917299638907721,
+            7.545921444445306
+          ],
+          "higher": 25,
+          "lower": 10,
+          "ties": 4
+        },
+        "full_vs_still": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 17.004957440838087,
+          "ci95": [
+            12.909576400134572,
+            20.661526903331676
+          ],
+          "higher": 35,
+          "lower": 3,
+          "ties": 1
+        },
+        "full_vs_cameras": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 5.2286970348891515,
+          "ci95": [
+            2.7818056657944314,
+            7.469232190243676
+          ],
+          "higher": 24,
+          "lower": 13,
+          "ties": 2
+        },
+        "full_vs_pose": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 3.6759891497521235,
+          "ci95": [
+            0.3423998627399852,
+            7.451148532094622
+          ],
+          "higher": 22,
+          "lower": 15,
+          "ties": 2
+        },
+        "full_vs_reverse": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 3.8162940791319766,
+          "ci95": [
+            0.9719433467366693,
+            6.693424079630156
+          ],
+          "higher": 19,
+          "lower": 16,
+          "ties": 4
+        },
+        "full_vs_repeat": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 7.4922832288841,
+          "ci95": [
+            5.10801622977453,
+            10.333204388413593
+          ],
+          "higher": 30,
+          "lower": 5,
+          "ties": 4
+        },
+        "full_vs_last": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 17.528762510522867,
+          "ci95": [
+            13.438565952603556,
+            21.256879103140736
+          ],
+          "higher": 35,
+          "lower": 3,
+          "ties": 1
+        },
+        "full_vs_direct_primary": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 6.164063230754834,
+          "ci95": [
+            3.798907631091172,
+            8.330085020641542
+          ],
+          "higher": 27,
+          "lower": 9,
+          "ties": 3
+        },
+        "full_vs_direct_full": {
+          "n": 10691,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": 0.1964269011317854,
+          "ci95": [
+            -1.2416252989316514,
+            1.5645945221386754
+          ],
+          "higher": 15,
+          "lower": 19,
+          "ties": 5
+        }
+      },
+      "same_session_swap": {
+        "error_guided_vs_error_passive": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.0013336255255853025,
+          "ci95": [
+            -0.00492342787056578,
+            0.002148844116924668
+          ],
+          "higher": 21,
+          "lower": 18,
+          "ties": 0
+        },
+        "error_guided_vs_error_swapped": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.002269331080299697,
+          "ci95": [
+            -0.004372080378694225,
+            -8.249117702363416e-05
+          ],
+          "higher": 16,
+          "lower": 23,
+          "ties": 0
+        },
+        "error_guided_vs_error_persist": {
+          "n": 849,
+          "units": 39,
+          "equal": false,
+          "strata": 1,
+          "difference": -0.4033336806536973,
+          "ci95": [
+            -0.43473701872925524,
+            -0.37206821031006587
+          ],
+          "higher": 0,
+          "lower": 39,
+          "ties": 0
+        }
+      }
+    }
+  }
+}

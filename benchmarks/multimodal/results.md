@@ -148,6 +148,8 @@ The [time-series follow-up](temporal.md) improves activity recognition across th
 
 The [shared sensor readout](dynamics.md) kept the earlier retrieval scores intact. It improved short-horizon watch forecasting on all nine held-out participants. Its eight-step phone error was higher than that of its immediate parent.
 
+In a [development study on a thirteenth source](bridge.md), the first joint fit found the recorded instruction for 367 of 1,314 real-arm demonstrations among 786 choices. The same fit found 42 of 711 demonstrations with new sentences. A second objective improved state forecasting without resolving the effect of the instruction itself.
+
 ## Verify the evidence
 
 [Ten-source scores](scores/size.csv) · [Eleven-source scores](scores/shared.csv) · [All comparisons](scores/paired) · [Ten-source archive](../artifacts/multimodal-size.json) · [Eleven-source archive](../artifacts/multimodal-shared.json) · [Controls](../artifacts/multimodal-controls.json) · [Timing protocol](timing.md)
