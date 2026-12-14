@@ -12,6 +12,7 @@ import numpy as np
 
 from . import (
     audit,
+    consolidation_lock,
     continual_lock,
     contrasts,
     cria,
@@ -39,6 +40,8 @@ REPEATS = (BASE, *protocol.REPEATS)
 
 
 def identity(name):
+    if name == consolidation_lock.ORIGIN or name in consolidation_lock.PILOTS:
+        return audit.record(consolidation_lock.PILOT_PATH)[name]["model"]
     if name in practice_lock.RUNS:
         return audit.record(practice_lock.LOCK)[name]["model"]
     if name in NAMES["refinement"]:
