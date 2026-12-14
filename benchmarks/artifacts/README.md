@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-161 ZIP archives contain **97,141 files** including **320 PyTorch checkpoints**. Downloading all of them takes 9,694.4 MB. The installed files occupy 13.57 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+162 ZIP archives contain **97,150 files** including **329 PyTorch checkpoints**. Downloading all of them takes 9,816.5 MB. The installed files occupy 13.70 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -185,6 +185,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [unified-rollout](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-rollout.zip) | 9.7 | 120 | 11,520 practice attempts under five training conditions with independent replay receipts and complete requests | [SHA-256](unified-rollout.json) |
 | [unified-secants](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-secants.zip) | 16.4 | 192 | All 18,432 search comparisons using three matched fits and two camera intervals with action logs and native replay receipts | [SHA-256](unified-secants.json) |
 | [unified-short](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-short.zip) | 9.9 | 48 | Full actions and replay receipts for 16,128 supplementary Unified attempts on the earlier short case list | [SHA-256](unified-short.json) |
+| [unified-silhouettes-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-silhouettes-models.zip) | 122.1 | 9 | Nine complete 3,588,993-parameter fits. Three equal-cost continuations of each Unified v2 fit, with shared proposals and contact-only updates | [SHA-256](unified-silhouettes-models.json) |
 | [unified-silhouettes-training](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-silhouettes-training.zip) | 20.8 | 128 | 65,536 practice trajectories on varying bodies. Physical resets, object geometry, 1,638,400 commands and checksums for regenerated camera frames | [SHA-256](unified-silhouettes-training.json) |
 | [unified-spans](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-spans.zip) | 19.6 | 96 | Sixteen ten-command camera schedules across 384 practice tasks and three fits. Every command of all 18,432 trials | [SHA-256](unified-spans.json) |
 | [unified-sparse-errors](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-sparse-errors.zip) | 12.4 | 12 | Independent errors after every command on the 10,008 pushes in the sparse-feedback study. All four controllers | [SHA-256](unified-sparse-errors.json) |

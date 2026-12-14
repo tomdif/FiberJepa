@@ -79,6 +79,8 @@ evidence:
 	$(PYTHON) -m experiments.shared.silhouette_cache verify
 	$(PYTHON) -m experiments.shared.silhouette_cases audit
 	$(PYTHON) -m experiments.shared.silhouette_retain --offline
+	$(PYTHON) -m experiments.shared.silhouette_models report
+	$(PYTHON) -m experiments.shared.silhouette_lock verify
 	$(PYTHON) -m experiments.shared.reversal_cases verify
 	$(PYTHON) -m experiments.shared.adapt_report
 	$(PYTHON) -m experiments.shared.v2_fit verify

@@ -77,3 +77,30 @@ done
 ```
 
 The [new physical tasks](tasks) include 2,048 pushing tasks selected from 178,639 draws, 1,024 navigation tasks and 1,024 archive examples. Each of 512 L-shaped goals has a mirror test. [Independent replay](../../../experiments/shared/silhouette_mirror.py) recovered the same first success for all 512 mirrored reference paths. These are checks on the evaluator. They do not measure policy performance.
+
+## Predictions on the 96 development goals after training
+
+We updated the contact predictor for 16,384 steps per fit, keeping the other weights fixed. The earlier diagnostic supplied the exact same demonstrated commands. A forecast counts as close here when its center error is below 20 units and its rotation error is below 20°. Each column has 96 predictions across three fits of 32 goals. These are development cases.
+
+| Model | T | Short T | L |
+| --- | ---: | ---: | ---: |
+| Unified v2 | 69 | 2 | 1 |
+| Orientation fix | 69 | 3 | 1 |
+| Extra training on familiar pushes | 72 | 3 | 0 |
+| Varied practice shapes | 70 | 13 | 18 |
+| Varied shapes and signed features | 75 | 15 | 42 |
+
+The last model cut the mean L rotation forecast error from 66.96° to 23.55°. It still missed 81 of 96 short-T endpoints. This diagnostic supplies an expert path. It cannot tell us whether a planner will find a good one.
+
+[Per-example forecasts](forecast.json) · [Training traces and digests](fits.json) · [Nine updated checkpoints](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-silhouettes-models.zip) · [File inventory](../../artifacts/unified-silhouettes-models.json)
+
+The [fresh comparison](protocol.md) fixes 204 runs and 125,952 attempts before collection. The [registration](lock.json) covers code, tasks, policy construction and weights. Run these commands to check the compact evidence, then reconstruct the comparisons with the downloaded models.
+
+```bash
+python -m experiments.shared.silhouette_models report
+python -m experiments.shared.silhouette_lock verify
+python tools/artifacts.py fetch unified-v2-models unified-silhouettes-models
+python -m experiments.shared.silhouette_models weights
+python -m experiments.shared.silhouette_models check
+python -m experiments.shared.silhouette_lock weights
+```
