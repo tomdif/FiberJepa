@@ -146,6 +146,8 @@ On ten sources Small improved on Micro in speech and sound-conditioned motion. B
 
 The [time-series follow-up](temporal.md) improves activity recognition across the three training seeds on WISDM phones, WISDM watches and the separate MotionSense population. The dedicated feature classifier still has the higher mean accuracy. The scores above remain those of the original models.
 
+The [shared sensor readout](dynamics.md) kept the earlier retrieval scores intact. It improved short-horizon watch forecasting on all nine held-out participants. Its eight-step phone error was higher than that of its immediate parent.
+
 ## Verify the evidence
 
 [Ten-source scores](scores/size.csv) · [Eleven-source scores](scores/shared.csv) · [All comparisons](scores/paired) · [Ten-source archive](../artifacts/multimodal-size.json) · [Eleven-source archive](../artifacts/multimodal-shared.json) · [Controls](../artifacts/multimodal-controls.json) · [Timing protocol](timing.md)
