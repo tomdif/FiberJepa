@@ -10,6 +10,7 @@ import torch
 
 from fiber.multimodal import Query
 
+from .association import associate
 from .predictive import Predictor
 from .search import nearest
 
@@ -23,7 +24,12 @@ def arguments(p):
         "--sha256", default=SHA256, help="expected digest, defaults to the twelve-source weights"
     )
     p.add_argument("--image", type=Path, help="path to an RGB photograph")
-    p.add_argument("--wav", type=Path, help="16 kHz mono signed 16-bit PCM WAV")
+    p.add_argument(
+        "--wav",
+        type=Path,
+        action="append",
+        help="16 kHz mono signed 16-bit PCM WAV. Repeat with a photo to choose between descriptions.",
+    )
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--candidate", action="append", help="one sentence, repeat for each option")
     g.add_argument("--gallery", type=Path, help="UTF-8 file with one candidate per line")
@@ -121,11 +127,26 @@ def run(args):
         else args.gallery.read_text(encoding="utf-8").splitlines()
     )
     predictor = Predictor.from_checkpoint(args.checkpoint, sha256=args.sha256, device=args.device)
-    result = rank(
-        predictor,
-        options,
-        top=args.top,
-        pixels=photo(args.image) if args.image is not None else None,
-        waveform=audio(args.wav) if args.wav is not None else None,
+    pixels = photo(args.image) if args.image is not None else None
+    waves = [audio(path) for path in (args.wav or [])]
+    output = {"sha256": args.sha256, "candidates": len(options)}
+    selected = 0
+    if len(waves) > 1:
+        if pixels is None:
+            raise ValueError("Comparing alternative recordings requires --image")
+        scores = associate(
+            predictor, "rgb", predictor.image(pixels), "audio", [predictor.speech(x) for x in waves]
+        )
+        selected = int(scores.index[0])
+        output["association"] = {
+            "image_to_audio": scores.forward[0].tolist(),
+            "audio_to_image": scores.reverse[0].tolist(),
+            "reciprocal": scores.reciprocal[0].tolist(),
+            "index": selected if selected >= 0 else None,
+        }
+        if selected < 0:
+            return {**output, "rankings": {}}
+    output["rankings"] = rank(
+        predictor, options, top=args.top, pixels=pixels, waveform=waves[selected] if waves else None
     )
-    return {"sha256": args.sha256, "candidates": len(options), "rankings": result}
+    return output

@@ -22,3 +22,51 @@ Each picture has five different correct answers, so a photo-only rule can score 
 The two image queries are solved independently. No one-to-one constraint, task classifier, learned scoring coefficients, caption reranking model, new weights or test-time fitting are allowed. This optional inference rule asks the shared predictor several questions. It is a different workload from a single forward pass.
 
 **Primary outcome.** Report reciprocal minus added-score rank-one recall in percentage points on Flickr8k for a photo and two spoken choices. Report whether reciprocal recall exceeds the 50% single-input ceiling as a separate comparison. Give paired 95% intervals from 20,000 bootstrap draws of disjoint picture pairs. Hold the candidate gallery fixed. Shared speakers can link different pairs. Also measure the fraction of correctly chosen partners, success on both photographs of a trial and recall at five and ten. Keep failures visible, including any case where the simpler sum wins.
+
+## Development check
+
+**Changing only the photograph changed which sentence the model retrieved.** With the twelve-source checkpoint, the reciprocal rule found the correct sentence in 75.84% of questions. That exceeds the recording-only ceiling by 25.84 points [24.18, 27.51]. It improved on adding scores by 3.51 points [2.24, 4.78]. Choosing a recording by direct cosine also worked. The difference against that simpler association was just +0.41 [−0.06, +0.88].
+
+This check uses 1,020 eligible [SpokenCOCO development](spoken.md) pictures in 510 pairs. There are five trials per pair, each asked twice, for 5,100 queries. All 5,123 gallery rows remain available. The speakers were in the training collection. These are custom development results. Transfer to Flickr8k is the primary test.
+
+| Inference rule | Photo and two recordings → transcript | Photo and two sentences → recording |
+| --- | ---: | ---: |
+| Photo alone | 1.20% | 0.82% |
+| Options alone | 46.39% | 45.88% |
+| Add scores | 72.33% | 61.98% |
+| Concatenate, both orders | 13.63% | 7.98% |
+| Direct cosine to choose a partner | 75.43% | 76.14% |
+| Predict option from photo | 75.65% | 76.37% |
+| Predict photo from option | 75.80% | 76.69% |
+| **Reciprocal choice** | **75.84%** | **76.59%** |
+| Given the correct partner | 86.20% | 83.22% |
+| Given the wrong partner | 0.04% | 0.00% |
+
+For the spoken choices, the reciprocal rule picked the correct recording 86.98% of the time. It picked both correct recordings in 76.51% of trials, and found both exact sentences in 58.24%. The original eleven-source model chose the correct recording 50.69% of the time and never found the exact sentence through this rule. A paired photograph and voice can help when the signals are independently available. Performance on concatenated inputs shows why this result cannot be generalized to unsegmented speech.
+
+[Protocol before scoring](https://github.com/tomdif/FiberJepa/blob/a374453/benchmarks/multimodal/association.md) · [Complete development comparison](scores/association/preview_dev.json) · [Rank files](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-association-preview.zip) · [Checksums](../artifacts/multimodal-association-preview.json) · [Evaluator](../../experiments/multimodal/association_eval.py) · [Paired analysis](../../experiments/multimodal/association_report.py)
+
+## Try two voices
+
+Use your own photo and two distinct 16 kHz mono 16-bit PCM WAV descriptions. Include possible answers in a UTF-8 file with one sentence on each line. [Input details](predictor.md#rank-your-own-descriptions) · [Association API](../../fiberjepa/association.py)
+
+```bash
+python -m pip install -e '.[unified]'
+python tools/artifacts.py fetch multimodal-twelve
+fiber-jepa describe --image photo.jpg --wav first.wav --wav second.wav \
+  --gallery sentences.txt
+```
+
+The output includes both directed scores and their average. A zero-based index identifies the chosen file. The rankings use that same option for the audio and combined rows. Re-run with a different photograph and keep both recordings and the sentence gallery fixed. The command supports more than two recordings, which goes beyond this experiment. An exact partner tie returns a null index and no rankings in this interactive command. The benchmark averages on a tie. No tie occurred in partner choice for the development model in either direction. The command cannot detect a missing correct option.
+
+To verify the development report without any pictures or recordings, use the downloaded scores. To repeat inference, prepare the [caption data](spoken.md), fetch `multimodal` and `multimodal-twelve` and run the evaluator in a fresh tree.
+
+```bash
+python tools/artifacts.py fetch multimodal-association-preview
+python -m experiments.multimodal.association_report preview
+python -m pytest -q tests/test_association.py tests/test_describe.py
+
+# With the original development data and both sets of weights
+python -m experiments.multimodal.association_eval \
+  models/multimodal/unified_s0.pt models/multimodal/shared12_s0.pt
+```

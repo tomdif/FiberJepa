@@ -75,3 +75,36 @@ def test_cli_photo_matches_caption_preparation(tmp_path):
     path.write_bytes(b"")
     with pytest.raises(ValueError, match="image"):
         describe.photo(path)
+
+
+def test_choose_recording_and_report_ties(monkeypatch):
+    from types import SimpleNamespace
+
+    torch.manual_seed(314)
+    model = FiberJEPA(Config(width=48, depth=1, heads=2, slots=3, latent=24)).eval()
+    pred = Predictor(Bundle(model, {}, {}))
+    args = SimpleNamespace(
+        threads=1,
+        image="photo",
+        wav=["a", "b"],
+        gallery=None,
+        candidate=["a ball", "a tree"],
+        checkpoint="x",
+        sha256="a" * 64,
+        device="cpu",
+        top=1,
+    )
+    samples = {"a": torch.randn(1, 3401), "b": torch.randn(1, 28102)}
+    monkeypatch.setattr(Predictor, "from_checkpoint", lambda *a, **kw: pred)
+    monkeypatch.setattr(describe, "photo", lambda x: torch.zeros(1, 64, 64, 3, dtype=torch.uint8))
+    monkeypatch.setattr(describe, "audio", samples.__getitem__)
+    first = describe.run(args)
+    assert first["association"]["index"] in (0, 1)
+    args.wav.reverse()
+    second = describe.run(args)
+    assert first["rankings"] == second["rankings"]
+    assert first["association"]["index"] != second["association"]["index"]
+    args.wav = ["a", "a"]
+    result = describe.run(args)
+    assert result["association"]["index"] is None
+    assert result["rankings"] == {}

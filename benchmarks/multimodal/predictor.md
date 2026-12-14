@@ -140,7 +140,7 @@ fiber-jepa describe --image photo.jpg --wav description.wav \
   --candidate "Several people standing in a kitchen."
 ```
 
-Use your own filenames. Omit either input to run the other alone. Supply a single spoken sentence as a mono 16 kHz 16-bit PCM WAV recording. The image is resized to 80 × 80 and center cropped to 64 × 64 as in the caption study. The code ignores EXIF orientation. Rotate the pixels first if necessary. Use `--gallery sentences.txt --top 10` in place of the repeated `--candidate` arguments for a longer list, with one distinct sentence per line in UTF-8.
+Use your own filenames. Omit either input to run the other alone. With a picture, repeat `--wav` for each of several alternatives to [select a matching recording](association.md#try-two-voices) before ranking sentences. Supply a single spoken sentence as a mono 16 kHz 16-bit PCM WAV recording. The image is resized to 80 × 80 and center cropped to 64 × 64 as in the caption study. The code ignores EXIF orientation. Rotate the pixels first if necessary. Use `--gallery sentences.txt --top 10` in place of the repeated `--candidate` arguments for a longer list, with one distinct sentence per line in UTF-8.
 
 When both inputs are present the JSON includes `rgb`, `audio` and `rgb+audio`. All three rows use one batched prediction. For each row the model predicts a text embedding before seeing the candidates. Each sentence is then encoded once and compared with all rows. The gallery is processed in blocks of 128. Candidate indices start at zero and exact cosine ties retain input order. Benchmark tables use fractional credit at ties.
 
