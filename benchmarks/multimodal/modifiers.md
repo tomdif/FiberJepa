@@ -147,3 +147,26 @@ python -m experiments.multimodal.modifier_room test --replay
 ```
 
 The two optional model integrations use [Qwen2.5 0.5B Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) via [Transformers](../../experiments/multimodal/modifier_agent.py) and [Qwen3 4B Instruct 2507](https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit) via [MLX LM](../../experiments/multimodal/modifier_mlx.py). The scripts require locally cached weights at the listed revisions. Run `python -m experiments.multimodal.modifier_agent test --device mps` or `python -m experiments.multimodal.modifier_mlx test` on Apple silicon. Each also supports `request --request "go slower"` to print a JSON edit. The MLX model can take a local snapshot via `--directory`. Forward a validated result with `fiber-jepa steer --goal left --edit "$EDIT"`.
+
+## What explains the speech loss?
+
+[Exploratory controls](../../experiments/multimodal/modifier_exposure.py) · [Differences and intervals](scores/modifiers/exposure.json) · [Nine extra fits](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-modifier-exposure.zip) · [Manifest](../artifacts/multimodal-modifier-exposure.json)
+
+After looking at the test results, we repeated the same schedules with three other training mixtures. This is a diagnosis on the same phrases. Each row keeps the sentence draws and optimizer steps fixed. A repeated recording uses a separate dropout mask. The normalization fit uses only channels available during training.
+
+| What each training request contributes | Speech test | Writing test |
+| --- | ---: | ---: |
+| One voice twice | 55.48% | 21.90% |
+| Two voices | 57.86% | 22.86% |
+| One voice and the text | 51.79% | 57.62% |
+| Two voices and a repeat of the second | 56.07% | 22.38% |
+| Two voices and the text | 53.10% | 56.19% |
+
+Switching from a repeated voice to a second voice gained 2.38 points [0.00, 4.88]. Replacing the repetition with text lost 3.69 points [−6.90, −0.48]. Together these account for the observed 6.07-point gap. Adding writing while retaining both voices also reduced speech accuracy by 4.76 points [−7.74, −1.79], but increased the batch size. At matched three-input batch size, replacing the extra repeat with text gave −2.98 points on speech [−6.43, +0.48] and +33.81 on writing [+23.81, +44.29]. This leaves uncertainty about the size of the speech cost. The extra voices explain only part of the original point difference.
+
+```bash
+python tools/artifacts.py fetch multimodal-modifier-exposure
+python -m experiments.multimodal.modifier_exposure
+# Refit in a scratch copy after preparing the features above
+python -m experiments.multimodal.modifier_exposure --fit --write
+```

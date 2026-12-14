@@ -181,3 +181,22 @@ def test_seed_pairing_is_preserved_even_when_different_models_win():
     d = compare(inputs, y, strata(y, 1, 30))
     assert np.isclose(d["voice"]["delta"]["estimate"], 1 / (3 * 4 * 7))
     assert np.isclose(d["writing"]["delta"]["estimate"], 1 / (3 * 7))
+
+
+def test_voice_dose_preserves_sentence_and_recording_order():
+    from experiments.multimodal.modifier_exposure import schedule as extra
+
+    def generator():
+        return torch.Generator().manual_seed(37)
+
+    idx, v = schedule(generator(), 1680, 4, "voice")
+    for name in ("duplicate", "extra_voice", "add_writing"):
+        q, u = extra(generator(), 1680, 4, name)
+        assert torch.equal(q[:96], idx)
+        if name == "duplicate":
+            assert torch.equal(u[:48], u[48:]) and torch.equal(u[48:], v[48:])
+        else:
+            assert torch.equal(u[:96], v) and torch.equal(q[96:], idx[:48])
+            assert torch.equal(
+                u[96:], v[48:] if name == "extra_voice" else torch.zeros_like(v[48:])
+            )
