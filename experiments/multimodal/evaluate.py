@@ -320,7 +320,7 @@ def run(a):
     device = torch.device(a.device)
     setup(device, 0)
     bundle = load_checkpoint(a.model, device=device)
-    names = a.domains or list(bundle.calibration)
+    names = a.domains or [name for name in bundle.calibration if name in streams.ALL]
     if a.split == "extra":
         names = [n for n in SETS.values() if n in bundle.calibration]
     for name in names:

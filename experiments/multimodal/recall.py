@@ -164,7 +164,7 @@ def evaluate(model, ds, batch):
 def run(a):
     setup(torch.device(a.device), 0)
     pack = load_checkpoint(a.model, device=a.device)
-    names = a.domains or list(pack.calibration)
+    names = a.domains or [name for name in pack.calibration if name in streams.ALL]
     if a.split == "extra":
         names = [n for n in names if n in ev.SETS.values()]
     for name in names:
