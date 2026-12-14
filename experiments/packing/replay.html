@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>One controller, two plans · Fiber-JEPA</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132539;--muted:#4e6070;--sea:#00675f;--clay:#a0481e;--line:#ced7d5;--sheet:#fafaf7;--paper:#f1f3ef;--mint:#a3ffee;--sand:#fed9a0}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1116px;padding:22px 28px 44px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.name,.tag,.kicker{font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase}
+.name{color:var(--sea);font-size:12px}
+.tag{color:var(--muted)}
+h1{font-size:clamp(28px,4vw,49px);font-weight:640;letter-spacing:-.043em;line-height:1.05;margin:0}
+p{margin:0}
+.intro{margin:10px 0 19px;color:var(--muted);max-width:77ch;font-size:16px}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--sea);max-width:100%}
+button,select{border:1px solid #bac7c5;background:var(--sheet);border-radius:7px;min-height:38px;padding:6px 12px;line-height:1.3;font-size:14px;font-weight:570}
+button:hover,select:hover{background:#edf4f2;border-color:#738a8b}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #347cb8;outline-offset:3px}
+button:disabled{opacity:.6;cursor:wait}
+a{color:var(--sea);text-underline-offset:2px}
+.workbench{background:var(--sheet);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;background:#d4dbda}
+.panel{background:var(--sheet);min-width:0}
+.hdr{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 17px}
+h2{font-size:18px;letter-spacing:-.02em;margin:0;font-weight:660;color:var(--sea)}
+#earlier h2{color:var(--clay)}
+.count{font-size:14px;white-space:nowrap}
+.count strong{font-size:24px;letter-spacing:-.04em;font-weight:650}
+canvas{background:#202d40;display:block;height:auto;width:100%}
+.frame{position:relative}
+.stage{position:absolute;top:12px;left:13px;font-size:12px;line-height:1.2;color:var(--mint);border-radius:5px;padding:5px 8px;background:rgba(8,23,35,.84);font-weight:600}
+#earlier .stage{color:var(--sand)}
+.stats{min-height:45px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px;padding:8px 17px}
+.stats .pick{color:var(--muted)}
+.stats .miss{white-space:nowrap;font-weight:600}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:13px 16px;border-top:1px solid var(--line)}
+#clock{margin-right:auto;font-size:15px;white-space:nowrap}
+#clock output{font-weight:650;letter-spacing:-.01em}
+#play{color:white;background:var(--sea);border-color:var(--sea);width:85px;font-weight:640}
+#play:hover{background:#004f49}
+#markers{display:flex;align-items:center;font-size:13px;gap:5px;margin:0 6px}
+#markers input{width:17px;height:17px;margin:0}
+#speed{font-size:13px;padding:5px}
+.graph{margin:0 20px 2px;position:relative}
+.graph canvas{background:transparent;height:88px;cursor:crosshair}
+.graph input{display:block;width:calc(100% + 14px);margin:0 -7px;height:25px;max-width:none}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.chart-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 4px;font-size:12px;line-height:1.4;color:var(--muted)}
+.chart-top b{color:var(--ink)}
+.points{padding:14px 16px 16px;display:flex;flex-wrap:wrap;gap:7px}
+.points button{font-size:13px;flex:1;white-space:nowrap}
+.points button[aria-current=true]{border-color:var(--sea);background:#dff2ec;color:#034e43}
+#insight{min-height:3.3em;font-size:16px;line-height:1.55;padding:15px 18px;background:#e4eee9;border-top:1px solid #c6dbd2}
+.key{margin-top:12px;color:var(--muted);font-size:13px;line-height:1.5;display:flex;gap:7px 18px;flex-wrap:wrap}
+.key span{display:flex;align-items:center;gap:7px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--ink)}
+.key .ring{border-style:dashed}
+.notes{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.notes p{color:var(--muted);margin-top:5px}
+.notes h3{font-size:17px;letter-spacing:-.01em;margin:0}
+footer{margin-top:20px;border-top:1px solid #c8d0ce;padding:12px 0;font-size:13px;color:var(--muted);line-height:1.7}
+video{position:fixed;width:1px;height:1px;bottom:0;left:0;opacity:0;pointer-events:none}
+@media(max-width:850px){main{padding:16px}.stats,.hdr{padding:9px 12px}.stats{font-size:13px}.points button{padding:5px 8px}.toolbar{padding:10px 12px;gap:6px}#markers{margin:0}}
+@media(max-width:640px){
+ main{padding:12px 10px 24px}header{margin-bottom:12px}.tag{font-size:9px}.name{font-size:10px}.intro{font-size:14px;margin:8px 0 12px}
+ .notes{grid-template-columns:1fr;gap:14px}.notes p,footer{font-size:13px}
+ .sides{display:block}.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(114px,32%);grid-template-rows:1fr 1fr}
+ .panel+.panel{border-top:2px solid #d3dad9}
+ .panel .frame{grid-row:1/3;grid-column:1}.hdr,.stats{grid-column:2;flex-direction:column;align-items:flex-start;padding:7px 8px;gap:4px;justify-content:center;min-height:0}
+ .stats{padding-top:0;font-size:12px}.hdr{padding-bottom:0;align-self:end}h2{font-size:14px}.count{font-size:11px}.count strong{font-size:21px}
+ .stage{top:5px;left:5px;font-size:10px;padding:4px 6px}.toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:9px}
+ #markers{justify-content:center;font-size:12px}#clock{font-size:12px;text-align:center;margin:auto}
+ #play{width:auto}#speed{font-size:12px}.points{display:grid;grid-template-columns:1fr 1fr;padding:10px 9px;gap:5px}
+ .points button:last-child{grid-column:1/-1}.graph{margin:0 14px}.graph canvas{height:65px}.chart-top{font-size:11px}
+ #insight{padding:12px;font-size:14px}.key{font-size:12px;margin-top:9px}.sides .frame{align-self:center}.panel{background:var(--sheet)}
+}
+@media(max-width:399px){header .sub{display:none}header .tag,header .name{white-space:nowrap}}
+@media(max-width:360px){.panel{grid-template-columns:minmax(0,1fr) 109px}h2{font-size:13px}.stats{font-size:11px}.hdr,.stats{padding-left:6px}.toolbar button,.points button{font-size:12px;padding:5px}#speed,#markers,#clock{font-size:11px}.count strong{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="name">Fiber-JEPA<span class="sub"> &nbsp; / &nbsp; Replay</span></span><span class="tag">OGBench &nbsp; · &nbsp; W0 task 3</span></header>
+<h1>One controller, two plans</h1>
+<p class="intro">Sixteen cubes need to trade places. Both planners start from the same scene. One GripJEPA network with 199,032 parameters controls the arm in both runs.</p>
+<section class="workbench" aria-label="Paired simulation replay">
+<div class="sides">
+<section class="panel" id="revised">
+<div class="hdr"><h2>Revised planner</h2><span class="count"><strong>0</strong> / 16 placed</span></div>
+<div class="frame"><canvas width="800" height="600" role="img" aria-label="Revised planner simulation">Revised planner</canvas><span class="stage">Loading</span></div>
+<div class="stats"><span class="pick"></span><span class="miss"></span></div>
+</section>
+<section class="panel" id="earlier">
+<div class="hdr"><h2>Earlier planner</h2><span class="count"><strong>0</strong> / 16 placed</span></div>
+<div class="frame"><canvas width="800" height="600" role="img" aria-label="Earlier planner simulation">Earlier planner</canvas><span class="stage">Loading</span></div>
+<div class="stats"><span class="pick"></span><span class="miss"></span></div>
+</section>
+</div>
+<div class="toolbar">
+<button id="play" type="button" disabled>Play</button>
+<button id="prev" type="button" aria-label="Previous command">−1 step</button>
+<button id="next" type="button" aria-label="Next command">+1 step</button>
+<span id="clock"><output id="current" for="time">0</output> / 3,000</span>
+<label id="markers"><input id="show" type="checkbox" checked>Markers</label>
+<select id="speed" aria-label="Playback speed in commands per second">
+<option value="0.25">7.5 steps/s</option><option value="0.5">15 steps/s</option><option value="1">30 steps/s</option><option value="2" selected>60 steps/s</option><option value="4">120 steps/s</option>
+</select>
+</div>
+<div class="graph">
+<div class="chart-top"><b>Cubes in place &nbsp;·&nbsp; 0–16</b><span>Command number</span></div>
+<canvas id="chart" role="img" aria-label="Number of cubes placed against issued commands. The revised arm reaches sixteen at 1,465. The earlier arm finishes at twelve after 3,000."></canvas>
+<input id="time" type="range" min="0" max="3000" step="1" value="0" aria-label="Command number">
+<div class="axis" aria-hidden="true"><span>0</span><span>750</span><span>1,500</span><span>2,250</span><span>3,000</span></div>
+</div>
+<nav class="points" aria-label="Go to a moment">
+<button data-n="0">Start</button><button data-n="375">First four</button><button data-n="1465">Revised finish</button><button data-n="1472">First miss</button><button data-n="3000">Deadline</button>
+</nav>
+<div id="insight">Opening the replay…</div>
+</section>
+<div class="key"><span><i></i>Selected cube</span><span><i class="ring"></i>Planned destination</span><span>One step equals one motor command</span></div>
+<div class="notes">
+<section><h3>What changed</h3><p>The revised planner prioritizes moves that clear other targets, chooses separate wrist angles for pickup and placement, and narrows the fingers near neighboring cubes. The network weights stay fixed. This comparison changes all three decisions together.</p></section>
+<section><h3>What counts</h3><p>A cube counts when its center lies within 40 mm of its own target. It can leave that radius later. Both trials stop at the first simultaneous hit or the deadline. A stopped frame stays on screen. The scoring rule can register success before the fingers open.</p></section>
+</div>
+<footer>
+<strong>Thomas DiFiore &nbsp;·&nbsp; Fiber-JEPA</strong> &nbsp; / &nbsp; MuJoCo simulation, group 42, reset 0. This is the first of 80 tight permutations. The revised planner solved 80 and the earlier planner solved 41. Both use simulator states. The video is rendered from their logged commands. W0 provided the 16-cube environment. Both trajectories here are ours.<br>
+<a href="https://github.com/tomdif/FiberJepa/blob/main/benchmarks/packing/README.md#sixteen-cube-results">Complete comparison</a> &nbsp;·&nbsp;
+<a href="https://github.com/tomdif/FiberJepa/blob/main/benchmarks/packing/cube16.csv">Trial records</a> &nbsp;·&nbsp;
+<a href="https://github.com/Skalvv12/w0/tree/bc42ea1298456a30eeb7e9664aea786e4ac87869/envs">W0 environment</a> &nbsp;·&nbsp;
+<a href="https://github.com/seohongpark/ogbench">OGBench</a>
+</footer>
+<video muted playsinline preload="auto" aria-hidden="true" src="data:video/mp4;base64,__FILM__"></video>
+</main>
+<script>
+"use strict";
+const runs=__LEDGERS__;
+const lookup=id=>document.getElementById(id);
+const vid=document.querySelector("video"), chart=lookup("chart"), ctx=chart.getContext("2d");
+const btn=lookup("play"), time=lookup("time"), speed=lookup("speed"), show=lookup("show");
+const panels=[lookup("revised"),lookup("earlier")].map((panel,i)=>({
+  surface:panel.querySelector("canvas").getContext("2d"), count:panel.querySelector("strong"),
+  stage:panel.querySelector(".stage"), pick:panel.querySelector(".pick"), miss:panel.querySelector(".miss"),
+  color:i?"#ffda95":"#9dffeb", ink:i?"#a0481e":"#00675f"
+}));
+const points=[...document.querySelectorAll("[data-n]")], fps=runs[0].fps, last=runs[1].length;
+const phases=["Choose next cube","Align wrist","Lower hand","Close fingers","Lift","Carry","Lower cube","Release","Withdraw","Recover"];
+const format=v=>v.toLocaleString("en-US");
+let frame=0,queued=0,ready=false;
+const notes=[
+ [0,"Both arms see exactly the same reset. Watch which cube each one moves out of the way to create working space."],
+ [3,"The revised planner starts by parking cube 12 outside the grid. The earlier planner opens a different space with cube 9."],
+ [77,"A temporary move can make several destinations reachable. The dashed ring shows the current plan, including temporary stops."],
+ [375,"By command 375, the revised planner has four cubes in place. The earlier planner has two. Neither has missed a grasp."],
+ [951,"Cube counts can fall during a transfer. The evaluator checks all sixteen simultaneously after each command."],
+ [1465,"At command 1,465 the revised planner reaches all sixteen targets. The earlier planner has ten in place and has yet to miss a grasp."],
+ [1472,"The earlier planner first detects an empty grasp at command 1,472. The revised run already ended seven commands earlier."],
+ [1517,"The earlier arm keeps trying to lift cube 6. Each recovery consumes part of the remaining command budget."],
+ [1790,"The earlier arm eventually changes its approach. Its later recovery attempts include cube 8."],
+ [2414,"The earlier controller has now detected seventeen empty grasps. The deadline leaves time for only a few more moves."],
+ [3000,"At the deadline the earlier controller has twelve cubes in place. On the full set of 80 tight layouts it solved 41. The revised planner solved 80."]
+];
+function annotate(c,row,color){
+  if(row[3]<0||!show.checked)return;
+  const x=row[6]*800/960,y=row[7]*600/720,u=row[8]*800/960,v=row[9]*600/720;
+  c.save();
+  const ring=(a,b,r,dash)=>{
+    c.beginPath(); c.setLineDash(dash); c.arc(a,b,r,0,2*Math.PI);
+    c.strokeStyle="rgba(4,17,27,.65)"; c.lineWidth=6; c.stroke();
+    c.strokeStyle=color; c.lineWidth=3; c.stroke();
+  };
+  ring(x,y,26,[]);
+  ring(u,v,32,[7,6]);
+  c.restore();
+}
+function timeline(n){
+  const w=chart.clientWidth,h=chart.clientHeight,ratio=Math.min(3,window.devicePixelRatio||1);
+  if(w<2||h<2)return;
+  if(chart.width!==Math.round(w*ratio)||chart.height!==Math.round(h*ratio)){
+    chart.width=Math.round(w*ratio);chart.height=Math.round(h*ratio);
+  }
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.clearRect(0,0,w,h);
+  const X=k=>w*k/last,Y=q=>h-5-(h-10)*q/16;
+  ctx.lineWidth=1;ctx.strokeStyle="#d9e0dd";
+  for(const i of [0,4,8,12,16]){
+    ctx.beginPath();ctx.moveTo(0,Y(i));ctx.lineTo(w,Y(i));ctx.stroke();
+  }
+  for(let i=0;i<2;i++){
+    const run=runs[i];
+    ctx.strokeStyle=panels[i].ink;ctx.lineWidth=2.1;ctx.beginPath();
+    ctx.moveTo(0,Y(0));
+    let prev=0;
+    for(let j=1;j<=run.length;j++){
+      const q=run.trace[j][0];
+      if(q!==prev){ctx.lineTo(X(j),Y(prev));ctx.lineTo(X(j),Y(q));prev=q;}
+    }
+    ctx.lineTo(X(run.length),Y(prev));ctx.stroke();
+    ctx.beginPath();ctx.fillStyle=panels[i].ink;
+    ctx.arc(X(Math.min(n,run.length)),Y(run.trace[Math.min(n,run.length)][0]),3.8,0,Math.PI*2);ctx.fill();
+  }
+  ctx.strokeStyle="#182d40";ctx.lineWidth=1.25;
+  ctx.beginPath();ctx.moveTo(X(n),0);ctx.lineTo(X(n),h);ctx.stroke();
+}
+function draw(n){
+  if(!ready||vid.readyState<2)return;
+  frame=Math.max(0,Math.min(last,n));
+  for(let i=0;i<2;i++){
+    const run=runs[i], p=panels[i], r=run.trace[Math.min(frame,run.length)];
+    const stop=frame>=run.length;
+    p.surface.drawImage(vid,i*800,0,800,600,0,0,800,600);
+    if(!stop)annotate(p.surface,r,p.color);
+    p.count.textContent=r[0];
+    p.stage.textContent=stop?(run.solved?"Finished at ":"Timed out at ")+format(run.length):(frame?phases[r[1]]:"Initial state");
+    p.pick.textContent=stop?r[2]+" moves started":r[3]<0?"Choosing first cube":"Cube "+r[3]+" · "+(r[4]?"Temporary spot":"Final target");
+    p.miss.textContent=r[5]+(r[5]===1?" miss":" misses");
+    p.surface.canvas.setAttribute("aria-label",(i?"Earlier":"Revised")+" planner. "+p.stage.textContent+". "+r[0]+" of 16 cubes placed. "+p.pick.textContent+". "+p.miss.textContent+".");
+  }
+  lookup("current").textContent=format(frame);
+  time.value=frame; time.setAttribute("aria-valuetext","Command "+format(frame)+" of 3,000");
+  lookup("insight").textContent=notes.filter(item=>frame>=item[0]).at(-1)[1];
+  for(const b of points)b.setAttribute("aria-current",String(+b.dataset.n===frame));
+  timeline(frame);
+}
+function update(){btn.textContent=vid.paused?(frame===last?"Replay":"Play"):"Pause";}
+function jump(n,play=false){
+  if(!ready)return;
+  vid.pause();
+  queued=Math.min(last,Math.max(0,Math.round(n)));
+  time.value=queued;
+  vid.currentTime=(queued+.18)/fps;
+  if(play)start();
+}
+async function start(){
+  try{vid.playbackRate=+speed.value;await vid.play();update();}
+  catch(e){lookup("insight").textContent="Playback could not start. Select a moment or open this file in a browser with MP4 support.";}
+}
+function toggle(){
+  if(!ready)return;
+  if(!vid.paused)vid.pause();
+  else if(frame>=last)jump(0,true);
+  else start();
+}
+function sync(_,data){
+  if(!vid.seeking&&!vid.paused)draw(Math.round(data.mediaTime*fps));
+  vid.requestVideoFrameCallback(sync);
+}
+function fallback(){
+  if(!vid.paused&&!vid.seeking)draw(Math.floor(vid.currentTime*fps+.01));
+  requestAnimationFrame(fallback);
+}
+function init(){
+  if(ready)return;
+  ready=true;btn.disabled=false;
+  draw(0);jump(12);
+  if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback(sync);else fallback();
+}
+vid.addEventListener("loadeddata",init);
+vid.addEventListener("error",()=>{lookup("insight").textContent="This browser could not decode the MP4 video. Open the downloaded file in a browser with H.264 support.";});
+vid.addEventListener("seeked",()=>{draw(queued);update();});
+vid.addEventListener("ended",()=>{draw(last);update();});
+vid.addEventListener("pause",update);vid.addEventListener("play",update);
+if(vid.readyState>=2)init();
+btn.addEventListener("click",toggle);
+lookup("prev").addEventListener("click",()=>jump((vid.seeking?queued:frame)-1));
+lookup("next").addEventListener("click",()=>jump((vid.seeking?queued:frame)+1));
+speed.addEventListener("change",()=>{vid.playbackRate=+speed.value;});
+show.addEventListener("change",()=>draw(frame));
+time.addEventListener("input",()=>jump(+time.value));
+for(const b of points)b.addEventListener("click",()=>jump(+b.dataset.n));
+chart.addEventListener("click",e=>{const r=chart.getBoundingClientRect();jump((e.clientX-r.left)/r.width*last);});
+window.addEventListener("resize",()=>timeline(frame));
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input,select,button,a")||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key===" "){e.preventDefault();toggle();}
+  if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();jump(frame+(e.key==="ArrowLeft"?-1:1));}
+});
+</script>
+</body>
+</html>

@@ -222,6 +222,8 @@ The [Space controller](benchmarks/paarbench/revisit/README.md) solved **1,336 of
 
 In [two PAARBench maze experiments](benchmarks/paarbench/maze/README.md), changing how the world model interpreted commands improved success when the simulated robot was lighter or more heavily damped. The matched control solved 232 of 300 attempts. Fiber Transport solved 246. On diverse layouts, where we did not run that paired control, Transport solved 92 / 150 and the published AdaJEPA v2 reference solved 109 / 150.
 
+[**Replay the same arm with two planners**](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-cubes.html) · The [16-cube comparison](benchmarks/packing/README.md#watch-one-matched-episode) holds the 199,032-parameter model fixed. A [harder release test](benchmarks/packing/dense.md#twenty-four-and-thirty-two-cubes) checks 32 cubes after the hand moves away.
+
 The [benchmark index](benchmarks/README.md) also covers the four H-JEPA environments, [two through sixteen cubes with state inputs](benchmarks/packing/README.md#all-five-sizes), visual control of up to eight cubes, a simulated precision test and batch-one latency. On the matched eight-cube experiment, all four controllers solved every task. A fitted affine response used slightly fewer commands than the neural controller.
 
 ## A mobile robot in a simulated home

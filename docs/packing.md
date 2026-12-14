@@ -96,3 +96,17 @@ curl -fL https://rail.eecs.berkeley.edu/datasets/ogbench/puzzle-4x6-play-v0.npz 
   -o sources/board/puzzle-4x6-play-v0.npz
 python -m experiments.packing.lights_fit --fit
 ```
+
+## Render one matched episode
+
+The [offline replay](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-cubes.html) is an 18.6 MB HTML file with a synchronized H.264 video and two numeric timelines. Its SHA-256 is `5c05fbdadaf72cff30e6774b40afb449f1cd76f4a04273bc8c32f911b4327c05`. Requires an MP4-capable browser. No remote inference or downloads are needed after opening the file.
+
+Use the environment above, including the pinned W0 checkout. Install FFmpeg with libx264 and ffprobe. This example uses a headless EGL renderer.
+
+```bash
+python tools/artifacts.py fetch packing-16
+MUJOCO_GL=egl PYOPENGL_PLATFORM=egl python -m experiments.packing.film fiber legacy
+python -m experiments.packing.film_build
+```
+
+The [renderer](../experiments/packing/film.py) loads the first tight rearrangement from each controller, plays its commands through MuJoCo, and checks the exact stop and final observation. Every coordinate used by the overlay comes from the selected block and the planner's recorded destination. Target counts come from the task's normal success check. The camera differs from the default to keep nearby cubes visible. Only recorded states and actions were used. The [builder](../experiments/packing/film_build.py) repeats the last frame of the shorter run, retains one frame per command plus the initial state, and embeds the video into [the player](../experiments/packing/replay.html). The output is `output/visualizations/Fiber-JEPA-cubes.html`. Encoding and rendering details can affect the output hash.

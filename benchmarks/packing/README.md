@@ -33,6 +33,16 @@ All **7,252,889 commands** across all 10,000 episodes were replayed in the simul
 
 All 400 eight-cube starts with the new GripJEPA planner finished by action 750. The full logs preserve timeouts at the official cap. The [four-cube miss](supports.md) remains in the table after diagnosis. There was only one unsupported top block in the supplied goals under the original geometry check and it occurred on this start.
 
+## Watch one matched episode
+
+[![The revised planner has reached all sixteen targets. The earlier planner detects its first empty grasp at command 1,472 with ten cubes placed.](../../docs/assets/packing.jpg)](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-cubes.html)
+
+[Download the interactive replay](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-cubes.html) · [How to rebuild it](../../docs/packing.md#render-one-matched-episode)
+
+Open the downloaded HTML in a browser. Pause, advance one action, or jump directly to a transfer. The solid circle marks the selected cube. The dashed circle marks the planned destination, which may be a temporary clearing.
+
+This is the first tight permutation, task 3, group 42, reset 0. The revised planner had placed four cubes by command 375, when the earlier one had placed two. It finished at 1,465. The earlier controller detected its **first** missed grasp at 1,472 and finished with 12 cubes placed at the 3,000-command deadline. The early speed difference preceded every detected miss. Both trajectories use the same neural response model. Neither is a video of W0. The [full results](#sixteen-cube-results) cover all 80 starts on this task.
+
 ## Why use these environments?
 
 [W0](https://w0-world-model.pages.dev/) reports 87% on eight cubes and 27% when the same weights control sixteen. The [public evaluations](https://github.com/Skalvv12/w0/tree/bc42ea1298456a30eeb7e9664aea786e4ac87869/results) show a particularly hard case. W0 solved 35 of 320 full sixteen-cube scrambles, including zero of 80 tightly packed permutations. Its author released the two [larger environments](https://github.com/Skalvv12/w0/tree/bc42ea1298456a30eeb7e9664aea786e4ac87869/envs) and aggregated evaluation logs. The training code, weights and rollout-level reset stream were unavailable when we designed this experiment.
