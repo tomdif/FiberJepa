@@ -21,6 +21,7 @@ from . import (
     evidence,
     freeze,
     integration_lock,
+    joint_lock,
     practice_lock,
     protocol,
     refinement_lock,
@@ -36,6 +37,7 @@ BASE = protocol.PRIMARY
 NAMES = {
     **freeze.GROUPS,
     "adaptive": (adaptive_lock.PRIMARY,),
+    "integration": tuple(joint_lock.RUNS),
     "continual": tuple(continual_lock.RUNS),
     "caption_scale": tuple(caption_scale_lock.RUNS),
     "practice": tuple(practice_lock.RUNS),
@@ -45,6 +47,8 @@ REPEATS = (BASE, *protocol.REPEATS)
 
 
 def identity(name):
+    if name.startswith(("integrated_", "correction13_", "fiber13_")):
+        return audit.record(joint_lock.LOCK)[name]["model"]
     if name in caption_scale_lock.RUNS:
         return audit.record(caption_scale_lock.LOCK)[name]["model"]
     if name == adaptive_lock.PRIMARY:
@@ -233,6 +237,10 @@ def fit(name, write=False):
 
 
 def partners(name):
+    if name in joint_lock.RUNS:
+        job = joint_lock.RUNS[name]
+        other = [] if name == joint_lock.PRIMARY else [joint_lock.PRIMARY]
+        return [f"unified_s{job.seed}", job.parent, *other]
     if name in caption_scale_lock.RUNS:
         return [caption_scale_lock.RUNS[name][0], caption_scale_lock.REFERENCE]
     if name == adaptive_lock.PRIMARY:
@@ -306,6 +314,8 @@ def group(which, names, write=False):
     protocol.check()
     if which in freeze.GROUPS:
         freeze.run(which)
+    elif which == "integration":
+        joint_lock.run()
     elif which == "adaptive":
         adaptive_lock.run()
     elif which == "refinement":
@@ -326,9 +336,10 @@ def group(which, names, write=False):
             intervals(k, alt, write)
     rows = [dict(name=k, part=s, **brief[k][s]) for k in names for s in PARTS]
     setfile(FOLDER / (which + ".csv"), csv_text(rows), write)
-    if which in ("shared", "continual", "temporal", "paths", "sphere"):
+    if which in ("shared", "continual", "temporal", "paths", "sphere", "integration"):
         seeds = {
             "shared": REPEATS,
+            "integration": tuple(joint_lock.RUNS)[:3],
             "sphere": freeze.SPHERE,
             "paths": freeze.PATHS,
             "temporal": freeze.TEMPORAL,

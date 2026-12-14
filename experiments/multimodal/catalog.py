@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 
-from . import audit, freeze, parallel_check, protocol, stability, tables
+from . import audit, duplex_check, freeze, parallel_check, protocol, stability, tables
 from .robot_data import ensure
 
 # Only completed studies belong here. A fit can be registered before reporting.
@@ -89,6 +89,21 @@ def study(which, index):
     if which == "caption_scale":
         order = "continual"
     records = frozen.get("models", frozen)
+    if which == "integration":
+        order = "adaptive"
+        stages = ("integration", "refinement", "refinement", "adaptive")
+        ensure(
+            tuple(records) == tuple(n for k in fits for n in tables.joint_lock.names(k)),
+            "Missing joint fit",
+        )
+        for k in fits:
+            for n, stage in zip(tables.joint_lock.names(k), stages, strict=True):
+                ensure(
+                    records[n]["model"] == index[f"models/multimodal/{n}.pt"]
+                    and records[n]["log"] == index[f"results/multimodal/{stage}/{n}.json"],
+                    "Joint ancestry mismatch",
+                )
+        records = {n: records[n] for n in fits}
     ensure(tuple(records) == fits, "Missing or reordered models")
     rows = []
     for name in fits:
@@ -121,13 +136,13 @@ def study(which, index):
             )
             intervals(pair)
     tables.setfile(tables.FOLDER / (which + ".csv"), tables.csv_text(rows), False)
-    if which in ("shared", "continual", "temporal", "paths", "sphere"):
+    if which in ("shared", "continual", "temporal", "paths", "sphere", "integration"):
         names = fits[:3]
         values = tables.variation([tables.read(k)["brief"] for k in names])
         tables.setfile(
             tables.FOLDER / (which + "_seeds.json"), dict(names=names, metrics=values), False
         )
-    if which == "adaptive":
+    if which in ("adaptive", "integration"):
         receipt = records[fits[0]]["prior"]
         ensure(
             receipt["model"] == index["models/multimodal/scalar_dynamics.pt"]
@@ -207,6 +222,7 @@ def main():
     protocol.check()
     index = inventory()
     parallel_check.verify(index)
+    duplex_check.verify(index)
     unfamiliar_sensors(index)
     fits = sum(study(w, index) for w in RELEASED)
     for group in ("temporal",):

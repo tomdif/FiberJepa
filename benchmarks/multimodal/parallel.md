@@ -1,5 +1,7 @@
 # Training on different sensors at the same time
 
+[Two-machine GPU synchronization and exact recovery](duplex.md)
+
 **All 1,135,776 parameters, the 48 batch losses, every gradient norm and every sampled weight change matched exactly** in three short CPU runs. The model used speech, sliding contact, phone motion from WISDM, SoundAct and CRIA. At 19 of the 24 updates the two batches came from different sources. The test checked learning and recovery on one host. It gives no estimate of multi-GPU throughput or convergence.
 
 [Three runs and hashes](parallel.json) · [Download the six files](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-parallel.zip) · [Archive contents](../artifacts/multimodal-parallel.json) · [Trainer](../../experiments/multimodal/distributed.py) · [Tests](../../tests/test_multimodal_distributed.py)

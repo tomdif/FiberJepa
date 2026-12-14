@@ -1,0 +1,185 @@
+{
+  "title": "Synchronized heterogeneous GPU training. Seven short eleven-source fits with batch, gradient, recovery and independent weight comparisons for both workers in every paired update",
+  "tag": "research-v1",
+  "asset": "multimodal-duplex.zip",
+  "sha256": "983d50ec5d58b18f008b012bf353188d1746c6a167bc46f0022307a3775b30ba",
+  "bytes": 30431542,
+  "expanded_bytes": 33527878,
+  "files": {
+    "models/multimodal/dualgpu.pt": {
+      "sha256": "15527497286d2e0dc057cad0a7d8c6e946279c60e74b6c3b5314d297ae230947",
+      "bytes": 4724847,
+      "fit": {
+        "seed": 0,
+        "step": 103,
+        "steps": 104,
+        "variant": "fiber",
+        "count": 1166648,
+        "bs": 64,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/dualrepeat.pt": {
+      "sha256": "da78103fc99cf90dff8220a1926d6159c22de80d28f492b0e9057959b5f3ed11",
+      "bytes": 4725689,
+      "fit": {
+        "seed": 0,
+        "step": 103,
+        "steps": 104,
+        "variant": "fiber",
+        "count": 1166648,
+        "bs": 64,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/dualsegments.pt": {
+      "sha256": "320ef8605265a297bc7d91ee9ab16a29856be1245033d83b69faa63e66b44abb",
+      "bytes": 4726037,
+      "fit": {
+        "seed": 0,
+        "step": 103,
+        "steps": 104,
+        "variant": "fiber",
+        "count": 1166648,
+        "bs": 64,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/dualstrict.pt": {
+      "sha256": "233eef0e34acfea4670ba05228e74cd3ed2f8e234d443f2ee0660f8a5a8834f7",
+      "bytes": 4725945,
+      "fit": {
+        "seed": 0,
+        "step": 103,
+        "steps": 104,
+        "variant": "fiber",
+        "count": 1166648,
+        "bs": 64,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/dualstrictsplit.pt": {
+      "sha256": "8d972cdcb07c0ab306a39cda1e979fa0ccd20843ded9c4f4e0c51440d82f677b",
+      "bytes": 4726815,
+      "fit": {
+        "seed": 0,
+        "step": 103,
+        "steps": 104,
+        "variant": "fiber",
+        "count": 1166648,
+        "bs": 64,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/serial_ampere.pt": {
+      "sha256": "907a57d4642d9bbc0fa4f53b1707d037ec76bf3fac69c04425bd38fb9e96cb37",
+      "bytes": 4725955,
+      "fit": {
+        "seed": 0,
+        "step": 103,
+        "steps": 104,
+        "variant": "fiber",
+        "count": 1166648,
+        "bs": 64,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/serial_blackwell.pt": {
+      "sha256": "d20f9686d39376093a1f4722087055576c50d2053e6fc98652e19c6c9825d3d0",
+      "bytes": 4726477,
+      "fit": {
+        "seed": 0,
+        "step": 103,
+        "steps": 104,
+        "variant": "fiber",
+        "count": 1166648,
+        "bs": 64,
+        "lr": 0.0004
+      }
+    },
+    "results/multimodal/duplex/dualgpu/rank0_104.json": {
+      "sha256": "d68fffb6c6c96981833d158285386cf4450defc0df6df166290db8e75ea3b2cb",
+      "bytes": 17611
+    },
+    "results/multimodal/duplex/dualgpu/rank1_104.json": {
+      "sha256": "9b5a4595d9daf760f3baf2bb350a8fd158a58444130d7ba6662b7f4602f67947",
+      "bytes": 17611
+    },
+    "results/multimodal/duplex/dualrepeat/rank0_104.json": {
+      "sha256": "afe88afe1d3737f917e57a4894e59e27ce9c7aaf27d7f1c2a4ed84b7cab74d0a",
+      "bytes": 17611
+    },
+    "results/multimodal/duplex/dualrepeat/rank1_104.json": {
+      "sha256": "91abf848c41b54338ce3a54479fc9c209de0e2141ecdb4b51a53fc466f73bdc7",
+      "bytes": 17611
+    },
+    "results/multimodal/duplex/dualsegments/rank0_104.json": {
+      "sha256": "695dc82abf164d11bec3dad20053fd3671227c3ac7bbd4e4ebc3fbf8e1a81641",
+      "bytes": 8885
+    },
+    "results/multimodal/duplex/dualsegments/rank0_52.json": {
+      "sha256": "203b29fe36be1688f521af1f16261cfeb1aa5a667c84b0a5b5e871422000b5fb",
+      "bytes": 8870
+    },
+    "results/multimodal/duplex/dualsegments/rank1_104.json": {
+      "sha256": "6f8512194a2e8666450697eeb8156f2459146be3a781548231b26223c0c97712",
+      "bytes": 8885
+    },
+    "results/multimodal/duplex/dualsegments/rank1_52.json": {
+      "sha256": "a473d03aaae322bcd22bbd3db62f4a66e2669e44d15293eea32fc01b9d5a685a",
+      "bytes": 8870
+    },
+    "results/multimodal/duplex/dualstrict/rank0_104.json": {
+      "sha256": "4c8c0bcde704d3d753f384e5d981fd47903f1b6b5c00d8a7b583277097aeba56",
+      "bytes": 17611
+    },
+    "results/multimodal/duplex/dualstrict/rank1_104.json": {
+      "sha256": "cd0d00b2d4594ab121d90c9f64f484ab45ec9ca2e3d3d8ba99cfdd6697c8d04b",
+      "bytes": 17611
+    },
+    "results/multimodal/duplex/dualstrictsplit/rank0_104.json": {
+      "sha256": "b93aaefc8c137addb6ed8841979ced21c95c0fa9ae6634693a9aaec91a358ab5",
+      "bytes": 8885
+    },
+    "results/multimodal/duplex/dualstrictsplit/rank0_52.json": {
+      "sha256": "ea5a8e0cbb212fc695c60d7c2d9fb779d24efddd6938918162ee801e53c5ab5d",
+      "bytes": 8870
+    },
+    "results/multimodal/duplex/dualstrictsplit/rank1_104.json": {
+      "sha256": "e7763b19e3d8374236f59e31fd1e3003875a5e80a85333554bb2753af66bd1c1",
+      "bytes": 8885
+    },
+    "results/multimodal/duplex/dualstrictsplit/rank1_52.json": {
+      "sha256": "c5ba42aaded689ed0237e71f62f5a3f50d5e34586fe12c9e788ca4dd3d91de3a",
+      "bytes": 8870
+    },
+    "results/multimodal/train/dualgpu.json": {
+      "sha256": "cf23644ab44e46b59bd5371e8cf39817c14ff3f6ae82a5f33117c6db0ae7c9ac",
+      "bytes": 38492
+    },
+    "results/multimodal/train/dualrepeat.json": {
+      "sha256": "bae216655f6da8632e6d5c2f70b3c1564c6f67b16ff77ca0fb6c22fa093fe6ce",
+      "bytes": 38487
+    },
+    "results/multimodal/train/dualsegments.json": {
+      "sha256": "5e7939f6a4fe21f88d84f7e58195b45bdf642f53e9cb5f8ded4406f85a13e720",
+      "bytes": 38501
+    },
+    "results/multimodal/train/dualstrict.json": {
+      "sha256": "d7f867d2650d7ac43f900f6b56d7b3f4fac9476cdb60a0581e115fe91a748bf2",
+      "bytes": 38695
+    },
+    "results/multimodal/train/dualstrictsplit.json": {
+      "sha256": "7b03f26bbfb48f9076174869c2628125fd1dfd91661836e4636a2eb7796da429",
+      "bytes": 38695
+    },
+    "results/multimodal/train/serial_ampere.json": {
+      "sha256": "9ac53f422676f2d971a06e083261ff749c25228287a298682d447c95ded6fa1c",
+      "bytes": 38280
+    },
+    "results/multimodal/train/serial_blackwell.json": {
+      "sha256": "39200fbc8ad1bb22769dccaefe808f591212440a3065fd6e3efad9502d232a16",
+      "bytes": 38277
+    }
+  }
+}

@@ -14,8 +14,9 @@ from .robot_data import ensure
 PARENTS = {10: "joint_small", 11: "unified_s0"}
 
 
-def verify(n, mode, parent):
-    name = f"precision{n}_{mode}"
+def verify(n, mode, parent, *, name=None):
+    if name is None:
+        name = f"precision{n}_{mode}"
     file = audit.ROOT / "refinement" / (name + ".json")
     log = audit.record(file)
     bundle = load_checkpoint(audit.MODELS / (name + ".pt"), sha256=log["checkpoint"])
@@ -24,7 +25,11 @@ def verify(n, mode, parent):
         bundle.info["refinement"] == ref and ref["parent"] == parent.info["sha256"],
         "Different parent",
     )
-    ensure(bundle.info["count"] == log["count"] == 4541568 and ref["parameters"] == 105552, "Size")
+    ensure(
+        bundle.info["count"] == log["count"] == parent.info["count"] + 105552
+        and ref["parameters"] == 105552,
+        "Size",
+    )
     ensure(parent.calibration == bundle.calibration, "Changed calibration")
     actual = bundle.model.state_dict()
     original = parent.model.state_dict()

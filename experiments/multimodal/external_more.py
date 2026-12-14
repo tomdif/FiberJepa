@@ -11,6 +11,7 @@ from .download import digest
 from .robot_data import ensure
 
 GROUPS = {
+    "integration": tables.NAMES["integration"][:3],
     "temporal": freeze.TEMPORAL,
     "paths": freeze.PATHS,
     "sphere": freeze.SPHERE,

@@ -1,0 +1,496 @@
+{
+  "steps": 104,
+  "parameters": 1166648,
+  "batch": 64,
+  "per_step": 128,
+  "torch": "2.8.0+cu128",
+  "sources": {
+    "cria": 16,
+    "cube": 16,
+    "droid": 16,
+    "explore": 32,
+    "libero": 24,
+    "pusht": 8,
+    "reacher": 8,
+    "shear": 16,
+    "soundact": 16,
+    "speech": 32,
+    "tworoom": 8,
+    "wisdm": 16
+  },
+  "pairs": {
+    "cria + cube": 1,
+    "cria + droid": 1,
+    "cria + explore": 3,
+    "cria + reacher": 2,
+    "cria + speech": 1,
+    "cube + cria": 2,
+    "cube + cube": 1,
+    "cube + libero": 2,
+    "cube + pusht": 1,
+    "cube + shear": 1,
+    "cube + speech": 1,
+    "cube + wisdm": 2,
+    "droid + cria": 1,
+    "droid + droid": 1,
+    "droid + explore": 1,
+    "droid + pusht": 1,
+    "droid + shear": 1,
+    "droid + soundact": 1,
+    "droid + speech": 1,
+    "explore + cria": 1,
+    "explore + cube": 1,
+    "explore + droid": 2,
+    "explore + explore": 3,
+    "explore + libero": 2,
+    "explore + reacher": 1,
+    "explore + shear": 2,
+    "explore + soundact": 4,
+    "explore + speech": 2,
+    "explore + wisdm": 1,
+    "libero + cria": 1,
+    "libero + cube": 1,
+    "libero + droid": 1,
+    "libero + explore": 1,
+    "libero + libero": 1,
+    "libero + pusht": 1,
+    "libero + shear": 5,
+    "libero + soundact": 1,
+    "libero + tworoom": 1,
+    "pusht + explore": 2,
+    "pusht + speech": 1,
+    "reacher + cria": 1,
+    "reacher + libero": 1,
+    "reacher + soundact": 2,
+    "shear + cube": 1,
+    "shear + droid": 1,
+    "shear + pusht": 1,
+    "shear + soundact": 1,
+    "shear + wisdm": 1,
+    "soundact + droid": 1,
+    "soundact + libero": 1,
+    "soundact + pusht": 1,
+    "soundact + shear": 1,
+    "soundact + speech": 1,
+    "soundact + tworoom": 2,
+    "speech + cria": 2,
+    "speech + droid": 1,
+    "speech + explore": 2,
+    "speech + libero": 1,
+    "speech + speech": 5,
+    "speech + tworoom": 2,
+    "speech + wisdm": 3,
+    "tworoom + libero": 1,
+    "tworoom + speech": 2,
+    "wisdm + cube": 1,
+    "wisdm + droid": 1,
+    "wisdm + explore": 1,
+    "wisdm + libero": 2,
+    "wisdm + reacher": 1,
+    "wisdm + shear": 1,
+    "wisdm + speech": 2
+  },
+  "mixed": 93,
+  "state_matches": {
+    "dualsegments": {
+      "matching": 73,
+      "first_difference": 73,
+      "identical_training_log": false
+    },
+    "dualrepeat": {
+      "matching": 52,
+      "first_difference": 52,
+      "identical_training_log": false
+    },
+    "dualstrictsplit": {
+      "matching": 105,
+      "first_difference": null,
+      "identical_training_log": true
+    }
+  },
+  "strict_restart": {
+    "same": 1166648,
+    "stored": 1166648,
+    "maximum": 0.0,
+    "rms": 0.0,
+    "relative": 0.0,
+    "trace": {
+      "loss_0": {
+        "mean": 0.0,
+        "max": 0.0,
+        "same": 104,
+        "n": 104
+      },
+      "loss_1": {
+        "mean": 0.0,
+        "max": 0.0,
+        "same": 104,
+        "n": 104
+      },
+      "loss": {
+        "mean": 0.0,
+        "max": 0.0,
+        "same": 104,
+        "n": 104
+      },
+      "gradient": {
+        "mean": 0.0,
+        "max": 0.0,
+        "same": 104,
+        "n": 104
+      },
+      "relative_update": {
+        "mean": 0.0,
+        "max": 0.0,
+        "same": 27,
+        "n": 27
+      }
+    }
+  },
+  "runs": {
+    "dualgpu": {
+      "hardware": "NVIDIA A100-SXM4-80GB + NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "clipped": 94,
+      "peak": 35.42278289794922,
+      "sha256": "15527497286d2e0dc057cad0a7d8c6e946279c60e74b6c3b5314d297ae230947",
+      "tensors": "dc337805ab50e7f800809353c16e87d8a89886277a998b8b1f32449e331b6b57",
+      "first": 6.166697098658635,
+      "last": 5.493231956775372,
+      "bytes_each_way": 427441920,
+      "packets_each_way": 419,
+      "framed_bytes_each_way": 427473764
+    },
+    "dualsegments": {
+      "hardware": "NVIDIA A100-SXM4-80GB + NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "clipped": 94,
+      "peak": 35.42278289794922,
+      "sha256": "320ef8605265a297bc7d91ee9ab16a29856be1245033d83b69faa63e66b44abb",
+      "tensors": "22ee3d03e465e8dd58504546ff756d057707165c4cbf959319ea5c51ad704f3a",
+      "first": 6.166697098658635,
+      "last": 5.493228142078106,
+      "bytes_each_way": 427442176,
+      "packets_each_way": 422,
+      "framed_bytes_each_way": 427474248
+    },
+    "dualrepeat": {
+      "hardware": "NVIDIA A100-SXM4-80GB + NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "clipped": 94,
+      "peak": 35.42278289794922,
+      "sha256": "da78103fc99cf90dff8220a1926d6159c22de80d28f492b0e9057959b5f3ed11",
+      "tensors": "7c32d1ba01b1bfad1bf06fdbd0ec0ddb0f2f9525368188e6892174af469bfae6",
+      "first": 6.166697098658635,
+      "last": 5.493274321922889,
+      "bytes_each_way": 427441920,
+      "packets_each_way": 419,
+      "framed_bytes_each_way": 427473764
+    },
+    "dualstrict": {
+      "hardware": "NVIDIA A100-SXM4-80GB + NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "clipped": 94,
+      "peak": 35.40945816040039,
+      "sha256": "233eef0e34acfea4670ba05228e74cd3ed2f8e234d443f2ee0660f8a5a8834f7",
+      "tensors": "933bdafa7b174c92218105367ce9ac70aba222425bb8da5ef23592f220217011",
+      "first": 6.166589296781099,
+      "last": 5.4933644624856806,
+      "bytes_each_way": 427441920,
+      "packets_each_way": 419,
+      "framed_bytes_each_way": 427473764
+    },
+    "dualstrictsplit": {
+      "hardware": "NVIDIA A100-SXM4-80GB + NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "clipped": 94,
+      "peak": 35.40945816040039,
+      "sha256": "8d972cdcb07c0ab306a39cda1e979fa0ccd20843ded9c4f4e0c51440d82f677b",
+      "tensors": "933bdafa7b174c92218105367ce9ac70aba222425bb8da5ef23592f220217011",
+      "first": 6.166589296781099,
+      "last": 5.4933644624856806,
+      "bytes_each_way": 427442176,
+      "packets_each_way": 422,
+      "framed_bytes_each_way": 427474248
+    },
+    "serial_ampere": {
+      "hardware": "NVIDIA A100-SXM4-80GB",
+      "clipped": 94,
+      "peak": 35.42019271850586,
+      "sha256": "907a57d4642d9bbc0fa4f53b1707d037ec76bf3fac69c04425bd38fb9e96cb37",
+      "tensors": "1832819c8077abcf23d40d089c791f55abcbc566ec469ab0cbc7922cb879c24d",
+      "first": 6.166513883150541,
+      "last": 5.493404260048499
+    },
+    "serial_blackwell": {
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "clipped": 94,
+      "peak": 35.45263671875,
+      "sha256": "d20f9686d39376093a1f4722087055576c50d2053e6fc98652e19c6c9825d3d0",
+      "tensors": "0b1b7ba1edc042f2c63dfdda6a2de3d23b9b392ba71f9be172a4197c49eded3a",
+      "first": 6.166694164276123,
+      "last": 5.493414402008057
+    }
+  },
+  "comparisons": {
+    "dualsegments": {
+      "same": 108538,
+      "stored": 1166648,
+      "maximum": 2.1755695343017578e-05,
+      "rms": 1.1136060985216028e-06,
+      "relative": 8.935695381248867e-06,
+      "trace": {
+        "loss_0": {
+          "mean": 3.2113148615910454e-05,
+          "max": 0.0004363059997558594,
+          "same": 84,
+          "n": 104
+        },
+        "loss_1": {
+          "mean": 2.8559794792762168e-05,
+          "max": 0.0006728172302246094,
+          "same": 84,
+          "n": 104
+        },
+        "loss": {
+          "mean": 2.1494351900540867e-05,
+          "max": 0.0003337860107421875,
+          "same": 85,
+          "n": 104
+        },
+        "gradient": {
+          "mean": 0.0002322999330667349,
+          "max": 0.0036368370056152344,
+          "same": 83,
+          "n": 104
+        },
+        "relative_update": {
+          "mean": 2.141017897951382e-09,
+          "max": 1.977605279535055e-08,
+          "same": 21,
+          "n": 27
+        }
+      }
+    },
+    "dualrepeat": {
+      "same": 108616,
+      "stored": 1166648,
+      "maximum": 2.3651868104934692e-05,
+      "rms": 1.088454112603509e-06,
+      "relative": 8.733873134858586e-06,
+      "trace": {
+        "loss_0": {
+          "mean": 2.3704308729905348e-05,
+          "max": 0.0002655982971191406,
+          "same": 85,
+          "n": 104
+        },
+        "loss_1": {
+          "mean": 2.1955141654381387e-05,
+          "max": 0.0003104209899902344,
+          "same": 85,
+          "n": 104
+        },
+        "loss": {
+          "mean": 1.6437127039982723e-05,
+          "max": 0.00024700164794921875,
+          "same": 85,
+          "n": 104
+        },
+        "gradient": {
+          "mean": 0.0004117958820783175,
+          "max": 0.0203399658203125,
+          "same": 83,
+          "n": 104
+        },
+        "relative_update": {
+          "mean": 3.4965018534825907e-09,
+          "max": 2.546585164964199e-08,
+          "same": 22,
+          "n": 27
+        }
+      }
+    },
+    "dualstrict": {
+      "same": 106204,
+      "stored": 1166648,
+      "maximum": 0.0031943675130605698,
+      "rms": 4.755507481403269e-05,
+      "relative": 0.0003815870467437575,
+      "trace": {
+        "loss_0": {
+          "mean": 0.0004599896761087271,
+          "max": 0.0028858184814453125,
+          "same": 0,
+          "n": 104
+        },
+        "loss_1": {
+          "mean": 0.0005725094905266395,
+          "max": 0.002624034881591797,
+          "same": 0,
+          "n": 104
+        },
+        "loss": {
+          "mean": 0.00041131102121793304,
+          "max": 0.0020542144775390625,
+          "same": 0,
+          "n": 104
+        },
+        "gradient": {
+          "mean": 0.011293266255121965,
+          "max": 0.18648624420166016,
+          "same": 0,
+          "n": 104
+        },
+        "relative_update": {
+          "mean": 2.3754196094900921e-07,
+          "max": 6.274785846471786e-07,
+          "same": 0,
+          "n": 27
+        }
+      }
+    },
+    "dualstrictsplit": {
+      "same": 106204,
+      "stored": 1166648,
+      "maximum": 0.0031943675130605698,
+      "rms": 4.755507481403269e-05,
+      "relative": 0.0003815870467437575,
+      "trace": {
+        "loss_0": {
+          "mean": 0.0004599896761087271,
+          "max": 0.0028858184814453125,
+          "same": 0,
+          "n": 104
+        },
+        "loss_1": {
+          "mean": 0.0005725094905266395,
+          "max": 0.002624034881591797,
+          "same": 0,
+          "n": 104
+        },
+        "loss": {
+          "mean": 0.00041131102121793304,
+          "max": 0.0020542144775390625,
+          "same": 0,
+          "n": 104
+        },
+        "gradient": {
+          "mean": 0.011293266255121965,
+          "max": 0.18648624420166016,
+          "same": 0,
+          "n": 104
+        },
+        "relative_update": {
+          "mean": 2.3754196094900921e-07,
+          "max": 6.274785846471786e-07,
+          "same": 0,
+          "n": 27
+        }
+      }
+    },
+    "serial_ampere": {
+      "same": 106196,
+      "stored": 1166648,
+      "maximum": 0.0033313632011413574,
+      "rms": 5.200183170973159e-05,
+      "relative": 0.0004172683034351354,
+      "trace": {
+        "loss_0": {
+          "mean": 0.0006993412971496582,
+          "max": 0.0041637420654296875,
+          "same": 1,
+          "n": 104
+        },
+        "loss_1": {
+          "mean": 0.0008235413294572097,
+          "max": 0.0047206878662109375,
+          "same": 0,
+          "n": 104
+        },
+        "loss": {
+          "mean": 0.0006117568566248968,
+          "max": 0.0022487640380859375,
+          "same": 1,
+          "n": 104
+        },
+        "gradient": {
+          "mean": 0.012815590661305647,
+          "max": 0.21156024932861328,
+          "same": 0,
+          "n": 104
+        },
+        "relative_update": {
+          "mean": 3.881259881718843e-07,
+          "max": 1.5507685020565987e-06,
+          "same": 0,
+          "n": 27
+        }
+      }
+    },
+    "serial_blackwell": {
+      "same": 106207,
+      "stored": 1166648,
+      "maximum": 0.0035501718521118164,
+      "rms": 4.8719256621088493e-05,
+      "relative": 0.00039092856706234496,
+      "trace": {
+        "loss_0": {
+          "mean": 0.0006553989190321702,
+          "max": 0.004900932312011719,
+          "same": 0,
+          "n": 104
+        },
+        "loss_1": {
+          "mean": 0.0006583034992218018,
+          "max": 0.0042667388916015625,
+          "same": 1,
+          "n": 104
+        },
+        "loss": {
+          "mean": 0.0004937511224013108,
+          "max": 0.0023250579833984375,
+          "same": 0,
+          "n": 104
+        },
+        "gradient": {
+          "mean": 0.009692021860526158,
+          "max": 0.16287612915039062,
+          "same": 0,
+          "n": 104
+        },
+        "relative_update": {
+          "mean": 4.736475939689963e-07,
+          "max": 1.3817916624248028e-06,
+          "same": 0,
+          "n": 27
+        }
+      }
+    }
+  },
+  "files": {
+    "models/multimodal/dualgpu.pt": "15527497286d2e0dc057cad0a7d8c6e946279c60e74b6c3b5314d297ae230947",
+    "results/multimodal/train/dualgpu.json": "cf23644ab44e46b59bd5371e8cf39817c14ff3f6ae82a5f33117c6db0ae7c9ac",
+    "results/multimodal/duplex/dualgpu/rank0_104.json": "d68fffb6c6c96981833d158285386cf4450defc0df6df166290db8e75ea3b2cb",
+    "results/multimodal/duplex/dualgpu/rank1_104.json": "9b5a4595d9daf760f3baf2bb350a8fd158a58444130d7ba6662b7f4602f67947",
+    "models/multimodal/dualsegments.pt": "320ef8605265a297bc7d91ee9ab16a29856be1245033d83b69faa63e66b44abb",
+    "results/multimodal/train/dualsegments.json": "5e7939f6a4fe21f88d84f7e58195b45bdf642f53e9cb5f8ded4406f85a13e720",
+    "results/multimodal/duplex/dualsegments/rank0_52.json": "203b29fe36be1688f521af1f16261cfeb1aa5a667c84b0a5b5e871422000b5fb",
+    "results/multimodal/duplex/dualsegments/rank1_52.json": "a473d03aaae322bcd22bbd3db62f4a66e2669e44d15293eea32fc01b9d5a685a",
+    "results/multimodal/duplex/dualsegments/rank0_104.json": "695dc82abf164d11bec3dad20053fd3671227c3ac7bbd4e4ebc3fbf8e1a81641",
+    "results/multimodal/duplex/dualsegments/rank1_104.json": "6f8512194a2e8666450697eeb8156f2459146be3a781548231b26223c0c97712",
+    "models/multimodal/dualrepeat.pt": "da78103fc99cf90dff8220a1926d6159c22de80d28f492b0e9057959b5f3ed11",
+    "results/multimodal/train/dualrepeat.json": "bae216655f6da8632e6d5c2f70b3c1564c6f67b16ff77ca0fb6c22fa093fe6ce",
+    "results/multimodal/duplex/dualrepeat/rank0_104.json": "afe88afe1d3737f917e57a4894e59e27ce9c7aaf27d7f1c2a4ed84b7cab74d0a",
+    "results/multimodal/duplex/dualrepeat/rank1_104.json": "91abf848c41b54338ce3a54479fc9c209de0e2141ecdb4b51a53fc466f73bdc7",
+    "models/multimodal/dualstrict.pt": "233eef0e34acfea4670ba05228e74cd3ed2f8e234d443f2ee0660f8a5a8834f7",
+    "results/multimodal/train/dualstrict.json": "d7f867d2650d7ac43f900f6b56d7b3f4fac9476cdb60a0581e115fe91a748bf2",
+    "results/multimodal/duplex/dualstrict/rank0_104.json": "4c8c0bcde704d3d753f384e5d981fd47903f1b6b5c00d8a7b583277097aeba56",
+    "results/multimodal/duplex/dualstrict/rank1_104.json": "cd0d00b2d4594ab121d90c9f64f484ab45ec9ca2e3d3d8ba99cfdd6697c8d04b",
+    "models/multimodal/dualstrictsplit.pt": "8d972cdcb07c0ab306a39cda1e979fa0ccd20843ded9c4f4e0c51440d82f677b",
+    "results/multimodal/train/dualstrictsplit.json": "7b03f26bbfb48f9076174869c2628125fd1dfd91661836e4636a2eb7796da429",
+    "results/multimodal/duplex/dualstrictsplit/rank0_52.json": "ea5a8e0cbb212fc695c60d7c2d9fb779d24efddd6938918162ee801e53c5ab5d",
+    "results/multimodal/duplex/dualstrictsplit/rank1_52.json": "c5ba42aaded689ed0237e71f62f5a3f50d5e34586fe12c9e788ca4dd3d91de3a",
+    "results/multimodal/duplex/dualstrictsplit/rank0_104.json": "b93aaefc8c137addb6ed8841979ced21c95c0fa9ae6634693a9aaec91a358ab5",
+    "results/multimodal/duplex/dualstrictsplit/rank1_104.json": "e7763b19e3d8374236f59e31fd1e3003875a5e80a85333554bb2753af66bd1c1",
+    "models/multimodal/serial_ampere.pt": "907a57d4642d9bbc0fa4f53b1707d037ec76bf3fac69c04425bd38fb9e96cb37",
+    "results/multimodal/train/serial_ampere.json": "9ac53f422676f2d971a06e083261ff749c25228287a298682d447c95ded6fa1c",
+    "models/multimodal/serial_blackwell.pt": "d20f9686d39376093a1f4722087055576c50d2053e6fc98652e19c6c9825d3d0",
+    "results/multimodal/train/serial_blackwell.json": "39200fbc8ad1bb22769dccaefe808f591212440a3065fd6e3efad9502d232a16"
+  }
+}
