@@ -45,3 +45,40 @@ Both controllers timed out building towers at index 9. The observed request for 
 python tools/artifacts.py fetch packing-dense-16
 python -m experiments.packing.dense_report 16
 ```
+
+## Twenty-four and thirty-two cubes
+
+**The primary 32-cube score was 112/400** for GripJEPA, 28.00% [26.25, 29.75]. Affine control passed 110. Ten starts passed only with GripJEPA and eight only with affine feedback. The paired advantage was **0.50 percentage points [−1.50, 2.50]**. The registered difference is inconclusive. On the 10 mm secondary test, the difference was +2.50 points [0.50, 4.50], with 14 gains and four losses. Intervals are nominal and do not adjust for multiple comparisons.
+
+| Count | Response | First hit | Wait complete | Blocks at 40 mm | Blocks at 10 mm | Full check at 40 mm | Full check at 10 mm | Commands |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 24 | GripJEPA | 399 | 399 | 399 | 389 | 112 | 108 | 884,317 |
+| 24 | Affine | 399 | 399 | 399 | 386 | 112 | 104 | 885,196 |
+| 32 | GripJEPA | 399 | 399 | 399 | 279 | 112 | 104 | 1,326,694 |
+| 32 | Affine | 399 | 399 | 399 | 255 | 110 | 94 | 1,320,990 |
+
+Each row has 400 starts. The two columns headed “Blocks” ignore wrist height and finger closure but still require the entire quiet interval. On the 399 completed waits at 32 cubes, the median worst error was 6.33 mm for GripJEPA and 8.06 mm for affine. At that size GripJEPA used 14.26 more commands per start [−11.93, 41.16] and registered 579 missed grasps to affine's 370.
+
+| 32-cube family, 100 each | GripJEPA first | 40 mm with clearance | 10 mm with clearance | 10 mm blocks alone | Missed grasps |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Permutation | 100 | 0 | 0 | 30 | 492 |
+| Scatter | 100 | 0 | 0 | 81 | 40 |
+| Pairs | 100 | 13 | 8 | 72 | 27 |
+| Towers | 99 | 99 | 96 | 96 | 20 |
+
+On both sizes, 287 full checks failed solely on wrist height for GripJEPA. The controller withdraws higher over tall structures and allows too little headroom on both flat tasks. On 32 cubes the median minimum wrist height during the check was 105.43 mm, below the 120 mm requirement. The [withdrawal test](withdraw.md) isolates this mechanism on fresh arrangements. Even a perfect withdrawal cannot fix the remaining placement errors by itself.
+
+### Two distinct timeouts
+
+* At 24 cubes both methods looped on tower case 21. Blocks 16 and 21 were repeatedly selected. The observed third height of about 117.6 mm put the required support outside the allowed vertical gap. The largest discrepancy between a reported center and its target was 21.05 mm.
+* At 32 cubes both methods timed out on tower case 2. No requested center was more than 0.26 mm from its scoring target. The last loose cube, 27, was about 42 mm horizontally from another tower. A 45 mm obstruction rule interpreted the tower as lying over that cube. GripJEPA removed and restored block 22 repeatedly. Replacing the obstacle before moving the blocked cube undid the clearance.
+
+[24-cube trials](dense24.csv) · [24 scores](dense24.json) · [24 traces](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-dense-24.zip) · [32-cube trials](dense32.csv) · [32 scores](dense32.json) · [32 traces](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-dense-32.zip)
+
+All 2,400 control episodes across the three counts have independent replay receipts. No unsuccessful starts were excluded.
+
+```bash
+python tools/artifacts.py fetch packing-dense-24 packing-dense-32
+python -m experiments.packing.dense_report 24
+python -m experiments.packing.dense_report 32
+```
