@@ -30,7 +30,7 @@ The last three conditions add half the average loss for the four directions link
 
 ## Decision
 
-The main development comparison is `pair_fiber` against `pair_single` for direct prediction of a **photo from a spoken caption** across the 1,024-photograph [development gallery](spoken.md). Use 5,123 queries. Also compare with `pair_weighted` to test whether extra emphasis alone explains a gain. Use 20,000 paired photo resamples keeping all recordings of each picture together. Look for a positive change with the lower 95% interval above zero against both controls. Check that speech-to-text recall does not fall by more than one percentage point using the lower bound versus `pair_single`. Report all five fits regardless of the result.
+The main development comparison is `pair_fiber` against `pair_single` for prediction of a **photo from a spoken caption** (`predict_audio_to_rgb`) across the 1,024-photograph [development gallery](spoken.md). Use 5,123 queries. Also compare with `pair_weighted` to test whether extra emphasis alone explains a gain. Use 20,000 paired photo resamples keeping all recordings of each picture together. Look for a positive change with the lower 95% interval above zero against both controls. Check that speech-to-text recall does not fall by more than one percentage point using the lower bound versus `pair_single`. Report all five fits regardless of the result.
 
 Compare the center and residual separately in adjacent controls. Include all 21 earlier retrieval scores, sentence overlap and rank cutoffs. Do not use the full 5,000-photo evaluation gallery or the external collection to choose a version. This is an exploratory one-seed test. Even a clear gain would need independent repeat training and a transfer evaluation.
 

@@ -81,3 +81,36 @@ def test_no_order_shortcut_or_extra_model(mode):
     val.backward()
     assert torch.isfinite(net.encoder.key[1].weight.grad).all()
     assert net.project[-1].weight.grad.norm() > 0
+
+
+def test_held_controls_and_exposure_hash():
+    from experiments.multimodal import pair_report as study
+
+    datum = dict(n=5123, units=1024, ci95=[0.01, 3.0])
+    reference = {study.PHOTO: datum, study.WRITING: dict(datum, ci95=[-0.98, 0.1])}
+    comparisons = {
+        "fiber_vs_single": {"recordings": reference},
+        "fiber_vs_weighted": {"recordings": {study.PHOTO: dict(datum)}},
+    }
+    assert study.decision(comparisons)["passed"]
+    reference[study.WRITING]["ci95"][0] = -1.0
+    assert not study.decision(comparisons)["passed"]
+    reference[study.WRITING]["ci95"][0] = -0.99
+    comparisons["fiber_vs_weighted"]["recordings"][study.PHOTO]["ci95"] = [0.0, 1.0]
+    assert not study.decision(comparisons)["passed"]
+    r = dict(
+        rows="f" * 64,
+        base=1.0,
+        image_term=1.0,
+        sentence_term=2.0,
+        loss=2.0,
+        center_hit=0.4,
+        deviation_hit=0.91,
+    )
+    study.validate("fiber", [r])
+    with pytest.raises(ValueError, match="Weighting"):
+        study.validate("fiber", [dict(r, loss=1.0)])
+    with pytest.raises(ValueError, match="objective"):
+        study.validate("center", [r])
+    with pytest.raises(ValueError, match="digest"):
+        study.validate("fiber", [dict(r, rows="missing")])
