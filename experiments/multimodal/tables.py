@@ -47,6 +47,8 @@ REPEATS = (BASE, *protocol.REPEATS)
 
 
 def identity(name):
+    if name.startswith("omit_"):
+        return audit.record(freeze.ROOT / "teaching.json")[name]["model"]
     if name.startswith(("integrated_", "correction13_", "fiber13_")):
         return audit.record(joint_lock.LOCK)[name]["model"]
     if name in caption_scale_lock.RUNS:
