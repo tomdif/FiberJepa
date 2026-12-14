@@ -150,6 +150,8 @@ The [shared sensor readout](dynamics.md) kept the earlier retrieval scores intac
 
 In a [development study on a thirteenth source](bridge.md), the first joint fit found the recorded instruction for 367 of 1,314 real-arm demonstrations among 786 choices. The same fit found 42 of 711 demonstrations with new sentences. A second objective improved state forecasting without resolving the effect of the instruction itself.
 
+On [unseen sensors](outside.md), the original model was poor. The revised model beat repeating the current measurement on all three collections at eight steps. Regression trained on the early history still performed better. Adding the new predictions to that regression yielded a small further gain.
+
 ## Verify the evidence
 
 [Ten-source scores](scores/size.csv) · [Eleven-source scores](scores/shared.csv) · [All comparisons](scores/paired) · [Ten-source archive](../artifacts/multimodal-size.json) · [Eleven-source archive](../artifacts/multimodal-shared.json) · [Controls](../artifacts/multimodal-controls.json) · [Timing protocol](timing.md)

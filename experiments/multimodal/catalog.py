@@ -137,10 +137,75 @@ def study(which, index):
     return len(fits)
 
 
+def unfamiliar_sensors(index):
+    """Relate each date-blocked comparison to the original data and released weights."""
+    from . import outside_data, outside_report, outside_scalar, prior
+
+    data = audit.record(outside_data.INDEX)
+    rows = []
+    for split in ("dev", "test"):
+        for kind in outside_data.INTERVAL:
+            result = audit.record(outside_report.OUTPUT / (split + "_" + kind + ".json"))
+            keys = {k for k, d in data.items() if d["kind"] == kind}
+            ensure(
+                keys == result["records"].keys() == result["stations"].keys(), "Station enrollment"
+            )
+            for station in keys:
+                notes = result["records"][station]
+                ensure(tuple(notes) == (*outside_report.MODELS, prior.NAME), "Forecast models")
+                for name, rec in notes.items():
+                    path = f"results/multimodal/outside/{name}/{split}/{station}"
+                    ident = outside_scalar.IDENTITY if name == prior.NAME else tables.identity(name)
+                    ensure(
+                        rec["model"] == ident
+                        and rec["ledger"] == index[path + ".npz"]
+                        and rec["record"] == index[path + ".json"],
+                        "Changed forecast ledger",
+                    )
+            ensure(
+                result["horizons"] == [1, 4, 8] and result["draws"] == outside_report.DRAWS,
+                "Forecast protocol",
+            )
+            sites = result["stations"]
+            n = sum(s["origins"] for s in sites.values())
+            for method, metrics in result["rmse"].items():
+                ensure(
+                    all(
+                        0 <= x < math.inf
+                        and abs(x - sum(s["rmse"][method][j] for s in sites.values()) / len(sites))
+                        < 1e-10
+                        for j, x in enumerate(metrics)
+                    ),
+                    "Different station weight",
+                )
+                rows.append(
+                    dict(
+                        split=split,
+                        source=kind,
+                        origins=n,
+                        method=method,
+                        step1=metrics[0],
+                        step4=metrics[1],
+                        step8=metrics[2],
+                    )
+                )
+            for a, b in outside_report.comparisons(outside_report.MODELS):
+                estimate = result["paired"][a + " minus " + b]
+                for i in range(3):
+                    exact = result["rmse"][a][i] - result["rmse"][b][i]
+                    ensure(
+                        abs(estimate["change"][i] - exact) < 1e-10
+                        and estimate["low"][i] <= estimate["high"][i],
+                        "Pair mismatch",
+                    )
+    tables.setfile(outside_report.OUTPUT / "forecast.csv", tables.csv_text(rows), False)
+
+
 def main():
     protocol.check()
     index = inventory()
     parallel_check.verify(index)
+    unfamiliar_sensors(index)
     fits = sum(study(w, index) for w in RELEASED)
     for group in ("temporal",):
         external = audit.record(tables.FOLDER / ("external_" + group + ".json"))
