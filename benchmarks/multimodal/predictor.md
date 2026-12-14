@@ -122,3 +122,37 @@ python -m experiments.multimodal.search_check --host rtx --model models/multimod
 ## Check for conflicting observations
 
 You can attach an [optional consistency check](relations.md#results) to the eleven-source model with `load_agreement`. Then `model.agreement(history)` returns an intact score and one score per supplied input type in canonical order. Provide at least three visible input streams per example. The scores are advisory and do not affect the other methods. The check produces frequent false alarms in unfamiliar rooms.
+
+## Rank your own descriptions
+
+[Command implementation](../../fiberjepa/describe.py) · [Tests against separate predictions](../../tests/test_describe.py) · [Twelve-source model](continuation.md) · [Human caption task](spoken.md)
+
+Use the same checkpoint to rank candidate sentences given a photograph, a recording of a spoken description, or both together. This is a closed list. The model cannot answer outside it, and the highest cosine similarity is not a confidence estimate. It may prefer an incorrect answer even when both signals agree.
+
+Run from the source checkout. The image option uses the OpenCV dependency in the `unified` extra. Audio alone needs only the base install. No data leave the machine during inference.
+
+```bash
+python -m pip install -e '.[unified]'
+python tools/artifacts.py fetch multimodal-twelve
+fiber-jepa describe --image photo.jpg --wav description.wav \
+  --candidate "A train traveling over a bridge." \
+  --candidate "A small dog is playing with a red ball in the grass." \
+  --candidate "Several people standing in a kitchen."
+```
+
+Use your own filenames. Omit either input to run the other alone. Supply a single spoken sentence as a mono 16 kHz 16-bit PCM WAV recording. The image is resized to 80 × 80 and center cropped to 64 × 64 as in the caption study. The code ignores EXIF orientation. Rotate the pixels first if necessary. Use `--gallery sentences.txt --top 10` in place of the repeated `--candidate` arguments for a longer list, with one distinct sentence per line in UTF-8.
+
+When both inputs are present the JSON includes `rgb`, `audio` and `rgb+audio`. All three rows use one batched prediction. For each row the model predicts a text embedding before seeing the candidates. Each sentence is then encoded once and compared with all rows. The gallery is processed in blocks of 128. Candidate indices start at zero and exact cosine ties retain input order. Benchmark tables use fractional credit at ties.
+
+For programmatic use, the same scoring routine takes unprocessed RGB pixels of shape [1, 64, 64, 3] and single-channel floating-point samples of shape [1, samples]. Omit unobserved inputs. The command and this example both pin the checksum to the twelve-source release.
+
+```python
+from fiberjepa import Predictor
+from fiberjepa.describe import DEFAULT, SHA256, rank
+
+model = Predictor.from_checkpoint(DEFAULT, sha256=SHA256)
+# Supply image_tensor and audio_tensor as described above.
+answers = rank(model, ["A woman is cooking.", "A train is moving."],
+               pixels=image_tensor, waveform=audio_tensor)
+print(answers["rgb+audio"][0])
+```

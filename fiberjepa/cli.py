@@ -17,11 +17,20 @@ def main() -> None:
     plan.add_argument("--goal", required=True, type=Path)
     plan.add_argument("--current", required=True, type=Path)
     plan.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    from . import describe
+
+    caption = commands.add_parser("describe", help="rank sentences for an image, speech or both")
+    describe.arguments(caption)
     args = parser.parse_args()
     if args.task == "demo":
         from .demo import experiment
 
         result = experiment(args.seed)
+    elif args.task == "describe":
+        try:
+            result = describe.run(args)
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
     else:
         import numpy as np
 
