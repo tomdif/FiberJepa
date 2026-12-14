@@ -4,7 +4,7 @@
 
 [Protocol](protocol.md) · [Registration preceding the trials](https://github.com/tomdif/FiberJepa/tree/7e4f013/benchmarks/shared/turn_return) · [All 1,024 tasks and solutions](independent.jsonl) · [First hits](outcomes.csv) · [All results and paired comparisons](summary.json) · [All 46,080 command sequences and receipts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-turn.zip) · [Familiar public tasks](public.md)
 
-[Replay any two controllers offline](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-turns.html) · [Reading the animation and verifying all 2,774,513 frames](../../../viewer/README.md)
+[Replay policies offline, including H-JEPA and LeWM](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-unified.html) · [Reading the animation and verifying all 2,909,095 frames](../../../viewer/README.md)
 
 ## What is difficult here?
 
@@ -69,6 +69,33 @@ The [boundary penalty](../../../fiber/placement.py) considers the worst predicte
 | Late with boundary cost | 27 | 327 | 2,680 | 2,681 | 2,692 | 2,823 |
 
 Late aims for completions around 60 and 90, spending about seven more moves on average than Rolling. With a limit of 50 its result is much worse. Even with faster observations, the 40-move retry after 50 makes the last five moves of the budget unusually important. The cost of that choice belongs beside the final success rate.
+
+## Matched reference starts
+
+On the 256 cases selected in advance, **Late with last look solved 682/768 (88.80%), LeWM 338/768 (44.01%) and H-JEPA L2 144/768 (18.75%)**. Each controller had three runs and 90 commands per start. The first 64 cases in each group received identical RGB endpoints and fresh observations before commands 1, 11, 21, 31, 41, 51, 61, 71, 81 and 86. The 256 cases, repeated across fits, are the units of comparison.
+
+| Prespecified comparison | Translate | Turn | Translate and return | Turn and return | By 25 | By 50 | By 75 | By 90 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Late with last look | 185 | 171 | 176 | 150 | 6 | 77 | 638 | 682 |
+| H-JEPA L2 | 68 | 26 | 43 | 7 | 0 | 2 | 74 | 144 |
+| LeWM from H-JEPA release | 116 | 86 | 102 | 34 | 0 | 1 | 29 | 338 |
+
+The four motion columns give final successes out of 192 each. The last four columns count successes across all 768 trials. LeWM solved 309 of its 338 successes in the last 15 commands. Truncating the score at 75 would understate its performance at the registered deadline.
+
+The two primary differences after 90 commands were **+70.05 percentage points** against H-JEPA L2 [64.58, 75.26] and **+44.79** against LeWM [38.67, 51.04]. Both adjusted intervals clear zero. The 12 prespecified tests share one family. Resample cases within motion groups, retaining all three repeats. The three Fiber runs solved 222, 236 and 224 cases, the H-JEPA runs 48, 55 and 41, and the LeWM runs 117, 117 and 104.
+
+**Limits of the comparison.** These are our local runs of the released planners on constructed PushT goals, distinct from published benchmark scores. The reference software used its native action scaling. Before first hit or timeout, 2,061 of 67,164 H-JEPA commands and 1,329 of 65,882 LeWM commands exceeded the nominal bound along at least one axis. We preserved these commands, as [specified](protocol.md). Every Fiber command satisfied the bound. The reset check and common schedule help compare complete solvers. Training data, search, architecture and compute still differ. This comparison cannot isolate the effect of the fiber mechanism. All three models here are visual controllers. See the [separate multimodal study](../../multimodal/results.md) for the shared predictor.
+
+Two later policies had prespecified descriptive checks on these same cases. [Combined](../combined/secondary.json) solved **709/768**, with 506 by command 25. [Unified v2](../unified-v2/secondary.json) solved **735/768**, with 621 by command 25. Their full test histories include earlier work on this task distribution. They do not replace the registered primary comparison.
+
+[First hits](reference.csv) · [Command-by-command counts and intervals](reference.json) · [All 1,536 reference runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-reference.zip) · [Checksums](../../artifacts/unified-reference.json) · [Solver adapter](../../../experiments/shared/turn_reference.py)
+
+```bash
+python tools/artifacts.py fetch unified-reference
+python -m experiments.shared.turn_report --external --raw results/shared/turn-reference
+python -m experiments.shared.combined_replay_report --external
+python -m experiments.shared.v2_repeat_report --external
+```
 
 ## Scope and checks
 

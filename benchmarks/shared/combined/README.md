@@ -93,3 +93,7 @@ python -m experiments.shared.combined_report --raw results/shared/combined
 ```
 
 The first report recomputes results from the CSV. The second also verifies the command and replay receipts against the registered inputs. [Other tasks and familiar starts](history.md) are a separate experiment.
+
+## Secondary turn comparison
+
+On the [256 reference cases](../turn_return/README.md#matched-reference-starts) and observation schedule, this policy solved **709/768** attempts by command 90 and 506 by command 25. Each case was evaluated with three fits. These are descriptive repeats. The original paired comparison used Late with last look. [Full breakdown](secondary.json) · [Regression protocol](regression.md)

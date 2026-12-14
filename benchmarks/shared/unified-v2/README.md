@@ -75,3 +75,7 @@ We [instrumented every scoring call](../../../experiments/shared/v2_check.py) fo
 * [Unexpected changes to motor response](../reversal/README.md) compare normal operation and recovery from an identical history.
 
 The joint checkpoint is selected exclusively from practice data. Favorable results from one component do not establish the performance of the combination. In particular, the path training experiment showed a mixed effect at the slower observation rate. A high simulator score would still leave camera clutter, occlusion, hardware timing, safety and physical contact unverified.
+
+## Secondary turn comparison
+
+On the [256 reference cases](../turn_return/README.md#matched-reference-starts) and observation schedule, this policy solved **735/768** attempts by command 90 and 621 by command 25. Each case was evaluated with three fits. These are descriptive repeats. The original paired comparison used Late with last look. [Full breakdown](secondary.json) · [Regression protocol](regression.md)

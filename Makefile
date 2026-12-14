@@ -77,6 +77,7 @@ evidence:
 	$(PYTHON) -m experiments.shared.combined_lock verify
 	$(PYTHON) -m experiments.shared.combined_report
 	$(PYTHON) -m experiments.shared.combined_replay_report
+	$(PYTHON) -m experiments.shared.combined_replay_report --external
 	$(PYTHON) -m experiments.shared.outline_cases audit
 	$(PYTHON) -m experiments.shared.outline_retain --offline
 	$(PYTHON) -m experiments.shared.outline_pilot verify
@@ -92,6 +93,7 @@ evidence:
 	$(PYTHON) -m experiments.shared.adapt_report
 	$(PYTHON) -m experiments.shared.v2_fit verify
 	$(PYTHON) -m experiments.shared.v2_repeat_report
+	$(PYTHON) -m experiments.shared.v2_repeat_report --external
 	$(PYTHON) -m experiments.shared.v2_lock outlines verify
 	$(PYTHON) -m experiments.shared.v2_report outlines
 	$(PYTHON) -m experiments.shared.v2_lock reversal verify
@@ -99,6 +101,7 @@ evidence:
 	$(PYTHON) -m experiments.shared.candidate_report
 	$(PYTHON) -m experiments.shared.rare check
 	$(PYTHON) -m experiments.shared.turn_report
+	$(PYTHON) -m experiments.shared.turn_report --external
 	$(PYTHON) -m experiments.shared.public_limits
 	$(PYTHON) -m experiments.shared.pickup_replay verify
 	$(PYTHON) -m experiments.shared.turn_repeat_report
