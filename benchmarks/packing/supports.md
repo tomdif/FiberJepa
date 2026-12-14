@@ -20,3 +20,5 @@ Run two controllers on every start with the standard 1,000-action cap. Use the s
 - **Noise** uses 400 further starts. Add a uniform vertical offset between −32 and +32 mm to the highest reported block in both policies' inputs. The scorer still uses the original task. This is a separate artificial stress test, with a failure mechanism chosen after seeing the earlier miss.
 
 Keep every command. Independently replay every episode. For every unmodified goal require the same action sequence from the two policies. Use paired percentile intervals with 20,000 draws within each panel. If no native starts change, that panel cannot establish an improvement. Neither panel measures precision after release.
+
+**Portability note.** The [first registration](https://github.com/tomdif/FiberJepa/commit/18ca527) stopped at the preflight check before any follow-up episode ran. All 1,400 reset keys matched. On the two processors, 214 offsets differed by at most 6.94 × 10⁻¹⁸ m. The runner now reads the [exact original numbers](support_stream.json), checks the independently generated values and requires the initial stream digest. Only the runner hash changed.

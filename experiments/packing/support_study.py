@@ -31,7 +31,17 @@ def design():
     offset = np.r_[
         np.zeros(BATCH * BLOCKS["native"]), rng.uniform(-0.032, 0.032, BATCH * BLOCKS["noise"])
     ]
-    return keys, offset
+    # Preserve the exact original float64 draws, including platform-specific
+    # final-bit differences in uniform scaling on ARM and x86.
+    frozen = json.loads(LOCK.with_name("support_stream.json").read_text())
+    np.testing.assert_array_equal(keys, frozen["seed"])
+    exact = np.asarray(frozen["offset"], dtype="<f8")
+    np.testing.assert_allclose(offset, exact, atol=1e-17, rtol=0)
+    p.check(
+        p.key(keys, exact) == "4be798cf99ef0884c02ae5a021915ebc27a970de1296d15a12bb0a681258f501",
+        "Unregistered stream",
+    )
+    return keys, exact
 
 
 def spec():
