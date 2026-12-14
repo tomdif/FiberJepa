@@ -160,6 +160,10 @@ In a [development study on a thirteenth source](bridge.md), the first joint fit 
 
 On [unseen sensors](outside.md), the original model was poor. The revised model beat repeating the current measurement on all three collections at eight steps. Regression trained on the early history still performed better. Adding the new predictions to that regression yielded a small further gain.
 
+## Will a larger model help?
+
+The [four-size study](scale.md#results) held the training examples and seed fixed. Increasing the network from 4.44M to 56.33M parameters improved isolated word recognition by 1.08 points and reduced SoundAct arm error by 2.19 mm. Accuracy fell by 20.81 points when selecting among eight new LIBERO descriptions. All four runs finished. [Peak training allocation, parameter changes and inference time](scale.md#stability-and-cost) are reported together.
+
 ## Verify the evidence
 
 [Ten-source scores](scores/size.csv) · [Eleven-source scores](scores/shared.csv) · [All comparisons](scores/paired) · [Ten-source archive](../artifacts/multimodal-size.json) · [Eleven-source archive](../artifacts/multimodal-shared.json) · [Controls](../artifacts/multimodal-controls.json) · [Timing protocol](timing.md)

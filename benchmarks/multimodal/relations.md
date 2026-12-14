@@ -55,6 +55,8 @@ python -m pytest -q tests/test_relations.py tests/test_predictor.py
 
 ## Results
 
+[Follow-up with a calibrated threshold, unseen scenes and time shifts](reference.md#results)
+
 The registered check gained **2.86 percentage points** [1.93, 3.79] on the new DROID test. The absolute score was only **51.18%**. Although the model kept more intact readings, it also became worse at naming the changed one. A positive difference here leaves the system too unreliable to filter its own inputs.
 
 [Plan before test](https://github.com/tomdif/FiberJepa/tree/da40623/benchmarks/multimodal/relations.md) · [Weight and training hashes](frozen/relations11.json) · [Test results by sensor and scene](scores/relations/test.json) · [Development](scores/relations/dev.json) · [All comparisons](scores/relations/scores.csv)

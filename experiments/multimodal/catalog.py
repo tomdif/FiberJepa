@@ -12,7 +12,17 @@ from . import audit, duplex_check, freeze, parallel_check, protocol, stability, 
 from .robot_data import ensure
 
 # Only completed studies belong here. A fit can be registered before reporting.
-RELEASED = ("size", "shared", "refinement", "ordered", "limits", "temporal", "adaptive", "practice")
+RELEASED = (
+    "size",
+    "shared",
+    "refinement",
+    "ordered",
+    "limits",
+    "temporal",
+    "adaptive",
+    "practice",
+    "scale",
+)
 
 
 def inventory():
