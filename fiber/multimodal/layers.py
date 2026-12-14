@@ -176,8 +176,9 @@ class Sensors(nn.Module):
         self.clock = Clock(width)
         self.norm = nn.LayerNorm(width)
 
-    def forward(self, name, samples, previous=None):
-        x, valid, times, channels = samples
+    def content(self, name, samples, previous=None):
+        """Front-end features before sensor and time tags. Numeric rates depend on history."""
+        x, valid, _, channels = samples
         b, t = valid.shape
         x = x.flatten(0, 1)
         if name in NUMERIC:
@@ -201,6 +202,14 @@ class Sensors(nn.Module):
         mask = valid[:, :, None].expand(b, t, y.size(1))
         if name == "text":
             mask = mask & text_mask.reshape(b, t, -1)
+        return y.reshape(b, t, y.size(1), -1), mask
+
+    def stamp(self, name, y, mask, times):
+        """Place already encoded observations relative to the current prediction time."""
         tags = self.types[STREAMS.index(name)] + self.clock(times)
-        tokens = y.reshape(b, t, y.size(1), -1) + tags[:, :, None]
+        tokens = y + tags[:, :, None]
         return self.norm(tokens.flatten(1, 2)), mask.flatten(1, 2)
+
+    def forward(self, name, samples, previous=None):
+        y, mask = self.content(name, samples, previous)
+        return self.stamp(name, y, mask, samples.times)

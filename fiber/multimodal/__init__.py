@@ -5,6 +5,7 @@ from .batching import Query, predict_batch
 from .features import SpeechFeatures, encode_text
 from .inference import Bundle, Calibration, load_checkpoint
 from .model import SIZES, Config, FiberJEPA
+from .online import RollingContext
 from .signals import Forecast, Memory, Signal
 from .stereo import StereoFeatures
 
@@ -17,6 +18,7 @@ __all__ = [
     "Forecast",
     "Memory",
     "Query",
+    "RollingContext",
     "SIZES",
     "Signal",
     "SpeechFeatures",

@@ -113,7 +113,11 @@ class Encoder(nn.Module):
     def forward(self, inputs: Context, *, check: bool = True) -> Memory:
         if not inputs or set(inputs) - set(STREAMS):
             raise ValueError("Supply one or more known sensor streams")
-        b = len(next(iter(inputs.values())).values)
+        return self._assemble(inputs, {}, check=check)
+
+    def _assemble(self, inputs: Context, media: dict, *, check: bool = True) -> Memory:
+        """One attention path for ordinary inputs and time-shifted cached media."""
+        b = len(next(iter(inputs.values())).values if inputs else next(iter(media.values()))[0])
         device = self.prior.device
         tokens = [self.prior.expand(b, -1, -1)]
         masks = [torch.ones(b, 1, dtype=torch.bool, device=device)]
@@ -125,7 +129,11 @@ class Encoder(nn.Module):
         visible = []
         for name in STREAMS:
             anchor, seen = zero, hidden
-            if name in inputs:
+            if name in media:
+                source, mask = self.sensors.stamp(name, *media[name])
+                tokens.append(source)
+                masks.append(mask)
+            elif name in inputs:
                 data = parse(name, inputs[name], check=check)
                 if len(data.values) != b or data.values.device != device:
                     raise ValueError("Every observation must share the batch size and device")
