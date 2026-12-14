@@ -1,0 +1,2305 @@
+{
+  "unified_s0": {
+    "model": "6af3e37e2c3aebc1c820ad62e8059b364dfa0ecdcd6911a87bef3e77e8ca4187",
+    "sha256": "be6f99dbe81e532a6cc2989eb5650d5f59e0bbb0a1dd64a083be6346d5840687",
+    "source": "1251e936e0e55cfb5f6498afc4609cc94a034c9f8fe2d8ad05cc39033555493f",
+    "split": "test",
+    "batch": 256,
+    "block": 512,
+    "ks": [
+      1,
+      5,
+      10
+    ],
+    "evaluator": "c0f8d53bdd5b0900abe041376180de27506304d74a9acf0a9d95075d2215f803",
+    "code": "c992d92255d1c9ae14ab495fde910cda2369f19d338605a7c65cd1f8febc86ba",
+    "metrics": {
+      "direct_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.001,
+          0.0068,
+          0.0118
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.001001001001001001,
+          0.006806806806806807,
+          0.011811811811811812
+        ]
+      },
+      "predict_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0012,
+          0.0058,
+          0.0124
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0012012012012012011,
+          0.005805805805805806,
+          0.012412412412412413
+        ]
+      },
+      "direct_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0002,
+          0.0034,
+          0.0094
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0002002002002002002,
+          0.0034034034034034033,
+          0.00940940940940941
+        ]
+      },
+      "predict_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0014,
+          0.0046,
+          0.0092
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0014014014014014013,
+          0.004604604604604604,
+          0.009209209209209208
+        ]
+      },
+      "both_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0008,
+          0.005,
+          0.0092
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0008008008008008008,
+          0.005005005005005005,
+          0.009209209209209208
+        ]
+      },
+      "wrong_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0016,
+          0.006,
+          0.0106
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0016016016016016017,
+          0.006006006006006006,
+          0.01061061061061061
+        ]
+      },
+      "wrong_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0004,
+          0.004,
+          0.0096
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0004004004004004004,
+          0.004004004004004004,
+          0.00960960960960961
+        ]
+      },
+      "direct_rgb_to_text": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.002,
+          0.013,
+          0.02
+        ],
+        "tied": 5
+      },
+      "predict_rgb_to_text": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.006,
+          0.011,
+          0.013
+        ],
+        "tied": 5
+      },
+      "direct_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0006,
+          0.0016,
+          0.0034
+        ],
+        "tied": 18,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0006006006006006006,
+          0.0016016016016016017,
+          0.0034034034034034033
+        ]
+      },
+      "predict_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0006,
+          0.002,
+          0.003
+        ],
+        "tied": 17,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0006006006006006006,
+          0.002002002002002002,
+          0.003003003003003003
+        ]
+      },
+      "both_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0006,
+          0.0014,
+          0.004
+        ],
+        "tied": 18,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0006006006006006006,
+          0.0014014014014014013,
+          0.004004004004004004
+        ]
+      },
+      "wrong_rgb_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0002,
+          0.001,
+          0.0012
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0002002002002002002,
+          0.001001001001001001,
+          0.0012012012012012011
+        ]
+      },
+      "wrong_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0008,
+          0.0012,
+          0.0018
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0008008008008008008,
+          0.0012012012012012011,
+          0.0018018018018018018
+        ]
+      },
+      "direct_rgb_to_audio": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.0,
+          0.001,
+          0.009
+        ],
+        "tied": 0
+      },
+      "predict_rgb_to_audio": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.0,
+          0.004,
+          0.012
+        ],
+        "tied": 0
+      },
+      "direct_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0006,
+          0.0014,
+          0.0024
+        ],
+        "tied": 3,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0006006006006006006,
+          0.0014014014014014013,
+          0.0024024024024024023
+        ]
+      },
+      "predict_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0002,
+          0.0014,
+          0.0026
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0002002002002002002,
+          0.0014014014014014013,
+          0.0026026026026026027
+        ]
+      },
+      "both_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0006,
+          0.0018,
+          0.0036
+        ],
+        "tied": 2,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0006006006006006006,
+          0.0018018018018018018,
+          0.0036036036036036037
+        ]
+      },
+      "wrong_rgb_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0002,
+          0.0014,
+          0.0028
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0002002002002002002,
+          0.0014014014014014013,
+          0.0028028028028028026
+        ]
+      },
+      "wrong_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0002,
+          0.0014,
+          0.0026
+        ],
+        "tied": 1,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0002002002002002002,
+          0.0014014014014014013,
+          0.0026026026026026027
+        ]
+      }
+    }
+  },
+  "shared12_s0": {
+    "model": "bbc8b5d0767c3c0a2332c1e308867d9d2943f4d4969cb29eb511178357ff46be",
+    "sha256": "bc36cff3e2cfe41330b72e95389c02b100ab338932b09222fda2bf2e2835d1e7",
+    "source": "1251e936e0e55cfb5f6498afc4609cc94a034c9f8fe2d8ad05cc39033555493f",
+    "split": "test",
+    "batch": 256,
+    "block": 512,
+    "ks": [
+      1,
+      5,
+      10
+    ],
+    "evaluator": "c0f8d53bdd5b0900abe041376180de27506304d74a9acf0a9d95075d2215f803",
+    "code": "c992d92255d1c9ae14ab495fde910cda2369f19d338605a7c65cd1f8febc86ba",
+    "metrics": {
+      "direct_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.022,
+          0.0794,
+          0.1292
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.022022022022022022,
+          0.07947947947947948,
+          0.12912912912912913
+        ]
+      },
+      "predict_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.023,
+          0.0762,
+          0.1334
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.023023023023023025,
+          0.07607607607607608,
+          0.13333333333333333
+        ]
+      },
+      "direct_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0114,
+          0.049,
+          0.0862
+        ],
+        "tied": 1,
+        "new_queries": 4995,
+        "new_recall": [
+          0.011411411411411412,
+          0.04904904904904905,
+          0.08628628628628629
+        ]
+      },
+      "predict_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.013,
+          0.0444,
+          0.0796
+        ],
+        "tied": 1,
+        "new_queries": 4995,
+        "new_recall": [
+          0.013013013013013013,
+          0.044444444444444446,
+          0.07947947947947948
+        ]
+      },
+      "both_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0228,
+          0.08,
+          0.1318
+        ],
+        "tied": 1,
+        "new_queries": 4995,
+        "new_recall": [
+          0.022822822822822823,
+          0.08008008008008008,
+          0.13173173173173172
+        ]
+      },
+      "wrong_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0014,
+          0.0088,
+          0.0162
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0014014014014014013,
+          0.00880880880880881,
+          0.016016016016016016
+        ]
+      },
+      "wrong_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0172,
+          0.066,
+          0.1108
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.017217217217217216,
+          0.06606606606606606,
+          0.11071071071071072
+        ]
+      },
+      "direct_rgb_to_text": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.02,
+          0.081,
+          0.126
+        ],
+        "tied": 4
+      },
+      "predict_rgb_to_text": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.031,
+          0.09,
+          0.141
+        ],
+        "tied": 1
+      },
+      "direct_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7278,
+          0.9056,
+          0.9366
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7279279279279279,
+          0.9057057057057057,
+          0.9367367367367367
+        ]
+      },
+      "predict_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7424,
+          0.915,
+          0.9442
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7425425425425426,
+          0.9151151151151151,
+          0.9443443443443443
+        ]
+      },
+      "both_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7626,
+          0.925,
+          0.953
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7625625625625626,
+          0.9251251251251251,
+          0.9531531531531532
+        ]
+      },
+      "wrong_rgb_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.6864,
+          0.8804,
+          0.9212
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.6864864864864865,
+          0.8804804804804804,
+          0.9213213213213213
+        ]
+      },
+      "wrong_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0002,
+          0.001,
+          0.0024
+        ],
+        "tied": 17,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0002002002002002002,
+          0.001001001001001001,
+          0.0024024024024024023
+        ]
+      },
+      "direct_rgb_to_audio": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.019,
+          0.06,
+          0.103
+        ],
+        "tied": 0
+      },
+      "predict_rgb_to_audio": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.019,
+          0.062,
+          0.102
+        ],
+        "tied": 0
+      },
+      "direct_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7018,
+          0.8816,
+          0.9198
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7017017017017017,
+          0.8816816816816817,
+          0.91991991991992
+        ]
+      },
+      "predict_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7364,
+          0.9048,
+          0.936
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7365365365365365,
+          0.9049049049049049,
+          0.9361361361361361
+        ]
+      },
+      "both_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7342,
+          0.9028,
+          0.9358
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7343343343343344,
+          0.9029029029029029,
+          0.9359359359359359
+        ]
+      },
+      "wrong_rgb_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7356,
+          0.9062,
+          0.9372
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7357357357357357,
+          0.9063063063063063,
+          0.9373373373373374
+        ]
+      },
+      "wrong_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0,
+          0.0008,
+          0.0016
+        ],
+        "tied": 2,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0,
+          0.0008008008008008008,
+          0.0016016016016016017
+        ]
+      }
+    }
+  },
+  "shared12_s42": {
+    "model": "f2679abf7f94750dde16e7b2896174e05aec9b9b90760aad05da33a7f9a6f230",
+    "sha256": "90134d3f0c9d602bbc092699fce1f91a2ff18191684e779b5c2eefb59039b6f0",
+    "source": "1251e936e0e55cfb5f6498afc4609cc94a034c9f8fe2d8ad05cc39033555493f",
+    "split": "test",
+    "batch": 256,
+    "block": 512,
+    "ks": [
+      1,
+      5,
+      10
+    ],
+    "evaluator": "c0f8d53bdd5b0900abe041376180de27506304d74a9acf0a9d95075d2215f803",
+    "code": "c992d92255d1c9ae14ab495fde910cda2369f19d338605a7c65cd1f8febc86ba",
+    "metrics": {
+      "direct_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0186,
+          0.0738,
+          0.134
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.018618618618618618,
+          0.07387387387387387,
+          0.13413413413413414
+        ]
+      },
+      "predict_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0202,
+          0.0814,
+          0.1338
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.02022022022022022,
+          0.08148148148148149,
+          0.13393393393393394
+        ]
+      },
+      "direct_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.012,
+          0.0476,
+          0.0866
+        ],
+        "tied": 1,
+        "new_queries": 4995,
+        "new_recall": [
+          0.012012012012012012,
+          0.047647647647647645,
+          0.08668668668668669
+        ]
+      },
+      "predict_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0102,
+          0.0462,
+          0.0838
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.01021021021021021,
+          0.04624624624624624,
+          0.08388388388388389
+        ]
+      },
+      "both_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.02,
+          0.0784,
+          0.1328
+        ],
+        "tied": 1,
+        "new_queries": 4995,
+        "new_recall": [
+          0.02002002002002002,
+          0.07847847847847848,
+          0.13293293293293293
+        ]
+      },
+      "wrong_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.002,
+          0.0082,
+          0.018
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.002002002002002002,
+          0.008208208208208207,
+          0.018018018018018018
+        ]
+      },
+      "wrong_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0168,
+          0.0642,
+          0.111
+        ],
+        "tied": 1,
+        "new_queries": 4995,
+        "new_recall": [
+          0.016816816816816817,
+          0.06426426426426426,
+          0.1111111111111111
+        ]
+      },
+      "direct_rgb_to_text": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.015,
+          0.079,
+          0.137
+        ],
+        "tied": 4
+      },
+      "predict_rgb_to_text": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.02,
+          0.081,
+          0.132
+        ],
+        "tied": 4
+      },
+      "direct_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7234,
+          0.9004,
+          0.9368
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7235235235235236,
+          0.9003003003003003,
+          0.9367367367367367
+        ]
+      },
+      "predict_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7414,
+          0.909,
+          0.9408
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7415415415415415,
+          0.908908908908909,
+          0.9407407407407408
+        ]
+      },
+      "both_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7554,
+          0.919,
+          0.9494
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7555555555555555,
+          0.918918918918919,
+          0.9493493493493493
+        ]
+      },
+      "wrong_rgb_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.6776,
+          0.878,
+          0.9194
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.6778778778778779,
+          0.878078078078078,
+          0.9193193193193193
+        ]
+      },
+      "wrong_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0,
+          0.0016,
+          0.0038
+        ],
+        "tied": 17,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0,
+          0.0016016016016016017,
+          0.0038038038038038036
+        ]
+      },
+      "direct_rgb_to_audio": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.017,
+          0.057,
+          0.104
+        ],
+        "tied": 1
+      },
+      "predict_rgb_to_audio": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.014,
+          0.058,
+          0.111
+        ],
+        "tied": 0
+      },
+      "direct_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.6952,
+          0.8818,
+          0.9238
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.6954954954954955,
+          0.8816816816816817,
+          0.9237237237237237
+        ]
+      },
+      "predict_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7298,
+          0.9054,
+          0.9406
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7301301301301302,
+          0.9053053053053053,
+          0.9405405405405406
+        ]
+      },
+      "both_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7238,
+          0.9034,
+          0.9418
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7241241241241241,
+          0.9033033033033033,
+          0.9417417417417417
+        ]
+      },
+      "wrong_rgb_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7238,
+          0.9066,
+          0.9408
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7241241241241241,
+          0.9065065065065065,
+          0.9407407407407408
+        ]
+      },
+      "wrong_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0,
+          0.0006,
+          0.0032
+        ],
+        "tied": 1,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0,
+          0.0006006006006006006,
+          0.0032032032032032033
+        ]
+      }
+    }
+  },
+  "shared12_s3072": {
+    "model": "f3d680b9da20a1f4a011a7c867b10b9f206a36a3d095e10234f7c533768f0af5",
+    "sha256": "7f35d4291d2552f2f33d1dc6ccfc902948b7478b239448e5d6224bb32d673803",
+    "source": "1251e936e0e55cfb5f6498afc4609cc94a034c9f8fe2d8ad05cc39033555493f",
+    "split": "test",
+    "batch": 256,
+    "block": 512,
+    "ks": [
+      1,
+      5,
+      10
+    ],
+    "evaluator": "c0f8d53bdd5b0900abe041376180de27506304d74a9acf0a9d95075d2215f803",
+    "code": "c992d92255d1c9ae14ab495fde910cda2369f19d338605a7c65cd1f8febc86ba",
+    "metrics": {
+      "direct_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0258,
+          0.087,
+          0.14
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.025825825825825825,
+          0.08708708708708708,
+          0.13993993993993994
+        ]
+      },
+      "predict_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0236,
+          0.0916,
+          0.148
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.023623623623623625,
+          0.0916916916916917,
+          0.14794794794794794
+        ]
+      },
+      "direct_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0134,
+          0.0524,
+          0.0886
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.013413413413413414,
+          0.052452452452452454,
+          0.08848848848848849
+        ]
+      },
+      "predict_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0124,
+          0.0524,
+          0.0842
+        ],
+        "tied": 1,
+        "new_queries": 4995,
+        "new_recall": [
+          0.012412412412412413,
+          0.05225225225225225,
+          0.08408408408408409
+        ]
+      },
+      "both_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.025,
+          0.0856,
+          0.1448
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.025025025025025027,
+          0.08548548548548549,
+          0.14474474474474475
+        ]
+      },
+      "wrong_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.002,
+          0.0102,
+          0.0192
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.002002002002002002,
+          0.01021021021021021,
+          0.01921921921921922
+        ]
+      },
+      "wrong_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0162,
+          0.0746,
+          0.1252
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.016216216216216217,
+          0.07467467467467467,
+          0.12512512512512514
+        ]
+      },
+      "direct_rgb_to_text": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.025,
+          0.0945,
+          0.149
+        ],
+        "tied": 6
+      },
+      "predict_rgb_to_text": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.031,
+          0.088,
+          0.149
+        ],
+        "tied": 5
+      },
+      "direct_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7332,
+          0.8992,
+          0.9372
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7331331331331331,
+          0.8992992992992993,
+          0.9373373373373374
+        ]
+      },
+      "predict_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7476,
+          0.9124,
+          0.9432
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7475475475475476,
+          0.9125125125125125,
+          0.9433433433433434
+        ]
+      },
+      "both_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7668,
+          0.9222,
+          0.9516
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.766966966966967,
+          0.9223223223223224,
+          0.9517517517517518
+        ]
+      },
+      "wrong_rgb_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.6876,
+          0.875,
+          0.9182
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.6874874874874874,
+          0.8750750750750751,
+          0.9183183183183183
+        ]
+      },
+      "wrong_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0002,
+          0.0014,
+          0.0022
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0002002002002002002,
+          0.0014014014014014013,
+          0.0022022022022022024
+        ]
+      },
+      "direct_rgb_to_audio": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.012,
+          0.055,
+          0.09
+        ],
+        "tied": 0
+      },
+      "predict_rgb_to_audio": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.015,
+          0.047,
+          0.086
+        ],
+        "tied": 0
+      },
+      "direct_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.6914,
+          0.878,
+          0.9168
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.6912912912912913,
+          0.878078078078078,
+          0.9167167167167167
+        ]
+      },
+      "predict_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7346,
+          0.9084,
+          0.9374
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7345345345345345,
+          0.9083083083083083,
+          0.9373373373373374
+        ]
+      },
+      "both_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7308,
+          0.906,
+          0.9358
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7307307307307307,
+          0.9059059059059059,
+          0.9357357357357358
+        ]
+      },
+      "wrong_rgb_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7308,
+          0.9048,
+          0.9378
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7307307307307307,
+          0.9047047047047047,
+          0.9377377377377377
+        ]
+      },
+      "wrong_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0002,
+          0.0006,
+          0.0012
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0002002002002002002,
+          0.0006006006006006006,
+          0.0012012012012012011
+        ]
+      }
+    }
+  },
+  "shared12_sum": {
+    "model": "64d6b00557a5f823e8ba07dd905879c0ea847e6abf3d88418b785e6af1603263",
+    "sha256": "bc759bb58990f2e4c63a6a930b5e09759baa90f10f7b642eb74273420bedd6e8",
+    "source": "1251e936e0e55cfb5f6498afc4609cc94a034c9f8fe2d8ad05cc39033555493f",
+    "split": "test",
+    "batch": 256,
+    "block": 512,
+    "ks": [
+      1,
+      5,
+      10
+    ],
+    "evaluator": "c0f8d53bdd5b0900abe041376180de27506304d74a9acf0a9d95075d2215f803",
+    "code": "c992d92255d1c9ae14ab495fde910cda2369f19d338605a7c65cd1f8febc86ba",
+    "metrics": {
+      "direct_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0206,
+          0.0766,
+          0.1284
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.02062062062062062,
+          0.07667667667667667,
+          0.12852852852852853
+        ]
+      },
+      "predict_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0226,
+          0.0758,
+          0.1298
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.022622622622622622,
+          0.07587587587587588,
+          0.12972972972972974
+        ]
+      },
+      "direct_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0116,
+          0.0514,
+          0.0866
+        ],
+        "tied": 1,
+        "new_queries": 4995,
+        "new_recall": [
+          0.011611611611611611,
+          0.051451451451451455,
+          0.08668668668668669
+        ]
+      },
+      "predict_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0116,
+          0.0472,
+          0.0788
+        ],
+        "tied": 1,
+        "new_queries": 4995,
+        "new_recall": [
+          0.011611611611611611,
+          0.04724724724724725,
+          0.07867867867867868
+        ]
+      },
+      "both_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0182,
+          0.0766,
+          0.1284
+        ],
+        "tied": 1,
+        "new_queries": 4995,
+        "new_recall": [
+          0.01821821821821822,
+          0.07667667667667667,
+          0.12832832832832833
+        ]
+      },
+      "wrong_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0026,
+          0.0084,
+          0.017
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0026026026026026027,
+          0.008408408408408409,
+          0.016816816816816817
+        ]
+      },
+      "wrong_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0148,
+          0.062,
+          0.1068
+        ],
+        "tied": 1,
+        "new_queries": 4995,
+        "new_recall": [
+          0.014814814814814815,
+          0.062062062062062065,
+          0.1069069069069069
+        ]
+      },
+      "direct_rgb_to_text": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.02,
+          0.078,
+          0.129
+        ],
+        "tied": 2
+      },
+      "predict_rgb_to_text": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.026,
+          0.085,
+          0.138
+        ],
+        "tied": 3
+      },
+      "direct_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7324,
+          0.9044,
+          0.9408
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7325325325325326,
+          0.9045045045045045,
+          0.9409409409409409
+        ]
+      },
+      "predict_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7452,
+          0.9162,
+          0.946
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7453453453453454,
+          0.9163163163163163,
+          0.9459459459459459
+        ]
+      },
+      "both_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.759,
+          0.9242,
+          0.9572
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7589589589589589,
+          0.9241241241241241,
+          0.9571571571571572
+        ]
+      },
+      "wrong_rgb_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.6818,
+          0.8796,
+          0.919
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.6818818818818819,
+          0.8794794794794795,
+          0.918918918918919
+        ]
+      },
+      "wrong_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0004,
+          0.0014,
+          0.0028
+        ],
+        "tied": 18,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0004004004004004004,
+          0.0014014014014014013,
+          0.0028028028028028026
+        ]
+      },
+      "direct_rgb_to_audio": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.015,
+          0.064,
+          0.104
+        ],
+        "tied": 0
+      },
+      "predict_rgb_to_audio": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.013,
+          0.065,
+          0.104
+        ],
+        "tied": 0
+      },
+      "direct_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.6968,
+          0.8846,
+          0.923
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.6966966966966966,
+          0.8846846846846846,
+          0.9229229229229229
+        ]
+      },
+      "predict_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7342,
+          0.9092,
+          0.9398
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7341341341341341,
+          0.9093093093093093,
+          0.9397397397397398
+        ]
+      },
+      "both_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7312,
+          0.9076,
+          0.9394
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7311311311311312,
+          0.9077077077077077,
+          0.9393393393393393
+        ]
+      },
+      "wrong_rgb_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7342,
+          0.9106,
+          0.9414
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7341341341341341,
+          0.9105105105105105,
+          0.9413413413413413
+        ]
+      },
+      "wrong_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0,
+          0.0008,
+          0.0016
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0,
+          0.0008008008008008008,
+          0.0016016016016016017
+        ]
+      }
+    }
+  },
+  "shared12_new": {
+    "model": "df3fdb49430a1ea556fa6c10206dd7f3e6c3a079aa8486672a4c5802faf9c898",
+    "sha256": "f525e4788bf54a429eab1b2c4bb27088df7afb458162823bef09d204551907e4",
+    "source": "1251e936e0e55cfb5f6498afc4609cc94a034c9f8fe2d8ad05cc39033555493f",
+    "split": "test",
+    "batch": 256,
+    "block": 512,
+    "ks": [
+      1,
+      5,
+      10
+    ],
+    "evaluator": "c0f8d53bdd5b0900abe041376180de27506304d74a9acf0a9d95075d2215f803",
+    "code": "c992d92255d1c9ae14ab495fde910cda2369f19d338605a7c65cd1f8febc86ba",
+    "metrics": {
+      "direct_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0366,
+          0.1194,
+          0.185
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.03663663663663664,
+          0.11951951951951952,
+          0.18518518518518517
+        ]
+      },
+      "predict_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0376,
+          0.1252,
+          0.189
+        ],
+        "tied": 1,
+        "new_queries": 4995,
+        "new_recall": [
+          0.03763763763763764,
+          0.12532532532532534,
+          0.1891891891891892
+        ]
+      },
+      "direct_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0188,
+          0.0748,
+          0.1258
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.01881881881881882,
+          0.07487487487487487,
+          0.1259259259259259
+        ]
+      },
+      "predict_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0174,
+          0.074,
+          0.1172
+        ],
+        "tied": 1,
+        "new_queries": 4995,
+        "new_recall": [
+          0.017417417417417418,
+          0.07407407407407407,
+          0.11731731731731732
+        ]
+      },
+      "both_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.036,
+          0.1196,
+          0.1872
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.036036036036036036,
+          0.11971971971971972,
+          0.1873873873873874
+        ]
+      },
+      "wrong_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0028,
+          0.012,
+          0.0222
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0028028028028028026,
+          0.012012012012012012,
+          0.022022022022022022
+        ]
+      },
+      "wrong_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0268,
+          0.0928,
+          0.1518
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.026826826826826827,
+          0.09289289289289289,
+          0.15195195195195196
+        ]
+      },
+      "direct_rgb_to_text": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.034,
+          0.125,
+          0.191
+        ],
+        "tied": 4
+      },
+      "predict_rgb_to_text": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.032,
+          0.126,
+          0.195
+        ],
+        "tied": 4
+      },
+      "direct_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7308,
+          0.9016,
+          0.9362
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.730930930930931,
+          0.9015015015015015,
+          0.9361361361361361
+        ]
+      },
+      "predict_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7578,
+          0.915,
+          0.945
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.757957957957958,
+          0.914914914914915,
+          0.944944944944945
+        ]
+      },
+      "both_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7772,
+          0.9284,
+          0.955
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7771771771771772,
+          0.9283283283283283,
+          0.954954954954955
+        ]
+      },
+      "wrong_rgb_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.711,
+          0.8896,
+          0.9272
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7107107107107107,
+          0.8894894894894895,
+          0.9271271271271271
+        ]
+      },
+      "wrong_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0,
+          0.001,
+          0.0034
+        ],
+        "tied": 17,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0,
+          0.001001001001001001,
+          0.0034034034034034033
+        ]
+      },
+      "direct_rgb_to_audio": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.021,
+          0.088,
+          0.142
+        ],
+        "tied": 0
+      },
+      "predict_rgb_to_audio": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.023,
+          0.099,
+          0.141
+        ],
+        "tied": 1
+      },
+      "direct_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.691,
+          0.8704,
+          0.9146
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.6908908908908908,
+          0.8702702702702703,
+          0.9145145145145145
+        ]
+      },
+      "predict_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7548,
+          0.9142,
+          0.9442
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7547547547547547,
+          0.9141141141141141,
+          0.9441441441441442
+        ]
+      },
+      "both_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7538,
+          0.9128,
+          0.9446
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7537537537537538,
+          0.9127127127127127,
+          0.9445445445445445
+        ]
+      },
+      "wrong_rgb_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7534,
+          0.9132,
+          0.9442
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7533533533533534,
+          0.9131131131131132,
+          0.9441441441441442
+        ]
+      },
+      "wrong_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0,
+          0.0004,
+          0.001
+        ],
+        "tied": 1,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0,
+          0.0004004004004004004,
+          0.001001001001001001
+        ]
+      }
+    }
+  },
+  "shared12_bridge": {
+    "model": "e552849cc46815f0f8c1624f8f6ffac3637b98c19130cfa85b5221a66d69930a",
+    "sha256": "152234c1457030c9cf387f8b5420b0cdf814c32974feb13bab24601c5b7ed32e",
+    "source": "1251e936e0e55cfb5f6498afc4609cc94a034c9f8fe2d8ad05cc39033555493f",
+    "split": "test",
+    "batch": 256,
+    "block": 512,
+    "ks": [
+      1,
+      5,
+      10
+    ],
+    "evaluator": "c0f8d53bdd5b0900abe041376180de27506304d74a9acf0a9d95075d2215f803",
+    "code": "c992d92255d1c9ae14ab495fde910cda2369f19d338605a7c65cd1f8febc86ba",
+    "metrics": {
+      "direct_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.019,
+          0.0842,
+          0.1362
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.01901901901901902,
+          0.08428428428428428,
+          0.13613613613613615
+        ]
+      },
+      "predict_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0222,
+          0.0802,
+          0.14
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.022222222222222223,
+          0.08008008008008008,
+          0.13993993993993994
+        ]
+      },
+      "direct_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0086,
+          0.0382,
+          0.062
+        ],
+        "tied": 1,
+        "new_queries": 4995,
+        "new_recall": [
+          0.008608608608608608,
+          0.038238238238238235,
+          0.061861861861861864
+        ]
+      },
+      "predict_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0064,
+          0.0296,
+          0.0502
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.006406406406406407,
+          0.02942942942942943,
+          0.05005005005005005
+        ]
+      },
+      "both_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0156,
+          0.0578,
+          0.1022
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.015615615615615615,
+          0.05765765765765766,
+          0.1021021021021021
+        ]
+      },
+      "wrong_text_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0038,
+          0.0162,
+          0.0316
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0038038038038038036,
+          0.016216216216216217,
+          0.03163163163163163
+        ]
+      },
+      "wrong_audio_to_rgb": {
+        "queries": 5000,
+        "gallery": 1000,
+        "recall": [
+          0.0056,
+          0.025,
+          0.0468
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.005605605605605605,
+          0.025025025025025027,
+          0.046446446446446445
+        ]
+      },
+      "direct_rgb_to_text": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.022,
+          0.097,
+          0.157
+        ],
+        "tied": 5
+      },
+      "predict_rgb_to_text": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.019,
+          0.091,
+          0.153
+        ],
+        "tied": 3
+      },
+      "direct_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7858,
+          0.9356,
+          0.9602
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7857857857857858,
+          0.9355355355355356,
+          0.9601601601601601
+        ]
+      },
+      "predict_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7896,
+          0.9372,
+          0.9614
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7897897897897898,
+          0.9371371371371371,
+          0.9613613613613614
+        ]
+      },
+      "both_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.4266,
+          0.6686,
+          0.752
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.42662662662662665,
+          0.6684684684684684,
+          0.751951951951952
+        ]
+      },
+      "wrong_rgb_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.3228,
+          0.5556,
+          0.6406
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.3229229229229229,
+          0.5557557557557558,
+          0.6408408408408408
+        ]
+      },
+      "wrong_audio_to_text": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0008,
+          0.0032,
+          0.0062
+        ],
+        "tied": 16,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0008008008008008008,
+          0.0032032032032032033,
+          0.006206206206206206
+        ]
+      },
+      "direct_rgb_to_audio": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.004,
+          0.028,
+          0.061
+        ],
+        "tied": 0
+      },
+      "predict_rgb_to_audio": {
+        "queries": 1000,
+        "gallery": 5000,
+        "recall": [
+          0.004,
+          0.036,
+          0.062
+        ],
+        "tied": 0
+      },
+      "direct_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.7478,
+          0.918,
+          0.9498
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.7477477477477478,
+          0.9179179179179179,
+          0.9497497497497498
+        ]
+      },
+      "predict_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.8088,
+          0.943,
+          0.9612
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.8088088088088088,
+          0.9429429429429429,
+          0.9611611611611611
+        ]
+      },
+      "both_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.3686,
+          0.6172,
+          0.7088
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.3687687687687688,
+          0.617017017017017,
+          0.7087087087087087
+        ]
+      },
+      "wrong_rgb_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.3398,
+          0.5886,
+          0.6758
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.33993993993993993,
+          0.5883883883883884,
+          0.6756756756756757
+        ]
+      },
+      "wrong_text_to_audio": {
+        "queries": 5000,
+        "gallery": 5000,
+        "recall": [
+          0.0004,
+          0.0014,
+          0.003
+        ],
+        "tied": 0,
+        "new_queries": 4995,
+        "new_recall": [
+          0.0004004004004004004,
+          0.0014014014014014013,
+          0.003003003003003003
+        ]
+      }
+    }
+  }
+}
