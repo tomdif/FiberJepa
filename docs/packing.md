@@ -1,0 +1,76 @@
+# Reproduce the object-count study
+
+[Design and results](../benchmarks/packing/README.md) · [Fresh layouts](../benchmarks/packing/dense.md) · [Earlier camera experiments](manipulation.md)
+
+## Recalculate the published results
+
+For the sixteen-cube panel the audit needs Python, NumPy, this repository and a 59.2 MB data download. It reads no upstream code and runs no neural network.
+
+```bash
+python tools/artifacts.py fetch packing-16
+python tools/artifacts.py verify packing-16
+python -m experiments.packing.reference
+python -m experiments.packing.analysis 16
+```
+
+The [reference check](../experiments/packing/reference.py) recovers the counts, mean, and standard deviation from W0's published group and task aggregates. The [analysis](../experiments/packing/analysis.py) verifies each block against the original source lock, expected model, keyed start, goal, five-dimensional action stream, stop, terminal state and replay hashes. It checks pairing and recalculates the aggregate and episode tables. Results from this study use the state interface throughout. The image-based system uses [different input data](../benchmarks/multi/README.md).
+
+## Replay physics independently
+
+Use a separate environment for the object-count study. The recorded system ran CPU physics and single-thread CPU inference with Python 3.12 and PyTorch 2.8.0+cu128 on Linux. No GPU or external prediction server is required. The dependencies differ from those in the other simulation suites.
+
+```bash
+python3.12 -m venv .venv-packing
+source .venv-packing/bin/activate
+python -m pip install -r requirements/packing.txt -e .
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export MUJOCO_GL=egl
+git clone https://github.com/Skalvv12/w0.git artifacts/w0/source
+git -C artifacts/w0/source checkout --detach bc42ea1298456a30eeb7e9664aea786e4ac87869
+python -m experiments.packing.reference --source
+```
+
+The last command checks the pinned upstream JSON. Only sizes twelve and sixteen require the [external environments](https://github.com/Skalvv12/w0/tree/bc42ea1298456a30eeb7e9664aea786e4ac87869/envs). The runner verifies both module hashes before importing them. W0's code and model weights are not distributed by this project. Check the upstream terms separately.
+
+Use an empty working directory for fresh replay receipts. In the example below, run from the repository root after downloading `packing-16`. Python imports come from the checkout. The new result directory contains only copies of the episode files and original run receipts. The replay command will not overwrite existing receipts.
+
+```bash
+export PYTHONPATH="$PWD"
+python - <<'PY'
+from pathlib import Path
+import shutil
+dst = Path("artifacts/packing-replay")
+dst.mkdir()
+for name in ("experiments", "fiber", "benchmarks"):
+    (dst / name).symlink_to(Path(name).resolve(), target_is_directory=True)
+(dst / "artifacts").mkdir()
+(dst / "artifacts/w0").symlink_to(Path("artifacts/w0").resolve(), target_is_directory=True)
+for ext in ("npz", "json"):
+    for f in Path("results/packing/evaluation").glob(f"*/cube16/*.{ext}"):
+        (dst / f).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, dst / f)
+PY
+cd artifacts/packing-replay
+python -m experiments.packing.trial replay --sizes 16 --workers 4
+python -m experiments.packing.analysis 16
+cd ../..
+```
+
+This runs over three million actions. To check ten episodes first, add `--groups 42 --tasks 3 --methods fiber` to the replay command. Then run the full replay before the analysis. Environment and simulator versions, architecture, floating-point settings and low-level numerical libraries can affect exact replay. A mismatch raises an error.
+
+## Run the policy from scratch
+
+Use a separate checkout with the same Python setup, no existing run receipts and, for the two larger environments, the pinned external checkout above. Download only the frozen model set. The study needs three small files inside it, `grip_0.pt`, `state_grip_0.pt` and `palm_affine.npz`. No camera model is called. [Offline fitting](manipulation.md#train-from-public-play) describes the three-cube play source.
+
+```bash
+python tools/artifacts.py fetch multi-models
+python -m experiments.packing.trial run --sizes 16 --workers 4
+python -m experiments.packing.trial replay --sizes 16 --workers 4
+python -m experiments.packing.analysis 16
+```
+
+Replace `16` with any published size. To exercise only the new procedural environments, the corresponding runner is `python -m experiments.packing.dense run --sizes 32 --workers 4` followed by `python -m experiments.packing.dense replay --sizes 32 --workers 4`. Use `--split development --blocks 0 --families pairs --methods fiber` to try a short block. A new run with a different runtime can differ from the archived hashes even if its aggregates agree. Keep newly generated files separate.
+
+## Files
+
+Within a count and controller, a file pair covers ten consecutive reset indices. The NPZ stores initial and terminal observations, XYZ goals, successes, counts and concatenated arrays. Split `actions` and `selection` at the cumulative lengths in `length`. For the standard comparison, split `moves` at the cumulative `n_moves`. A move records its starting command index, object, temporary-placement flag, source XYZ, destination XYZ and the two wrist angles. The procedural tests also record error, wrist height and finger closure after each command. The JSON binds the run to the design and the data. A separate `.replay` receipt records an independently verified outcome.

@@ -6,7 +6,7 @@
 
 **[Fiber-JEPA Multimodal](benchmarks/multimodal/README.md) uses one 4.44M-parameter network for vision, speech, text, robot and human motion, actions, sound and contact.** On [held-out tests](benchmarks/multimodal/results.md), the same weights selected 1,006 of 1,024 simulated paths from spoken cues and improved arm forecasts with microphone input in 30 of 32 real recordings. Unfamiliar task descriptions and wearable activity recognition remain weak. [Run the CPU demo](benchmarks/multimodal/README.md#run-the-released-checkpoint) · [Download weights](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal.zip) · [Inspect the full comparison](benchmarks/multimodal/scores/shared.csv) · [Replay the spoken decisions](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-listen.html)
 
-[**Can a spoken instruction turn inside Fiber-JEPA?**](benchmarks/multimodal/geometry.md) Three coordinates changed quarter-turn success from 64.54% to 96.88% on additional recordings. A four-word lookup reached 98.28%. The finer-angle test exposed a limit.
+[**Can a spoken instruction turn inside Fiber-JEPA?**](benchmarks/multimodal/geometry.md) Three coordinates changed quarter-turn success from 64.54% to 96.88% on additional recordings. A four-word lookup reached 98.28%. The finer-angle test exposed a limit. A [shared displacement map](benchmarks/multimodal/potential.md) handles image goals, programs, text and speech on a subsequent development test. A simple statistic still wins on images.
 
 ## How the visual controller plans
 
@@ -222,7 +222,7 @@ The [Space controller](benchmarks/paarbench/revisit/README.md) solved **1,336 of
 
 In [two PAARBench maze experiments](benchmarks/paarbench/maze/README.md), changing how the world model interpreted commands improved success when the simulated robot was lighter or more heavily damped. The matched control solved 232 of 300 attempts. Fiber Transport solved 246. On diverse layouts, where we did not run that paired control, Transport solved 92 / 150 and the published AdaJEPA v2 reference solved 109 / 150.
 
-The [benchmark index](benchmarks/README.md) also covers the four H-JEPA environments, up to eight simultaneous cube placements, a simulated precision test and batch-one latency. On the matched eight-cube experiment, all four controllers solved every task. A fitted affine response used slightly fewer commands than the neural controller.
+The [benchmark index](benchmarks/README.md) also covers the four H-JEPA environments, [sixteen-cube simulation with state inputs](benchmarks/packing/README.md#sixteen-cube-results), visual control of up to eight cubes, a simulated precision test and batch-one latency. On the matched eight-cube experiment, all four controllers solved every task. A fitted affine response used slightly fewer commands than the neural controller.
 
 ## A mobile robot in a simulated home
 

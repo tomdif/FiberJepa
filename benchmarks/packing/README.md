@@ -1,5 +1,7 @@
 # Does a local controller scale from three cubes to sixteen?
 
+[Sixteen-cube results](#sixteen-cube-results) · [Independent replay](../../docs/packing.md) · [Beyond first placement](dense.md)
+
 [W0](https://w0-world-model.pages.dev/) reports 87% on eight cubes and 27% when the same weights control sixteen. The [public evaluations](https://github.com/Skalvv12/w0/tree/bc42ea1298456a30eeb7e9664aea786e4ac87869/results) show a particularly hard case. W0 solved 35 of 320 full sixteen-cube scrambles, including zero of 80 tightly packed permutations. Its author released the two [larger environments](https://github.com/Skalvv12/w0/tree/bc42ea1298456a30eeb7e9664aea786e4ac87869/envs) and aggregated evaluation logs. The training code, weights and rollout-level reset stream were unavailable when we designed this experiment.
 
 ## What is learned?
@@ -33,3 +35,35 @@ The legacy comparison changes several planning and execution choices together. I
 ## Development observations
 
 An initial state-adapted rule repeatedly grasped the same block and sometimes moved it between two buffers. In a small development check after revising the planner, both neural and affine feedback solved all 15 twelve-cube and 15 sixteen-cube episodes (three resets for each task). The pilot inspired this evaluation and is excluded from all evaluation totals.
+
+## Sixteen-cube results
+
+The new controller placed all sixteen cubes simultaneously on **400 of 400 starts**, including the 320 full scrambles. So did all three alternatives using the new planner. The same motion network with the earlier basic planner solved **265 of 400**. This is an improvement in how the system rearranges objects. The data do not identify an advantage in success for the learned motion model.
+
+| Planner and response | All 400 | Full 320 | Mean commands | Missed grasps |
+| --- | ---: | ---: | ---: | ---: |
+| New, GripJEPA | 400 | 320 | 1,376.24 | 4 |
+| New, affine | 400 | 320 | 1,378.85 | 2 |
+| New, physical prediction only | 400 | 320 | 1,377.05 | 2 |
+| New, static gain | 400 | 320 | 1,581.23 | 5 |
+| Original basic rule, GripJEPA | 265 | 186 | 2,198.54 | 1,348 |
+
+The full-scramble gain over the basic rule was **41.88 points** (95% paired interval +37.50 to +46.56). The new planner saved 980.27 commands on average on these same scrambles. Among all 400 starts it used 2.60 fewer commands than affine feedback (+1.40 to +3.77 saved). That is about 0.19%. The 0.81-command difference from the physical prediction control was inconclusive (−0.28 to +1.87 saved).
+
+At 320 successes in 320 full scrambles, the one-sided 95% binomial lower bound is 99.07% under independent draws of this type. Zero failures in this sample do not imply universal reliability. The standard task evaluates first simultaneous placement. A shorter deadline matters. Only **232 of 400** GripJEPA trials had succeeded by step 1,500.
+
+### Which arrangements changed?
+
+| W0 custom task | GripJEPA, new planner | GripJEPA, basic planner | W0, reported |
+| --- | ---: | ---: | ---: |
+| Four displaced | 80 / 80 | 79 / 80 | 73 / 80 |
+| Flat scramble | 80 / 80 | 77 / 80 | 28 / 80 |
+| Tight permutation | 80 / 80 | 41 / 80 | 0 / 80 |
+| Rearrange towers | 80 / 80 | 49 / 80 | 1 / 80 |
+| Build eight towers | 80 / 80 | 19 / 80 | 6 / 80 |
+
+W0's column is computed from the author's [public log](https://github.com/Skalvv12/w0/blob/bc42ea1298456a30eeb7e9664aea786e4ac87869/results/zeroshot_8c_on_cube_16_custom_8seed.json). The state interface, task definitions and 3,000-step limit are comparable. The per-episode seeds, action frequency, planner development and training recipes differ. W0's neural system transfers its eight-cube weights. We tuned a task-specific rearrangement procedure on development cases and kept a three-cube local network fixed. A direct ranking of learned world models would require more controls.
+
+All **3,164,765 commands** in these 2,000 runs were independently replayed without the controller. Every initial observation, goal, terminal observation, first hit and episode length matched. The [next study](dense.md) uses fresh layouts and checks the hand and the blocks after release.
+
+[Episode data](cube16.csv) · [Per-task and per-seed results](cube16.json) · [Upstream counts](reference.json) · [Download all actions](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-16.zip) · [Checksums](../artifacts/packing-16.json) · [Reproduce](../../docs/packing.md)
