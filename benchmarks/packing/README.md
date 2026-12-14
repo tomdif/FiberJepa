@@ -1,6 +1,39 @@
-# Does a local controller scale from three cubes to sixteen?
+# From two cubes to sixteen with one local controller
 
-[Sixteen-cube results](#sixteen-cube-results) · [Independent replay](../../docs/packing.md) · [Beyond first placement](dense.md)
+**The full system solved 1,999 of 2,000 simulator starts.** The same learned motion model with the earlier basic planner solved 1,850. A fitted affine model and a static gain each tied 1,999 with the new planner. These results support changes to planning and execution. They do not establish that a JEPA is necessary for success.
+
+[Sixteen cubes](#sixteen-cube-results) · [Twelve cubes](#twelve-cube-results) · [The timeout](supports.md) · [Independent replay](../../docs/packing.md) · [Beyond first placement](dense.md)
+
+## All five sizes
+
+The cells count successes in **400 starts per column and controller**. Each row uses one motion model at every size. The test stops on the first simultaneous placement, which can precede release. The four new-planner controllers used the same decision logic.
+
+| System | 2 | 4 | 8 | 12 | 16 | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GripJEPA with new planner | 400 | 399 | 400 | 400 | 400 | **1,999** |
+| Affine with new planner | 400 | 399 | 400 | 400 | 400 | 1,999 |
+| Physical prediction with new planner | 400 | 399 | 399 | 400 | 400 | 1,998 |
+| Static gain with new planner | 400 | 399 | 400 | 400 | 400 | 1,999 |
+| GripJEPA with basic planner | 400 | 398 | 398 | 389 | 265 | 1,850 |
+| [W0 eight-cube checkpoint](reference.json), reported | 382 | 375 | 348 | 248 | 108 | — |
+
+The last row uses the author's [published logs](https://github.com/Skalvv12/w0/tree/bc42ea1298456a30eeb7e9664aea786e4ac87869/results). Four cubes here uses the eight-cube checkpoint transferred to four (93.75%). W0 also reports a distinct [dedicated four-cube model](https://github.com/Skalvv12/w0/blob/bc42ea1298456a30eeb7e9664aea786e4ac87869/README.md) at 92.25%. There is no shared per-episode stream with W0. The systems differ in training data, feedback frequency and task-specific engineering. The table does not isolate the quality of the two world models.
+
+### Actions and complete records
+
+All **7,252,889 commands** across all 10,000 episodes were replayed in the simulator without the policies. For the new planner, GripJEPA used 1,270,005 commands versus 1,273,767 for affine feedback across the five sizes. The saving was 0.30%. With the basic planner GripJEPA used 2,006,905.
+
+| Cubes | Limit | GripJEPA mean | Basic planner mean | Episodes | Breakdown | Download actions |
+| ---: | ---: | ---: | ---: | --- | --- | --- |
+| 2 | 500 | 128.66 | 195.18 | [CSV](cube2.csv) | [JSON](cube2.json) | [ZIP](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-2.zip) |
+| 4 | 1,000 | 273.41 | 400.80 | [CSV](cube4.csv) | [JSON](cube4.json) | [ZIP](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-4.zip) |
+| 8 | 1,500 | 512.31 | 792.16 | [CSV](cube8.csv) | [JSON](cube8.json) | [ZIP](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-8.zip) |
+| 12 | 2,500 | 884.39 | 1,430.59 | [CSV](cube12.csv) | [JSON](cube12.json) | [ZIP](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-12.zip) |
+| 16 | 3,000 | 1,376.24 | 2,198.54 | [CSV](cube16.csv) | [JSON](cube16.json) | [ZIP](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-16.zip) |
+
+All 400 eight-cube starts with the new GripJEPA planner finished by action 750. The full logs preserve timeouts at the official cap. The [four-cube miss](supports.md) remains in the table after diagnosis. There was only one unsupported top block in the supplied goals under the original geometry check and it occurred on this start.
+
+## Why use these environments?
 
 [W0](https://w0-world-model.pages.dev/) reports 87% on eight cubes and 27% when the same weights control sixteen. The [public evaluations](https://github.com/Skalvv12/w0/tree/bc42ea1298456a30eeb7e9664aea786e4ac87869/results) show a particularly hard case. W0 solved 35 of 320 full sixteen-cube scrambles, including zero of 80 tightly packed permutations. Its author released the two [larger environments](https://github.com/Skalvv12/w0/tree/bc42ea1298456a30eeb7e9664aea786e4ac87869/envs) and aggregated evaluation logs. The training code, weights and rollout-level reset stream were unavailable when we designed this experiment.
 

@@ -4,13 +4,13 @@
 
 ## Recalculate the published results
 
-For the sixteen-cube panel the audit needs Python, NumPy, this repository and a 59.2 MB data download. It reads no upstream code and runs no neural network.
+The audit needs Python, NumPy, this repository and a 139.5 MB data download. It reads no upstream code and runs no neural network. To check a single size, fetch and verify just its archive and pass only its number to the analysis.
 
 ```bash
-python tools/artifacts.py fetch packing-16
-python tools/artifacts.py verify packing-16
+python tools/artifacts.py fetch packing-2 packing-4 packing-8 packing-12 packing-16
+python tools/artifacts.py verify packing-2 packing-4 packing-8 packing-12 packing-16
 python -m experiments.packing.reference
-python -m experiments.packing.analysis 16
+python -m experiments.packing.analysis 2 4 8 12 16
 ```
 
 The [reference check](../experiments/packing/reference.py) recovers the counts, mean, and standard deviation from W0's published group and task aggregates. The [analysis](../experiments/packing/analysis.py) verifies each block against the original source lock, expected model, keyed start, goal, five-dimensional action stream, stop, terminal state and replay hashes. It checks pairing and recalculates the aggregate and episode tables. Results from this study use the state interface throughout. The image-based system uses [different input data](../benchmarks/multi/README.md).

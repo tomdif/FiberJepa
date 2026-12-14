@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-235 ZIP archives contain **108,343 files** including **540 PyTorch checkpoints**. Downloading all of them takes 13,329.4 MB. The installed files occupy 19.29 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+238 ZIP archives contain **110,143 files** including **540 PyTorch checkpoints**. Downloading all of them takes 13,371.1 MB. The installed files occupy 19.33 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -141,6 +141,9 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [paar-slopes](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paar-slopes.zip) | 7.4 | 4 | Directional training and equal-duration controls on the visual correction for PushObj and PushT. Requires paar-charts and paar-deltas | [SHA-256](paar-slopes.json) |
 | [packing-12](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-12.zip) | 38.5 | 600 | Five controllers on 400 common 12-cube starts, all 2,000 action tapes, selections, proposed moves, terminal observations and replay digests. Add multi-models to run policies | [SHA-256](packing-12.json) |
 | [packing-16](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-16.zip) | 59.2 | 600 | Five controllers on 400 common 16-cube starts, all 2,000 action tapes, selections, proposed moves, terminal observations and replay digests. Add multi-models to run policies | [SHA-256](packing-16.json) |
+| [packing-2](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-2.zip) | 6.4 | 600 | Five controllers on 400 common 2-cube starts, all 2,000 action tapes, selections, proposed moves, terminal observations and replay digests. Add multi-models to run policies | [SHA-256](packing-2.json) |
+| [packing-4](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-4.zip) | 12.5 | 600 | Five controllers on 400 common 4-cube starts, all 2,000 action tapes, selections, proposed moves, terminal observations and replay digests. Add multi-models to run policies | [SHA-256](packing-4.json) |
+| [packing-8](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-8.zip) | 22.8 | 600 | Five controllers on 400 common 8-cube starts, all 2,000 action tapes, selections, proposed moves, terminal observations and replay digests. Add multi-models to run policies | [SHA-256](packing-8.json) |
 | [paired-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/paired-runs.zip) | 113.5 | 16 | Matched eight-cube runs, including action arrays, call times, goal and initial hashes | [SHA-256](paired-runs.json) |
 | [pro-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/pro-controls.zip) | 33.7 | 51 | Development-only Push-T Pro training controls and all proposal traces | [SHA-256](pro-controls.json) |
 | [radio-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/radio-models.zip) | 0.1 | 2 | R1Pro arm prediction, fitted link geometry and two residual networks trained on public demonstrations | [SHA-256](radio-models.json) |
