@@ -25,6 +25,8 @@ print(word.latent.shape, sensor.values[:, :, :6].shape, arm.values[:, 1, :8].sha
 
 For a trained model, replace `net` with `load_checkpoint(path, sha256=expected).model`. The [checkpoint](../../fiber/multimodal/inference.py) includes calibration statistics. Convert a native measurement with `bundle.calibration["wisdm"].normalize("state", x)` before the call and convert only the corresponding six output channels back with `.native("state", y)`. In the demonstration above, `sensor.values` is a prediction in standardized coordinates. A text prediction is an embedding. Match it to candidates encoded with `net.target`. No string is emitted directly.
 
+[Train on a mixed batch](mixed-training.md) · [Run a CPU training exercise](../../examples/train_multimodal.py)
+
 ## What stays separate
 
 - One `Query` has a leading batch dimension of one. Its input keys describe the actual observations. Omit an unavailable sensor. Each row can have a different history length, time grid, set of channels and list of targets. A missing numeric reading has a false channel mask, including when its stored value is NaN. A measured zero remains visible.

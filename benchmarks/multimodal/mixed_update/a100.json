@@ -1,0 +1,360 @@
+{
+  "host": "a100",
+  "spec": {
+    "model": "shared12_s0",
+    "sha256": "bbc8b5d0767c3c0a2332c1e308867d9d2943f4d4969cb29eb511178357ff46be",
+    "count": 6,
+    "seed": 728341,
+    "microbatch": 7,
+    "tile": 11,
+    "sources": [
+      "pusht",
+      "tworoom",
+      "reacher",
+      "cube",
+      "libero",
+      "droid",
+      "shear",
+      "soundact",
+      "cria",
+      "speech",
+      "wisdm",
+      "spoken",
+      "bridge"
+    ],
+    "inputs": "3d1b3aa401bc1d2c90805cf69dd4da03b1c28a6cd6259f65c1736bde4efc883d",
+    "captions": "40269882f81854b8409972a1b266970179c05970b7968e41f08a2510850f4fec",
+    "code": {
+      "mixed_update.py": "3d12c959f33a47c4fac93255661edfc92f80da247a376e21b3b477e8d1f0e1c5",
+      "mixed.py": "d2f98424b9a33dbd2594549bf8fefd5e56b8093e7f9c522957974797737bd69f",
+      "streams.py": "8fa4c208988568d8816c469b4a5bd19d24e7ff75b8061d2423372ce2aafed1dd",
+      "spoken.py": "88a47e7e0a86d1d0cd49388c8295f7ae85c6bff125b993bcfb3b34c87d14f9eb",
+      "bridge.py": "860ced7768ec4cd17d9a78c6d280ac0654669d0c49e6f74e4468c94e98b83eea"
+    },
+    "backbone": {
+      "fiber/multimodal/__init__.py": "a44ae037d2090a7aed9df60382925f2d4713143662aad9ecdfac4d81ff3b3178",
+      "fiber/multimodal/actions.py": "558bfb48e5afc8969ce8f0f45501e06deb026ea0aa490634b17bdbbfda1ed729",
+      "fiber/multimodal/adaptive.py": "fe2094f00eb86e57f1a134ed844aec004f27ed56a769351dfdab4e378b62896f",
+      "fiber/multimodal/batching.py": "a8ea1e02ef73994b0a8c6da9d3c88819f847f620ed96fb3eee3b0e4250bc7b14",
+      "fiber/multimodal/context.py": "5626ade13938babd77a389e5946dce200c97afd1981061767b322b2424358f9c",
+      "fiber/multimodal/dynamics.py": "0776244e5eccc5c407240da28ba741295bb4f3774d07a3b6c045527a822643f6",
+      "fiber/multimodal/features.py": "95810e429cfbd501cb6d073733eb0022a56e1cfde202bbf27fb7c3a7259b9d06",
+      "fiber/multimodal/inference.py": "9f23aebb9d3567d86743e62b3ca662ee9f3e7d6f9ae51cc171f85bc9e21b40bf",
+      "fiber/multimodal/layers.py": "48129974679990013266f47d8fba610d5b621df55b49bd8781d32d2095a669cf",
+      "fiber/multimodal/model.py": "0fee44736630d8788c3af612983a0e6410090f1d025c1af59ba795aa75937325",
+      "fiber/multimodal/online.py": "ae49f6b5f7c8674dfe3d6b46e3636055f30c77a4a9fd741540519707a708dda5",
+      "fiber/multimodal/paths.py": "0d8da74c74bac6619eb7e01d7c93c4a011042a682007439047df24b78c55d1be",
+      "fiber/multimodal/refinement.py": "945803cc85f4f0e838334214819f53448669432e2a6d52751a6747470d78e1f2",
+      "fiber/multimodal/response.py": "ae2438aa174980da4e1031cae540bfa94121020a61dae62e18f28091be2aa255",
+      "fiber/multimodal/signals.py": "58b3167b0ca4c266c3d754dcd7449f47fbbfb29a3c6c4412534385525360271b",
+      "fiber/multimodal/stereo.py": "7129d4299d1a8af3b61cb3f2af2d7fda21013cb8c1cc9c429fc6cd2cf2848ae7",
+      "fiber/multimodal/streaming.py": "d1ae57c01c83c4fa3870db4bd87b4c63c9d58365709385448b66b0945184e342",
+      "fiber/multimodal/temporal.py": "eef255af6151df3db21722d0763119978f125ac6e66f80ee805378a0fbaecf34",
+      "fiber/multimodal/utterance.py": "2bc54a60791d4dd73e8b58c3842f6f9e3aee26a43b04d1d5414787c6a9b648f8",
+      "experiments/multimodal/download.py": "62ffb42ebae2dcf6ffa41312a5cea5ce6ecaf7e03a0a4966a205075b7e83c19d",
+      "experiments/multimodal/robot_data.py": "cc0ef62887cc6b2f16238f64f9f7fb1c3c46a7fe289b2120cdf46bea68b9b9e9",
+      "experiments/multimodal/objective.py": "b310b8de756cda26905fb566926fc3801cafe40d28fbf7de90b52321e833414f",
+      "experiments/multimodal/streams.py": "8fa4c208988568d8816c469b4a5bd19d24e7ff75b8061d2423372ce2aafed1dd",
+      "experiments/multimodal/train.py": "83353c2c25f93a01a12ff41c018a3c7b17ad3aef5b236f2d005add3cc2c3e10f",
+      "experiments/multimodal/intent.py": "465d1796b1ac44105b144af12f8e656ed04ccf48df39546fca45d42055d60e31",
+      "experiments/multimodal/storage.py": "ac7bc05d69102c107a6c41c4d85ffcb829081ed4a82501df996127defc2b5bf2"
+    }
+  },
+  "batch": {
+    "examples": 96,
+    "queries": 360,
+    "indices": {
+      "pusht": {
+        "hash": "8d7a5ebfe4ecc4e6388adbec4b5c427b7b5081acbb09a41e35ec23fb6d8de057",
+        "rows": [
+          15579,
+          14226,
+          6067,
+          7164,
+          22764,
+          2768
+        ]
+      },
+      "tworoom": {
+        "hash": "adb32da9cfe158d7694488009f279705da52e8e600916fb63767caedc0ad6567",
+        "rows": [
+          8163,
+          23919,
+          34347,
+          30656,
+          8346,
+          28760
+        ]
+      },
+      "reacher": {
+        "hash": "5ea997033484f6859a08d1e7dce0840332b98150f1c15a4f2817f3d03e822cd0",
+        "rows": [
+          27696,
+          27901,
+          53212,
+          8380,
+          50281,
+          64333
+        ]
+      },
+      "cube": {
+        "hash": "4a7f5228d229a760bb7b0c624d879a1c04b7fe8dfd5d63611bb1e0c26a43f412",
+        "rows": [
+          37593,
+          20149,
+          66988,
+          8595,
+          16143,
+          18416
+        ]
+      },
+      "libero": {
+        "hash": "9a847bc936a33dd3baeb34c69e6cfde38c4573ee50d950039c490736842fd3fc",
+        "rows": [
+          141618,
+          86397,
+          92695,
+          11503,
+          30905,
+          107411
+        ]
+      },
+      "droid": {
+        "hash": "9bdf82b9eb9429bca118ce0d69e07f1e68bcd1d2962091bb4ee0968951277d20",
+        "rows": [
+          94400,
+          99872,
+          74101,
+          31366,
+          66220,
+          33482
+        ]
+      },
+      "shear": {
+        "hash": "cc086f066ddcaf74910232dab57bc21b60fa9a3836e5d8c18b55c6344814f088",
+        "rows": [
+          154783,
+          949401,
+          730831,
+          1057091,
+          104678,
+          580527
+        ]
+      },
+      "soundact": {
+        "hash": "5ea37c5c10e3e12bb76e53675ce4fdf70f996102a89d5408672aae5cbb7fca60",
+        "rows": [
+          18971,
+          5068,
+          17242,
+          14706,
+          16808,
+          6075
+        ]
+      },
+      "cria": {
+        "hash": "154cd80a15bd7fb4b95d89134da21492c15ea893817ace3b4e6eacc9bda4422e",
+        "rows": [
+          737649,
+          479240,
+          486454,
+          779362,
+          587566,
+          519634
+        ]
+      },
+      "speech": {
+        "hash": "62843c35d659f9acf1bde84cea2db86466f2f72aeb2bc07a390915506244ab49",
+        "rows": [
+          52527,
+          42222,
+          57631,
+          5695,
+          25291,
+          43644
+        ]
+      },
+      "wisdm": {
+        "hash": "5d587d00395fa0d48f86826a2fb817f10522d2874847672ddc8694eb6e0c90e9",
+        "rows": [
+          1529624,
+          483831,
+          1048867,
+          1190724,
+          1715296,
+          827753
+        ]
+      },
+      "spoken": {
+        "hash": "40269882f81854b8409972a1b266970179c05970b7968e41f08a2510850f4fec",
+        "rows": [
+          289173,
+          307862,
+          178839,
+          561466,
+          509930,
+          486523
+        ]
+      },
+      "bridge": {
+        "hash": "3d1b3aa401bc1d2c90805cf69dd4da03b1c28a6cd6259f65c1736bde4efc883d",
+        "rows": [
+          36511,
+          552,
+          30553,
+          9816,
+          4869,
+          28960
+        ]
+      }
+    },
+    "inputs": "9ac56e047082516f15b1fe09ee7dc4be8b0812025f4e92a015127e275d7e7eb1",
+    "sensors": [
+      "action",
+      "audio",
+      "rgb",
+      "state",
+      "text",
+      "touch",
+      "wrist"
+    ],
+    "groups": {
+      "text_0": {
+        "size": 36,
+        "ids": 28
+      },
+      "state_1": {
+        "size": 60,
+        "ids": 60
+      },
+      "state_4": {
+        "size": 60,
+        "ids": 60
+      },
+      "state_8": {
+        "size": 66,
+        "ids": 66
+      },
+      "rgb_8": {
+        "size": 54,
+        "ids": 54
+      },
+      "wrist_8": {
+        "size": 12,
+        "ids": 12
+      },
+      "touch_1": {
+        "size": 18,
+        "ids": 18
+      },
+      "touch_4": {
+        "size": 18,
+        "ids": 18
+      },
+      "touch_8": {
+        "size": 18,
+        "ids": 18
+      },
+      "rgb_0": {
+        "size": 6,
+        "ids": 6
+      },
+      "audio_8": {
+        "size": 6,
+        "ids": 6
+      },
+      "audio_0": {
+        "size": 6,
+        "ids": 6
+      }
+    }
+  },
+  "reports": {
+    "fp32": {
+      "dense": {
+        "calls": {
+          "encoder": 2,
+          "decoder": 1
+        },
+        "seconds": 4.5455172513611615,
+        "peak": 6633244160,
+        "base": 22273536,
+        "active": 4411440,
+        "gradient_norm": 2.9273910522460938,
+        "update_norm": 0.309265673160553,
+        "loss": 0.5296229720115662,
+        "latent": 0.45610421895980835,
+        "numeric": 0.073518767952919
+      },
+      "cached": {
+        "calls": {
+          "encoder": 56,
+          "decoder": 28
+        },
+        "seconds": 14.468012906145304,
+        "peak": 425806848,
+        "base": 39640576,
+        "active": 4411440,
+        "gradient_norm": 2.9273908138275146,
+        "update_norm": 0.309265673160553,
+        "loss": 0.5296230316162109,
+        "latent": 0.45610424876213074,
+        "numeric": 0.07351876050233841
+      },
+      "gradient": {
+        "maximum": 3.0547380447387695e-07,
+        "relative": 1.704063618648221e-06,
+        "cosine": 0.9999999999983329
+      },
+      "update": {
+        "maximum": 1.3968907296657562e-05,
+        "relative": 0.00011687642520596824,
+        "cosine": 0.999999993171226
+      }
+    },
+    "bf16": {
+      "dense": {
+        "calls": {
+          "encoder": 2,
+          "decoder": 1
+        },
+        "seconds": 3.3205538312904537,
+        "peak": 4843370496,
+        "base": 39640576,
+        "active": 4411440,
+        "gradient_norm": 2.9198131561279297,
+        "update_norm": 0.30920204520225525,
+        "loss": 0.5290984511375427,
+        "latent": 0.4556334912776947,
+        "numeric": 0.07346495985984802
+      },
+      "cached": {
+        "calls": {
+          "encoder": 56,
+          "decoder": 28
+        },
+        "seconds": 14.358286287169904,
+        "peak": 325298176,
+        "base": 39640576,
+        "active": 4411440,
+        "gradient_norm": 2.922252893447876,
+        "update_norm": 0.30926552414894104,
+        "loss": 0.529393196105957,
+        "latent": 0.4557490050792694,
+        "numeric": 0.07364422082901001
+      },
+      "gradient": {
+        "maximum": 0.004062056541442871,
+        "relative": 0.014501044506546653,
+        "cosine": 0.9998952964171179
+      },
+      "update": {
+        "maximum": 0.00029995664954185486,
+        "relative": 0.12294468900679384,
+        "cosine": 0.9924438725357435
+      }
+    }
+  },
+  "torch": "2.8.0+cu128",
+  "device": "NVIDIA A100-SXM4-80GB"
+}
