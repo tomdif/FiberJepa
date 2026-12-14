@@ -62,6 +62,24 @@ Both Shared and `no_late` produced identical first blocks on all 16,128 pairs. A
 
 In the extreme Reacher subset, both solved 1,132 of 1,536 by 35. One win and one loss canceled. By 50, Shared solved 1,498 and the control solved 1,179. The late comparison above includes the observed early differences. A simulator replay verifies a command sequence. It does not guarantee identical intermediate images across independent collection runs.
 
+### When the first eight observations are shared
+
+We [fixed this repeat in advance](paired.md). For each of 6,528 paired starts, both policies received the same images through decision 35 and computed their commands independently. Every executed command and early hit matched through 35. The first command difference was at 36. The simulator independently rendered 21,600 follow-up image pairs. Of these, 19,371 differed, by at most **one** level per color channel.
+
+| Panel | Pairs | Both by 35 | Shared by 50 | Without late corrections by 50 |
+| --- | ---: | ---: | ---: | ---: |
+| Reserve Reacher | 192 | 187 | 192 | 191 |
+| Reserve Cube | 192 | 192 | 192 | 192 |
+| Random elbow | 1,536 | 1,513 | 1,536 | 1,521 |
+| Extreme elbow | 1,536 | 1,132 | 1,498 | 1,179 |
+| Random Cube | 1,536 | 1,535 | 1,535 | 1,535 |
+| Lifting Cube | 1,536 | 1,536 | 1,536 | 1,536 |
+| Total | 6,528 | 6,095 | 6,489 | 6,154 |
+
+The late correction recovered 335 solves with no losses, including 319 on extreme elbow goals. The final counts match the original, even though individual hit times sometimes changed. This isolates the value of the correction on these cases. The renderer check cannot diagnose every difference in the earlier collection.
+
+[Paired records](paired.csv) · [Summary](paired.json) · [All 13,056 attempts with replay receipts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-paired.zip) · [SHA-256](../../artifacts/shared-paired.json)
+
 ## Reproduction
 
 Run the first three commands in a checkout to check the compact ledgers. The remaining commands check all recorded controls and the supplementary Direct comparison. For live simulator replay see the [setup and commands](README.md#reproducibility).
@@ -70,7 +88,9 @@ Run the first three commands in a checkout to check the compact ledgers. The rem
 python -m experiments.shared.confirm_report
 python -m experiments.shared.exposure --results
 python -m experiments.shared.prefix_audit
-python tools/artifacts.py fetch shared-confirmation shared-direct
+python -m experiments.shared.paired_frames_report
+python tools/artifacts.py fetch shared-confirmation shared-direct shared-paired
+python -m experiments.shared.paired_frames_report --raw results/shared/paired
 python -m experiments.shared.confirm_report --raw results/shared/confirmation
 python -m experiments.shared.prefix_audit --raw results/shared/confirmation
 python -m experiments.shared.short_direct_report --raw results/shared

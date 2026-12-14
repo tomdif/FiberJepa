@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-160 ZIP archives contain **97,117 files** including **320 PyTorch checkpoints**. Downloading all of them takes 9,682.4 MB. The installed files occupy 13.52 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+161 ZIP archives contain **97,141 files** including **320 PyTorch checkpoints**. Downloading all of them takes 9,694.4 MB. The installed files occupy 13.57 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -89,6 +89,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [shared-feedback](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-feedback.zip) | 2.5 | 48 | Local comparison with the released INTACT E5 actors under five-command visual feedback. Every action on the original public starts, no external weights | [SHA-256](shared-feedback.json) |
 | [shared-horizon](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-horizon.zip) | 2.9 | 24 | Unmodified pooled controller on three longer public image-goal panels. Every command for three fits under both rules. Includes six superseded FourRoom runs in first for audit | [SHA-256](shared-horizon.json) |
 | [shared-one](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-one.zip) | 121.3 | 439 | Three continuation weights and corresponding complete FiberOne control fits. 29,696 archived and current attempts with simulator receipts, 5,120 Switch comparisons and fixed-plan decisions | [SHA-256](shared-one.json) |
+| [shared-paired](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-paired.zip) | 12.0 | 24 | 13,056 repeated Reacher and Cube attempts with a common visual history through command 35. All requests, per-frame hash comparisons and fresh simulator receipts | [SHA-256](shared-paired.json) |
 | [shared-peer](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-peer.zip) | 2.4 | 48 | Re-evaluation of INTACT Direct shared-encoder E5 on the public draws. No upstream weights | [SHA-256](shared-peer.json) |
 | [shared-pilot](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-pilot.zip) | 12.2 | 65 | Four-task feasibility study with a single pooled policy, six schedules, specialist comparisons, every validation action and trained shared weights | [SHA-256](shared-pilot.json) |
 | [shared-policy](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-policy.zip) | 11.4 | 1 | Fiber-JEPA Shared, one 3,008,653-parameter RGB policy for four tasks. Seed 0 for inference with examples.shared | [SHA-256](shared-policy.json) |
