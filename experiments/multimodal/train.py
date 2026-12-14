@@ -21,6 +21,7 @@ import torch
 from fiber.multimodal import SIZES, FiberJEPA
 from fiber.multimodal.actions import COORDINATES
 from fiber.multimodal.paths import MODES as PATH_MODES
+from fiber.multimodal.training.spherical import Spherical
 
 from . import objective, streams
 from .download import digest
@@ -97,6 +98,24 @@ def metadata(a, ds, config, device):
     )
 
 
+def matcher(mode, width, device, seed, position):
+    if mode == "contrast":
+        return objective.match
+    if mode not in ("sphere", "blend"):
+        raise ValueError("Unknown prediction objective")
+    rng = (seed * 17000023 + position + 2118607) % (2**63 - 1)
+    sphere = Spherical(width, device, rng)
+    if mode == "sphere":
+        return sphere
+
+    def both(x, y, labels=None):
+        standard, hit, _ = objective.match(x, y, labels)
+        other, _, spread = sphere(x, y, labels)
+        return 0.5 * (standard + other), hit, spread
+
+    return both
+
+
 def fit(a, *, replicas=None):
     leader = replicas is None or replicas.leader
     count_per_step = 1 if replicas is None else replicas.count
@@ -147,6 +166,11 @@ def fit(a, *, replicas=None):
         coordinates=a.coordinates,
     )
     spec = metadata(a, sets, config, device)
+    if a.alignment != "contrast":
+        file = Path("fiber/multimodal/training/spherical.py")
+        spec["sources"][str(file)] = digest(file)
+        spec["alignment"] = a.alignment
+        spec["match_diagnostic"] = "cosine" if a.alignment == "sphere" else "top1"
     if replicas is not None:
         replicas.configure(spec, a, sets)
     model = FiberJEPA(config).train().to(device)
@@ -216,6 +240,7 @@ def fit(a, *, replicas=None):
                     secondary=secondary,
                     aggregate_only=a.aggregate_only,
                     reciprocal=a.reciprocal,
+                    matcher=matcher(a.alignment, config.latent, device, a.seed, i),
                 )
             loss.backward()
         norm = torch.nn.utils.clip_grad_norm_(
@@ -325,6 +350,12 @@ def parser():
         default="bf16" if torch.cuda.is_available() else "fp32",
     )
     p.add_argument("--size", choices=SIZES, default="micro")
+    p.add_argument(
+        "--alignment",
+        choices=("contrast", "sphere", "blend"),
+        default="contrast",
+        help="Compare the standard retrieval objective to spherical predictive alignment.",
+    )
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--batch", type=int, default=128)
     p.add_argument("--steps", type=int, default=16384)

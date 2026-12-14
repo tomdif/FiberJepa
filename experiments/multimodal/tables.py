@@ -237,6 +237,10 @@ def partners(name):
         primary = "shared12_s0"
         seniors = "unified_" + label if label in ("s42", "s3072") else BASE
         return [seniors] + ([] if primary == name else [primary])
+    if name in freeze.SPHERE:
+        return [name.replace("sphere_", "unified_")] + (
+            ["sphere_mix0"] if name == "sphere_s0" else []
+        )
     if name in freeze.PATHS:
         return [name.replace("path_", "unified_")] + (["path_end0"] if name == "path_s0" else [])
     if name == "path_end0":
@@ -304,9 +308,10 @@ def group(which, names, write=False):
             intervals(k, alt, write)
     rows = [dict(name=k, part=s, **brief[k][s]) for k in names for s in PARTS]
     setfile(FOLDER / (which + ".csv"), csv_text(rows), write)
-    if which in ("shared", "continual", "temporal", "paths"):
+    if which in ("shared", "continual", "temporal", "paths", "sphere"):
         seeds = {
             "shared": REPEATS,
+            "sphere": freeze.SPHERE,
             "paths": freeze.PATHS,
             "temporal": freeze.TEMPORAL,
             "continual": ("shared12_s0", "shared12_s42", "shared12_s3072"),

@@ -2,6 +2,8 @@
 
 A successful forecast on an arm trajectory can coexist with very weak [instruction retrieval](droid-words.md). Can one set of weights identify a task from the motion of a real robot and use the instruction to predict how it ends? Introduce a thirteenth training source, Berkeley [BridgeData V2](https://rail-berkeley.github.io/bridgedata/), while retaining the earlier sensor, image, speech and language workloads.
 
+The pilot training code and source digests refer to [revision afc3c39](https://github.com/tomdif/FiberJepa/tree/afc3c39). Use that revision in a separate worktree for training and current code to verify results.
+
 ## What the network sees
 
 At 5 Hz take eight frames spread from start to finish, the corresponding camera at the wrist where available and the last 48 measured states, left-padded when necessary. A state has seven coordinates. Standardize them using all state samples from eligible training demonstrations. Keep per-image times in the original sample units and mask blank frames. If all RGB channels across the entire image span two or fewer byte values, treat the frame as missing. This checks recorded signal quality. It cannot establish whether the camera is usefully placed.

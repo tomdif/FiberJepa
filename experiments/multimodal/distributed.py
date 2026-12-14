@@ -178,6 +178,9 @@ class Replicas:
                     secondary=secondary,
                     aggregate_only=a.aggregate_only,
                     reciprocal=a.reciprocal,
+                    matcher=train.matcher(
+                        a.alignment, model.config.latent, self.device, a.seed, start + j
+                    ),
                 )
             loss.backward()
             losses[j] = loss.detach().float()

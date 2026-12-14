@@ -121,7 +121,7 @@ def semantic(model, ds):
     return model.target({"text": Signal.now(ds.tokens)}, check=False)
 
 
-def reciprocal_pair(model, first, second, labels=None):
+def reciprocal_pair(model, first, second, labels=None, matcher=match):
     """Match two independently observed streams through the same query decoder.
 
     A transcript is supplied once for each class. The reverse loss groups
@@ -134,8 +134,8 @@ def reciprocal_pair(model, first, second, labels=None):
     code_b = model.encoder.embed(scene_b)
     predict_b = model.predict(scene_a, [(b, 0)], check=False).latent[:, 0]
     predict_a = model.predict(scene_b, [(a, 0)], check=False).latent[:, 0]
-    left, accuracy, _ = match(predict_b, code_b, labels)
-    right, reverse, _ = match(code_a, predict_a, labels)
+    left, accuracy, _ = matcher(predict_b, code_b, labels)
+    right, reverse, _ = matcher(code_a, predict_a, labels)
     return 0.5 * (left + right), {a + "_to_" + b: accuracy, b + "_to_" + a: reverse}
 
 
@@ -159,14 +159,14 @@ def chosen_pair(w, ds, secondary):
     return sensor("rgb" if "rgb" in x else "touch"), sensor("state"), None
 
 
-def speech(model, ds, w, random, reciprocal=False):
+def speech(model, ds, w, random, reciprocal=False, matcher=match):
     augmented = spec_augment(w.history["audio"].values[:, 0], random)
     scene = model.observe({"audio": Signal.now(augmented)}, check=False)
     pred = model.predict(scene, [("text", 0)], check=False)
     words = semantic(model, ds)
-    loss, correct, spread = match(pred.latent[:, 0], words, w.label)
+    loss, correct, spread = matcher(pred.latent[:, 0], words, w.label)
     # Encourage direct retrieval as well as prediction through the query decoder.
-    aligned, _, _ = match(model.encoder.embed(scene), words, w.label)
+    aligned, _, _ = matcher(model.encoder.embed(scene), words, w.label)
     total = loss + 0.25 * aligned
     metrics = {"text": correct, "spread": spread}
     if reciprocal:
@@ -174,13 +174,13 @@ def speech(model, ds, w, random, reciprocal=False):
         # target geometry. No speech from a test speaker is used here.
         text = model.observe({"text": Signal.now(ds.tokens)}, check=False)
         pred_audio = model.predict(text, [("audio", 0)], check=False).latent[:, 0]
-        reverse, agreement, _ = match(model.encoder.embed(scene), pred_audio, w.label)
+        reverse, agreement, _ = matcher(model.encoder.embed(scene), pred_audio, w.label)
         total = total + 0.25 * reverse
         metrics["text_to_audio"] = agreement
     return total, dict(metrics, loss=total)
 
 
-def physical(model, ds, w, random, secondary, aggregate_only, reciprocal=False):
+def physical(model, ds, w, random, secondary, aggregate_only, reciprocal=False, matcher=match):
     context = masks(w.history, random, cold=model.config.motion)
     scene = model.observe(context, check=False)
     numeric = [name for name in ("state", "touch") if name in w.future]
@@ -231,16 +231,16 @@ def physical(model, ds, w, random, secondary, aggregate_only, reciprocal=False):
             loss = loss + 2.0 * value
             metrics["contrast_" + k] = value
     # Condition only on observable history and the commands. The future is
-    # encoded independently. Both networks learn from contrastive negatives.
+    # encoded independently. Both sides receive gradients from the chosen alignment loss.
     y = model.target({"state": Signal.now(w.future["state"][:, -1])}, check=False)
-    latent, accuracy, spread = match(forward.latent[:, n - 1], y)
+    latent, accuracy, spread = matcher(forward.latent[:, n - 1], y)
     metrics["latent"] = accuracy
     metrics["spread"] = spread
     loss = loss + 0.3 * latent
     goal = y
     if visual in w.future:
         img = model.target({visual: Signal.now(w.future[visual])}, check=False)
-        cost, score, _ = match(forward.latent[:, n * len(numeric)], img)
+        cost, score, _ = matcher(forward.latent[:, n * len(numeric)], img)
         loss = loss + 0.3 * cost
         metrics["visual"] = score
         if secondary:
@@ -253,18 +253,18 @@ def physical(model, ds, w, random, secondary, aggregate_only, reciprocal=False):
                     target = target[:, -1]
                 code = model.target({name: Signal.now(target)}, check=False)
                 index = requests.index((name, HORIZONS[-1]))
-                cost, score, _ = match(forward.latent[:, index], code)
+                cost, score, _ = matcher(forward.latent[:, index], code)
                 loss = loss + 0.15 * cost
                 metrics["future_" + name] = score
         # Random interventions have replicated views and are already paired
         # in the effect loss. No independent negatives are available there.
         if ds.name not in ("explore", "shear"):
-            cost, pair = reciprocal_pair(model, *chosen_pair(w, ds, secondary))
+            cost, pair = reciprocal_pair(model, *chosen_pair(w, ds, secondary), matcher=matcher)
             loss = loss + 0.12 * cost
             metrics.update(pair)
     if w.label is not None:
         words = semantic(model, ds)
-        text, score, _ = match(forward.latent[:, -1], words, w.label)
+        text, score, _ = matcher(forward.latent[:, -1], words, w.label)
         loss = loss + text
         metrics["text"] = score
         goal = words.index_select(0, w.label)
@@ -280,7 +280,7 @@ def physical(model, ds, w, random, secondary, aggregate_only, reciprocal=False):
             # These controls are *targets* in the inverse query. Future actions
             # are not provided when predicting the required sequence.
             command = model.target({"action": Signal(w.plan)}, check=False)
-            cost, score, _ = match(inverse.latent[:, -1], command)
+            cost, score, _ = matcher(inverse.latent[:, -1], command)
             loss = loss + 0.10 * cost
             metrics["action_code"] = score
     if model.config.motion and ds.name in intent.CARTESIAN:
@@ -292,14 +292,22 @@ def physical(model, ds, w, random, secondary, aggregate_only, reciprocal=False):
 
 
 def batch_loss(
-    model, ds, batch, generator, *, secondary=False, aggregate_only=False, reciprocal=False
+    model,
+    ds,
+    batch,
+    generator,
+    *,
+    secondary=False,
+    aggregate_only=False,
+    reciprocal=False,
+    matcher=match,
 ):
     if ds.name == "explore":
         window = ds.draw(batch, generator)
         random = torch.rand(batch // 4, 6, generator=generator, device=ds.device).repeat_interleave(
             4, dim=0
         )
-        return physical(model, ds, window, random, secondary, aggregate_only, reciprocal)
+        return physical(model, ds, window, random, secondary, aggregate_only, reciprocal, matcher)
     paired = model.config.motion and ds.name == "shear"
     if paired:
         if batch % 2 or len(ds.rows) % 2:
@@ -320,5 +328,5 @@ def batch_loss(
     if paired:
         random = random.repeat_interleave(2, dim=0)
     if "audio" in window.history and not window.future:
-        return speech(model, ds, window, random, reciprocal)
-    return physical(model, ds, window, random, secondary, aggregate_only, reciprocal)
+        return speech(model, ds, window, random, reciprocal, matcher)
+    return physical(model, ds, window, random, secondary, aggregate_only, reciprocal, matcher)

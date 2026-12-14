@@ -124,7 +124,36 @@ def paths_identity(name):
     return run["checkpoint"]
 
 
+SPHERE = ("sphere_s0", "sphere_s42", "sphere_s3072")
+SPHERE_CODE = "514541fbf8b1966b287e86baa01f97c6d0154dfaa64811f0d8e86ef9b72c3263"
+
+
+def sphere_identity(name):
+    mixed = name == "sphere_mix0"
+    matched = protocol.PRIMARY if mixed else name.replace("sphere_", "unified_")
+    protocol.check_fit(matched)
+    ref, run = (audit.record(audit.ROOT / "train" / (n + ".json")) for n in (matched, name))
+    expected = ref["training"].copy()
+    expected["config"] = dict(
+        expected["config"], temporal=False, coordinates="fiber", refinement="none", paths="none"
+    )
+    expected.update(
+        alignment="blend" if mixed else "sphere", match_diagnostic="top1" if mixed else "cosine"
+    )
+    expected["sources"] = run["training"]["sources"]
+    source = hashlib.sha256(json.dumps(expected["sources"], sort_keys=True).encode()).hexdigest()
+    ensure(source == SPHERE_CODE and run["count"] == 4436016, "Unregistered alignment fit")
+    ensure(run["training"] == expected, "Changed alignment recipe")
+    for i, j in zip(run["trace"], ref["trace"], strict=True):
+        ensure(
+            all(i[k] == j[k] for k in ("step", "lr", "source", "secondary")),
+            "Changed data schedule",
+        )
+    return run["checkpoint"]
+
+
 GROUPS = {
+    "sphere": (*SPHERE, "sphere_mix0"),
     "paths": (*PATHS, "path_end0"),
     "size": protocol.SCALING,
     "shared": (protocol.PRIMARY, *protocol.REPEATS, protocol.MEAN),
@@ -139,6 +168,8 @@ ROOT = audit.PAPER / "frozen"
 def lock(name):
     if name in GROUPS["scale"]:
         sha = scale_identity(name)
+    elif name in GROUPS["sphere"]:
+        sha = sphere_identity(name)
     elif name in GROUPS["paths"]:
         sha = paths_identity(name)
     elif name in TEMPORAL:
