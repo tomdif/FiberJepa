@@ -30,3 +30,30 @@ Use 3,486 new simulated starts, new continuous demonstrations and a new permutat
 The target and strict four-unit scoring radius are unchanged. Average the success rates over all three parents. Compare mapped images against the unchanged images with the **same quantized speech** on the primary condition. For evidence of robustness require a positive lower 95% limit, over 90% success after mapping and no more than one percentage point loss on the original images. Compare separately against the two-by-two visual regression, unregistered, continuous, original continuous and swapped-cue alternatives. No claim for learned vision over the separate fit unless that interval also clears zero. The camera-shift and noise conditions test limits. Retain every failure.
 
 Use 20,000 paired draws of speaker groups with seed 34103615, preserving episodes and all fits within groups. Report two-sided percentile intervals. Additional conditions are descriptive. Run mapped, unchanged, separate and continuous programs through the simulator in all five conditions. Other variants use the previously verified open-space position updates. All models use the same eight commands of duration, with no alternative paths or feedback.
+
+## Results
+
+The primary change raised success from 8.19% to **95.90%** on fresh random palettes, a paired increase of 87.71 points (95% speaker interval +86.70 to +88.71). It preserved the original-color result. This meets the registered robustness criterion. The separate visual fit tied the full map at the main tolerance. The learned visual correction did not demonstrate a benefit here.
+
+| Appearance | Original method with nearest word | Mapped | Skip registration | Separate visual fit | Mapped with continuous speech |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 95.89% | 95.90% | 95.90% | 95.90% | 90.95% |
+| New color per example | 8.19% | 95.90% | 95.90% | 95.90% | 90.94% |
+| Grayscale | 0.02% | 95.90% | 95.90% | 95.90% | 90.89% |
+| New color with frame shift | 1.30% | 95.90% | 0.54% | 95.90% | 90.94% |
+| New color with noise | 6.32% | 86.91% | 86.91% | 65.91% | 81.23% |
+
+The procedure recovered all 3,486 integer camera shifts. It left the images in place in every other condition. The background is static with distinct edges. This result says little about parallax, rolling shutter or many moving objects.
+
+In the primary condition, providing the correct word achieved 100%. Swapping voice or demonstration reduced the mapped rate to 28.26% or 6.20%. The hardest word was “north” at 89.91% over 370 clips. At a stricter radius of two units, the separate fit achieved **95.90%** against **91.97%** for the mapped model. With noise, removing the learned visual correction while retaining the palette and the same voice rule reached **87.69%**. Robust input processing explains much of the improvement.
+
+### Audit
+
+[Complete scores](scores/geometry/contrast.csv) · [Intervals and word breakdown](scores/geometry/contrast.json) · [Simulator runner](../../experiments/multimodal/contrast_replay.py) · [Raw results](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-contrast.zip)
+
+We executed 209,160 programs for the four specified variants. Every position from the 1,673,280 steps exactly matched the open-space updates. The CSV flags additional variants evaluated by calculation. Install the [composition prerequisites](composition.md#audit) first, then run the checks below.
+
+```bash
+python tools/artifacts.py fetch multimodal-contrast
+python -m experiments.multimodal.compose_report --contrast
+```

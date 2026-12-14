@@ -34,3 +34,43 @@ Use the mean of the three models' individual success rates. Compare the full map
 Beating the two swap controls would show use of both cues. **To support the case for sharing**, the lower interval limits against the separate, direct and plain alternatives must also exceed zero. Test whether discretizing known words is sufficient. Evaluate omitting either cue, removing the learned correction, removing the raw base, substituting written vocabulary or motor demonstrations, supplying one correct component and supplying both correct components. The latter checks use privileged information.
 
 Stress tests use identical trials after exchanging red and blue, taking the rounded channel mean or inverting all three channels. Apply each change to both frames. These shifts test reliance on appearance. Do not retrain or select a model from this panel.
+
+## Results
+
+The full map achieved **90.97%** with both cues (95% speaker interval 90.14 to 91.80). Each cue was necessary on these inputs. A simpler split design was just as successful. The study met the test for using both cues and missed the registered test for a benefit from sharing.
+
+| Program input | Within 4 units | Within 2 units | Mean error |
+| --- | ---: | ---: | ---: |
+| Frame pair and voice, full map | 90.97% | 84.00% | 1.98 |
+| Direct targets | 90.95% | 84.09% | 1.99 |
+| Unrestricted correction | 88.73% | 75.50% | 2.21 |
+| Raw visual measurements and full voice map | 91.04% | 86.35% | 1.91 |
+| Full map with nearest cardinal word | **95.87%** | **94.09%** | **1.70** |
+| Shift the recordings | 25.91% | 24.04% | 15.17 |
+| Shift the demonstrations | 5.52% | 1.71% | 17.68 |
+| Only the voice | 0.19% | 0.05% | 13.93 |
+| Only the frames | 0.00% | 0.00% | 13.22 |
+| Substitute the written word | 99.97% | 98.07% | 0.83 |
+| Substitute the demonstrated motor commands for frames | 91.09% | 86.76% | 1.87 |
+
+For the full map, the paired gain over direct labels was +0.02 percentage points (−0.21 to +0.25). Against the separate map it was −0.07 (−0.17 to +0.04). Filtering the correction helped by 2.25 points (+1.82 to +2.67). Replacing the speech estimate with its nearest known direction helped by 4.90 points (+4.38 to +5.44). The last comparison uses a constraint on what the speaker could mean.
+
+Providing the true displacement and leaving the voice uncertain scored 91.06%. Supplying the correct direction instead scored 99.97%. In this setting most remaining error came from decoding speech.
+
+### The failure that prompted a second study
+
+The full map fell to **0.05%** exchanging red and blue, **0.20%** in monochrome and **0.06%** with inverted colors. A representation intended for physical commands should give a similar movement when object appearance changes. We tested a [contrast-based alternative on fresh starts](contrast.md#results).
+
+### Audit
+
+All **324,198 programs** (3,486 trials × 31 conditions × 3 fits) ran in TwoRoom. Every one of 2,593,584 position updates matched the eight-step open-space calculation exactly. The repeated conditions are paired measurements, not independent examples.
+
+[All scores](scores/geometry/composition.csv) · [Speaker intervals and words](scores/geometry/composition.json) · [Simulator runner](../../experiments/multimodal/compose_replay.py) · [Analysis](../../experiments/multimodal/compose_report.py) · [Download data](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-composition.zip)
+
+The check below requires the release archives for the three parent models, fitted maps and simulated scenes. It verifies digests and controls without speech downloads. Raw English [MSWC](https://mlcommons.org/datasets/multilingual-spoken-words/) recordings are excluded. To repeat inference, prepare the [source panel](../../experiments/multimodal/mswc_data.py) first.
+
+```bash
+python tools/artifacts.py fetch multimodal-twelve multimodal-continual multimodal-integral multimodal-transverse multimodal-composition
+python -m experiments.multimodal.compose_report
+python -m pytest -q tests/test_observed_changes.py
+```
