@@ -28,6 +28,7 @@ evidence:
 	$(PYTHON) -m experiments.performance.catalog
 	$(PYTHON) -m experiments.multimodal.catalog
 	$(PYTHON) -m experiments.multimodal.rolling_report
+	@for host in cpu a100 rtx; do $(PYTHON) -m experiments.multimodal.chunked_check --verify --host $$host || exit 1; done
 	$(PYTHON) -m experiments.shared.pilot
 	$(PYTHON) -m experiments.shared.series
 	$(PYTHON) -m experiments.shared.published
