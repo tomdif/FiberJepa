@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-171 ZIP archives contain **99,515 files** including **341 PyTorch checkpoints**. Downloading all of them takes 10,741.5 MB. The installed files occupy 16.22 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+173 ZIP archives contain **99,553 files** including **341 PyTorch checkpoints**. Downloading all of them takes 10,744.6 MB. The installed files occupy 16.22 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -60,7 +60,9 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [long-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/long-runs.zip) | 3.3 | 42 | Fiber on H-JEPA tasks, auxiliary comparisons and episode audits | [SHA-256](long-runs.json) |
 | [multi-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multi-models.zip) | 31.8 | 17 | Multi-cube sensing, arm and grip models, state-only controls and calibration | [SHA-256](multi-models.json) |
 | [multi-runs](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multi-runs.zip) | 144.2 | 76 | OGBench two, three, four and eight cubes, RGB controls and development runs | [SHA-256](multi-runs.json) |
+| [multimodal-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-controls.zip) | 2.6 | 32 | Test geometry, program trajectories and targets. Separate regressions, controller setpoints and passive controls on held-out robot tasks | [SHA-256](multimodal-controls.json) |
 | [multimodal-development](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-development.zip) | 86.1 | 158 | Multimodal development. Six checkpoints including the two pilot fits, complete training curves, corrected development evaluations, nine separate linear controls and stereo interventions | [SHA-256](multimodal-development.json) |
+| [multimodal-external](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-external.zip) | 0.4 | 6 | Phone transfer on 360 previously unseen MotionSense trials with three trained models and independent linear controls. Participant, activity, sample index, choices and errors | [SHA-256](multimodal-external.json) |
 | [multimodal-interventions](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-interventions.zip) | 118.4 | 225 | Five development fits. Matched action-order interventions, optimizer changes, a larger model and initial phone motion controls | [SHA-256](multimodal-interventions.json) |
 | [multimodal](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal.zip) | 16.5 | 2 | Fiber-JEPA Multimodal. One eleven-source Small checkpoint and all 64 simulated development layouts with two doors each | [SHA-256](multimodal.json) |
 | [orbit-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/orbit-controls.zip) | 0.6 | 3 | Orbit predictors without the next-embedding objective, matched seeds and fitting schedule | [SHA-256](orbit-controls.json) |

@@ -4,6 +4,31 @@ This separate transfer check was specified while the first eleven-source models 
 
 [Fixed data and code digests](external.json) · [Evaluation code](../../experiments/multimodal/external_motion.py) · [Core evaluation plan](protocol.md)
 
+## Results on the 24 new participants
+
+The [frozen](frozen/shared.json) primary network correctly named **79.38%** of activities given five options and **51.91%** given all 18. A linear classifier fitted to motion features on WISDM scored **88.26%** and **69.34%** respectively. The difference was −8.89 percentage points [−13.44, −3.89] for five choices and −17.43 [−23.09, −11.81] for 18. The same five activities occur in both tests.
+
+[Scores, intervals and confusion matrices](scores/external.json) · [All predictions and individual errors](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-external.zip) · [Manifest](../artifacts/multimodal-external.json) · [Analysis](../../experiments/multimodal/external_report.py)
+
+| Phone-trained predictor | 5 options | 18 options | 50 ms error | 200 ms | 400 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fiber, seed 0 | 79.38% | 51.91% | 1.400 | 1.384 | 1.337 |
+| Fiber, seed 42 | 84.10% | 57.92% | 1.400 | 1.384 | 1.331 |
+| Fiber, seed 3072 | 81.56% | 57.36% | 1.404 | 1.382 | 1.336 |
+| Mean of three runs | 81.68% | 55.73% | 1.401 | 1.383 | 1.335 |
+| Separate linear classifier and autoregression | 88.26% | 69.34% | 1.339 | 1.288 | 1.282 |
+| Repeat the current reading | | | 1.634 | 2.036 | 2.144 |
+
+Errors are root mean squared deviations in WISDM-normalized units. At 400 ms the primary model improved on holding still by 0.806 [0.678, 0.938], but had 0.055 [0.023, 0.089] more error than autoregression. The unadjusted 95% intervals resample 24 people 20,000 times. Each person's five activity averages receive equal weight. Each fit sees the same people.
+
+### Where did the extra choices hurt?
+
+In the primary model jogging stayed at 186 correct out of 192 windows under both candidate lists. Sitting went from 139 to 25 of 192 and standing from 175 to 55. The model called 74 standing windows “folding clothes” when given all 18 choices. A phone in a pocket may record little about hand activity. The confusion counts show which answers competed. They cannot tell us the cause.
+
+Reversing the sign of acceleration in the sensor conversion gave 69.13% and 49.06% for the primary model and 87.43% and 77.05% for the linear classifier. The original convention remains the reported one.
+
+To audit these values after downloading the output ledgers, run `python tools/artifacts.py fetch multimodal-external` and `python -m experiments.multimodal.external_report`. The steps below repeat inference from the source data.
+
 ## Use a second collection
 
 [MotionSense](https://github.com/mmalekzadeh/motion-sense/tree/261cb0d60611a049ab38127738e42cc510ed50f4) provides measurements from 24 participants carrying an iPhone 6s in a front pocket. Malekzadeh, Clegg, Cavallaro and Haddadi describe this work in [Mobile Sensor Data Anonymization](https://doi.org/10.1145/3302505.3310068). Use the combined 50 Hz DeviceMotion archive only. No subject attributes are read. The separate accelerometer and gyroscope archives have different lengths for all 360 trials. Their row numbers cannot safely serve as common timestamps.
