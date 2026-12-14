@@ -32,3 +32,28 @@ Use the 400 previously defined [sparse-control starts](chunks.md) per size at ei
 The **primary result** is Pictures success on the 320 full sixteen-cube scrambles, tasks 2–5, with a Wilson 95% interval and paired change against State. Use 20,000 paired bootstrap draws stratified by task for command and success differences. Report companion counts at each size, half budgets, comparison with Coordinates and Two views, and the actual pose errors at object choices. Interpret the interval for these layouts with the trained model fixed. The same reset stream has been evaluated with numerical inputs.
 
 Store all proposed and executed commands, pose estimates, arm samples, chosen objects, target images' hashes and all scan hashes. Include sample RGB images and provide a script to regenerate every view. Independently replay all actions through the simulator with the policy absent. Recheck images on the original hardware and reconstruct the proposals from the logged observations for the first group. Numeric state and errors are logged outside the planner for scoring only. The [W0 technical note](https://w0-world-model.pages.dev/technical-note.html) describes state-input scores and a separate exploratory point-cloud setup. Neither is a matched comparator for this visual protocol.
+
+## Eight cubes
+
+**Pictures solved 397/400** (99.25%, Wilson 95% interval 97.82% to 99.74%). It used 2,992 current-scene scans across 26,858 arm observations. The four-camera result was 4.25 percentage points above Two views [2.50, 6.25] on the same resets. Its change relative to State and Coordinates was −0.75 points [−1.75, 0] each.
+
+| Method | Solved | By command 750 | Commands | Scans after goal | Grasp misses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pictures | 397 | 397 | 213,487 | 2,992 | 59 |
+| Coordinates | 400 | 399 | 210,594 | 2,942 | 59 |
+| Two views | 380 | 374 | 232,222 | 3,382 | 442 |
+| State | 400 | 394 | 211,308 | — | 65 |
+
+For the chosen cube the median position error in Pictures was 0.084 mm and the 95th percentile was 0.245 mm. Five individual choices exceeded 10 mm. The two-view median was 0.109 mm but the 95th percentile reached **104.75 mm**. The two-camera observer sometimes lost a cube and then repeatedly tried to grasp its last remembered location.
+
+All three Pictures timeouts occurred on task 2. All three were the cases with a goal error above 10 mm. The observer placed the gray goal at the center of the table, 100 mm away. Its maximum error for a selected live object in those three runs was under 0.25 mm. With two views, 17 of the 20 failures involved large errors on a chosen live object and three involved large goal errors. The [image diagnosis and fresh test](seams.md) measure what happens when the gray cube is separated from thin markings.
+
+All 656,303 executed commands in the three new conditions were independently replayed, with each view checked by hash. All proposed commands on the first 150 episodes across modes and tasks were reconstructed from the stored optical estimates, arm readings and inferred goals. The released examples include **41 lossless strips** of four RGB views. The report checks that the images reproduce their logged estimates.
+
+[Trial records](cameras8.csv) · [Detailed results](cameras8.json) · [Inputs, views and replay data](../artifacts/packing-cameras-8.json) · [Reproduction](../../docs/packing.md#camera-inputs)
+
+## Checking the target
+
+The goal image and numerical goal come from a short settled simulation. The official hit test uses fixed scoring sites. A fresh extraction of the physical sites at all 1,200 resets found a maximum difference of 0.0961 mm. This small difference matters when a cube is just at the boundary. We keep the simulator's first-hit labels. The report independently recomputes terminal success using the scoring sites, never passing them to the planner. Position error for the goal estimator is measured against the settled goal.
+
+[Calibration](calibration.json) · [Scoring sites for eight](targets8.json) · [Twelve](targets12.json) · [Sixteen](targets16.json) · [Code and weights lock](cameras.json)

@@ -18,3 +18,22 @@ Generate 100 fresh layouts per family with the [same generator](../../experiment
 * Keep Rim as a simpler comparison to see how much vertical storage contributes. Also test Shelf with the fitted affine response in place of GripJEPA. All other comparisons are descriptive. Include all four families, counts of temporary placements and how often an elevated one was used.
 
 [Registration](parking.json) · [Controller](../../experiments/packing/parking.py) · [Trial and replay](../../experiments/packing/parking_study.py)
+
+## Results
+
+**Shelf saved 986.61 commands per dense permutation** [828.23, 1,157.22] compared with Graph. Shelf passed all 100 strict checks. Graph passed 95. The full comparison covers 400 new starts. To pass, the gripper had to stay open and above 120 mm while every cube stayed within 10 mm of its own target for the last ten quiet commands.
+
+| Grasp routine and waiting place | Strict passes, all | Mean commands, all | Strict passes, permutations | Mean commands, permutations | Missed grasps, permutations |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GripJEPA with Graph | 395/400 | 3,441.88 | 95/100 | 3,854.00 | 810 |
+| GripJEPA with Rim | 400/400 | 3,168.81 | 100/100 | 2,882.01 | 0 |
+| GripJEPA with Shelf | 400/400 | 3,190.44 | 100/100 | 2,867.39 | 0 |
+| Affine with Shelf | 400/400 | 3,207.39 | 100/100 | 2,880.86 | 9 |
+
+Rim alone saved 971.99 commands [815.28, 1,142.46] on permutations. Adding vertical storage saved a further 14.62 [4.54, 23.79] there. Shelf used an elevated spot 202 times on 90 of the 100 permutations. The harder a cube is to retrieve, the more a poor temporary spot can cost.
+
+Across all four families, **Rim was fastest**, averaging 21.62 commands fewer than Shelf [13.00, 30.31]. Both passed every trial. With Shelf fixed, the neural response saved 16.96 [6.13, 28.24] over affine feedback. Most of the gain in dense scenes comes from the choice of waiting place. This test uses the earlier specialized controller with explicit state and custom layouts. It cannot establish accuracy in a real grasp.
+
+All 1,600 action streams were replayed independently, including all five timeouts. These results were reproduced from the public download.
+
+[Trial records](parking.csv) · [Paired statistics and replay hashes](parking_results.json) · [Commands and trace data](../artifacts/packing-parking.json) · [Reproduction](../../docs/packing.md#temporary-placements)

@@ -177,3 +177,70 @@ python -m experiments.packing.recovery_report
 ```
 
 For physics replay, check out the pinned W0 source as above. Use `python -m experiments.packing.recovery replay --workers 4`. For a fresh policy execution omit `packing-recovery` in a separate checkout and run `python -m experiments.packing.recovery run --workers 4` before replay. The first 200 actions come from the original Joint trial. The intervention archive records every subsequent action, the new initial state, the selected cube and its distance to the scoring goal after every command.
+
+## Temporary placements
+
+For the [new 32-object study](../benchmarks/packing/parking.md#results), the following audit uses the trial archive and the original code. To run new simulations use the physics environment and `multi-models` without the trials. Execute `python -m experiments.packing.parking_study run --workers 4` and then `python -m experiments.packing.parking_study replay --workers 4` before the report.
+
+```bash
+python tools/artifacts.py fetch packing-parking
+python -m experiments.packing.parking_report
+```
+
+## Camera inputs
+
+Use the packing environment for [the visual comparison](../benchmarks/packing/cameras.md). To check eight cubes, fetch the archive below. It includes three conditions and the report compares them against the numerical baselines in the repository. Each `frames/taskT/000.png` is a goal. Later images hold all subsequent scans from the first episode on task T, group 42, with four 448 × 448 views stacked vertically.
+
+```bash
+python tools/artifacts.py fetch packing-cameras-8
+python -m experiments.packing.visual_report 8
+```
+
+The report matches the initial state, settled goal and camera views across conditions. It also checks physical scoring sites and sample image estimates. The [calibration script](../experiments/packing/camera_calibration.py) uses only the development stream. To regenerate the original frames from the stored actions, use the pinned upstream environments, NVIDIA EGL and the documented renderer versions. Exact pixel hashes can vary across graphics implementations. `visual_study replay` renders and checks each frame. Use the Python example below to save the frames as separate RGB strips for any recorded trial.
+
+```bash
+python -m experiments.packing.camera_calibration
+python -m experiments.packing.score_sites 8 12 16 --workers 3
+python -m experiments.packing.visual_study replay --sizes 8 --workers 4
+python tools/artifacts.py fetch multimodal-motor
+python -m experiments.packing.visual_study proposals --sizes 8 --workers 4
+```
+
+```python
+from pathlib import Path
+import cv2
+import numpy as np
+from experiments.packing import visual_study as v
+
+key = "pictures", 8, 2024, 2
+i = 3
+env, cam = v.fixture(key[1])
+out = Path("artifacts/frames")
+out.mkdir(parents=True, exist_ok=False)
+tape = v.unpack(v.read(key))[i]
+def save():
+    x = cam()
+    index = len(list(out.glob("*.png")))
+    assert cv2.imwrite(str(out / f"{index:03}.png"), np.vstack(x)[:, :, ::-1])
+    return x
+
+try:
+    replay = v.episode(env, save, *key, i, tape)
+    for k in replay:
+        np.testing.assert_array_equal(replay[k], tape[k])
+finally:
+    cam.close()
+    env.close()
+```
+
+The first saved frame always shows the settled target. This records all four views before the two-view mask. The Coordinates run discards the target image. For fresh actions use a clean checkout with `multimodal-motor` and no camera archive. Run `python -m experiments.packing.visual_study run --sizes 8 --workers 4`, then replay, reconstruct and check the report as above.
+
+## Timing the state planner
+
+In the packing environment, check the [summaries](../benchmarks/packing/kinetic.md#eight-action-planner-latency) and measure on your CPU with the recorded state inputs. Use a new output path for each run.
+
+```bash
+python tools/artifacts.py fetch multimodal-motor packing-kinetic-8 packing-kinetic-16
+python -m experiments.packing.planner_latency
+python -m experiments.packing.planner_latency --measure local-times.json
+```

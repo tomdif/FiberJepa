@@ -86,3 +86,14 @@ The three shared controllers all completed 400/400 starts at this size. Every co
 All 3,907,276 commands were replayed through the simulator. All proposals, including unused suffixes, were separately reconstructed on 750 episodes. On [400 of the eight-cube starts](recovery.md#results), moving a placed cube at command 200 tested the need for feedback. Both live methods restored every placement. Blindly replaying Joint's original actions restored none.
 
 [W0's published logs](https://github.com/Skalvv12/w0/tree/bc42ea1298456a30eeb7e9664aea786e4ac87869/results) give **348/400 at eight and 108/400 at sixteen**. This project uses W0's public twelve- and sixteen-cube environments, the same first-hit goal convention and the same deadlines. We cannot replay W0's policy or reconstruct its evaluation starts from those logs. Explicit object handling, the grasp routine, training sources and search differ. The local controls isolate the motor objective more closely than that comparison.
+
+## Eight-action planner latency
+
+| Cubes | Parameters in checkpoint | Calls | Median ms | p95 ms | Mean ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 8 | 5,244,250 | 704 | 3.608 | 4.087 | 3.614 |
+| 16 | 5,244,250 | 1,879 | 3.638 | 4.162 | 3.651 |
+
+These are **full planning calls** for one robot on one Apple M3 Max CPU thread, using PyTorch 2.8.0. Each call starts with the current numeric state and goal, runs the high-level logic and returns eight proposed commands plus forecasts. Timings exclude loading, simulation, image processing and execution. The network uses a subset of the checkpoint for this task. The observations come from all ten Joint episodes on task 3, group 42, after warming up with the first two episodes. Every call is included, even when the final commands are unused. Maximum absolute deviation from the original Linux proposals was under 0.000005 per action coordinate. Replaying logged inputs measures latency and numerical agreement at those inputs. A separate physics run would be needed to assess drift over an episode.
+
+[Every duration and input hash](planner_latency.json) · [Measurement script](../../experiments/packing/planner_latency.py) · [Measurement instructions](../../docs/packing.md#timing-the-state-planner)
