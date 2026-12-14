@@ -19,3 +19,20 @@ Test Joint, Numeric and Physical at motor seed 0. The controls use exactly the s
 **Primary measure** is commands saved by Joint relative to Numeric on the 320 full sixteen-cube rearrangements (tasks 2–5). Charge timeouts all 3,000 commands, show success counts alongside, use 20,000 paired resamples stratified by task and report a two-sided 95% percentile interval. Attribute a benefit only if command use drops with an interval excluding zero and the observed count of successes does not fall. This safeguard cannot establish identical underlying success probabilities. Report differences against Physical, the specialist and the linear controls as secondary comparisons. Use the same first-hit convention throughout. No score in this study tests release at rest.
 
 [Locked sources and weights](kinetic.json) · [Run and replay](../../experiments/packing/kinetic_study.py) · [Common network](../../fiberjepa/kinematics.py)
+
+## Two and four cubes
+
+The three new systems solved every start at these two sizes. The two smallest sizes already show a distinction between gaining from a learned response and gaining from the additional embedding objective. We changed nothing in the high-level planner. All 491,108 commands from the three new systems were replayed in the simulator. For 300 of these 2,400 episodes we additionally reconstructed every proposed action, including unused suffixes.
+
+| Cubes | Model | Successes | By half budget | Commands | Observations | Detected misses |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | Joint | 400 | 400 | 51,855 | 6,633 | 0 |
+| 2 | Numeric | 400 | 400 | 51,641 | 6,612 | 0 |
+| 2 | Physical | 400 | 400 | 51,864 | 6,629 | 0 |
+| 4 | Joint | 400 | 399 | 112,037 | 14,172 | 54 |
+| 4 | Numeric | 400 | 399 | 111,947 | 14,166 | 65 |
+| 4 | Physical | 400 | 400 | 111,764 | 14,142 | 48 |
+
+Against the earlier [GripJEPA controller](chunks.md), Joint saved 2.78 commands [2.45, 3.12] per start at two cubes and 3.21 [1.47, 4.60] at four. The hand-designed high-level rule was common to both. Against Numeric, Joint used **0.54 extra** [0.33, 0.75] at two cubes and 0.23 extra [−1.02, 1.32] at four. The second result is inconclusive. Neither difference against Physical excluded zero.
+
+[Two cubes](kinetic2.json) · [Trials](kinetic2.csv) · [Data](../artifacts/packing-kinetic-2.json) · [Four cubes](kinetic4.json) · [Trials](kinetic4.csv) · [Data](../artifacts/packing-kinetic-4.json) · [Weights](../artifacts/multimodal-motor.json)

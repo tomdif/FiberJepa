@@ -1,5 +1,7 @@
 # Can the same model learn the response of seven different systems?
 
+[Run two matched interventions](trajectory.md) · [Download the complete 5.24M-parameter system](../artifacts/multimodal-motor.json) · [Single-cube to many-cube control](../packing/kinetic.md)
+
 A command does two things. It causes a relatively predictable immediate motion and changes how the next command will act. For example, the same hand motion can mean something very different after contact. We want both effects back in our [thirteen-source predictor](integration.md) when it has to run for eight commands between measurements.
 
 ## Design
