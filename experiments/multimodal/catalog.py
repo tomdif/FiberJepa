@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 
-from . import audit, freeze, parallel_check, protocol, tables
+from . import audit, freeze, parallel_check, protocol, stability, tables
 from .robot_data import ensure
 
 # Only completed studies belong here. A fit can be registered before reporting.
@@ -125,6 +125,8 @@ def study(which, index):
         tables.setfile(
             tables.FOLDER / (which + "_seeds.json"), dict(names=names, metrics=values), False
         )
+    if which in stability.GROUPS:
+        stability.check(which)
     return len(fits)
 
 

@@ -10,6 +10,20 @@ The definition of the fiber depends on the experiment. The visual planner below 
 
 On [paired rooms](../benchmarks/multimodal/results.md) a separately trained mean-only model chose 746 correct programs in 1,024 spoken decisions. Preserving order raised that to 1,006. The room design requires different answers for identical command means. An ordinary time-ordered sequence also preserves the missing information. In the [matched comparison](../benchmarks/multimodal/order.md), ordinary chronological input solved 1,005 of the same decisions. The benefit of retaining order is clear. The best choice of coordinates depends on the measurement.
 
+### How this fits with other multimodal JEPAs
+
+Several research groups already train predictive models across modalities. Their supervision, datasets and evaluation targets differ.
+
+| Work | What it predicts or constrains |
+| --- | --- |
+| [VL-JEPA](https://arxiv.org/abs/2512.10942) | Predicts text representations from visual context and can decode those representations into language. |
+| [MJEPA](https://arxiv.org/abs/2606.25225) | Uses an audio-visual encoder with prediction both within and between modalities. |
+| [U-JEPA](https://arxiv.org/abs/2611.41048) | Uses an exponential moving average teacher and pair-specific targets to align image and text without negative examples. |
+| [LeJEPA](https://arxiv.org/abs/2511.08544) | Constrains the distribution of embeddings through random projections. A [Fiber training experiment](../benchmarks/multimodal/sphere.md) adapts that idea to unit-length vectors. |
+| [Fiber-JEPA Multimodal](../benchmarks/multimodal/README.md) | Asks for a sensor and a time, optionally with a proposed sequence of commands or a goal. It predicts an embedding and can estimate numeric measurements. |
+
+What makes this version worth testing is the combination. One can encode a word from a real recording, use it with the camera to score the effects of moving left or right, and use the very same predictor to estimate arm motion with stereo microphones. There are distinct input layers and explicit sensor conventions. Word and instruction pairings and physical measurements supervise the model. The released demonstration selects among supplied options. It has no free-form language generator. We have no matched performance comparison with the papers above.
+
 ## What stays fixed, and what can change?
 
 Consider 25 commands that each move a pusher in two directions. There are 50 numbers to choose. Specifying where the pusher should finish imposes two equations in a simple linear model. If both equations are independent, 48 directions of variation remain. These choices determine where and when the pusher touches the object.
