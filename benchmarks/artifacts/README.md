@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-282 ZIP archives contain **125,458 files** including **622 PyTorch checkpoints**. Downloading all of them takes 17,630.0 MB. The installed files occupy 24.10 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+283 ZIP archives contain **125,462 files** including **622 PyTorch checkpoints**. Downloading all of them takes 17,634.0 MB. The installed files occupy 24.11 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -162,6 +162,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [packing-2](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-2.zip) | 6.4 | 600 | Five controllers on 400 common 2-cube starts, all 2,000 action tapes, selections, proposed moves, terminal observations and replay digests. Add multi-models to run policies | [SHA-256](packing-2.json) |
 | [packing-4](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-4.zip) | 12.5 | 600 | Five controllers on 400 common 4-cube starts, all 2,000 action tapes, selections, proposed moves, terminal observations and replay digests. Add multi-models to run policies | [SHA-256](packing-4.json) |
 | [packing-8](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-8.zip) | 22.8 | 600 | Five controllers on 400 common 8-cube starts, all 2,000 action tapes, selections, proposed moves, terminal observations and replay digests. Add multi-models to run policies | [SHA-256](packing-8.json) |
+| [packing-ambiguity](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-ambiguity.zip) | 4.0 | 4 | Two color rules applied to identical contact observations in 1,536 games. Includes all votes, actions and scoring coordinates. Add packing-precontact, packing-sensors and packing-lights | [SHA-256](packing-ambiguity.json) |
 | [packing-cameras-12](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-cameras-12.zip) | 78.2 | 438 | Image goals for 12 cubes. All 1,200 runs, optical estimates, commands, image hashes, physics replays and sample RGB scans. Add multimodal-motor to run | [SHA-256](packing-cameras-12.json) |
 | [packing-cameras-16](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-cameras-16.zip) | 120.3 | 469 | Image goals for 16 cubes. All 1,200 runs, optical estimates, commands, image hashes, physics replays and sample RGB scans. Add multimodal-motor to run | [SHA-256](packing-cameras-16.json) |
 | [packing-cameras-8](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-cameras-8.zip) | 46.8 | 416 | Image goals for 8 cubes. All 1,200 runs, optical estimates, commands, image hashes, physics replays and sample RGB scans. Add multimodal-motor to run | [SHA-256](packing-cameras-8.json) |

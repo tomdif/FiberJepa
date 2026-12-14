@@ -53,6 +53,10 @@ Use the complete episodes 400–527. Give even episodes to A and the next odd ep
 Also test each sensor against independently specified numerical goals. Count correct absolute boards, wrist classification errors, action sets, shortest lengths and optimal first moves. Include a deliberately mismatched contact order. Compare Carry against First and Pair as secondary tests. A gain against Single need not mean new evidence improves over dead reckoning. All of these are offline tests. The procedures do not advance the physics or try to press a target button.
 
 [Optical fit](../../fiberjepa/switch_vision.py) · [Causal update](../../fiberjepa/event_history.py) · [Training checksums and alignment](sensors_fit.json) · [Held-out lock](sensors.json) · [Renderer](../../experiments/packing/event_frames.py) · [Test streams](../../experiments/packing/event_capture.py)
+## Follow-up experiments
+
+On [512 more games](precontact.md#results-on-512-more-games), securing evidence before the first press helped. A further [1,024 games](ambiguity.md#results-on-1024-further-games) tested color ambiguity and how often a policy can start before the entire plan is known. We also test the [arm in closed loop](press.md).
+
 ## Results
 
 **1,820 of 1,835 complete solutions were correct** from one rig's board to the other. Carry improved over a single snapshot in all 64 pairs of held-out games. Giving each pair equal weight, the gain was **39.14 percentage points** [36.99, 41.25]. The solution must take one entire board to the other with the minimum number of presses. Many wrong solutions would still start with a useful first move.

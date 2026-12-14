@@ -96,3 +96,37 @@ def test_degenerate_sensor_rejected():
         vision.pool(np.zeros((32, 12)), 3)
     with pytest.raises(ValueError, match="unsigned"):
         vision.color(np.zeros((3, 4, 3)))
+
+
+def test_color_and_uncertainty():
+    from fiberjepa import switch_readout as read
+
+    pixels = np.array([[203, 242, 255], [175, 20, 15], [40, 80, 130], [255, 255, 255]], np.uint8)
+    # A pale blue occluder can pass the two-color test.
+    assert vision.color(pixels).tolist() == [-1, 1, -1, 0]
+    assert read.primary(pixels).tolist() == [0, 1, -1, 0]
+    with pytest.raises(ValueError):
+        read.primary(pixels.astype(float))
+    a, aa = learn(11, [0, 2, 1])
+    b, bb = learn(40, [1, 2, 0])
+    perm = vision.correspondence(a.pose, b.pose)
+    np.testing.assert_array_equal(perm[aa], bb)
+    matrix = np.array(np.meshgrid(*([[-2, 0, 3]] * 3))).reshape(3, -1).T
+    x, y = matrix[:, None, :], matrix[None, :, :]
+    estimate, must, whole = read.common_actions(a, b, x, y, perm)
+    for i, u in enumerate(matrix):
+        for j, v in enumerate(matrix):
+            opts = []
+            for w in np.arange(8)[:, None] >> np.arange(3) & 1:
+                if (w[u != 0] != (u < 0)[u != 0]).any():
+                    continue
+                for q in np.arange(8)[:, None] >> np.arange(3) & 1:
+                    if (q[v != 0] != (v < 0)[v != 0]).any():
+                        continue
+                    opts.append(switches.parity(w, a.inverse) ^ switches.parity(q, b.inverse)[perm])
+            answers = np.unique(opts, axis=0)
+            assert whole[i, j] == (len(answers) == 1)
+            np.testing.assert_array_equal(must[i, j], answers.all(0))
+            assert (estimate[i, j] == answers).all(1).any()
+    with pytest.raises(ValueError):
+        read.uncertainty(a, np.array([1, np.inf, 1]))
