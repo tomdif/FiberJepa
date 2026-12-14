@@ -66,7 +66,7 @@ On SoundAct the same weights predict an arm position 1.6 seconds ahead. For the 
 
 Muting increased error by **0.86 cm** [0.75, 0.96]. The shifted signal can include future sound and serves only as a mismatch check. On the nearly stationary first five origins, repeating the current position was better at **0.28 cm** versus **1.05 cm**. These recordings do not establish that a microphone will help on a different machine.
 
-An [optional consistency check](agreement.md#results) uses the same predictor to compare the camera, microphones and arm measurements. On shifted sound, rejecting suspect audio reduced error from 6.36 to 4.67 cm. Intact sound changed from 3.58 to 3.59 cm. This check adds 5,633 fitted parameters. Its high false-alarm rate on DROID limits its use across sensors.
+An [optional consistency check](agreement.md#results) uses the same predictor to compare the camera, microphones and arm measurements. On shifted sound, rejecting suspect audio reduced error from 6.36 to 4.67 cm. Intact sound changed from 3.58 to 3.59 cm. This check adds 5,633 fitted parameters. Its high false-alarm rate on DROID limits its use across sensors. A [larger shared readout](relations.md#results) improved the nine-source mean from 67.51% to 84.23%, yet scored just 34.03% on additional clips from DROID scenes outside training.
 
 ## Where do simpler motion predictors win?
 

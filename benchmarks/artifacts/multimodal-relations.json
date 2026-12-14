@@ -1,0 +1,774 @@
+{
+  "title": "Sensor agreement using roles, predictions and numeric history. Four readouts and traces, comparisons on the original nine sources, and matched scores for five checks on additional disjoint DROID clips",
+  "tag": "research-v1",
+  "asset": "multimodal-relations.zip",
+  "sha256": "8a8183fcfef60f359befc723b296e992344530c392845ea23bd1296a76eb2297",
+  "bytes": 8790500,
+  "expanded_bytes": 10030803,
+  "files": {
+    "models/multimodal/relations11_history.pt": {
+      "sha256": "097b0bfb597f3a82f7843bba0cba09d1383946f34003c4abb7d0aa9bb73944fa",
+      "bytes": 150139,
+      "fit": {
+        "count": 35362
+      }
+    },
+    "models/multimodal/relations11_latent.pt": {
+      "sha256": "2d78c7c19e0285f6b2ec72cae6a29fed0f710027eaa57036a7053bc35d2bf792",
+      "bytes": 150117,
+      "fit": {
+        "count": 35362
+      }
+    },
+    "models/multimodal/relations11_roles.pt": {
+      "sha256": "878364e7f50879237fdefa0ddde6c9d9d596e599e2b0994081b9817e4d77c125",
+      "bytes": 150095,
+      "fit": {
+        "count": 35362
+      }
+    },
+    "models/multimodal/relations11_transfer.pt": {
+      "sha256": "3555214daa07f59e743e23623e15f3c102c6b8b42efcc87c49567479f8b958bf",
+      "bytes": 149777,
+      "fit": {
+        "count": 35362
+      }
+    },
+    "results/multimodal/relations/agree11_predictive/fresh_dev/droid.json": {
+      "sha256": "848e24c0032d23fc25194e41495565d22b917feb4692850c76b54996514c9fc2",
+      "bytes": 514
+    },
+    "results/multimodal/relations/agree11_predictive/fresh_dev/droid.npz": {
+      "sha256": "11eed0b4519f8204ad23b7d7c3877c5038b544e11c6ed26d05a354c76c0e30b1",
+      "bytes": 257118
+    },
+    "results/multimodal/relations/agree11_predictive/fresh_test/droid.json": {
+      "sha256": "cf812cbb13adf2ee967b7c19861a8e21db2bd24577ec85b2caba1ac99f02dfd2",
+      "bytes": 514
+    },
+    "results/multimodal/relations/agree11_predictive/fresh_test/droid.npz": {
+      "sha256": "93217f604a03e82581775c44847462e5423d6f8d5f1d700b0728af75c30519d0",
+      "bytes": 259883
+    },
+    "results/multimodal/relations/relations11_history/dev/cria.json": {
+      "sha256": "bf8702ef624efa7e795f11f81b62008440b23231bf492984c5573a6413d258f0",
+      "bytes": 528
+    },
+    "results/multimodal/relations/relations11_history/dev/cria.npz": {
+      "sha256": "aa81d99faa857dd3f3f7a757e1ecb0b3eed89db28f711e4bbf45f3ff8de0995f",
+      "bytes": 103576
+    },
+    "results/multimodal/relations/relations11_history/dev/cube.json": {
+      "sha256": "c1f6c94fe3b0dc13ea920c22e64ca80d9027e3367781819e0fb35d94ea0f4495",
+      "bytes": 526
+    },
+    "results/multimodal/relations/relations11_history/dev/cube.npz": {
+      "sha256": "a76e0113717daf01cab7c4fc78b980d279cb7194355d6da84e2b1538c0ae4e76",
+      "bytes": 23493
+    },
+    "results/multimodal/relations/relations11_history/dev/droid.json": {
+      "sha256": "be1f3e1d925d66bb3723eeacff8fdb447a7d233e58c78adcd83b0ccc6286dff1",
+      "bytes": 514
+    },
+    "results/multimodal/relations/relations11_history/dev/droid.npz": {
+      "sha256": "4d654f5e4bedffb5c4ae3d8aff294f5280c07473a782e89f1574300a05bf6996",
+      "bytes": 87603
+    },
+    "results/multimodal/relations/relations11_history/dev/libero.json": {
+      "sha256": "d06b73dfdc36234c912b3aed26e7b9f08a7478e485a2f49882cde31fb2d411d2",
+      "bytes": 538
+    },
+    "results/multimodal/relations/relations11_history/dev/libero.npz": {
+      "sha256": "896d2fe44998093b22458c30aab61d3aaf923c49b69dd9d7b2b834fd943f96b5",
+      "bytes": 88095
+    },
+    "results/multimodal/relations/relations11_history/dev/pusht.json": {
+      "sha256": "1cb9d1c44a6ff2294d1b968aa9aab6634912ee12e36bf1cc3f181efe322d8816",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_history/dev/pusht.npz": {
+      "sha256": "af7356789e163f4eaa9dc9258c04a780418c026e90890b79fe12ed9897c47cfa",
+      "bytes": 17292
+    },
+    "results/multimodal/relations/relations11_history/dev/reacher.json": {
+      "sha256": "75f19e441b68d51d4db725769e0aa3d9bfb79d5db60807f9093848d4767cf31b",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_history/dev/reacher.npz": {
+      "sha256": "9e87513c917588233c5bb30ae646ab3be19c82cd4d924c2817a0dcb2466a9790",
+      "bytes": 17215
+    },
+    "results/multimodal/relations/relations11_history/dev/shear.json": {
+      "sha256": "7eda2fc91ae397545677dfb350a1ca70eba2d57da4c884b19271a49880f72c0e",
+      "bytes": 518
+    },
+    "results/multimodal/relations/relations11_history/dev/shear.npz": {
+      "sha256": "33d4304e342a5963bf5a238b5674690da5e43c3ea08ea6d37e327cf1e358c4a0",
+      "bytes": 136730
+    },
+    "results/multimodal/relations/relations11_history/dev/soundact.json": {
+      "sha256": "378c71dc6e6721d28d299d9ea9829629be086bd96b810c139228e9c6b5eb5f96",
+      "bytes": 512
+    },
+    "results/multimodal/relations/relations11_history/dev/soundact.npz": {
+      "sha256": "8625cea605fa272208b87e1ec87f7e6846fda6ff65095c5e21cdda9ba03cca0a",
+      "bytes": 8808
+    },
+    "results/multimodal/relations/relations11_history/dev/soundact_same.json": {
+      "sha256": "baa28b47d206ddd8b13e0e5ae3c4e45fa0785800aae1bdec3e5111ecab7fa41e",
+      "bytes": 512
+    },
+    "results/multimodal/relations/relations11_history/dev/soundact_same.npz": {
+      "sha256": "4a3dca006da8513ee1929a38c07a65b62cad20a308a41d42c693a994f18fe49e",
+      "bytes": 8435
+    },
+    "results/multimodal/relations/relations11_history/dev/tworoom.json": {
+      "sha256": "170322afff2e305fe38a1cdc9769295b630dd3be2ac192403bbc205e27cf34d2",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_history/dev/tworoom.npz": {
+      "sha256": "c8abeb268de50850faf34365f1bc7520501ca4633a5a04e66c893d773c094152",
+      "bytes": 17289
+    },
+    "results/multimodal/relations/relations11_history/fresh_dev/droid.json": {
+      "sha256": "9b589650c51e61b022219d009698b74f51929135aa58fd0c97910f363a388296",
+      "bytes": 514
+    },
+    "results/multimodal/relations/relations11_history/fresh_dev/droid.npz": {
+      "sha256": "eab978bed56e7837546281d919782db4065238bcf072b5dc2bbea4d4b598cede",
+      "bytes": 259868
+    },
+    "results/multimodal/relations/relations11_history/fresh_test/droid.json": {
+      "sha256": "ca26dc52ac331c9c68f9e5071c3d0f15ef1a902b99580ca6004ccdfb49546415",
+      "bytes": 514
+    },
+    "results/multimodal/relations/relations11_history/fresh_test/droid.npz": {
+      "sha256": "ce970effc022c5494b765a34afe8a825be667983b0aade57cea7be217939e4a7",
+      "bytes": 262810
+    },
+    "results/multimodal/relations/relations11_history/test/cria.json": {
+      "sha256": "2d1c3278d151bd6350d664d5a326bda5025bdc78ec398c216a16a918c00d54d2",
+      "bytes": 528
+    },
+    "results/multimodal/relations/relations11_history/test/cria.npz": {
+      "sha256": "adfe854e857935bde69f0e00bb6cf4b4bace92a2f883fe83472f5da42385fcb3",
+      "bytes": 103651
+    },
+    "results/multimodal/relations/relations11_history/test/cube.json": {
+      "sha256": "1af093be6434f77cf4e76279b1989766d9e8b17fa83767e9928c1fec8d2f0a2b",
+      "bytes": 526
+    },
+    "results/multimodal/relations/relations11_history/test/cube.npz": {
+      "sha256": "954e3e7bb9d18958923f58cff9c2018e18ef1c2473f392494073118aa27857af",
+      "bytes": 23254
+    },
+    "results/multimodal/relations/relations11_history/test/droid.json": {
+      "sha256": "2c48d72b3afa7bf3d9fd54f49e3ddcd588a1bf7ebe9da2f4a3eb9367110732d5",
+      "bytes": 514
+    },
+    "results/multimodal/relations/relations11_history/test/droid.npz": {
+      "sha256": "c43a76e92d3edebdc4963df41807a1ec4b8c43b36520d6c7c9854cb6037fc935",
+      "bytes": 91826
+    },
+    "results/multimodal/relations/relations11_history/test/libero.json": {
+      "sha256": "8e314a971e0e720059ad61296aae8764cc7c446969f9adb93a35ca233b6be63c",
+      "bytes": 538
+    },
+    "results/multimodal/relations/relations11_history/test/libero.npz": {
+      "sha256": "c234f9889095f933b38d0b6602beeb1925f124d834cc2f9e59fe49e3be6796d9",
+      "bytes": 88116
+    },
+    "results/multimodal/relations/relations11_history/test/pusht.json": {
+      "sha256": "9e2852ec6ae7d7e869663b5e8185329d6f62a3e6b704a804196440be358cdd41",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_history/test/pusht.npz": {
+      "sha256": "59b2b4ebfad4d63f48e6d60e1c65d0e1f7ed0a5ee13698bd8a89b8250081fcd4",
+      "bytes": 17270
+    },
+    "results/multimodal/relations/relations11_history/test/reacher.json": {
+      "sha256": "838a261d7416072d1548096840be8ad28b8b947af395bb936f6c6ad8828088c1",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_history/test/reacher.npz": {
+      "sha256": "38be0b0703ceff5be0471299c7fcafb5a818cdd7c9284ab484d5896402c190c1",
+      "bytes": 17226
+    },
+    "results/multimodal/relations/relations11_history/test/shear.json": {
+      "sha256": "529a46bbe9ac17d9cf1f27b4b7acc50b0f185386f666b2079e654d78f8d038eb",
+      "bytes": 518
+    },
+    "results/multimodal/relations/relations11_history/test/shear.npz": {
+      "sha256": "e49950b9b3fe13fa2dbef1d6fddd759d3d987519f1845a7dff29ccd7bb2b1bfb",
+      "bytes": 273298
+    },
+    "results/multimodal/relations/relations11_history/test/soundact.json": {
+      "sha256": "3d0d757ee1e86027449c3e64c0782c3695397a118c949fd37e7c836c1df0d5a0",
+      "bytes": 512
+    },
+    "results/multimodal/relations/relations11_history/test/soundact.npz": {
+      "sha256": "c68efe28c0a8964a4d57408d5e8c0f04f99038bf0f502c3caef41359ddc979d3",
+      "bytes": 8806
+    },
+    "results/multimodal/relations/relations11_history/test/soundact_same.json": {
+      "sha256": "f88a74f3b09a141d3c3e5d0475cf04f11baf3c2ddf97739814a4072f7df4498f",
+      "bytes": 512
+    },
+    "results/multimodal/relations/relations11_history/test/soundact_same.npz": {
+      "sha256": "9f9e57bb3093dd8b10d36b11f0c0976f976dc23ef496e093c9d1793073232231",
+      "bytes": 8426
+    },
+    "results/multimodal/relations/relations11_history/test/tworoom.json": {
+      "sha256": "d69ffdea184acc5b7e93a2dd4ccf1c1183f2358685bd0abe9a780ce4c29b568b",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_history/test/tworoom.npz": {
+      "sha256": "7a05192998858160e3c7c310be2517939543a0b9be34182bf847a2b3098d00cd",
+      "bytes": 17243
+    },
+    "results/multimodal/relations/relations11_history/train.json": {
+      "sha256": "e4902df3352a7fc2b78f2604c182c736e63acdf361705caea67b120fa0e9508c",
+      "bytes": 546898
+    },
+    "results/multimodal/relations/relations11_latent/dev/cria.json": {
+      "sha256": "47445ca571a60403486ec68d21f4198130b86c3efc5dd750eb63a8b3984fd572",
+      "bytes": 528
+    },
+    "results/multimodal/relations/relations11_latent/dev/cria.npz": {
+      "sha256": "b1cd245bef5bea482b79bf4edfe3ef13f28790866990b6cda2c3f73b978daa14",
+      "bytes": 103423
+    },
+    "results/multimodal/relations/relations11_latent/dev/cube.json": {
+      "sha256": "7776d3b2337a849a339bac4bbc8fed61dcb1e3758432b2d1d538c4e92349f957",
+      "bytes": 526
+    },
+    "results/multimodal/relations/relations11_latent/dev/cube.npz": {
+      "sha256": "9484a4ce178de3282599adad48aa22815040f303fc618bb61ac1fe172eb394c2",
+      "bytes": 23316
+    },
+    "results/multimodal/relations/relations11_latent/dev/droid.json": {
+      "sha256": "693fafa108659ae180b02a1eb910d497e35dbf581814232cd4733abb97eddbb8",
+      "bytes": 514
+    },
+    "results/multimodal/relations/relations11_latent/dev/droid.npz": {
+      "sha256": "179c21b4650d4414fb35b411c199032136363e5f004a4bf3b00f36804621669c",
+      "bytes": 87135
+    },
+    "results/multimodal/relations/relations11_latent/dev/libero.json": {
+      "sha256": "f1ae436a500c6b522b56cee91b507419b966895077019a1f819f35bed02976d1",
+      "bytes": 538
+    },
+    "results/multimodal/relations/relations11_latent/dev/libero.npz": {
+      "sha256": "54521cebd1b989c1879584e7d2e1266ffacc5b687beb27c63e9400f2c52428bd",
+      "bytes": 89036
+    },
+    "results/multimodal/relations/relations11_latent/dev/pusht.json": {
+      "sha256": "09e5d35c579eb654019e1b26103538a5f45d2b70a7dc020fc1caebc0cf7f96ba",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_latent/dev/pusht.npz": {
+      "sha256": "a82475780ac1fa7facbdbeb1f405c0782a37e19a66bb207355f1af871bd7dcac",
+      "bytes": 17247
+    },
+    "results/multimodal/relations/relations11_latent/dev/reacher.json": {
+      "sha256": "5848bede524d1229c8aa88f05ec84e806dc85f67a7a6331c7c7d102cd67417d4",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_latent/dev/reacher.npz": {
+      "sha256": "2d9eda9329f4dd4389538c5a6d25ccc4df3163298be9ab3360bd9eef743f6c95",
+      "bytes": 17243
+    },
+    "results/multimodal/relations/relations11_latent/dev/shear.json": {
+      "sha256": "cb577b1fe8e194688af389c654f9d3724dfd77233c2bd88e6111465c3ad81bf0",
+      "bytes": 518
+    },
+    "results/multimodal/relations/relations11_latent/dev/shear.npz": {
+      "sha256": "6f9e6e778a392496d442a04d6b0016092063e0f2422795cf20be9ab026b78fa5",
+      "bytes": 135093
+    },
+    "results/multimodal/relations/relations11_latent/dev/soundact.json": {
+      "sha256": "08d26f9cf2a8f66c9c2201843a9f8389cb0d25c72981c278122d786a59b80755",
+      "bytes": 512
+    },
+    "results/multimodal/relations/relations11_latent/dev/soundact.npz": {
+      "sha256": "fe00176f5faebbe43c8ea4a54907cf43cb2d80b804fbade059cdf9a4afe8d16f",
+      "bytes": 8886
+    },
+    "results/multimodal/relations/relations11_latent/dev/soundact_same.json": {
+      "sha256": "d8172cc97b7efcae0bd912ac99b87381853462a31f6666b22e59b3f1fe76fee7",
+      "bytes": 512
+    },
+    "results/multimodal/relations/relations11_latent/dev/soundact_same.npz": {
+      "sha256": "0b688fa3f6f5e754cf176f8da8a95e6d290e3241f9150fedeb40f880bea64962",
+      "bytes": 8453
+    },
+    "results/multimodal/relations/relations11_latent/dev/tworoom.json": {
+      "sha256": "115a0ceabc36c14cbc1a93c7e1c5e5cddb888df94614690e8bd7c7e79da8f885",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_latent/dev/tworoom.npz": {
+      "sha256": "ff6fdadae844b9c6208a6cc12b322e5d9566d1eab0d7d40441786f26c6cea32f",
+      "bytes": 17103
+    },
+    "results/multimodal/relations/relations11_latent/fresh_dev/droid.json": {
+      "sha256": "06147467f0ca5adb20490d12413f6011563659898665040370081edfa7248753",
+      "bytes": 514
+    },
+    "results/multimodal/relations/relations11_latent/fresh_dev/droid.npz": {
+      "sha256": "1091f1303f975c9fdb9bc1ad45a179721241e35eeaa5697773f926d871fbf655",
+      "bytes": 258511
+    },
+    "results/multimodal/relations/relations11_latent/fresh_test/droid.json": {
+      "sha256": "d1ffe1c4f2d6d9434fad9859f92cd0150caa1e04455b6563445b769975babf83",
+      "bytes": 514
+    },
+    "results/multimodal/relations/relations11_latent/fresh_test/droid.npz": {
+      "sha256": "cfcd9e6e507e01e08f5c28d0a2f5db3e2a0fa16608c2e40564fe9704ccf532d3",
+      "bytes": 261350
+    },
+    "results/multimodal/relations/relations11_latent/test/cria.json": {
+      "sha256": "a1e5c01ce97347165fe7193b03d2c137eb3a6b49125c94dd37f6dc018bedea5d",
+      "bytes": 528
+    },
+    "results/multimodal/relations/relations11_latent/test/cria.npz": {
+      "sha256": "acda4229701e9bfd82c61fd10d4dd91623fb79e54c0ecf4b4d87542a0451f4e8",
+      "bytes": 103419
+    },
+    "results/multimodal/relations/relations11_latent/test/cube.json": {
+      "sha256": "2cd5dcaf6eb6cb0305fd01e6d5a7c3ceda17716f94b57fe3548a97185c6cdc5b",
+      "bytes": 526
+    },
+    "results/multimodal/relations/relations11_latent/test/cube.npz": {
+      "sha256": "6793297bca329a9a455e7bd7eea0d81e978b1b7bcbae81138e400b5a80e5f77c",
+      "bytes": 23125
+    },
+    "results/multimodal/relations/relations11_latent/test/droid.json": {
+      "sha256": "8d1ffafed2ce999c27d11d148ed5b66cdce2d87c1bf10262925c7bc9e976b950",
+      "bytes": 514
+    },
+    "results/multimodal/relations/relations11_latent/test/droid.npz": {
+      "sha256": "a3986c9792efeadb606ce4eaf349ea2883941fd240c25960f8d822a7883e0419",
+      "bytes": 91266
+    },
+    "results/multimodal/relations/relations11_latent/test/libero.json": {
+      "sha256": "6a3b286328e07116b83acba4448170d32edfc31d3a613956f560ee9d38e494ab",
+      "bytes": 538
+    },
+    "results/multimodal/relations/relations11_latent/test/libero.npz": {
+      "sha256": "dc3b0c28d949b745aaf3510bd648993b0097fedae2b41a0276f064982032c453",
+      "bytes": 89108
+    },
+    "results/multimodal/relations/relations11_latent/test/pusht.json": {
+      "sha256": "d778a6bbc924db510d7f7dd14fcebdb91b4cd813af9b4c7c059d0ea522429141",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_latent/test/pusht.npz": {
+      "sha256": "7994a5ebacb322f70824ede18773b48bc88e9389b8a8f31324f9c12c4e1439f4",
+      "bytes": 17230
+    },
+    "results/multimodal/relations/relations11_latent/test/reacher.json": {
+      "sha256": "232320949854c2cf0b507090e417a57bdfc482dd8b21c99af11cb022fe11ca75",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_latent/test/reacher.npz": {
+      "sha256": "c7bb53a465e2ababa64f030fc7979f89e4c856b49b05822ec4a7683ca0e0133e",
+      "bytes": 17222
+    },
+    "results/multimodal/relations/relations11_latent/test/shear.json": {
+      "sha256": "6f9286b00721c007592eb2d23c1a94dd84a93dca2af4e88a75e9b3f76fbde4c1",
+      "bytes": 518
+    },
+    "results/multimodal/relations/relations11_latent/test/shear.npz": {
+      "sha256": "4573a9fcf75090fa10c4f77fe7f93131969cfd4452f67ac42e0433bb18ea46f6",
+      "bytes": 270242
+    },
+    "results/multimodal/relations/relations11_latent/test/soundact.json": {
+      "sha256": "a0ab6db19f89b568b1bfbbf9f8ed93e9c3ec7477e48f0be6b0b98e78df86296b",
+      "bytes": 512
+    },
+    "results/multimodal/relations/relations11_latent/test/soundact.npz": {
+      "sha256": "43cb6711c8b83762515883d0c05daa20fc3667c57d84c1084434c3c21200ec50",
+      "bytes": 8856
+    },
+    "results/multimodal/relations/relations11_latent/test/soundact_same.json": {
+      "sha256": "6b08525cdf0856bcf631af99203efe88b5cd5f35ab5b47ff536eed863ee4d404",
+      "bytes": 512
+    },
+    "results/multimodal/relations/relations11_latent/test/soundact_same.npz": {
+      "sha256": "01e8a22ea96dba986830725def9af3d25362dd1b5b8306ef3b3aed5653fd9464",
+      "bytes": 8440
+    },
+    "results/multimodal/relations/relations11_latent/test/tworoom.json": {
+      "sha256": "01a6e62da02d152c4970078a6ae84d5612eba4c9561bd03dcf72bf029e074eb4",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_latent/test/tworoom.npz": {
+      "sha256": "b415c22fe5e890832d6c53900a54ad190e4b9208a896b27629c3dbb05d37717b",
+      "bytes": 17046
+    },
+    "results/multimodal/relations/relations11_latent/train.json": {
+      "sha256": "4a87d7f84f5033e20b340c5c5fc7b2b0e337aa6f3535708fa05cf057a0a4337e",
+      "bytes": 545352
+    },
+    "results/multimodal/relations/relations11_roles/dev/cria.json": {
+      "sha256": "3d033befc6035af237ed677324f41728ff292af352946fe3f1b3ca82a902529f",
+      "bytes": 528
+    },
+    "results/multimodal/relations/relations11_roles/dev/cria.npz": {
+      "sha256": "a5fdf8d5f1533568bab13bb327519cb34fef5638e1655666749c175f4a93fd59",
+      "bytes": 103194
+    },
+    "results/multimodal/relations/relations11_roles/dev/cube.json": {
+      "sha256": "f9e308819666b3eeda7ae646456dc05a26266093b0b10b44a3bd8e4b0e7f2bb5",
+      "bytes": 526
+    },
+    "results/multimodal/relations/relations11_roles/dev/cube.npz": {
+      "sha256": "d639577a594d9adc568bde11ce961c66e0d048794c514539b3f428298a2db321",
+      "bytes": 23333
+    },
+    "results/multimodal/relations/relations11_roles/dev/droid.json": {
+      "sha256": "fff480120c42dd323bb61d97c220318aea861bc7aad39f9cc92a0cddfae110a9",
+      "bytes": 514
+    },
+    "results/multimodal/relations/relations11_roles/dev/droid.npz": {
+      "sha256": "8fa9bbf59d885b0105945bbf832c2b6513e03b2c9def1de4913f6cf9e2270b92",
+      "bytes": 87275
+    },
+    "results/multimodal/relations/relations11_roles/dev/libero.json": {
+      "sha256": "58f1dad8715443f69cc664923d2abbadd9be78a5c21f56f8269dbf882cebedca",
+      "bytes": 538
+    },
+    "results/multimodal/relations/relations11_roles/dev/libero.npz": {
+      "sha256": "010ed05d2fa1f2ab30315f97138dc774b18e608dae7a1a0a7aa3cde02a186e04",
+      "bytes": 89523
+    },
+    "results/multimodal/relations/relations11_roles/dev/pusht.json": {
+      "sha256": "27937d48b74352ba5d9d3f25283beeb6e9e6ac7873513e9617191f2d99b7bc08",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_roles/dev/pusht.npz": {
+      "sha256": "2258ce06394d2c6ec185d82678c4fea8e43e10b30214b8b38ed6affbb9da93e7",
+      "bytes": 16960
+    },
+    "results/multimodal/relations/relations11_roles/dev/reacher.json": {
+      "sha256": "ca1a025455603eae7b3f2eaff807a7750d2955fe55a6f8a45493682e0c7323ad",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_roles/dev/reacher.npz": {
+      "sha256": "5c857b41bd1b5d5b90bab64edb5ae76e9188f96d61340a633cb784ef65fc8c0a",
+      "bytes": 16912
+    },
+    "results/multimodal/relations/relations11_roles/dev/shear.json": {
+      "sha256": "c0d6f0e2b3b2ed79b69eea538a66cef53adf0d8ceb60d25dc30ca7582b689f23",
+      "bytes": 518
+    },
+    "results/multimodal/relations/relations11_roles/dev/shear.npz": {
+      "sha256": "1b4fb9faf6da6c5e49c32bf96cc2d711c95408cdb767b6451532bf071eb8d0af",
+      "bytes": 129732
+    },
+    "results/multimodal/relations/relations11_roles/dev/soundact.json": {
+      "sha256": "1cfddff7f493c3a8f5a6d46a29b05bc4e6460f7fd5bbfdcab7e413aa043479d3",
+      "bytes": 512
+    },
+    "results/multimodal/relations/relations11_roles/dev/soundact.npz": {
+      "sha256": "d13924644ff986dd2587b5dd8cd1755e5dfdd5e9dd870675010c5eb77aa3b845",
+      "bytes": 8949
+    },
+    "results/multimodal/relations/relations11_roles/dev/soundact_same.json": {
+      "sha256": "1d588ec8073ef5e5774467255bf62c28df939293b180b7eec7593d86aaf33e2d",
+      "bytes": 512
+    },
+    "results/multimodal/relations/relations11_roles/dev/soundact_same.npz": {
+      "sha256": "29fcd0b74952573d1fe9e8f8810445bb7cdd457e78311c6713d056b1d4ef0673",
+      "bytes": 8456
+    },
+    "results/multimodal/relations/relations11_roles/dev/tworoom.json": {
+      "sha256": "bac25ff140487fb69fdf33b603e7573e776c3ba3a29a66833de7b396df38d64e",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_roles/dev/tworoom.npz": {
+      "sha256": "28da020f4d7e1cdb3d34569eeb0c546dc4d09e62636fea03296a95cbfce60701",
+      "bytes": 16913
+    },
+    "results/multimodal/relations/relations11_roles/fresh_dev/droid.json": {
+      "sha256": "1794b95304336566a9506dd0cab0b09e7b7543652259f5bd9804c9a5fd17d136",
+      "bytes": 514
+    },
+    "results/multimodal/relations/relations11_roles/fresh_dev/droid.npz": {
+      "sha256": "e71d0558cedeb115e0e9dc057fd7799abb38a98c3a11c5aeccf6d830eb01e809",
+      "bytes": 258811
+    },
+    "results/multimodal/relations/relations11_roles/fresh_test/droid.json": {
+      "sha256": "00f04433de55ff7a1547effa04bce0bd9f32b884e9425e312fb3da01f5cc5a08",
+      "bytes": 514
+    },
+    "results/multimodal/relations/relations11_roles/fresh_test/droid.npz": {
+      "sha256": "5a72c29424e754cd2d6607bd404687a2b142ebdd328f86d879a15f6e3abfcc00",
+      "bytes": 261830
+    },
+    "results/multimodal/relations/relations11_roles/test/cria.json": {
+      "sha256": "36894bddbac93f4a4430ade8552caabf1efeede9bf9d7943cc06035caec9cc41",
+      "bytes": 528
+    },
+    "results/multimodal/relations/relations11_roles/test/cria.npz": {
+      "sha256": "5a2b62f5e5a8f91bb4629906f4a6d81ebe575f8dbda28cc65c2312f22e7490b7",
+      "bytes": 103149
+    },
+    "results/multimodal/relations/relations11_roles/test/cube.json": {
+      "sha256": "0c4b8e9a3e5cfbf6bef7889d7414fe2a581fbace58bd038d877ed3a13f25d317",
+      "bytes": 526
+    },
+    "results/multimodal/relations/relations11_roles/test/cube.npz": {
+      "sha256": "f245e6ff58a3ec2c40e17bcad3f0980915e45254f7671d8eb5420765d307ae32",
+      "bytes": 23111
+    },
+    "results/multimodal/relations/relations11_roles/test/droid.json": {
+      "sha256": "8a4d2650508c93bf0ca8f0a0e32033ac60dea708653f71f25aa9509833cbc1ab",
+      "bytes": 514
+    },
+    "results/multimodal/relations/relations11_roles/test/droid.npz": {
+      "sha256": "e75aa00b6bd0d8c424d8f2c3a423981b53f1dd6c156f351ef182702e63cac442",
+      "bytes": 91372
+    },
+    "results/multimodal/relations/relations11_roles/test/libero.json": {
+      "sha256": "469873e07605881863d1b2b05e633eb2388aedf6a96e414bf3031c7e8c451ed1",
+      "bytes": 538
+    },
+    "results/multimodal/relations/relations11_roles/test/libero.npz": {
+      "sha256": "16df0afd3d0c960edf07ebd27bc2960a9d4b8effa81582cb54f13d8dcc7b90c6",
+      "bytes": 89514
+    },
+    "results/multimodal/relations/relations11_roles/test/pusht.json": {
+      "sha256": "2fb5151cd359211ffebb1ffe17c6e33f82a1dc36c1390e4fbeac4d6681169513",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_roles/test/pusht.npz": {
+      "sha256": "742b7af02188d24134b2a8e5609fab015befc8e08ad6ca8f1d8eaa022123bcea",
+      "bytes": 16974
+    },
+    "results/multimodal/relations/relations11_roles/test/reacher.json": {
+      "sha256": "e05ec6be45ccc7f3305936a1ca89acee3f7072a9cfbe2ece043390b28157566f",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_roles/test/reacher.npz": {
+      "sha256": "ecea90a28306cb13086fd31f2c54d177861743d11df3737982ce03dd48f078c7",
+      "bytes": 16916
+    },
+    "results/multimodal/relations/relations11_roles/test/shear.json": {
+      "sha256": "9ecf6d8a422bcd5445ee075367b7f51e4b22f9c5830c912f5288cb3d608eac24",
+      "bytes": 518
+    },
+    "results/multimodal/relations/relations11_roles/test/shear.npz": {
+      "sha256": "5c15f6a7c2a17ed537a640d07f2d8e4fc8dcb750a05ab05e0209f9d1f3522a3d",
+      "bytes": 259484
+    },
+    "results/multimodal/relations/relations11_roles/test/soundact.json": {
+      "sha256": "0178888ca678b3ba4dac6111fd25e3aea437fc9da538fe7b06f4ebad41ba2ce8",
+      "bytes": 512
+    },
+    "results/multimodal/relations/relations11_roles/test/soundact.npz": {
+      "sha256": "0a704af7c7cf589f7741bc934c0b7786045af9f067fcb4fc2d6bcfdda5a3a382",
+      "bytes": 8918
+    },
+    "results/multimodal/relations/relations11_roles/test/soundact_same.json": {
+      "sha256": "89fabcd60635e531c66392c844d92c31f3e10db69ffb20f83f6ec72b1a53f6bf",
+      "bytes": 512
+    },
+    "results/multimodal/relations/relations11_roles/test/soundact_same.npz": {
+      "sha256": "a79f272cb36fadff50e6006b98b5e861231c899ba01b3f5413e1962d4d810269",
+      "bytes": 8455
+    },
+    "results/multimodal/relations/relations11_roles/test/tworoom.json": {
+      "sha256": "f86bd3f84ef6fb72477c4d946c1b847b4c5eee8c60d113b515ec8c994d4c44dd",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_roles/test/tworoom.npz": {
+      "sha256": "eee997025dd57c56733efecc870ee0cfa95112ed280072e93da6e3edb495dcd3",
+      "bytes": 16808
+    },
+    "results/multimodal/relations/relations11_roles/train.json": {
+      "sha256": "117d4fefec5e40a2a8611f0b43df5b9b5b1e362d693bdeb62730f9d936d9a64a",
+      "bytes": 544722
+    },
+    "results/multimodal/relations/relations11_transfer/dev/cria.json": {
+      "sha256": "1acb239b64d17ceb1d0e1d665e3ae29e8d2e3eb6f5de3ccc9534788ceae5b3bf",
+      "bytes": 528
+    },
+    "results/multimodal/relations/relations11_transfer/dev/cria.npz": {
+      "sha256": "61c9658dd01966b5a99b08db6d30358c84271c30a55dd2dccc6b5f5b305860f1",
+      "bytes": 103254
+    },
+    "results/multimodal/relations/relations11_transfer/dev/cube.json": {
+      "sha256": "62f4b91779cf12c40890753a35724ea1769cad3ec2c8a3a56532d5cc5e145427",
+      "bytes": 526
+    },
+    "results/multimodal/relations/relations11_transfer/dev/cube.npz": {
+      "sha256": "2b292450484739f47be1ffa6f64e2661e718fc535bd551ebcf888706692da10f",
+      "bytes": 23532
+    },
+    "results/multimodal/relations/relations11_transfer/dev/droid.json": {
+      "sha256": "a348e313aeafa3da16026dbe2372f7432677520b7247a37159b350d05106f0c9",
+      "bytes": 514
+    },
+    "results/multimodal/relations/relations11_transfer/dev/droid.npz": {
+      "sha256": "4e3e0793dde5079a2234936d1fca4dc04e0142472a657e67a29e0c577444f806",
+      "bytes": 86868
+    },
+    "results/multimodal/relations/relations11_transfer/dev/libero.json": {
+      "sha256": "2a377cd0f784035aa0f717b814fa9806ad33843b232394be2c456d2cea159fca",
+      "bytes": 538
+    },
+    "results/multimodal/relations/relations11_transfer/dev/libero.npz": {
+      "sha256": "af1817a504a31c2f8ef50a4f3c4c47ffeb098a95de5d42e7dae973566eecdedc",
+      "bytes": 87913
+    },
+    "results/multimodal/relations/relations11_transfer/dev/pusht.json": {
+      "sha256": "b546f9280a0ebe2751beae7f0520f653b703d50d2f05d231dbf8f2a0d6b5fb64",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_transfer/dev/pusht.npz": {
+      "sha256": "6a2e68ebb7e1a9be3c003ab8cb9e7b3d50403966d54c4a6c7e4a68c36c3cff7a",
+      "bytes": 17309
+    },
+    "results/multimodal/relations/relations11_transfer/dev/reacher.json": {
+      "sha256": "359c3717a54be40e25401ef447ab7a304d839340e15bd99bd0d7f13c665fe266",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_transfer/dev/reacher.npz": {
+      "sha256": "235e9386a2b4fb80edb0f2c3b6911ca84920d3fc73c35e412a963ce04f55fa5e",
+      "bytes": 17156
+    },
+    "results/multimodal/relations/relations11_transfer/dev/shear.json": {
+      "sha256": "b865b9f9b6444ccf962347e895e804dd4e5ea8fe7af6c33e0c5c93250a47997d",
+      "bytes": 518
+    },
+    "results/multimodal/relations/relations11_transfer/dev/shear.npz": {
+      "sha256": "cf5823733f46e48bc400a23873aa8e1c78940b7dd912cb9f309b7f381732e375",
+      "bytes": 136695
+    },
+    "results/multimodal/relations/relations11_transfer/dev/soundact.json": {
+      "sha256": "e66577d121d66221dcb40d604c23fd54e40f56ec90826e799f7b184712d01ada",
+      "bytes": 512
+    },
+    "results/multimodal/relations/relations11_transfer/dev/soundact.npz": {
+      "sha256": "9cff3bf73d112fbd125f13ac39f2d6bc545122beccb5e4f18bb672ff6626a54e",
+      "bytes": 8775
+    },
+    "results/multimodal/relations/relations11_transfer/dev/soundact_same.json": {
+      "sha256": "7addea2a47b860286df52f64fe9c63864f17982b0d4a8a5adafd6959e725db94",
+      "bytes": 512
+    },
+    "results/multimodal/relations/relations11_transfer/dev/soundact_same.npz": {
+      "sha256": "eb44b9be2771f409064f5b99f632305e2c0072e84c1493a0091c9b32759eddd7",
+      "bytes": 8408
+    },
+    "results/multimodal/relations/relations11_transfer/dev/tworoom.json": {
+      "sha256": "ef284efa375f4ea0e58bb3c56e289b0d55c998bb43dc69341ba9b0ab075a5301",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_transfer/dev/tworoom.npz": {
+      "sha256": "f5adc49c91aaad98c64f3d9891d1c61005f3807b4605bdaa4035a42fbdfc15a5",
+      "bytes": 17312
+    },
+    "results/multimodal/relations/relations11_transfer/fresh_dev/droid.json": {
+      "sha256": "48c0bf78ae09d5e8c63ee82719fc7c7db11c890aa2a5d5809915c3ca5faf0d2f",
+      "bytes": 514
+    },
+    "results/multimodal/relations/relations11_transfer/fresh_dev/droid.npz": {
+      "sha256": "a723168d5604bbd8c893126c04507c533fc418c1a83bba06ff6a0c3c2df8f5b5",
+      "bytes": 258207
+    },
+    "results/multimodal/relations/relations11_transfer/fresh_test/droid.json": {
+      "sha256": "2c68fd8127af9f0e13e23258ae1b663367f1cf768618400119af7af03e64ec07",
+      "bytes": 514
+    },
+    "results/multimodal/relations/relations11_transfer/fresh_test/droid.npz": {
+      "sha256": "40c032e94b678a6732643810d80a3b1126ff02a001a3dd87d88c544f0f241ddc",
+      "bytes": 260869
+    },
+    "results/multimodal/relations/relations11_transfer/test/cria.json": {
+      "sha256": "8d389dd36db70bc18ccb69a7292e016460ce3b3d8f3e8d2456bc4d84c23726f1",
+      "bytes": 528
+    },
+    "results/multimodal/relations/relations11_transfer/test/cria.npz": {
+      "sha256": "30e9dd608e5162afef344595caf44524f17f1502f02241aa5ac2519492ce37a7",
+      "bytes": 103337
+    },
+    "results/multimodal/relations/relations11_transfer/test/cube.json": {
+      "sha256": "f5b2bc60d6bef55fea57e589cb74454d35973e84cde4e32c6b3cd022d515febd",
+      "bytes": 526
+    },
+    "results/multimodal/relations/relations11_transfer/test/cube.npz": {
+      "sha256": "f4766a100b75774fa7f2b2cdf42c10e2418df773d8a3a062526da34a3399f4e2",
+      "bytes": 23297
+    },
+    "results/multimodal/relations/relations11_transfer/test/droid.json": {
+      "sha256": "a94e0316bcc8ccecc805e714ad40f53bd3be651c5b190ba98dbc510529421654",
+      "bytes": 514
+    },
+    "results/multimodal/relations/relations11_transfer/test/droid.npz": {
+      "sha256": "012f94c34d0bad727e2acdb75ba6ebbeab1bbf30081062287114307764e2c85c",
+      "bytes": 91337
+    },
+    "results/multimodal/relations/relations11_transfer/test/libero.json": {
+      "sha256": "34b2e75636b1c03afd64ea32ec7c47ccab2da878447311541fe0a37b7fc45a83",
+      "bytes": 538
+    },
+    "results/multimodal/relations/relations11_transfer/test/libero.npz": {
+      "sha256": "db6f475d99f1fe9dfb676e3aa1856da7833f1bae13f0667aae4ec08ce9a199f9",
+      "bytes": 87976
+    },
+    "results/multimodal/relations/relations11_transfer/test/pusht.json": {
+      "sha256": "e346bdaf02365e9cb21332a3274c844e38342f3bc00c6e45082087b18ab4e2bd",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_transfer/test/pusht.npz": {
+      "sha256": "1fd1324e8df56b6b4dd9774f4640b60f49ad28745a4bd9790571be976acad995",
+      "bytes": 17323
+    },
+    "results/multimodal/relations/relations11_transfer/test/reacher.json": {
+      "sha256": "90c3f4fd87f94c8f52e31dcf87e36303f23174f4e4363709ee76030716598fbf",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_transfer/test/reacher.npz": {
+      "sha256": "663e4dd1ceb4117f42bbaf033b9c2076b4f4e2236130f918fe7d6635ab874f38",
+      "bytes": 17171
+    },
+    "results/multimodal/relations/relations11_transfer/test/shear.json": {
+      "sha256": "820e38d6d57215a563fc54b9a3c98077e9c19abbae5a1da14c56792f032061cb",
+      "bytes": 518
+    },
+    "results/multimodal/relations/relations11_transfer/test/shear.npz": {
+      "sha256": "a29ad22b49886cd64ecb3ffc3dc50b9be1634035e86a431d2ec1b1d30c7e7412",
+      "bytes": 273397
+    },
+    "results/multimodal/relations/relations11_transfer/test/soundact.json": {
+      "sha256": "8ad12cdd78653a18d5f60a261479f44701c4fbf2006d0055f5b9ef4cae7dc220",
+      "bytes": 512
+    },
+    "results/multimodal/relations/relations11_transfer/test/soundact.npz": {
+      "sha256": "a1329b84f24ffd181b482a4903039f8945b57986f7ffe5462dad11c3d8ed56cf",
+      "bytes": 8733
+    },
+    "results/multimodal/relations/relations11_transfer/test/soundact_same.json": {
+      "sha256": "aa920089936ab5c1a169c03bdf33543c924732f6c1b17a0e54bfb923d32d7ba1",
+      "bytes": 512
+    },
+    "results/multimodal/relations/relations11_transfer/test/soundact_same.npz": {
+      "sha256": "9b37cb1bfddc2480ecae65bed6ead507967d9b2b02e02e54145ad7f581ebc31f",
+      "bytes": 8366
+    },
+    "results/multimodal/relations/relations11_transfer/test/tworoom.json": {
+      "sha256": "600348eafa34d541de2b3b36bb93e59dc2fb208bf17847f3b65f7be66215fc15",
+      "bytes": 513
+    },
+    "results/multimodal/relations/relations11_transfer/test/tworoom.npz": {
+      "sha256": "77956bf96c9d51a9f8c64d78e5fe3295c9dc77fd2dd6adbf0d816279564428cb",
+      "bytes": 17248
+    },
+    "results/multimodal/relations/relations11_transfer/train.json": {
+      "sha256": "34159645661888433e916031ca29ee282c79725ff31365748a15910ec507f43f",
+      "bytes": 545914
+    }
+  }
+}

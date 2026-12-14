@@ -1,5 +1,7 @@
 # Can the predictor tell which input disagrees?
 
+[Follow-up on 1,028 additional camera and motion clips](relations.md#results)
+
 A camera can be live while a microphone replays the wrong clip. Masking missing values does little when every packet is present. Can the same predictor spot a contradiction across sensors and identify where it came from?
 
 **Primary comparison** is the change in balanced identification accuracy across nine sources when using cross-modal predictions in addition to direct embedding similarities. Compare with a readout of equal size that has only the direct similarities. The model is the frozen eleven-source [Small checkpoint](model-card.md), including its original training on all nine sources. Earlier [microphone mismatches](results.md#which-sounds-help-predict-motion) motivated this follow-up. This study specifies a new scoring rule on familiar evaluation collections. Training of the readouts began before this document was published.

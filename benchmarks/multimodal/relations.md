@@ -52,3 +52,61 @@ python -m experiments.multimodal.relation_fit --split test
 python -m experiments.multimodal.relation_report --write
 python -m pytest -q tests/test_relations.py tests/test_predictor.py
 ```
+
+## Results
+
+The registered check gained **2.86 percentage points** [1.93, 3.79] on the new DROID test. The absolute score was only **51.18%**. Although the model kept more intact readings, it also became worse at naming the changed one. A positive difference here leaves the system too unreliable to filter its own inputs.
+
+[Plan before test](https://github.com/tomdif/FiberJepa/tree/da40623/benchmarks/multimodal/relations.md) · [Weight and training hashes](frozen/relations11.json) · [Test results by sensor and scene](scores/relations/test.json) · [Development](scores/relations/dev.json) · [All comparisons](scores/relations/scores.csv)
+
+| Check on 1,028 additional recordings | Balanced | Accept intact | Locate switched | Locate if told a switch occurred | Balanced, new scene |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Previous | 48.31% | 34.97% | 61.66% | 66.26% | 30.05% |
+| Roles | 51.06% | 41.71% | 60.41% | 65.72% | 33.88% |
+| Latent | 51.73% | 44.31% | 59.15% | 65.59% | 34.89% |
+| **History** | **51.18%** | **43.94%** | **58.41%** | **64.71%** | **34.03%** |
+| Transfer | 33.43% | 9.07% | 57.79% | 58.37% | 24.28% |
+
+The roles-only change, which includes the larger network and revised training, accounts for most of the gain on this camera test. The history fit scored +0.12 points [−0.53, +0.77] against roles and −0.56 [−1.35, +0.24] against latent. All four new readouts have 35,362 parameters. The original had 5,633. All use the same 4,436,016-parameter predictor.
+
+The history fit reached 54.36% in scenes seen in training. On 161 recipients from 137 other scenes, it kept just 22.98% of intact rows and scored 34.03% overall. The improvement over the original on this subset was +3.99 points [1.84, 6.27], from a low starting point. A camera change and a new environment remain difficult to distinguish. Even on the whole test, detection depended strongly on which sensor was replaced. The history readout found 80.23% of first-camera swaps, 45.55% of second-camera swaps and 49.44% of state swaps.
+
+### Rechecking earlier sources
+
+The larger improvements came on familiar sources that include multiple numeric inputs. The nine-source mean increased by 16.72 points [16.10, 17.31]. DROID remained the weakest case and SoundAct got worse. The transfer fit omits those two sources during **readout training**. Its strong mean is largely driven by the other seven. The gap between the original and the new DROID test shows why an average can be misleading.
+
+| Source | Previous | Roles | Latent | History | Transfer |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| PushT | 64.65 | 66.60 | 88.15 | 94.60 | 94.79 |
+| TwoRoom | 64.32 | 66.73 | 69.40 | 92.12 | 92.71 |
+| Reacher | 66.02 | 66.47 | 78.65 | 95.90 | 97.07 |
+| Cube | 61.91 | 62.11 | 61.67 | 66.80 | 70.07 |
+| LIBERO | 86.59 | 86.95 | 90.12 | 91.22 | 92.61 |
+| DROID, original | 46.41 | 48.74 | 50.27 | 48.48 | 32.77 |
+| Sliding pad | 49.83 | 55.05 | 81.94 | 91.65 | 93.04 |
+| SoundAct | 93.62 | 89.06 | 90.23 | 91.41 | 89.58 |
+| CRIA | 74.24 | 76.29 | 84.64 | 85.89 | 86.62 |
+| **Mean, percent** | **67.51** | **68.67** | **77.23** | **84.23** | **83.25** |
+
+[Download all four readouts and numeric ledgers](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-relations.zip) · [File checksums](../artifacts/multimodal-relations.json)
+
+```bash
+python tools/artifacts.py fetch multimodal multimodal-agreement multimodal-relations
+python -m experiments.multimodal.relation_report
+```
+
+The [prediction API](predictor.md) accepts the optional check. Its scores concern artificial swaps with the training class balance. They are unsuitable as physical error probabilities. Attach it explicitly to the original eleven-source checkpoint.
+
+```python
+from fiberjepa import Predictor
+
+model = Predictor.from_checkpoint(
+    "models/multimodal/unified_s0.pt",
+    sha256="6af3e37e2c3aebc1c820ad62e8059b364dfa0ecdcd6911a87bef3e77e8ca4187",
+)
+model.load_agreement(
+    "models/multimodal/relations11_history.pt",
+    sha256="097b0bfb597f3a82f7843bba0cba09d1383946f34003c4abb7d0aa9bb73944fa",
+)
+# For an existing context with at least three visible signals, call model.agreement(history).
+```

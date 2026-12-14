@@ -118,3 +118,7 @@ python -m experiments.multimodal.search_check --host apple --out scratch/search
 # With the converted development recordings and the multimodal-concepts weights
 python -m experiments.multimodal.search_check --host rtx --model models/multimodal/partial4096.pt --out scratch/search
 ```
+
+## Check for conflicting observations
+
+You can attach an [optional consistency check](relations.md#results) to the eleven-source model with `load_agreement`. Then `model.agreement(history)` returns an intact score and one score per supplied input type in canonical order. Provide at least three visible input streams per example. The scores are advisory and do not affect the other methods. The check produces frequent false alarms in unfamiliar rooms.
