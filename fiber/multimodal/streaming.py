@@ -7,7 +7,7 @@ import math
 import torch
 from torch.nn import functional as F
 
-from . import response
+from . import response, temporal
 from .signals import CHANNELS, STREAMS, Memory, parse
 
 
@@ -59,6 +59,7 @@ def read_chunks(encoder, chunks):
     stream = None
     previous = {}
     history = {} if encoder.keep_history else None
+    history64 = {} if encoder.temporal is not None else None
     device = encoder.prior.device
     block = encoder.read
     for inputs in chunks:
@@ -80,6 +81,7 @@ def read_chunks(encoder, chunks):
                 raise ValueError("All chunks must have the same batch size and device")
             data = parse(name, signal)
             response.append(history, name, data)
+            temporal.append(history64, name, data)
             stream.add(*encoder.sensors(name, data, previous.get(name)))
             if name in ("state", "touch"):
                 if encoder.sensors.rates is not None:
@@ -94,6 +96,8 @@ def read_chunks(encoder, chunks):
         raise ValueError("Empty observation history")
     slots = slots + block.scale * stream.result()
     slots = slots + block.scale * block.ff(slots)
+    if encoder.temporal is not None:
+        slots = encoder.temporal(slots, history64)
     for layer in encoder.trunk:
         slots = layer(slots)
     return Memory(encoder.finish(slots), anchors, visible, response.taps(history, anchors))

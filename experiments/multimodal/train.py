@@ -136,6 +136,7 @@ def fit(a):
         motion=a.motion,
         stereo="soundact" in a.domains,
         response=a.response,
+        temporal=a.temporal,
         aggregate=a.aggregate_only,
         coordinates=a.coordinates,
     )
@@ -328,6 +329,9 @@ def parser():
         help="Use rates, ordered area, paired effects and direction cues",
     )
     p.add_argument("--response", action="store_true", help="Learn a shared finite impulse response")
+    p.add_argument(
+        "--temporal", action="store_true", help="Summarize numeric motion over up to 64 timestamps"
+    )
     p.add_argument(
         "--explore", action="store_true", help="Add matched random TwoRoom interventions"
     )
