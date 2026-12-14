@@ -4,7 +4,7 @@ Say “right”. Now ask the model to turn that instruction 90° clockwise. On a
 
 **Yes, for four known direction words in a particular simulation.** Editing three coordinates of a spoken command gave 96.88% success on additional quarter-turn decisions. A simpler lookup did better (98.28%). In a room with 16 choices, the hidden edit got just 26.51% of the in-between directions. These experiments locate a useful control in one model and show its limits.
 
-[Fresh inputs and exact comparisons](compass-transfer.md#results) · [Code for the edit](../../fiberjepa/compass.py) · [Individual scores](scores/geometry) · [Rebuild the results](#reproduction)
+[Continuous directions from one shared readout](harmonics.md#results) · [Fresh inputs and exact comparisons](compass-transfer.md#results) · [Code for the edit](../../fiberjepa/compass.py) · [Individual scores](scores/geometry) · [Rebuild the results](#reproduction)
 
 ## A position, a direction and an extra sign
 
@@ -28,7 +28,9 @@ The four centered vectors for any four points have rank at most three because th
 | What if we keep only the part of motor variation also found in writing? | The same swap now reached the opposite goal 1,516 times. A target word was supplied. | [Overlap and PushT](overlap.md#results) |
 | Can the model turn with no replacement word? | The two-coordinate rotation alone gave 62.03% on quarter turns. | [Signed turns](turn.md#results) |
 | Does changing the third coordinate matter? | With the inferred diagonals, 64.49% became 96.03% on those same rooms. | [Discovery](parity.md#results) |
-| Does the change hold up on other recordings? | 64.54% became 96.88% on 368 additional recordings. Lookup was stronger. Interpolating the sign for finer angles was ineffective. | [Replication](compass-transfer.md#results) |
+| Does the change replicate on other recordings? | 64.54% became 96.88% on 368 additional recordings. Lookup was stronger. Interpolating the sign for finer angles was ineffective. | [Replication](compass-transfer.md#results) |
+
+A [follow-up](harmonics.md#results) calibrated one linear map on written commands and motor programs. Reading its first two outputs reached 98.35% for writing and 98.28% for motor inputs between named directions, but only 69.68% for human speech. The additional second pair did not pass its primary test.
 
 The three runs use the same trials, with a separate 4,436,016-parameter [twelve-source model](continuation.md) per seed. These are averages of per-run outcomes, never a vote among networks. Every fit uses the same observation encoder and predictor for all modalities. There are sensor-specific input layers. [Weak language supervision](../../experiments/multimodal/intent.py) labeled the dominant direction of displacement during training and the speech task paired real words with their spellings. Predicted unit embeddings have 128 coordinates. The steering operation is **earlier**, at the output of the 192-dimensional decoder before its heads.
 

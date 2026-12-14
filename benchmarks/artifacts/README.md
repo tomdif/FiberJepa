@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-223 ZIP archives contain **106,561 files** including **459 PyTorch checkpoints**. Downloading all of them takes 13,111.6 MB. The installed files occupy 19.07 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+224 ZIP archives contain **106,575 files** including **459 PyTorch checkpoints**. Downloading all of them takes 13,121.6 MB. The installed files occupy 19.08 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -81,6 +81,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [multimodal-goals](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-goals.zip) | 6.9 | 432 | Closed-loop test and continuation controls. Six policies on four simulators, every command, start, hit time and independent replay receipt, excluding the separate development pilot | [SHA-256](multimodal-goals.json) |
 | [multimodal-grabo](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-grabo.zip) | 0.4 | 42 | External speech commands. Matched confusion counts on Dutch development speakers, Dutch test speakers and one English speaker. No audio or speech embeddings | [SHA-256](multimodal-grabo.json) |
 | [multimodal-grounding](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-grounding.zip) | 53.6 | 20 | Three joint learning pilots on BridgeData and all twelve preceding sources. Weights, traces, individual held-out development queries, language and state prediction controls. Add multimodal-concepts for the common intermediate parent | [SHA-256](multimodal-grounding.json) |
+| [multimodal-harmonic](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-harmonic.zip) | 10.0 | 14 | Continuous direction probe for language and oblique actions. Weights, calibration states, all 153 anonymous recording positions, simulator results and candidate forecasts. Add multimodal-compass-transfer and its dependencies | [SHA-256](multimodal-harmonic.json) |
 | [multimodal-interventions](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-interventions.zip) | 118.4 | 225 | Five development fits. Matched action-order interventions, optimizer changes, a larger model and initial phone motion controls | [SHA-256](multimodal-interventions.json) |
 | [multimodal-limits](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-limits.zip) | 55.9 | 248 | Two full training controls with larger global gradient limits. All parameters, training traces, test predictions and transfer controls | [SHA-256](multimodal-limits.json) |
 | [multimodal-modifier-exposure](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-modifier-exposure.zip) | 5.1 | 18 | Nine timing readouts that vary the number of recordings per directive, plus all optimizer traces and phrase decisions. Add multimodal-modifiers and multimodal-twelve for reference runs and labels | [SHA-256](multimodal-modifier-exposure.json) |

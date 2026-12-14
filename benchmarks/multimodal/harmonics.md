@@ -31,3 +31,36 @@ A requested turn φ rotates p by φ and q by 2φ. This operation composes exactl
 - Compare using the two harmonics of each **candidate** in place of its physical forecast in open space. This is a test of matching goals to actions in the shared projected space without predicting an endpoint for scoring. A motor command's desired direction does not tell us whether a wall blocks it. Keep this diagnostic separate from the primary physical policy.
 
 The task supplies rotation angles directly and uses previously learned words. No training on conversational commands, prediction of real hardware outcomes or broad interpretability claim is involved.
+
+## Results
+
+[Every count and contrast](scores/geometry/harmonic.json) · [Operations](../../fiberjepa/harmonics.py) · [Fit](../../experiments/multimodal/harmonic_fit.py) · [Frozen coefficients and trials](../artifacts/multimodal-harmonic.json) · [Analysis](../../experiments/multimodal/harmonic_report.py)
+
+**The simpler first pair was better on the primary test.** The 153 recordings came from 77 speakers. The four words contributed 27 right, 32 left, 51 down and 43 up. Giving words equal weight yielded 70.53% for the first pair and 64.34% with both. The table uses the planned pooled rates, with three independent fits averaged after scoring.
+
+| Source and outcome | Both pairs | First pair | Rotate physical output | Nearest word | Known source |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Spoken, fine turns | 64.56% | **69.68%** | 49.40% | 97.77% | 99.47% |
+| Written, fine turns | 91.36% | **98.35%** | 55.28% | 99.47% | 99.47% |
+| Motor program, fine turns | 87.76% | **98.28%** | 97.64% | 0.02% | 99.73% |
+| Spoken, either door | 97.49% | **97.71%** | 96.13% | 99.35% | 100.00% |
+| Written, either door | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% |
+
+In the open-space test, “fine turns” means the 12 rotations other than multiples of 90°. The motor source is itself between the calibrated directions. Its rotated **target** can be cardinal. The spoken and written sources are cardinal. Nearest word has only four choices, so assigning an intermediate motor input to a word throws away its angle. Known source uses the original direction explicitly and is scored against the same imperfect candidate forecasts. The motor input already contains its own heading. The learned map's score on this input is a check on transfer through the decoder, not a substitute for commands given by users.
+
+The second pair changed speech success by **−5.12 points** (95% interval −9.80 to −0.38) compared with using the first alone. The respective numbers of successes were 969 vs 1,232, 1,357 vs 1,318 and 1,230 vs 1,288. Only one run improved. Both pairs together beat rotating the final displacement by 15.16 points (+7.10 to +23.38). The first alone gained 20.28 points (+12.44 to +28.21) over that same calculation. The earlier interpolation with the new median-distance score had 25.49% success. Reading relative to all four written anchors computed in the current scene reached 81.61%. The four-word lookup won for spoken directions.
+
+**The errors differ by sensor.** With just the first pair, spoken angles were wrong by 10.50° on average. The corresponding written and motor errors were 2.92° and 3.12°. The angle to the midpoint between the correct choice and its neighbor is only 11.25°. The second pair increased the average spoken error to 11.49°. An exactly composable transformation cannot recover information missing from its inputs.
+
+Using the entire four-dimensional vector directly for cosine matching to the candidate projections gave 73.67%, 91.81% and 83.86% for speech, writing and motor input respectively. The corresponding first-pair-only matches gave 67.19%, 94.54% and 95.72%. This secondary result separates two distinct uses of the second pair. It can help a particular comparison while hurting the tested direction formula. No camera-free navigation inference follows from a circle with unobstructed paths.
+
+The supervised probe adds 772 fitted coefficients to each 4,436,016-parameter model. The first two outputs alone require 386. The cue and motor prediction heads in the source checkpoint remain unchanged. No per-sensor readout is chosen during scoring.
+
+```bash
+# First fetch the direction archives in the geometry guide
+python tools/artifacts.py fetch multimodal-harmonic
+python -m experiments.multimodal.harmonic_report
+python -m pytest -q tests/test_harmonic_heading.py
+```
+
+See the [geometry guide](geometry.md#reproduction) for the earlier archives. The code checks the rotation law for arbitrary vectors, physical scaling, shuffled candidates, stalled paths, both signed orientations, and the supervised fit. The bootstrap intervals use recordings with both layouts and all turns together. They condition on these training runs. Some speakers contributed more than one recording.
