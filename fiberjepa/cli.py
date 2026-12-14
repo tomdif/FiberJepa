@@ -17,7 +17,7 @@ def main() -> None:
     plan.add_argument("--goal", required=True, type=Path)
     plan.add_argument("--current", required=True, type=Path)
     plan.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
-    from . import describe, forecast
+    from . import describe, forecast, steer
 
     predict = commands.add_parser(
         "predict", help="predict from local images, WAV, text and readings in JSON"
@@ -26,14 +26,18 @@ def main() -> None:
 
     caption = commands.add_parser("describe", help="rank sentences for an image, speech or both")
     describe.arguments(caption)
+    motion = commands.add_parser("steer", help="retime a predicted TwoRoom route in simulation")
+    steer.arguments(motion)
     args = parser.parse_args()
     if args.task == "demo":
         from .demo import experiment
 
         result = experiment(args.seed)
-    elif args.task in ("describe", "predict"):
+    elif args.task in ("describe", "predict", "steer"):
         try:
-            result = describe.run(args) if args.task == "describe" else forecast.run(args)
+            result = {"describe": describe, "predict": forecast, "steer": steer}[args.task].run(
+                args
+            )
         except (OSError, ValueError) as exc:
             parser.error(str(exc))
     else:
