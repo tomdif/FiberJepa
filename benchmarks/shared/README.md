@@ -1,5 +1,7 @@
 # Can one Fiber policy handle several different tasks?
 
+[Unified v2](outlines/README.md) reached 94.89% by move 25 on new goals with the standard T but only 3.19% on the two other bodies, at five commands per view.
+
 The [combined controller study](combined/README.md) includes 135,168 independently replayed attempts. With a view every five moves, it reached 81.87% by move 25 on new PushT cases, up 4.65 points. The [multimodal model](../multimodal/README.md) is a separate forecasting experiment.
 
 **[Unified](unified.md)** now solves **96.29%** of long PushT attempts and **100%** of FourRoom attempts in a [27,648-trial registered comparison](transfer/README.md). These results use 1,024 pushes and 512 opposite-quadrant routes with three training fits. Unified had a lower 75-command score than the short-cycle variant. See [the follow-up plan](deadlines/protocol.md) and [batch-one timings](../performance/README.md).

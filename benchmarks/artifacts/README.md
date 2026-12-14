@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-166 ZIP archives contain **98,184 files** including **335 PyTorch checkpoints**. Downloading all of them takes 10,119.2 MB. The installed files occupy 14.52 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+167 ZIP archives contain **98,676 files** including **335 PyTorch checkpoints**. Downloading all of them takes 10,342.2 MB. The installed files occupy 15.23 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -177,6 +177,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [unified-hindsight](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-hindsight.zip) | 81.4 | 6 | Six complete 3,588,993-parameter fits using either rebalanced demonstrations or additional simulated outcomes. Three original fits remain available in shared-proposals | [SHA-256](unified-hindsight.json) |
 | [unified-interval](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-interval.zip) | 7.7 | 84 | Development of ten-command observations on PushT and FourRoom. All 8,064 sequences across 12 candidates and two controls | [SHA-256](unified-interval.json) |
 | [unified-options](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-options.zip) | 108.5 | 144 | Every path in the first search on 256 practice starts for all three fits. All 492,288 command arrays, model scores, predicted outcomes and native simulator grades | [SHA-256](unified-options.json) |
+| [unified-outlines](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-outlines.zip) | 223.0 | 492 | All 159,744 trials with new shapes, paired camera poses and four other skills. Includes requested controls and physical replay receipts | [SHA-256](unified-outlines.json) |
 | [unified-placement](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-placement.zip) | 16.2 | 96 | Sixteen fixed scores on 384 practice tasks with three fits. Every command of all 18,432 trials | [SHA-256](unified-placement.json) |
 | [unified-public](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-public.zip) | 5.1 | 204 | The unified controller under two observation frequencies on three H-JEPA task panels and three public LeWM protocols on four tasks. All 8,700 action sequences and replay receipts | [SHA-256](unified-public.json) |
 | [unified-ranks](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-ranks.zip) | 18.1 | 240 | Predictions for all 492,288 fixed development paths under each of five contact training conditions, including first-choice ranks and terminal angle forecasts | [SHA-256](unified-ranks.json) |
