@@ -2,7 +2,7 @@
 
 **445 of 450 familiar attempts succeeded with the new timing rule and the reference decision schedule.** Keeping predicted fingertip paths in frame raised that count to 448. At a strict ten commands per image the corresponding figures were 445 and 447. The first timing rule got there sooner on average.
 
-[All first hits](public.csv) · [Counts, time curves and paired changes](public.json) · [3,600 action logs and replay receipts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-clock.zip) · [Checksums](../../artifacts/unified-clock.json) · [Analysis](../../../experiments/shared/turn_public_report.py)
+[Results at half and full deadlines with paired intervals](limits.md) · [All first hits](public.csv) · [Counts, time curves and paired changes](public.json) · [3,600 action logs and replay receipts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-clock.zip) · [Checksums](../../artifacts/unified-clock.json) · [Analysis](../../../experiments/shared/turn_public_report.py)
 
 ## Public repeats
 

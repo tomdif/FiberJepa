@@ -23,6 +23,12 @@ The example above holds the predicted endpoint fixed. Push-T Pro leaves the push
 
 We also tested what happens when another group supplies the plans. On [D-JEPA’s independent PushT choices](benchmarks/decision/README.md), a supervised Fiber selector picked **246 / 256** successful pushes against **223 / 256** for the released relational checkpoint. A direct predictor and a command-only selector both picked **245**. The result supports the selector in this setting. It leaves open whether our extra training target helps or whether the gain carries over to online control.
 
+## How does it compare on the same tasks?
+
+**[At the published deadlines](benchmarks/shared/turn_return/limits.md), Fiber-JEPA Unified solved 448 of 450 attempts, H-JEPA solved 288 and LeWM solved 163.** These local runs used the same public Cube, PushT and FourRoom goals, command limits and reference camera schedule. Each controller ran on 150 familiar starts three times. Fiber used revised timing and a cost for predicted motion out of frame. Training and compute differed.
+
+The choice of deadline changes the answer on Cube. By command 15, H-JEPA led 79–0. By command 30, Fiber led 150–82. [See both deadlines, uncertainty intervals and other timing choices](benchmarks/shared/turn_return/limits.md).
+
 ## One model across four tasks
 
 **[Fiber-JEPA Unified](benchmarks/shared/unified.md)** learns alternative approaches from demonstrations and routes around visible obstacles. On [new episodes](benchmarks/shared/transfer/README.md) it raised long PushT success from **71.19% to 96.29%** and FourRoom success from **32.42% to 100%** over Shared. The same 3.59M-parameter fit handles both. The study used 1,024 pushes and 512 routes, each repeated with three fits. At a fixed search size, learned proposals added **9.96 percentage points** on long pushes. The longer retry improved success by command 90 but hurt it at 75. A [second study](benchmarks/shared/deadlines/README.md) recorded **96.08%** on another 834 push episodes and **100%** on 856 additional room crossings.

@@ -4,6 +4,8 @@
 
 These are local research runs. A row is a particular evaluation contract. Repeated training seeds on one task are repeated measurements. Different observation rules, command limits and success tests make a pooled ranking misleading.
 
+**[Matched camera schedule on public tasks](shared/turn_return/limits.md)** · On 150 familiar Cube, PushT and FourRoom starts repeated three times, Unified with revised timing and a boundary cost solved 448/450, H-JEPA 288/450 and LeWM 163/450 by the published limits. H-JEPA led on Cube at half the limit. Training and compute differed.
+
 **[One controller on new episodes](shared/transfer/README.md)** · Unified solved 2,958 of 3,072 long pushes and 1,536 of 1,536 FourRoom attempts. These are three training fits evaluated on the same 1,536 cases. [Method](shared/unified.md) · [All commands](https://github.com/tomdif/FiberJepa/releases/download/research-v1/shared-transfer.zip).
 
 <!-- size-latency:start -->
