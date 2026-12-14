@@ -42,3 +42,17 @@ Use the seed and parent in the table for repeats. The other mode arguments are `
 Score the [full caption galleries](spoken.md) and the [previous test and transfer partitions](protocol.md) without changing the eleven-source primary. Keep the earlier and new results in separate columns. Report losses as well as gains. Use the first-stage checkpoint as the reference for retention. Compare with matched caption-only and sum updates. Compare bridge and full models on directed vision-to-speech and speech-to-vision retrieval. For mixed queries replace one observed sensor with a different recording from a different photograph, keeping the original answer. Analyze which input dominates. These are diagnostic mismatches.
 
 Photo recall accepts any one of the associated gallery rows when a photograph is the query. For text and audio as queries, use all 25,035 descriptions and also report the subset absent from training. A query containing both a photo and a description is scored against the exact normalized sentence. When scores tie at the cutoff, use the expected hit rate under a uniform ordering of the tie. No external fine-tuning or adaptation is permitted. The primary score for a modality direction is top-one recall. Preserve top-five and top-ten results. No aggregate across unrelated physical and semantic targets is planned.
+
+## Auditing the gallery
+
+The [grouping check](../../experiments/multimodal/spoken_keys.py) uses the independent source packs. It hashes the mapping from recordings to photographs and to distinct texts, and the overlap flags for text seen in training. The [published hashes](spoken_keys.json) cover both evaluation sets. No model scores enter these checks.
+
+The [analysis](../../experiments/multimodal/spoken_report.py) verifies each rank against the possible number of correct and incorrect candidates. For a random permutation it computes expected recall using the number of correct answers to that query. It preserves all captions for every sampled photograph when forming intervals. The same speaker can appear with many photos. The intervals do not measure variation over new speakers, training datasets or reruns.
+
+For paired changes in the number of inputs, keep the definition of a correct answer fixed. For example, compare a picture plus speech with speech alone when the target is the exact sentence. An image alone has a different set of acceptable answers. Record new sentences and previously seen sentences separately in addition to the full gallery. These subsets concern the queries and always use the full set of candidates.
+
+```bash
+# After conversion, verify membership independently of any trained model
+python -m experiments.multimodal.spoken_keys
+python -m pytest -q tests/test_multimodal_spoken_eval.py tests/test_multimodal_spoken_report.py
+```
