@@ -22,8 +22,8 @@ WEIGHTS = {"earlier": "models/shared/prior_0.pt", "combined": "models/hindsight/
 TITLES = {"earlier": "Unified", "combined": "Combined"}
 
 
-def variants(cuda):
-    return [(k, b) for b in ([False, True] if cuda else [False]) for k in WEIGHTS]
+def variants(cuda, methods=WEIGHTS):
+    return [(k, b) for b in ([False, True] if cuda else [False]) for k in methods]
 
 
 def models(device, interval):
@@ -75,7 +75,7 @@ def filename(task, interval, k, fast):
     return f"{task}_{interval}_{k}" + ("_graph" if fast else "") + ".json"
 
 
-def measure(device, tasks, dest, intervals):
+def measure(device, tasks, dest, intervals, *, build=models):
     import cv2
     import torch
 
@@ -90,7 +90,7 @@ def measure(device, tasks, dest, intervals):
     directory = Path(dest)
     directory.mkdir(parents=True, exist_ok=True)
     for interval in intervals:
-        engines = models(device, interval)
+        engines = build(device, interval)
         keys = list(engines)
         for task in tasks:
             arr, signature = load(task)
@@ -143,15 +143,20 @@ def measure(device, tasks, dest, intervals):
 
 def audited(hosts=tuple(DEVICES)):
     fits = read(ROOT / "shared/hindsight/fits.json")["weights"]
+    yield from audit_stream(hosts, WEIGHTS, TITLES, fits, DEST, "Image stream")
+
+
+def audit_stream(hosts, weights, titles, fits, directory, suite):
+    """Check the same protocol for both pairs of policies."""
     for host in hosts:
         device = DEVICES[host]
         cuda = host != "apple"
-        keys = variants(cuda)
+        keys = variants(cuda, weights)
         for interval in INTERVALS:
             for task, label in NAMES.items():
                 earlier = read(OUT / "shared/apple" / (task + "_unified.json"))
                 for k, acc in keys:
-                    path = DEST / host / filename(task, interval, k, acc)
+                    path = directory / host / filename(task, interval, k, acc)
                     data = read(path)
                     meta = data["policy"]
                     require(
@@ -175,7 +180,7 @@ def audited(hosts=tuple(DEVICES)):
                         "Timing conditions",
                     )
                     require(
-                        meta["ckpt"] == fits[WEIGHTS[k]]["ckpt"]
+                        meta["ckpt"] == fits[weights[k]]["ckpt"]
                         and meta["seed"] == 0
                         and meta["parameters"] == 3588993
                         and meta["forecasts"] == 641
@@ -194,13 +199,13 @@ def audited(hosts=tuple(DEVICES)):
                         ),
                         "Missing calls",
                     )
-                    model = TITLES[k] + (" graph" if acc else "")
+                    model = titles[k] + (" graph" if acc else "")
                     for later in (False, True):
                         block = [[q[0]] if not later else q[1:] for q in runs]
                         ns = np.array([[row["ns"] for row in q] for q in block])
                         stage = "Later" if later else "First"
                         yield measured(
-                            suite="Image stream",
+                            suite=suite,
                             task=label,
                             model=model,
                             device=device,
@@ -225,6 +230,10 @@ def section(rows):
         "[Timing code](../../experiments/performance/combined.py) · [Reproduction](combined/README.md) · [All calls and parameter counts](calls.csv)",
         "",
     ]
+    return timing_table(table, output)
+
+
+def timing_table(table, output):
     for device in DEVICES.values():
         output.extend(
             [

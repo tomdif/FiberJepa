@@ -244,14 +244,14 @@ def section(rows):
         "",
         "Each row times a **new first plan** at 50 public starts, after five warm-ups. No subsequent buffer reads are counted. The observation and goal bytes match across the corresponding rows. Each GPU call waits for a host answer. The label gives the number of commands before another image is allowed. Unified with a held frame prepares ten commands in two internal calls using the same image. The [ten-command option](../shared/interval/README.md) uses a single plan and estimates the missing intermediate observation. Its [timer and equivalence checks](sparse/summary.json) exclude graph setup.",
         "",
-        "The specialists and reference solvers ran in rotating order. Unified ran separately on the same A100 with the same simulator fork. The Ant and FourRoom specialists use CPU. Unified accepts up to five actuator coordinates, which excludes the eight-actuator Ant. The Ant reference additionally uses body observations.",
+        "The specialists and reference solvers ran in rotating order. Combined and Unified v2 ran [together](joint/README.md#initial-plans-on-public-images) in a separate session on the same camera inputs. Unified ran separately on the same A100 with the same simulator fork. The Ant and FourRoom specialists use CPU. Unified accepts up to five actuator coordinates, which excludes the eight-actuator Ant. The Ant reference additionally uses body observations.",
         "",
         "| Task | Controller | Device | Block | Parameters | FP32 MiB | Median ms | p95 ms |",
         "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |",
     ]
     for name in TASK_NAMES.values():
         for r in rows:
-            if r["suite"] != "H-JEPA tasks" or r["task"] != name:
+            if r["suite"] not in ("H-JEPA tasks", "Joint first plan") or r["task"] != name:
                 continue
             size = f"{r['parameters']:,} | {r['fp32_mib']:.2f} | {r['median_ms']:.2f} | {r['p95_ms']:.2f}"
             block = r["timed_unit"].split()[1].split("-")[0]

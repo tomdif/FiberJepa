@@ -163,7 +163,7 @@ def feedback():
 
 
 def records():
-    from . import multitask, native
+    from . import combined, joint, joint_first, multitask, native
 
     return [
         *feedback(),
@@ -173,6 +173,9 @@ def records():
         *native.shared(),
         *native.sparse(),
         *multitask.audited(),
+        *combined.audited(),
+        *joint.audited(),
+        *joint_first.audited(),
     ]
 
 
@@ -255,7 +258,7 @@ def digest_table(rows, prefix):
 
 
 def table(rows):
-    from . import multitask, native
+    from . import combined, joint, multitask, native
 
     text = [
         "# Results, parameter counts and latency",
@@ -264,7 +267,11 @@ def table(rows):
         "",
         "[All benchmark results](../README.md) · [CSV with exact counts and timing sources](calls.csv) · [Rebuild this page](../../experiments/performance/catalog.py)",
         "",
+        "**Multimodal model timing.** The [4,998,714-parameter network](../multimodal/timing.md#shared-predictors) predicted the result of one camera-guided plan in 2.84 ms on one M3 Max CPU thread. The [5,244,250-parameter motor system](../multimodal/timing.md#motor-forecasts) evaluated 64 alternatives in 3.02 ms from one set of robot readings. These times measure forecasts. The [complete eight-command controller](../packing/kinetic.md#eight-action-planner-latency) also chooses an object and constructs actions.",
+        "",
         *multitask.timing_section(rows),
+        *joint.section(rows),
+        *combined.section(rows),
         *native.section(rows),
         "## One fresh image to one pushing command",
         "",

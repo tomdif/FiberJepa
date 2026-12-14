@@ -56,3 +56,48 @@ Reusing a scene across 64 plans had a much larger time benefit on CPU. On the RT
 A dense read of 65,536 six-axis samples used 251.15 MiB of additional GPU tensor memory on both accelerators. Reading 256 at a time used **1.66 MiB**, about 151 times less. The cost was repeated small calls and transfers. Median times went from 10.00 to 356.96 ms on the RTX, 17.66 to 420.95 ms on the A100 and 139.59 to 198.00 ms on the CPU. The largest coordinate difference at this length was below 0.000004. Five trials per method give only a rough estimate. The [streaming implementation](rolling.md) is most useful when memory is tight or observations arrive over time.
 
 Rebuild these numbers from the checked-in measurements with `python -m experiments.multimodal.latency_report`. The [retrieval experiment](predictor.md#search-cost-and-numerical-checks) measures a separate use of memory.
+## Shared predictors
+
+The same nine workloads and input digests also cover three continuations, each with a single shared memory. Times are **median / p95 in ms** over 100 warm calls. A camera forecast includes one proposed command sequence. It does not choose a trajectory. The six-example mixed batch is a single call. The measurements describe the recorded sessions. Use the full distributions to compare.
+
+| Checkpoint | Parameters | Work | M3 Max CPU | RTX PRO 6000 | A100 |
+| --- | ---: | --- | ---: | ---: | ---: |
+| `shared12_s0` | 4,436,016 | All sensors | 6.29 / 6.80 | 8.37 / 11.09 | 9.99 / 12.22 |
+| `integrated_s0` | 4,772,904 | All sensors | 6.95 / 7.54 | 12.80 / 13.72 | 15.24 / 18.66 |
+| `fiber13_s0` | 4,998,714 | All sensors | 7.58 / 8.21 | 12.32 / 15.45 | 18.42 / 27.69 |
+| `fiber13_s0` | 4,998,714 | Camera | 2.84 / 3.28 | 5.80 / 6.61 | 8.71 / 13.46 |
+| `fiber13_s0` | 4,998,714 | Speech | 2.60 / 2.88 | 3.76 / 4.50 | 5.46 / 8.53 |
+| `fiber13_s0` | 4,998,714 | Motion | 2.57 / 2.96 | 5.97 / 7.03 | 8.60 / 13.42 |
+| `fiber13_s0` | 4,998,714 | Six mixed histories | 26.06 / 27.81 | 14.74 / 17.18 | 21.89 / 28.87 |
+| `fiber13_s0` | 4,998,714 | 64 plans from one image | 7.19 / 7.80 | 6.05 / 7.25 | 8.72 / 13.41 |
+
+[All 8,100 measurements summarized](latency/continuations/calls.csv) · [M3 Max calls](latency/continuations/apple/fiber13_s0.json) · [RTX calls](latency/continuations/rtx/fiber13_s0.json) · [A100 calls](latency/continuations/a100/fiber13_s0.json) · [Timer](../../experiments/multimodal/joint_latency.py)
+
+## Motor forecasts
+
+[One checkpoint](motor.md) contains the shared 4,998,714 parameters and a 245,536-parameter motor predictor, **5,244,250 total**. Use the cube data format, an eight-command path, current readings, touch and the previous two actions. The first two rows include a complete model call with the stated inputs. The reused rows encode the robot readings once and evaluate the candidate paths together. The last two rows begin with the encoded observation. The streamed operation checks the cumulative response against the full-path result. It returns state changes and omits the embedding readout.
+
+| Work per call | M3 Max CPU | RTX PRO 6000 | A100 |
+| --- | ---: | ---: | ---: |
+| One path | 2.02 / 2.29 | 6.75 / 8.88 | 7.58 / 11.66 |
+| One path with one RGB view | 3.02 / 3.24 | 8.00 / 10.08 | 8.75 / 14.39 |
+| 25 independent readings and paths | 8.90 / 9.32 | 7.15 / 9.26 | 7.77 / 11.63 |
+| 8 paths with one reading | 2.22 / 2.55 | 6.30 / 8.30 | 7.52 / 12.67 |
+| 64 paths with one reading | 3.02 / 3.29 | 6.79 / 8.62 | 7.54 / 12.91 |
+| 64 paths with repeated encoding | 19.51 / 20.32 | 7.32 / 9.04 | 7.78 / 12.42 |
+| 512 paths with one reading | 9.36 / 9.88 | 6.92 / 8.84 | 7.99 / 11.05 |
+| One path, motor predictor alone | 0.20 / 0.27 | 0.65 / 0.90 | 0.73 / 1.10 |
+| Eight incremental motor steps | 0.41 / 0.58 | 1.50 / 1.94 | 1.89 / 3.24 |
+
+Times are **median / p95 milliseconds per entire call**, excluding data transfer to the accelerator. The full [cube controller](../packing/kinetic.md#eight-action-planner-latency) also constructs commands and checks forecasts. One measurement cannot stand in for all these operations. Machine speed, library versions, other work on the host and Python dispatch can affect small calls.
+
+[All 2,700 measurements summarized](latency/motor/timing.csv) · [M3 Max](latency/motor/apple.json) · [RTX](latency/motor/rtx.json) · [A100](latency/motor/a100.json) · [Timer](../../experiments/multimodal/path_latency.py)
+
+In the unified environment, verify both sets of records and rebuild their tables from the raw calls in memory. To collect new measurements use the matching checkpoints and host name. Use an empty destination. The last two lines illustrate a CPU measurement.
+
+```bash
+python -m experiments.multimodal.joint_latency
+python -m experiments.multimodal.path_latency
+python -m experiments.multimodal.joint_latency --host apple --out scratch/joint
+python -m experiments.multimodal.path_latency --host apple --root scratch/motor
+```

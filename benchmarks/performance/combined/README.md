@@ -48,3 +48,6 @@ python -m experiments.performance.combined verify --host apple
 ```
 
 The last command audits the released records. A new timing directory is separate because machine load and runtime versions affect latency. Replace `apple` with `a100` or `rtx` for GPU reproduction, including the graph variants.
+## RTX PRO 6000
+
+The [6,400 RTX calls](rtx) use the same recordings and both eager and CUDA graph paths. For Cube with ten commands between images the median graph call at the first observation took 39.18 ms for Unified and 41.65 ms for Combined. Later calls took 34.24 and 27.06 ms. Compare [all tasks and devices](../README.md#earlier-and-combined-control-on-the-same-image-sequences) and the [separate Unified v2 measurements](../joint/README.md).
