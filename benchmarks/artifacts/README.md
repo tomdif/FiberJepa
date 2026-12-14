@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-289 ZIP archives contain **129,482 files** including **862 PyTorch checkpoints**. Downloading all of them takes 17,986.0 MB. The installed files occupy 24.46 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+290 ZIP archives contain **129,522 files** including **870 PyTorch checkpoints**. Downloading all of them takes 18,125.1 MB. The installed files occupy 24.63 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -128,6 +128,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [multimodal-reference](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-reference.zip) | 0.7 | 8 | Frozen consistency check on 192 calibration scenes and 567 evaluation scenes. Time shifts and swaps between and within scenes. Numeric probabilities, sensor IDs and group membership only | [SHA-256](multimodal-reference.json) |
 | [multimodal-refinement](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-refinement.zip) | 105.9 | 472 | Four shared fine-motion readouts including their frozen parents, calibration, complete traces and predictions on every evaluation partition | [SHA-256](multimodal-refinement.json) |
 | [multimodal-relations](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-relations.zip) | 8.8 | 188 | Sensor agreement using roles, predictions and numeric history. Four readouts and traces, comparisons on the original nine sources, and matched scores for five checks on additional disjoint DROID clips | [SHA-256](multimodal-relations.json) |
+| [multimodal-resolution-screen](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-resolution-screen.zip) | 139.0 | 40 | All eight short scene retrieval fits, training traces, per-query predictions as rank counts and metadata. Includes four models with a learned 64-dimensional projection | [SHA-256](multimodal-resolution-screen.json) |
 | [multimodal-scale](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-scale.zip) | 310.8 | 372 | Full-mixture size study. Micro, Base and Large checkpoints, training traces and ledgers on all partitions, matched to Small seed 42 | [SHA-256](multimodal-scale.json) |
 | [multimodal-shared](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-shared.zip) | 94.9 | 495 | Eleven-source comparisons. The primary training trace, three additional checkpoints, all predictions, modality controls, training seeds and matched mean-only fit | [SHA-256](multimodal-shared.json) |
 | [multimodal-size](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-size.zip) | 144.4 | 448 | Ten-source comparisons. Four checkpoints, training, development and held-out forecasts, including the effect of withholding command order | [SHA-256](multimodal-size.json) |

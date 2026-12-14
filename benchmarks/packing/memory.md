@@ -38,3 +38,16 @@ Replay the full action streams with the policy removed, regenerate every deliver
 [Registration](memory.json) · [Observer](../../experiments/packing/object_memory.py) · [Execution and replay](../../experiments/packing/memory_study.py)
 
 [Stability study with 240 fits](height.md#fresh-results) · [Inspect the model](../../fiberjepa/attachment.py)
+
+## Changing the frame of reference
+
+We checked whether another choice of table coordinates changes the update. For each of the 2,532 development records, rotate the wrist trajectory, wrist heading, source and target poses together by multiples of 15° from 15° to 345°. Repeat with a simultaneous translation of (−410, +180) mm. Also apply a pure translation of (+710, −230) mm. Do this after fitting the model, with no change in weights. Compare to transforming the original predicted pose by the same rule.
+
+Across **119,004 transformed inputs**, the largest absolute difference in a learned fraction was 0.00000316. The largest position discrepancy was 0.000244 mm and the largest orientation discrepancy was below 0.000001 radians. The comparison checks numerical consistency under a coordinate transformation. Actual errors relative to observed outcomes are much larger. This check reuses the same physical movements and leaves the camera calibration problem untouched.
+
+[All 47 transformations](reference_frame.json) · [Code](../../experiments/packing/reference_frame.py)
+
+```bash
+python tools/artifacts.py fetch packing-coupling packing-seams
+python -m experiments.packing.reference_frame
+```

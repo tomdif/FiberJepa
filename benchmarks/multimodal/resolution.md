@@ -26,3 +26,29 @@ Start from the same `unified_s` weights for seeds 0, 42 and 3072 as the existing
 A result that improves wording and loses photo retrieval still leaves the interference problem open. A three-source continuation also needs to retain useful predictions on earlier systems before it could replace the broader model.
 
 [Protocol](resolution_plan.json) · [Trainer](../../experiments/multimodal/resolution_fit.py) · [Evaluator](../../experiments/multimodal/resolution_eval.py) · [Audit](../../experiments/multimodal/resolution_lock.py)
+
+## Development results
+
+Each recording query searches over 1,024 candidate photographs or 5,123 recording rows. Each photograph query searches over 5,123 descriptions or recordings. Tied ranks receive the same fractional credit as in the earlier study. Values are top-one percentages. The four gradient controls use predicted queries and encoded keys here. Their crossed scores with reciprocal predictions and the unprojected scores for the other four fits are also available.
+
+| Fit | Speech → text | Text → speech | Speech → photo | Text → photo | Photo → speech | Photo → text |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full | 58.74 | 57.43 | 0.18 | 0.27 | 0.20 | 0.10 |
+| Quiet | 55.44 | 53.86 | 0.25 | 0.25 | 0.20 | 0.20 |
+| Fixed | 54.58 | 52.94 | 0.33 | 0.31 | 0.10 | 0.10 |
+| Light | 58.31 | 56.61 | 0.16 | 0.08 | 0.10 | 0.00 |
+| Projection | 59.65 | 58.33 | 0.16 | 0.33 | 0.20 | 0.49 |
+| Siblings | 57.31 | 56.39 | 0.20 | 0.49 | 0.20 | 1.07 |
+| Protected | 57.72 | 56.39 | 0.20 | 0.20 | 0.20 | 0.29 |
+| Balanced | 58.50 | 57.68 | 0.08 | 0.14 | 0.29 | 0.39 |
+
+Reducing input gradients did not improve both exact matches over Full. Projection improved exact matches over the [standard short fit](aspects.md#short-development-runs) but lost photo retrieval in both forward directions. The extra description in Siblings coincided with a gain from five to eleven correct text matches for the 1,024 photograph queries. This exploratory result has one training seed. Comparing any of these percentages to the full 5,000-image evaluation would mix different gallery sizes and training budgets.
+
+[All eight weights](../artifacts/multimodal-resolution-screen.json) · [Per-query summaries](scores/resolution/screen.csv) · [Receipts](scores/resolution/screen.json) · [Analysis](../../experiments/multimodal/resolution_report.py)
+
+In the unified environment, verify the pilot from the released training traces, parameters and rank counts without the original recordings.
+
+```bash
+python tools/artifacts.py fetch multimodal multimodal-shared multimodal-resolution-screen
+python -m experiments.multimodal.resolution_report --pilot
+```
