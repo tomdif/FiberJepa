@@ -30,3 +30,29 @@ Use the [same 400 simulator starts](lights.md#protocol-fixed-before-the-full-boa
 Primary comparison is Carry minus Single on success. Include commands charged at full cost for timeouts, extra events over the shortest solution, disagreements with the scoring state, repeated observations and goal alternatives. Use 20,000 paired draws within tasks, including a comparison to the simple gain. Record robot commands, instrument votes, image hashes and every event. Replay every episode from its seed without the policy and reconstruct every policy output using only its saved arm readings and optical votes.
 
 The first pilot solved 20/20 development resets with 264 presses. A second test on another development arm initialization checked all four controllers including replay and policy reconstruction. The shared controller used 165 actions and the gain used 155. This is a follow-up on the same five boards that have already been evaluated with state inputs. A high score is not evidence of general performance on unstructured camera data.
+## Results
+
+**Carrying action effects through camera observations solved all 400 starts.** The gain over using the latest pictures alone was **33.50 points [30.25, 36.75]** on the same episodes. Four hundred starts correspond to just five distinct board tasks. The result is for a structured optical system with a programmed execution loop. The simple gain matched its success and needed fewer commands.
+
+| Visual method | Solved | By task, of 80 each | Solved with minimum presses | Mean actions | Failed press attempts |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Carry | 400 | 80, 80, 80, 80, 80 | 396 | 224.02 | 0 |
+| Single | 266 | 18, 80, 80, 22, 66 | 242 | 492.77 | 46 |
+| Initial | 383 | 74, 80, 76, 78, 75 | 381 | 256.19 | 7 |
+| Linear | 400 | 80, 80, 80, 80, 80 | 396 | 212.10 | 0 |
+
+Relative to Single, Carry saved 268.74 commands per episode [244.31, 292.40]. Relative to Initial, the gain was 4.25 percentage points [2.50, 6.25] and 32.17 commands [18.17, 47.68]. Linear saved 11.92 commands [11.39, 12.46] relative to Carry. Commands measure elapsed simulated control steps. They do not measure inference time or the number of lights that changed.
+
+### What the robot corrected
+
+Rig A misread 16 initial boards and B misread three goals. The sets overlap in one episode. All four methods began with 18 wrong plans and four wrong first presses. Carry completed all 18 cases and Initial completed two. In three runs the arm reached an estimated goal but the episode continued. The next attempt used an alternative for a low-confidence light in the goal image. Each of these runs used 28 presses on task 3 instead of 12. The fourth longer route took eight presses on task 1 instead of six. The other 396 used the theoretical minimum.
+
+The 400 solutions required at least 5,280 presses in total. Both Carry and Linear used 5,330. In Single there were 4,930 incorrect visual board estimates at 14,127 decisions. A poor reading could cause a press that undid earlier work. No policy received a labeled switch event or its timing. The evaluator retained switch states and command numbers for scoring.
+
+### Where did the additional commands go?
+
+The learned motor used 38,420 approach commands, 26,640 descent commands and 24,549 withdrawal commands. The simple gain used 37,029, 23,174 and 24,638. Descents account for 3,466 of the 4,768 net additional commands. With the same nominal command cap, the measured descent averaged 13.40 mm per step for Carry and 15.04 for Linear, averaging across starts.
+
+The gripper contact channel at the recorded moment of a change averaged 0.822 for Carry and 0.685 for Linear. Its ceiling was reached on 59.04% and 43.19% of changes respectively, weighting episodes equally. The simulator clips this signal to [0, 1]. It is a sample at the end of a control step, with no reading of the true peak inside that step. The slower approach provided no clear contact advantage. This phase analysis is exploratory.
+
+[All 1,600 runs](press_results.csv) · [Comparisons](press_results.json) · [Motion details](press_motion.json) · [Scoring code](../../experiments/packing/press_report.py) · [Traces and votes](../artifacts/packing-press.json) · [Reproduction](../../docs/packing.md#visual-press-execution)

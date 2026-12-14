@@ -280,3 +280,21 @@ python -m experiments.packing.event_capture test
 python -m experiments.packing.event_report
 python -m experiments.packing.event_errors
 ```
+## Visual press execution
+
+For [the closed-loop trial](../benchmarks/packing/press.md#results) the numeric switch data are an evaluation reference. The policy reads two camera votes and arm channels. The first report checks rollout logs, counterpart starting states, state changes, planned presses and both receipts. The second compares phases after scoring.
+
+```bash
+python tools/artifacts.py fetch packing-lights packing-sensors packing-press
+python -m experiments.packing.press_report
+python -m experiments.packing.press_motion
+```
+
+Use the pinned Linux simulator stack, EGL and PyTorch for complete reconstruction. The physics replay uses the recorded actions and the two learned visual sensors. The proposal reconstruction uses the arm inputs and observed pixel votes only, and does not open the simulator. With a fresh `results/packing/press` directory and published protocol, insert `python -m experiments.packing.press_study run --workers 4` after fetching the motor weights below to regenerate the runs. Retain `packing-sensors` and `packing-lights`.
+
+```bash
+python tools/artifacts.py fetch multimodal-motor
+python -m experiments.packing.press_study replay --workers 4
+python -m experiments.packing.press_study proposals --workers 4
+python -m experiments.packing.press_report
+```

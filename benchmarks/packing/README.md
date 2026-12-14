@@ -2,7 +2,7 @@
 
 **The full system solved 1,999 of 2,000 simulator starts.** The same learned motion model with the earlier basic planner solved 1,850. A fitted affine model and a static gain each tied 1,999 with the new planner. These results support changes to planning and execution. They do not establish that a JEPA is necessary for success.
 
-[Sixteen cubes](#sixteen-cube-results) · [Twelve cubes](#twelve-cube-results) · [The timeout](supports.md) · [Eight actions per observation](chunks.md) · [Independent replay](../../docs/packing.md) · [Beyond first placement](dense.md) · [One-centimetre placement](precision.md#results) · [Lights Out](lights.md#results) · [Plans across camera rigs](sensors.md#results)
+[Sixteen cubes](#sixteen-cube-results) · [Twelve cubes](#twelve-cube-results) · [The timeout](supports.md) · [Eight actions per observation](chunks.md) · [Independent replay](../../docs/packing.md) · [Beyond first placement](dense.md) · [One-centimetre placement](precision.md#results) · [Lights Out](lights.md#results) · [Plans across camera rigs](sensors.md#results) · [Executing presses](press.md#results)
 
 **[Eight commands between observations](chunks.md#sixteen-cubes)** · On a separate reset stream the specialist and its direct state control each reached 2,000 of 2,000 goals. Forecasting motion between measurements saved 581 commands per full sixteen-cube rearrangement. The [embedding loss had mixed effects](forecast.md#results). The [shared multimodal model](kinetic.md) uses the same planner with a different learned response.
 
