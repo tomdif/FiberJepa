@@ -1,5 +1,7 @@
 # Can one Fiber policy handle several different tasks?
 
+In a [matched test of recovery](reversal/README.md), the adaptive estimator improved success by about 31 points among trials still open after a reversal became visible.
+
 [Unified v2](outlines/README.md) reached 94.89% by move 25 on new goals with the standard T but only 3.19% on the two other bodies, at five commands per view.
 
 The [combined controller study](combined/README.md) includes 135,168 independently replayed attempts. With a view every five moves, it reached 81.87% by move 25 on new PushT cases, up 4.65 points. The [multimodal model](../multimodal/README.md) is a separate forecasting experiment.

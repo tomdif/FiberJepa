@@ -72,6 +72,6 @@ We [instrumented every scoring call](../../../experiments/shared/v2_check.py) fo
 ## What needs to be tested
 
 * [New outlines and changed views](../outlines/README.md) isolate training, path construction, projection, scoring and registration. Four additional domains check for regressions.
-* [Unexpected changes to motor response](../reversal/protocol.md) compare normal operation and recovery from an identical history.
+* [Unexpected changes to motor response](../reversal/README.md) compare normal operation and recovery from an identical history.
 
 The joint checkpoint is selected exclusively from practice data. Favorable results from one component do not establish the performance of the combination. In particular, the path training experiment showed a mixed effect at the slower observation rate. A high simulator score would still leave camera clutter, occlusion, hardware timing, safety and physical contact unverified.

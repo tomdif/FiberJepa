@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-167 ZIP archives contain **98,676 files** including **335 PyTorch checkpoints**. Downloading all of them takes 10,342.2 MB. The installed files occupy 15.23 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+168 ZIP archives contain **98,880 files** including **335 PyTorch checkpoints**. Downloading all of them takes 10,459.6 MB. The installed files occupy 15.59 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -185,6 +185,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [unified-resets](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-resets.zip) | 8.6 | 288 | Closed-loop checks under six initializations of all 50 familiar PushT tasks. Every command and replay receipt across 7,200 tests | [SHA-256](unified-resets.json) |
 | [unified-response](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-response.zip) | 19.9 | 144 | RGB response calibration on 256 practice scenes, three actuator settings, eight policies and three fits. All 18,432 sequences, effective command digests and replay receipts | [SHA-256](unified-response.json) |
 | [unified-retries](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-retries.zip) | 5.1 | 48 | All 6,144 action traces for 16 registered alternative partitions of the retry window on development episodes | [SHA-256](unified-retries.json) |
+| [unified-reversal](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-reversal.zip) | 117.4 | 204 | 104,448 trials on new simulated motor changes. Every request, applied control digest, joint history comparison and replay receipt | [SHA-256](unified-reversal.json) |
 | [unified-rollout-models](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-rollout-models.zip) | 162.7 | 12 | Twelve continuous or restarted training checkpoints for the local motion comparison. Four conditions across three fits | [SHA-256](unified-rollout-models.json) |
 | [unified-rollout](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-rollout.zip) | 9.7 | 120 | 11,520 practice attempts under five training conditions with independent replay receipts and complete requests | [SHA-256](unified-rollout.json) |
 | [unified-secants](https://github.com/tomdif/FiberJepa/releases/download/research-v1/unified-secants.zip) | 16.4 | 192 | All 18,432 search comparisons using three matched fits and two camera intervals with action logs and native replay receipts | [SHA-256](unified-secants.json) |

@@ -91,6 +91,7 @@ evidence:
 	$(PYTHON) -m experiments.shared.v2_lock outlines verify
 	$(PYTHON) -m experiments.shared.v2_report outlines
 	$(PYTHON) -m experiments.shared.v2_lock reversal verify
+	$(PYTHON) -m experiments.shared.v2_report reversal
 	$(PYTHON) -m experiments.shared.candidate_report
 	$(PYTHON) -m experiments.shared.rare check
 	$(PYTHON) -m experiments.shared.turn_report
