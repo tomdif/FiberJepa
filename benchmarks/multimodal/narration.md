@@ -91,3 +91,5 @@ To reproduce the tables without the original recordings, fetch the earlier fits 
 python tools/artifacts.py fetch multimodal-concepts multimodal-grounding multimodal-narration
 python -m experiments.multimodal.narration_report
 ```
+
+[Follow-up diagnostic](cue-probe.md) · Can a small goal correction help on top of a strong forecast from the observed motion alone?
