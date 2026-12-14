@@ -36,6 +36,10 @@ The three runs use the same trials, with a separate 4,436,016-parameter [twelve-
 
 The [previous checkpoint](results.md) is included throughout. The [independent-encoder experiment](independent.md#results) asks a different question about the effect of shared scenes with no joint neural training. This project does not claim that every modality, instruction or dimension is interchangeable or interpretable. These are custom tests and simulated movements, without a physical robot trial.
 
+## Fine turns and image requests
+
+On [additional recordings](radial.md#results) a soft mixture improved on the first linear readout. It missed the registered threshold against nearest-word matching. Our [imagined-action calibration](consequences.md) helped interpret curved paths and hurt image goals. A [shared displacement map](potential.md) trained on more words handled both. A simple image statistic exposed an important limit on what the scores demonstrate.
+
 ## Reproduction
 
 Use the repository root and the dependencies for the [multimodal project](README.md). The commands below read numeric archives. They need no microphone, speech download, simulator installation or GPU. They verify hashes and identities, recompute path choices from forecasts and compare the resulting metrics with the checked-in tables. The tables include the earlier parent, all three seeds, weak controls and random projections. All equality checks have explicit tolerances for aggregate floating point statistics.

@@ -78,3 +78,5 @@ python -m pytest -q tests/test_sensor_invariance.py
 ```
 
 The archive supplies anonymous group indices, training moments and per-recording predictions. The analysis refits the readout from the moments, checks the model and source digests, repeats the 16-way choices and resamples speakers. With the original datasets prepared, `invariant_fit --fit` and `invariant_eval` in `experiments.multimodal` run the two neural passes. As elsewhere, a new fit may produce a different hash and cannot be substituted into the locked record.
+
+The [next test](radial.md#results) reserved 1,771 additional recordings from speakers absent here. Follow the [shared map study](potential.md) for subsequent training on the separate training split.

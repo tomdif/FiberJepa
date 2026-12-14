@@ -27,3 +27,32 @@ This is a supervised readout, not a newly trained backbone. The global map uses 
 - Primary contrast is the mixture minus the original linear rule on fine turns, with speaker resampling over the 1,771 recordings. Also require a lower 95% bound above −2 percentage points for the difference against nearest text key on those clips, and against the original linear rule on writing, straight motor and both curved motor subsets. Average the three model scores before resampling. Use 20,000 draws of whole speakers for speech or complete starts for the others. Report the probability weight on the global rule by input to test for implicit routing. Treat the intervals as marginal and conditional on the fixed simulator bank and trained models. Image goals, new vocabulary and 32 choices are diagnostic. They do not enter the decision.
 
 The test scripts, readout, source receipts, checkpoints and simulator traces are hashed before new predictions. These tests do not require the model to infer a rotation angle from language.
+
+## Results
+
+**The shared rule failed the joint criterion.** On 1,771 familiar-word recordings from 1,669 new speaker groups, it gained 35.11 percentage points over the linear map (paired 95% interval +33.77 to +36.46). It still trailed the nearest text key by 4.96 points (−5.71 to −4.23). The two-point allowance excluded that loss. Writing and all three program comparisons passed.
+
+The percentages below average the three frozen fits. For each query, the 16-choice score averages 12 non-cardinal rotations, with the same scoring rule and simulator-verified options for every method.
+
+| Query | Shared mixture | Global linear | Physical displacement | Explicit routing | Known direction |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Familiar word, new speaker | 86.71 | 51.60 | 41.32 | 91.67 | 99.46 |
+| Compass word | 27.76 | 9.74 | 14.74 | 43.32 | 99.56 |
+| Written direction | 99.50 | 98.33 | 52.90 | 99.50 | 99.50 |
+| Straight program | 98.22 | 98.22 | 98.19 | 99.75 | 99.75 |
+| Left curve | 90.75 | 90.76 | 99.11 | 99.75 | 99.75 |
+| Right curve | 86.75 | 86.74 | 98.89 | 99.75 | 99.75 |
+| Image goal | 5.13 | 5.59 | 12.42 | 67.57 | 99.75 |
+
+The mixture gave its global prediction 7.98% weight on the new voices and effectively 100% on motor programs. A single function differentiated these inputs implicitly. Its poor image performance led to the [imagined-action experiment](consequences.md) and the [shared command map](potential.md). Both reuse these cases and are exploratory.
+
+[All results](scores/geometry/radial.csv) · [Per-fit and per-heading statistics](scores/geometry/radial.json) · [Lock](frozen/radial.json) · [Analysis](../../experiments/multimodal/radial_report.py) · [Archive](../artifacts/multimodal-radial.json)
+
+### Recompute
+
+Start with the [word transfer archives](word-transfer.md#reproduce-without-audio), then run the following.
+
+```bash
+python tools/artifacts.py fetch multimodal-radial
+python -m experiments.multimodal.radial_report
+```

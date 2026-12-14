@@ -1,6 +1,6 @@
 # Fiber-JEPA Multimodal
 
-[Turn a spoken command inside one predictor](geometry.md) · [Edit speed and smoothness with speech](modifiers.md#reserved-results) · [Do separate encoders find the same shapes?](independent.md#results) · [What changes with two descriptions per picture?](paired-descriptions.md#results-on-development-photos)
+[A common command map](potential.md) · [Fine turns on new speakers](radial.md#results) · [Turn a spoken command inside one predictor](geometry.md) · [Edit speed and smoothness with speech](modifiers.md#reserved-results) · [Do separate encoders find the same shapes?](independent.md#results) · [What changes with two descriptions per picture?](paired-descriptions.md#results-on-development-photos)
 
 [Thirteen-source experiment](integration.md) · [Can training in one sense improve another?](teaching.md) · [Visual and spoken object probes](teaching.md#development-check) · [Which recording belongs to the picture?](association.md) · [Try a photo and voice recording](predictor.md#rank-your-own-descriptions) · [Twelve-source weights](continuation.md) · [Restarting training](recovery.md) · [Two-GPU recovery](duplex.md) · [Robot instructions as speech and text](narration.md#development-results) · [Consistency on new cameras](relations.md#results) · [Time shifts and false alarms](reference.md#results)
 
