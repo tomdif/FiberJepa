@@ -8,7 +8,8 @@ from pathlib import Path
 import torch
 
 from . import forecast as io
-from .kinematics import ACTUATORS, HORIZON, load_system
+from .instruments import load_system, preserve_layout
+from .kinematics import ACTUATORS, HORIZON
 from .motor import Observation
 
 DEFAULT = Path("models/multimodal/fiber13_motor_s0.pt")
@@ -52,6 +53,12 @@ def compare(model, data, *, root=Path("."), last=False, embedding=False):
         )
     u = torch.cat(plans)
     view = model.encode(name, state[:, 0], previous, visible=seen[:, 0], touch=touch, frame=frame)
+    calibration = model.calibration[name].stats
+    contact = "not_in_schema"
+    if "touch" in calibration:
+        contact = "measured" if touch is not None else "missing_training_mean"
+        if touch is None:
+            view = preserve_layout(view, len(calibration["touch"][0]))
     values = []
     width = state.size(2)
     for seq in u.split(256):
@@ -69,7 +76,7 @@ def compare(model, data, *, root=Path("."), last=False, embedding=False):
             if embedding:
                 record["embedding"] = code.tolist()
             values.append(record)
-    return dict(calibration=name, steps=steps, plans=values)
+    return dict(calibration=name, touch=contact, steps=steps, plans=values)
 
 
 def run(a):

@@ -12,7 +12,7 @@ python tools/artifacts.py fetch multimodal-thirteen
 fiber-jepa predict examples/forecast.json --compact
 ```
 
-**[Compare paths in one observation](benchmarks/multimodal/trajectory.md)** · The 5.24M-parameter extension uses one motor predictor across seven systems. Hold the sum of the commands fixed and change their order. See its predictions beside simulated outcomes and the [cube-count transfer test](benchmarks/packing/kinetic.md).
+**[Compare paths in one observation](benchmarks/multimodal/trajectory.md)** · The 5.24M-parameter extension uses one motor predictor across seven systems. Hold the sum of the commands fixed and change their order. It predicted which plan moved a simulated cart farther in [93.65% of pairs](benchmarks/multimodal/motor.md#change-the-sequence-keep-the-total), up from 74.87% for its parent. With [missing force readings](benchmarks/multimodal/instruments.md#results) it scored 90.40%. [Cube-count transfer test](benchmarks/packing/kinetic.md).
 
 [**Can a spoken instruction turn inside Fiber-JEPA?**](benchmarks/multimodal/geometry.md) Three coordinates changed quarter-turn success from 64.54% to 96.88% on additional recordings. A four-word lookup reached 98.28%. The finer-angle test exposed a limit. A [shared displacement map](benchmarks/multimodal/potential.md) handles image goals, programs, text and speech on a subsequent development test. A simple statistic still wins on images.
 

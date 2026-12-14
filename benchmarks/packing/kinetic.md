@@ -36,3 +36,15 @@ The three new systems solved every start at these two sizes. The two smallest si
 Against the earlier [GripJEPA controller](chunks.md), Joint saved 2.78 commands [2.45, 3.12] per start at two cubes and 3.21 [1.47, 4.60] at four. The hand-designed high-level rule was common to both. Against Numeric, Joint used **0.54 extra** [0.33, 0.75] at two cubes and 0.23 extra [−1.02, 1.32] at four. The second result is inconclusive. Neither difference against Physical excluded zero.
 
 [Two cubes](kinetic2.json) · [Trials](kinetic2.csv) · [Data](../artifacts/packing-kinetic-2.json) · [Four cubes](kinetic4.json) · [Trials](kinetic4.csv) · [Data](../artifacts/packing-kinetic-4.json) · [Weights](../artifacts/multimodal-motor.json)
+
+## Eight cubes
+
+| Model | Successes | By half budget | Commands | Observations | Detected misses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Joint | 400 | 394 | 211,308 | 26,590 | 65 |
+| Numeric | 400 | 396 | 211,877 | 26,671 | 71 |
+| Physical | 400 | 394 | 211,661 | 26,631 | 51 |
+
+The shared model saved 7.99 commands [4.98, 10.96] per start compared with the three-cube specialist and 188.06 [174.87, 201.55] compared with the fitted linear response. The advantage fell to 1.42 [−2.57, 5.57] against Numeric and 0.88 [−2.82, 4.60] against Physical. Both of those intervals include zero. All 634,846 commands were replayed. The additional reconstruction check covered 150 episodes.
+
+[Report](kinetic8.json) · [Trial records](kinetic8.csv) · [Inputs, proposals and replay receipts](../artifacts/packing-kinetic-8.json)

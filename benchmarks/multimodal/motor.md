@@ -35,3 +35,73 @@ Use seeds 0, 42 and 3072 for Joint, Physical and Numeric. Run the other four dia
 3. Secondary diagnostics include the contributions of command order, the instantaneous map, contact, the camera and the embedding loss. Test the complete matched sliding pairs separately on familiar and new surfaces. Any controller trials are a separate test. Accurate wrist motion alone does not establish that the model knows when, which or how to move objects.
 
 [Model](../../fiberjepa/motor.py) · [Input construction](../../experiments/multimodal/motor_data.py) · [Balanced trainer](../../experiments/multimodal/motor_balance.py) · [Causality checks](../../tests/test_motor.py)
+
+## Forecasts across seven systems
+
+**An ordered motor predictor cut the mean relative error by 31.46%** [29.05%, 34.26%] against the frozen parent. Six sources improved. The corresponding reduction against Numeric was −0.66% [−2.72%, 1.36%] and against Physical it was −2.21% [−3.87%, −0.55%]. The first of those controls asks how much the embeddings add, the second how much training to predict them adds once they are an input. The second loss actually hurt overall accuracy. Each source gets one vote here, however many coordinates or independent recordings it has.
+
+| Eight commands, no image | Parent | Joint | Numeric | Physical | Joint improvement over parent |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| PushT | 0.0789 | 0.0309 | 0.0272 | 0.0286 | 60.82% |
+| TwoRoom | 0.0946 | 0.0577 | 0.0668 | 0.0597 | 39.02% |
+| Reacher | 0.0979 | 0.0602 | 0.0607 | 0.0584 | 38.51% |
+| Single cube | 0.3017 | 0.2942 | 0.2904 | 0.2900 | 2.49% |
+| LIBERO | 0.1232 | 0.0981 | 0.1028 | 0.0981 | 20.38% |
+| CRIA | 0.0928 | 0.1050 | 0.1044 | 0.1050 | −13.09% |
+| Sliding pad | 0.3686 | 0.1030 | 0.0953 | 0.0967 | 72.05% |
+
+Lower is better for state RMSE. Each row contains 4,096 windows. The three new columns average three training seeds. The parent has one fixed fit. The intervals reflect variation across episodes with the training seeds held fixed. All individual controls and estimates are in the [measurements](scores/motor/measurements.csv) and [paired report](scores/motor/report.json).
+
+It matters what a state contains. Looking just at the first three spatial coordinates, mean Euclidean error on the single-cube wrist fell from **10.25 to 2.44 mm** and on CRIA from **7.12 to 4.48 mm**. The other coordinates more than offset that CRIA improvement. Numeric reached 2.26 and 4.28 mm. These are motion forecasts on recorded actions. They do not score whether the hand can pick up a block.
+
+### Change the sequence, keep the total
+
+Each test has 4,096 pairs of command programs on the [simulated sliding pad](../../experiments/multimodal/shear.py). Paired programs start from the same history, contain the same commands in a different order and end with the same command. Their pad endpoints coincide. Which one pushes the cart farther along the positive axis? A tie in the prediction or reference receives half credit.
+
+| Test | Parent | Joint | Numeric | Physical | Joint over parent, points |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Familiar surfaces | 74.87% | 93.65% | 93.04% | 93.56% | +18.78 [17.46, 20.11] |
+| Higher friction | 71.40% | 92.12% | 91.48% | 92.06% | +20.72 [19.30, 22.16] |
+
+Joint beat Numeric by 0.61 [0.15, 1.08] and 0.63 [0.15, 1.12] points. The differences against Physical included zero. At seed 0, Mean tied every pair and scored 50%, against 93.20% for Joint. A correct ordering can coexist with the wrong distance. Familiar-surface cart RMSE was 3.13 mm for Joint, 2.82 mm for Numeric and 10.68 mm for the parent. On the new surfaces it was 6.63, 5.63 and 14.83 mm respectively. These secondary comparisons share the same examples and use individual 95% intervals without a multiplicity adjustment.
+
+### When does another sensor help?
+
+| Joint state RMSE | No image | Correct image | Different episode |
+| --- | ---: | ---: | ---: |
+| PushT | 0.03091 | 0.03168 | 0.03967 |
+| TwoRoom | 0.05771 | 0.05929 | 0.15909 |
+| Reacher | 0.06018 | 0.05990 | 0.15176 |
+| Single cube | 0.29417 | 0.29433 | 0.29793 |
+| CRIA | 0.10497 | 0.10462 | 0.10997 |
+| CRIA, held-out tasks | 0.11224 | 0.11315 | 0.11399 |
+| LIBERO | 0.09806 | 0.09283 | 0.12795 |
+| LIBERO, held-out tasks | 0.11694 | 0.12060 | 0.12432 |
+
+The right frame helped on familiar LIBERO and CRIA recordings. On the new tasks for both sources, including the correct frame increased error. A mismatched frame usually hurt more. This is a reason to test **omitting** an input alongside swapping it. The [contact failure and repair](instruments.md#results) illustrate a second problem with this kind of experiment.
+
+### Audit and training
+
+The [model registry](frozen/motor.json) was fixed before evaluation. Download the [predictions](../artifacts/multimodal-motor-predictions.json) to rebuild the summaries. The fitted heads, pilots and traces are in a [separate archive](../artifacts/multimodal-motor-training.json).
+
+```bash
+python tools/artifacts.py fetch multimodal-motor-predictions
+python -m experiments.multimodal.motor_report
+python tools/artifacts.py fetch multimodal-motor-training
+python tools/artifacts.py fetch multimodal-thirteen
+python tools/artifacts.py fetch multimodal-motor
+python -m experiments.multimodal.motor_lock
+```
+
+For a new fit use a separate checkout with the released parent, [training inputs](data.md) and [thirteen-source setup](thirteen.md). Run the following in the research environment. The training commands are separate from auditing the original artifacts. The evaluator verifies the frozen model hashes before using any checkpoint.
+
+```bash
+python -m experiments.multimodal.motor_data train dev test
+python -m experiments.multimodal.motor_balance --seed 0 --modes joint physical teacher numeric mean plain shuffled
+for seed in 42 3072
+do
+    python -m experiments.multimodal.motor_balance --seed "$seed" --modes joint physical numeric
+done
+```
+
+[Evaluation](../../experiments/multimodal/motor_evaluate.py) · [Analysis](../../experiments/multimodal/motor_report.py) · [Try one pair](trajectory.md) · [Use the forecast for control](../packing/kinetic.md)

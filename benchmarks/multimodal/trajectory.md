@@ -4,7 +4,7 @@ The [motor extension](motor.md) shares the current scene across alternative futu
 
 ## Try both pairs on CPU
 
-[One 19.5 MB download](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-motor.zip) · [Checksums](../artifacts/multimodal-motor.json) · [Example input](../../examples/trajectory.json) · [Python](../../fiberjepa/kinematics.py) · [CLI](../../fiberjepa/trajectory.py) · [Tests](../../tests/test_trajectory_cli.py)
+[One 19.5 MB download](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-motor.zip) · [Checksums](../artifacts/multimodal-motor.json) · [Example input](../../examples/trajectory.json) · [Python](../../fiberjepa/instruments.py) · [Base model](../../fiberjepa/kinematics.py) · [CLI](../../fiberjepa/trajectory.py) · [Tests](../../tests/test_trajectory_cli.py)
 
 ```bash
 python -m pip install -e .
@@ -37,7 +37,7 @@ Give one JSON object or a list of independent objects. Each object has the follo
 | `state` | Current readings in native units. Use `null` for a missing scalar. Missing output coordinates are also `null`. |
 | `previous` | Two preceding commands, oldest first. Use zero commands only if that is the appropriate reset convention. |
 | `plans` | One or more candidates. Each contains one to eight commands. Use equal lengths within a scene. |
-| `touch` | Optional current readings in the matching contact or force convention. |
+| `touch` | Current contact or force channels in the original units. If omitted, the [layout-aware fallback](instruments.md) preserves the channel count and uses the training mean for motion. The output marks this as `missing_training_mean`. |
 | `frame` | Optional local image path relative to the JSON file. With `pip install -e '.[unified]'`, the image is resized to 64 × 64 RGB. |
 
 | Calibration | State channels | Command channels | Touch channels |
@@ -59,7 +59,7 @@ import json
 from pathlib import Path
 import torch
 from fiberjepa import trajectory
-from fiberjepa.kinematics import load_system
+from fiberjepa.instruments import load_system
 
 system = load_system(trajectory.DEFAULT, sha256=trajectory.SHA256)
 row = json.loads(Path("examples/trajectory.json").read_text())[1]

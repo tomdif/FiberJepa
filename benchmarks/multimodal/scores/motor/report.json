@@ -1,0 +1,1062 @@
+{
+  "registry": "c8c8885c696566957b61ddce7584408faec5eb6ee34f7ed375e67396a3190bda",
+  "draws": 20000,
+  "seed": 743817,
+  "panels": {
+    "pusht_test": {
+      "views": {
+        "observed": {
+          "ledger": "280b3e9d1f3557052993d74e03464bd6894806dc08ed4645e045b85e8eca9c1e",
+          "metrics": {
+            "rmse": {
+              "joint": 0.030908487,
+              "numeric": 0.0271511535,
+              "physical": 0.0286422036,
+              "hold": 0.993415474,
+              "parent": 0.0788895365
+            }
+          }
+        },
+        "camera": {
+          "ledger": "0740db8ea8ba40611db0d43a869d5a54c341d54224a516ede78ddc492dc8357e",
+          "metrics": {
+            "rmse": {
+              "joint": 0.031681261,
+              "numeric": 0.0271511535,
+              "physical": 0.0291046817,
+              "hold": 0.993415474,
+              "parent": 0.0706516318
+            }
+          }
+        },
+        "swapped": {
+          "ledger": "2223573e8a17713e7462d8255a65323fbb5637a2165314f92bb76a2d7b345001",
+          "metrics": {
+            "rmse": {
+              "joint": 0.0396691308,
+              "numeric": 0.0271511535,
+              "physical": 0.0351893531,
+              "hold": 0.993415474,
+              "parent": 0.2230815822
+            }
+          }
+        }
+      },
+      "clusters": 64,
+      "windows": 4096,
+      "relative_reduction_pct": {
+        "numeric": {
+          "mean": -13.83857754,
+          "ci95": [
+            -19.32503179,
+            -10.81112663
+          ]
+        },
+        "physical": {
+          "mean": -7.91239185,
+          "ci95": [
+            -15.34208402,
+            -4.62794546
+          ]
+        },
+        "parent": {
+          "mean": 60.82054943,
+          "ci95": [
+            52.41350075,
+            69.83363773
+          ]
+        }
+      },
+      "sensor_gain": {
+        "observed_minus_camera": {
+          "mean": -0.00077277,
+          "ci95": [
+            -0.0011346,
+            -0.00048338
+          ]
+        },
+        "swapped_minus_camera": {
+          "mean": 0.00798787,
+          "ci95": [
+            0.0067007,
+            0.00986308
+          ]
+        }
+      }
+    },
+    "tworoom_test": {
+      "views": {
+        "observed": {
+          "ledger": "7d1a2f6ec1c0361bc8aae324e0855ad3872dda519e71b5865a59e650e7e382fc",
+          "metrics": {
+            "rmse": {
+              "joint": 0.05770798,
+              "numeric": 0.0668343926,
+              "physical": 0.0597432037,
+              "hold": 0.3857532037,
+              "parent": 0.0946407692
+            }
+          }
+        },
+        "camera": {
+          "ledger": "fd6748866fddbbbb2a1125f42e5bd639840cb01430553e94e25f1df8f6a3e673",
+          "metrics": {
+            "rmse": {
+              "joint": 0.0592938448,
+              "numeric": 0.0668343926,
+              "physical": 0.0597328271,
+              "hold": 0.3857532037,
+              "parent": 0.0738380264
+            }
+          }
+        },
+        "swapped": {
+          "ledger": "6c280342a35780769684ef37ba4867c145aae54c7da0f01416a41f750e2ace19",
+          "metrics": {
+            "rmse": {
+              "joint": 0.1590850249,
+              "numeric": 0.0668343926,
+              "physical": 0.1562576136,
+              "hold": 0.3857532037,
+              "parent": 0.2898110978
+            }
+          }
+        }
+      },
+      "clusters": 64,
+      "windows": 4096,
+      "relative_reduction_pct": {
+        "numeric": {
+          "mean": 13.65526376,
+          "ci95": [
+            1.5075718,
+            26.71479876
+          ]
+        },
+        "physical": {
+          "mean": 3.40661958,
+          "ci95": [
+            -5.15545651,
+            14.32579212
+          ]
+        },
+        "parent": {
+          "mean": 39.02418536,
+          "ci95": [
+            29.17868856,
+            50.84573937
+          ]
+        }
+      },
+      "sensor_gain": {
+        "observed_minus_camera": {
+          "mean": -0.00158586,
+          "ci95": [
+            -0.00697477,
+            0.00359684
+          ]
+        },
+        "swapped_minus_camera": {
+          "mean": 0.09979118,
+          "ci95": [
+            0.08283886,
+            0.11747109
+          ]
+        }
+      }
+    },
+    "reacher_test": {
+      "views": {
+        "observed": {
+          "ledger": "d6e81df924a95fc8c4144cb9df4d1bbfc4f222b2efe6407a76258e88e4019397",
+          "metrics": {
+            "rmse": {
+              "joint": 0.0601794536,
+              "numeric": 0.0607441996,
+              "physical": 0.0584169065,
+              "hold": 0.8588365596,
+              "parent": 0.0978667166
+            }
+          }
+        },
+        "camera": {
+          "ledger": "d09bb68174a155579b5eb6f107875b9400ef79cf6beae3b97c5440189c627cf3",
+          "metrics": {
+            "rmse": {
+              "joint": 0.0599023686,
+              "numeric": 0.0607441996,
+              "physical": 0.0584284579,
+              "hold": 0.8588365596,
+              "parent": 0.0886774963
+            }
+          }
+        },
+        "swapped": {
+          "ledger": "688969a76940d92fec5c457b427924d933b877571641d4e3c294a20d5ef02a30",
+          "metrics": {
+            "rmse": {
+              "joint": 0.151757986,
+              "numeric": 0.0607441996,
+              "physical": 0.1526341896,
+              "hold": 0.8588365596,
+              "parent": 0.1906595927
+            }
+          }
+        }
+      },
+      "clusters": 64,
+      "windows": 4096,
+      "relative_reduction_pct": {
+        "numeric": {
+          "mean": 0.92971173,
+          "ci95": [
+            -1.1724351,
+            2.8112173
+          ]
+        },
+        "physical": {
+          "mean": -3.01718666,
+          "ci95": [
+            -4.75907142,
+            -1.13683217
+          ]
+        },
+        "parent": {
+          "mean": 38.50876406,
+          "ci95": [
+            35.27484029,
+            42.32400968
+          ]
+        }
+      },
+      "sensor_gain": {
+        "observed_minus_camera": {
+          "mean": 0.00027709,
+          "ci95": [
+            -5.849e-05,
+            0.00060574
+          ]
+        },
+        "swapped_minus_camera": {
+          "mean": 0.09185562,
+          "ci95": [
+            0.08519394,
+            0.09902386
+          ]
+        }
+      }
+    },
+    "cube_test": {
+      "views": {
+        "observed": {
+          "ledger": "d27be0dfc336364812180a4a72268a9c4c6001ce20d3ab2d8acb32dd14a31e9e",
+          "metrics": {
+            "rmse": {
+              "joint": 0.2941657645,
+              "numeric": 0.2903871505,
+              "physical": 0.2899564131,
+              "hold": 0.8426842518,
+              "parent": 0.3016905331
+            },
+            "translation_mm": {
+              "joint": 2.4358715746,
+              "numeric": 2.2612269102,
+              "physical": 2.3312594985,
+              "hold": 99.7421549705,
+              "parent": 10.2525887586
+            }
+          }
+        },
+        "camera": {
+          "ledger": "03b4b0db4b215db3444014a4f915eb177f999694388636eba67bd86ab100a1fa",
+          "metrics": {
+            "rmse": {
+              "joint": 0.2943276733,
+              "numeric": 0.2903871505,
+              "physical": 0.2901780402,
+              "hold": 0.8426842518,
+              "parent": 0.3012173428
+            },
+            "translation_mm": {
+              "joint": 2.4161940635,
+              "numeric": 2.2612269102,
+              "physical": 2.322033699,
+              "hold": 99.7421549705,
+              "parent": 10.0684734714
+            }
+          }
+        },
+        "swapped": {
+          "ledger": "64034a6a5085bf65d4b06bed4c1363dfad5e8ce49746a748f745f99377ce9819",
+          "metrics": {
+            "rmse": {
+              "joint": 0.2979310565,
+              "numeric": 0.2903871505,
+              "physical": 0.2925636786,
+              "hold": 0.8426842518,
+              "parent": 0.3269769234
+            },
+            "translation_mm": {
+              "joint": 3.2850324463,
+              "numeric": 2.2612269102,
+              "physical": 3.0650834379,
+              "hold": 99.7421549705,
+              "parent": 25.9005755048
+            }
+          }
+        },
+        "no_contact": {
+          "ledger": "7817a2afe60f23475a5bf6b483645dab6d54414b10ef9abf835d98b0585f6efd",
+          "metrics": {
+            "rmse": {
+              "joint": 0.3211017049,
+              "numeric": 0.3229943112,
+              "physical": 0.3112417989,
+              "hold": 0.8426842518,
+              "parent": 0.3026022432
+            },
+            "translation_mm": {
+              "joint": 11.9823800902,
+              "numeric": 12.8244516634,
+              "physical": 10.9278931819,
+              "hold": 99.7421549705,
+              "parent": 10.6156368382
+            }
+          }
+        },
+        "sparse": {
+          "ledger": "58589c79d823156585fe85a4ead6ec5592ab19f451a1411e12ddc29a2138794e",
+          "metrics": {
+            "rmse": {
+              "joint": 0.2933600445,
+              "numeric": 0.2922862959,
+              "physical": 0.2919687373,
+              "hold": 0.7715623561,
+              "parent": 0.3112440639
+            },
+            "translation_mm": {
+              "joint": 2.5884019085,
+              "numeric": 2.3961095214,
+              "physical": 2.5168245816,
+              "hold": 99.7421549705,
+              "parent": 15.1993196525
+            }
+          }
+        }
+      },
+      "clusters": 64,
+      "windows": 4096,
+      "relative_reduction_pct": {
+        "numeric": {
+          "mean": -1.30123318,
+          "ci95": [
+            -2.05184528,
+            -0.85030989
+          ]
+        },
+        "physical": {
+          "mean": -1.45171868,
+          "ci95": [
+            -2.16445319,
+            -1.03555224
+          ]
+        },
+        "parent": {
+          "mean": 2.49420109,
+          "ci95": [
+            1.79204745,
+            3.62288235
+          ]
+        }
+      },
+      "sensor_gain": {
+        "observed_minus_camera": {
+          "mean": -0.00016191,
+          "ci95": [
+            -0.00033834,
+            1.205e-05
+          ]
+        },
+        "swapped_minus_camera": {
+          "mean": 0.00360338,
+          "ci95": [
+            0.00246467,
+            0.00492317
+          ]
+        },
+        "no_contact_minus_observed": {
+          "mean": 0.02693594,
+          "ci95": [
+            0.02294463,
+            0.03225911
+          ]
+        }
+      }
+    },
+    "libero_test": {
+      "views": {
+        "observed": {
+          "ledger": "265f7261e7f99e0cb3ad61aae91ac5920b8f83dfc077abadedbb12d130038b61",
+          "metrics": {
+            "rmse": {
+              "joint": 0.098058845,
+              "numeric": 0.1027742445,
+              "physical": 0.0980495629,
+              "hold": 0.3171478566,
+              "parent": 0.1231553911
+            }
+          }
+        },
+        "camera": {
+          "ledger": "70f9adb4a09f3e273eba58c85e54eb876e05928dbccfafdff58051fe52afc64a",
+          "metrics": {
+            "rmse": {
+              "joint": 0.0928277185,
+              "numeric": 0.1027742445,
+              "physical": 0.0928296609,
+              "hold": 0.3171478566,
+              "parent": 0.1169203832
+            }
+          }
+        },
+        "swapped": {
+          "ledger": "2f8e179ed344a003f492314d33c6bc45a1dc98971ccd5c4b28ef57913de27707",
+          "metrics": {
+            "rmse": {
+              "joint": 0.127944526,
+              "numeric": 0.1027742445,
+              "physical": 0.1292077861,
+              "hold": 0.3171478566,
+              "parent": 0.1343816311
+            }
+          }
+        }
+      },
+      "clusters": 160,
+      "windows": 4096,
+      "relative_reduction_pct": {
+        "numeric": {
+          "mean": 4.58811401,
+          "ci95": [
+            1.20037607,
+            8.27145007
+          ]
+        },
+        "physical": {
+          "mean": -0.0094667,
+          "ci95": [
+            -1.13327552,
+            1.05687748
+          ]
+        },
+        "parent": {
+          "mean": 20.37795169,
+          "ci95": [
+            16.00752986,
+            25.08065306
+          ]
+        }
+      },
+      "sensor_gain": {
+        "observed_minus_camera": {
+          "mean": 0.00523113,
+          "ci95": [
+            0.00284223,
+            0.00793608
+          ]
+        },
+        "swapped_minus_camera": {
+          "mean": 0.03511681,
+          "ci95": [
+            0.02642217,
+            0.04465174
+          ]
+        }
+      }
+    },
+    "cria_test": {
+      "views": {
+        "observed": {
+          "ledger": "2237ef4bbcb1fb9ebee96c4c2daa8e4322da1eedc1be72c1eb3e722225444ae4",
+          "metrics": {
+            "rmse": {
+              "joint": 0.1049654465,
+              "numeric": 0.104381177,
+              "physical": 0.1050516012,
+              "hold": 0.1270231871,
+              "parent": 0.0928158865
+            },
+            "translation_mm": {
+              "joint": 4.4812228127,
+              "numeric": 4.2807557992,
+              "physical": 4.5151446362,
+              "hold": 8.0548357148,
+              "parent": 7.1216060308
+            }
+          }
+        },
+        "camera": {
+          "ledger": "6ace74a2d10a6d8a94232035e78625e9410679940c888cc16b3d9c4391464951",
+          "metrics": {
+            "rmse": {
+              "joint": 0.1046150357,
+              "numeric": 0.104381177,
+              "physical": 0.1046740758,
+              "hold": 0.1270231871,
+              "parent": 0.0926255284
+            },
+            "translation_mm": {
+              "joint": 4.4311322495,
+              "numeric": 4.2807557992,
+              "physical": 4.4567423839,
+              "hold": 8.0548357148,
+              "parent": 7.0117017212
+            }
+          }
+        },
+        "swapped": {
+          "ledger": "135d01ac6eb5f70324f314570938bea5895ac6fd072f3ede4236670447ecd614",
+          "metrics": {
+            "rmse": {
+              "joint": 0.1099696091,
+              "numeric": 0.104381177,
+              "physical": 0.1102357063,
+              "hold": 0.1270231871,
+              "parent": 0.093634552
+            },
+            "translation_mm": {
+              "joint": 5.8028121639,
+              "numeric": 4.2807557992,
+              "physical": 5.8433862071,
+              "hold": 8.0548357148,
+              "parent": 7.1905533883
+            }
+          }
+        },
+        "no_contact": {
+          "ledger": "7eab2aa0c4be741032a5e027c38bcef8f753321f4da859f8d75cbfd4c5a923ab",
+          "metrics": {
+            "rmse": {
+              "joint": 0.6319747846,
+              "numeric": 0.6111682387,
+              "physical": 0.6343599951,
+              "hold": 0.1270231871,
+              "parent": 0.0938025397
+            },
+            "translation_mm": {
+              "joint": 28.9044933713,
+              "numeric": 30.1808517158,
+              "physical": 35.8965135293,
+              "hold": 8.0548357148,
+              "parent": 6.8814672147
+            }
+          }
+        }
+      },
+      "clusters": 260,
+      "windows": 4096,
+      "relative_reduction_pct": {
+        "numeric": {
+          "mean": -0.55974605,
+          "ci95": [
+            -0.95266183,
+            -0.24042951
+          ]
+        },
+        "physical": {
+          "mean": 0.08201177,
+          "ci95": [
+            -0.1108354,
+            0.25022377
+          ]
+        },
+        "parent": {
+          "mean": -13.08995738,
+          "ci95": [
+            -23.46251968,
+            -2.94419019
+          ]
+        }
+      },
+      "sensor_gain": {
+        "observed_minus_camera": {
+          "mean": 0.00035041,
+          "ci95": [
+            8.286e-05,
+            0.00063593
+          ]
+        },
+        "swapped_minus_camera": {
+          "mean": 0.00535457,
+          "ci95": [
+            0.0045575,
+            0.00630237
+          ]
+        },
+        "no_contact_minus_observed": {
+          "mean": 0.52700934,
+          "ci95": [
+            0.51124394,
+            0.54295392
+          ]
+        }
+      }
+    },
+    "shear_test": {
+      "views": {
+        "observed": {
+          "ledger": "f5cc0d204f1095853dfdacdf42ec442b145d1a9f06211dc69d534ead564b71e8",
+          "metrics": {
+            "rmse": {
+              "joint": 0.1030322564,
+              "numeric": 0.0953229439,
+              "physical": 0.0966996294,
+              "hold": 1.3410221112,
+              "parent": 0.3686387758
+            },
+            "cart_rmse_mm": {
+              "joint": 3.0053831092,
+              "numeric": 2.7756144972,
+              "physical": 2.8187056558,
+              "hold": 25.5533680588,
+              "parent": 10.7076127796
+            }
+          }
+        },
+        "no_contact": {
+          "ledger": "c168074063a370242ee6a6043b1d7fb1dca4c6017af6aa63c078a9528a890410",
+          "metrics": {
+            "rmse": {
+              "joint": 1.4273155918,
+              "numeric": 1.4677546742,
+              "physical": 1.4429288154,
+              "hold": 1.3410221112,
+              "parent": 0.4260247936
+            },
+            "cart_rmse_mm": {
+              "joint": 38.8971895874,
+              "numeric": 40.1788813147,
+              "physical": 39.3014336398,
+              "hold": 25.5533680588,
+              "parent": 12.3861389669
+            }
+          }
+        }
+      },
+      "clusters": 3065,
+      "windows": 4096,
+      "relative_reduction_pct": {
+        "numeric": {
+          "mean": -8.08757292,
+          "ci95": [
+            -11.53714501,
+            -4.56571587
+          ]
+        },
+        "physical": {
+          "mean": -6.54876045,
+          "ci95": [
+            -8.69775114,
+            -4.43075987
+          ]
+        },
+        "parent": {
+          "mean": 72.05061887,
+          "ci95": [
+            70.58375357,
+            73.47157665
+          ]
+        }
+      },
+      "sensor_gain": {
+        "no_contact_minus_observed": {
+          "mean": 1.32428334,
+          "ci95": [
+            1.294848,
+            1.35424623
+          ]
+        }
+      }
+    },
+    "shear_pairs": {
+      "views": {
+        "observed": {
+          "ledger": "35ada5430759fa182c84858426af4d6c000a3976ee691ed32b95257e426b38a8",
+          "metrics": {
+            "rmse": {
+              "joint": 0.1072112362,
+              "numeric": 0.0969317211,
+              "physical": 0.100141059,
+              "hold": 1.3329396148,
+              "parent": 0.3678275812
+            },
+            "cart_rmse_mm": {
+              "joint": 3.1275725204,
+              "numeric": 2.8225964799,
+              "physical": 2.9194021763,
+              "hold": 25.2654724492,
+              "parent": 10.6827312339
+            },
+            "order_pct": {
+              "joint": 93.6482747396,
+              "numeric": 93.0379231771,
+              "physical": 93.5587565104,
+              "hold": 50.0,
+              "parent": 74.8657226562
+            }
+          }
+        },
+        "no_contact": {
+          "ledger": "449526d93b08fe1621c0c60a41d246212d03a421110ddc8798f6b161e0f02df7",
+          "metrics": {
+            "rmse": {
+              "joint": 1.4292899928,
+              "numeric": 1.4696573953,
+              "physical": 1.4426011481,
+              "hold": 1.3329396148,
+              "parent": 0.4241627043
+            },
+            "cart_rmse_mm": {
+              "joint": 38.9788393596,
+              "numeric": 40.2607012363,
+              "physical": 39.3072813267,
+              "hold": 25.2654724492,
+              "parent": 12.3303638604
+            },
+            "order_pct": {
+              "joint": 49.6948242188,
+              "numeric": 49.3123372396,
+              "physical": 49.1495768229,
+              "hold": 50.0,
+              "parent": 74.7192382812
+            }
+          }
+        }
+      },
+      "clusters": 4096,
+      "windows": 8192,
+      "order_difference_pp": {
+        "parent": {
+          "mean": 18.78255208,
+          "ci95": [
+            17.46419271,
+            20.10904948
+          ]
+        },
+        "numeric": {
+          "mean": 0.61035156,
+          "ci95": [
+            0.1546224,
+            1.08235677
+          ]
+        },
+        "physical": {
+          "mean": 0.08951823,
+          "ci95": [
+            -0.31738281,
+            0.48828125
+          ]
+        },
+        "mean_s0": {
+          "mean": 43.20068359,
+          "ci95": [
+            42.43164062,
+            43.95751953
+          ]
+        }
+      },
+      "sensor_gain": {
+        "no_contact_minus_observed": {
+          "mean": 1.32207876,
+          "ci95": [
+            1.2991947,
+            1.3453962
+          ]
+        }
+      }
+    },
+    "shear_new_surface": {
+      "views": {
+        "observed": {
+          "ledger": "8e696d5d07ac06d2d3fe9fa3d188a2f5a72ea7f6950c008aac6f943a29484a39",
+          "metrics": {
+            "rmse": {
+              "joint": 0.2270015421,
+              "numeric": 0.1931027134,
+              "physical": 0.2049774171,
+              "hold": 1.5187761885,
+              "parent": 0.5103410324
+            },
+            "cart_rmse_mm": {
+              "joint": 6.627676079,
+              "numeric": 5.6318271481,
+              "physical": 5.9819316294,
+              "hold": 32.8152315944,
+              "parent": 14.8345533088
+            },
+            "order_pct": {
+              "joint": 92.1183268229,
+              "numeric": 91.4835611979,
+              "physical": 92.0613606771,
+              "hold": 50.0,
+              "parent": 71.3989257812
+            }
+          }
+        },
+        "no_contact": {
+          "ledger": "432389c22b3775787b628c26f80064537d65be7812bda8f13fa1238150d0a223",
+          "metrics": {
+            "rmse": {
+              "joint": 1.5625679398,
+              "numeric": 1.6000578114,
+              "physical": 1.5770086485,
+              "hold": 1.5187761885,
+              "parent": 0.5752052304
+            },
+            "cart_rmse_mm": {
+              "joint": 43.0917590523,
+              "numeric": 44.2647270027,
+              "physical": 43.4671246925,
+              "hold": 32.8152315944,
+              "parent": 16.737153741
+            },
+            "order_pct": {
+              "joint": 56.9702148438,
+              "numeric": 55.3426106771,
+              "physical": 55.9773763021,
+              "hold": 50.0,
+              "parent": 70.9838867188
+            }
+          }
+        }
+      },
+      "clusters": 4096,
+      "windows": 8192,
+      "order_difference_pp": {
+        "parent": {
+          "mean": 20.71940104,
+          "ci95": [
+            19.30338542,
+            22.15983073
+          ]
+        },
+        "numeric": {
+          "mean": 0.63476562,
+          "ci95": [
+            0.14648437,
+            1.12304688
+          ]
+        },
+        "physical": {
+          "mean": 0.05696615,
+          "ci95": [
+            -0.35807292,
+            0.46386719
+          ]
+        },
+        "mean_s0": {
+          "mean": 42.39501953,
+          "ci95": [
+            41.58935547,
+            43.18847656
+          ]
+        }
+      },
+      "sensor_gain": {
+        "no_contact_minus_observed": {
+          "mean": 1.3355664,
+          "ci95": [
+            1.30790779,
+            1.36304866
+          ]
+        }
+      }
+    },
+    "cria_novel_contact": {
+      "views": {
+        "observed": {
+          "ledger": "1fea2effc52a9847474d957b0d5816d9ac56a3227c7684588b3043a1772b175a",
+          "metrics": {
+            "rmse": {
+              "joint": 0.1122437066,
+              "numeric": 0.1119505127,
+              "physical": 0.113710325,
+              "hold": 0.13238776,
+              "parent": 0.1001203273
+            },
+            "translation_mm": {
+              "joint": 6.0186013471,
+              "numeric": 5.7134133236,
+              "physical": 6.25744953,
+              "hold": 8.4315391574,
+              "parent": 8.2570783817
+            }
+          }
+        },
+        "camera": {
+          "ledger": "c7e0b5624eebc755fe515ea1e4d513c0578f104017102b4482dcc05226f19cbe",
+          "metrics": {
+            "rmse": {
+              "joint": 0.1131517929,
+              "numeric": 0.1119505127,
+              "physical": 0.1143903829,
+              "hold": 0.13238776,
+              "parent": 0.0985074082
+            },
+            "translation_mm": {
+              "joint": 6.1687224135,
+              "numeric": 5.7134133236,
+              "physical": 6.5187237401,
+              "hold": 8.4315391574,
+              "parent": 7.8961107489
+            }
+          }
+        },
+        "swapped": {
+          "ledger": "9d1c2c510c839f7525f22a320b20c789f732854ec021c71aa79d9288d8bdc3ef",
+          "metrics": {
+            "rmse": {
+              "joint": 0.1139880618,
+              "numeric": 0.1119505127,
+              "physical": 0.115350977,
+              "hold": 0.13238776,
+              "parent": 0.0987313173
+            },
+            "translation_mm": {
+              "joint": 6.4078284276,
+              "numeric": 5.7134133236,
+              "physical": 6.6587382506,
+              "hold": 8.4315391574,
+              "parent": 8.0977476821
+            }
+          }
+        },
+        "no_contact": {
+          "ledger": "f6d0f087d6729912d496a547572320aebee6f2f97837fe40a3722e81eb175933",
+          "metrics": {
+            "rmse": {
+              "joint": 0.6157664076,
+              "numeric": 0.592975414,
+              "physical": 0.6279591755,
+              "hold": 0.13238776,
+              "parent": 0.0998082104
+            },
+            "translation_mm": {
+              "joint": 30.4674118717,
+              "numeric": 30.3407040569,
+              "physical": 36.1768916282,
+              "hold": 8.4315391574,
+              "parent": 7.9251891376
+            }
+          }
+        }
+      },
+      "clusters": 767,
+      "windows": 4096,
+      "sensor_gain": {
+        "observed_minus_camera": {
+          "mean": -0.00090809,
+          "ci95": [
+            -0.00129858,
+            -0.00053616
+          ]
+        },
+        "swapped_minus_camera": {
+          "mean": 0.00083627,
+          "ci95": [
+            0.00023589,
+            0.0014632
+          ]
+        },
+        "no_contact_minus_observed": {
+          "mean": 0.5035227,
+          "ci95": [
+            0.49168058,
+            0.51565497
+          ]
+        }
+      }
+    },
+    "libero_new_tasks": {
+      "views": {
+        "observed": {
+          "ledger": "b0c918d31f957766f4fbbcc0d5d8d5924103056065ebc29b2bdfa3a0f9cb8183",
+          "metrics": {
+            "rmse": {
+              "joint": 0.1169414685,
+              "numeric": 0.1166184537,
+              "physical": 0.1243429515,
+              "hold": 0.3034259592,
+              "parent": 0.1390447507
+            }
+          }
+        },
+        "camera": {
+          "ledger": "4110a93e23802d1bc1366f4e5375f706bdc9070518ca9e4f163e58851cbf532c",
+          "metrics": {
+            "rmse": {
+              "joint": 0.1206004823,
+              "numeric": 0.1166184537,
+              "physical": 0.123797102,
+              "hold": 0.3034259592,
+              "parent": 0.1372727209
+            }
+          }
+        },
+        "swapped": {
+          "ledger": "9eb6f61ee28399438339801621c5a679b985f3f6814a1dc6ed6305eb112ff2e4",
+          "metrics": {
+            "rmse": {
+              "joint": 0.1243210769,
+              "numeric": 0.1166184537,
+              "physical": 0.1311666535,
+              "hold": 0.3034259592,
+              "parent": 0.1427067619
+            }
+          }
+        }
+      },
+      "clusters": 322,
+      "windows": 4096,
+      "sensor_gain": {
+        "observed_minus_camera": {
+          "mean": -0.00365901,
+          "ci95": [
+            -0.0062309,
+            -0.00094402
+          ]
+        },
+        "swapped_minus_camera": {
+          "mean": 0.00372059,
+          "ci95": [
+            -0.00326688,
+            0.01061476
+          ]
+        }
+      }
+    }
+  },
+  "macro_pct": {
+    "parent": {
+      "mean": 31.45518759,
+      "ci95": [
+        29.04591818,
+        34.25782598
+      ]
+    },
+    "numeric": {
+      "mean": -0.6591486,
+      "ci95": [
+        -2.71976199,
+        1.35604541
+      ]
+    },
+    "physical": {
+      "mean": -2.20727043,
+      "ci95": [
+        -3.86619152,
+        -0.54765265
+      ]
+    }
+  }
+}

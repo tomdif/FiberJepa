@@ -2,6 +2,8 @@
 
 **[Thirteen-source results](multimodal/integration.md)** · One 4,998,714-parameter checkpoint achieved 758/1,024 on image goals, up 9.86 points [7.13, 12.60] with goal practice. It improved wrist predictions from event sounds in 32/32 recordings. SpokenCOCO speech to text retrieval fell by 7.98 points. [Weights and limitations](multimodal/thirteen.md) · [14,336 action streams](artifacts/multimodal-joint-action.json)
 
+**[One motion predictor for seven systems](multimodal/motor.md#forecasts-across-seven-systems)** · The 5.24M-parameter extension reduced mean relative error by 31.46% versus its parent. The numeric control was competitive. The [missing touch repair](multimodal/instruments.md#results) raised simulated order accuracy from 49.69% to 90.40% with the same weights. [Run the example](multimodal/trajectory.md) · [Control with sparse feedback](packing/kinetic.md)
+
 ## Earlier eleven-source model
 
 **[Multimodal prediction](multimodal/README.md)** covers robot state, vision, speech, text, action and physical contact. One checkpoint solved 1,006 of 1,024 spoken decisions, scored 74.4% on paired sliding interventions and trailed the phone classifier by 9.37 points. [Held-out results](multimodal/results.md) · [Three fits and a mean-only control](multimodal/scores/shared.csv) · [Independent phone study](multimodal/external.md). [Voice transfer](multimodal/voice.md) tests whether a spoken instruction can select between motion paths. Earlier image-control scores belong to the checkpoints named in those studies.
