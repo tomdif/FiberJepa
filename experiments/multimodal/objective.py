@@ -1,0 +1,174 @@
+"""Training tasks share one observation path, one predictor and one target space.
+
+A future sensor enters the target encoder on its own. The only place a
+future embedding is used as context is the separate inverse problem, where
+the goal is explicitly given and the commands must be inferred.
+"""
+
+from __future__ import annotations
+
+import math
+
+import torch
+import torch.nn.functional as F
+
+from fiber.multimodal import Signal
+
+from .streams import HORIZONS
+
+TEMPERATURE = 0.07
+# One batch per entry in a permuted cycle. Within a robot batch, cameras,
+# sensors, labels and planned actions belong to the very same episode.
+MIX = (
+    "pusht",
+    "tworoom",
+    "reacher",
+    "cube",
+    "cube",
+    "libero",
+    "libero",
+    "libero",
+    "droid",
+    "droid",
+    "shear",
+    "shear",
+    "speech",
+    "speech",
+    "speech",
+    "speech",
+)
+
+
+def penalty(x):
+    """Soft lower bound on per-axis spread for unit length embeddings."""
+    std = (x.float().var(dim=0, correction=0) + 1e-6).sqrt()
+    return F.relu(0.65 - math.sqrt(x.size(-1)) * std).mean()
+
+
+def match(x, y, labels=None):
+    """Paired contrast, with full candidate sets for repeated text positives."""
+    with torch.autocast(device_type=x.device.type, enabled=False):
+        scores = x.float() @ y.float().T / TEMPERATURE
+        if labels is None:
+            labels = torch.arange(len(x), device=x.device)
+            loss = (F.cross_entropy(scores, labels) + F.cross_entropy(scores.T, labels)) * 0.5
+            target = y
+        else:
+            loss = F.cross_entropy(scores, labels)
+            target = y.index_select(0, labels)
+        similarity = (x * target).sum(-1).mean()
+        spread = penalty(x) + penalty(y)
+        top1 = (scores.argmax(-1) == labels).float().mean()
+        return loss + 0.25 * (1 - similarity) + 0.1 * spread, top1, spread
+
+
+def masks(history, random):
+    """Hide entire streams per row. Never remove every physical observation."""
+    selected = {}
+    has_image = "rgb" in history
+    for name, s in history.items():
+        if name in ("rgb", "wrist"):
+            keep = random[:, 0] >= 0.22
+            if "wrist" in history:
+                keep = keep & (random[:, 1] > 0.12 if name == "rgb" else random[:, 1] < 0.81)
+        else:
+            keep = (
+                (random[:, 0] < 0.78)
+                if has_image
+                else torch.ones_like(random[:, 0], dtype=torch.bool)
+            )
+            if name == "touch":
+                keep = keep & (random[:, 2] > 0.28)
+            elif name == "action":
+                keep = keep & (random[:, 3] > 0.1)
+        valid = keep[:, None].expand(*s.values.shape[:2])
+        selected[name] = Signal(s.values, valid, s.times)
+    return selected
+
+
+def spec_augment(x, random):
+    bins = torch.arange(64, device=x.device)
+    band = (bins[None] - (random[:, 0:1] * 64).floor()).abs() < random[:, 1:2] * 4
+    gap = (bins[None] - (random[:, 2:3] * 64).floor()).abs() < random[:, 3:4] * 5
+    return x.masked_fill(band[:, :, None] | gap[:, None, :], 128)
+
+
+def semantic(model, ds):
+    return model.target({"text": Signal.now(ds.tokens)}, check=False)
+
+
+def speech(model, ds, w, random):
+    augmented = spec_augment(w.history["audio"].values[:, 0], random)
+    scene = model.observe({"audio": Signal.now(augmented)}, check=False)
+    pred = model.predict(scene, [("text", 0)], check=False)
+    words = semantic(model, ds)
+    loss, correct, spread = match(pred.latent[:, 0], words, w.label)
+    # Encourage direct retrieval as well as prediction through the query decoder.
+    aligned, _, _ = match(model.encoder.embed(scene), words, w.label)
+    total = loss + 0.25 * aligned
+    return total, {"loss": total, "text": correct, "spread": spread}
+
+
+def physical(model, ds, w, random, secondary, aggregate_only):
+    context = masks(w.history, random)
+    scene = model.observe(context, check=False)
+    numeric = [name for name in ("state", "touch") if name in w.future]
+    requests = [(name, h) for name in numeric for h in HORIZONS]
+    visual = "wrist" if secondary and "wrist" in w.future else "rgb"
+    if visual in w.future:
+        requests.append((visual, HORIZONS[-1]))
+    if w.label is not None:
+        requests.append(("text", 0))
+    present = random[:, 4] > 0.12 if w.plan is not None else None
+    forward = model.predict(
+        scene, requests, w.plan, present=present, aggregate_only=aggregate_only, check=False
+    )
+    metrics = {}
+    n = len(HORIZONS)
+    loss = 0.0
+    for j, k in enumerate(numeric):
+        target = w.future[k].float()
+        forecast = forward.values[:, n * j : n * (j + 1), : target.shape[-1]]
+        error = F.smooth_l1_loss(forecast, target, beta=0.25)
+        loss = loss + 4.0 * error / len(numeric)
+        metrics[k] = error
+    # Condition only on observable history and the commands. The future is
+    # encoded independently. Both networks learn from contrastive negatives.
+    y = model.target({"state": Signal.now(w.future["state"][:, -1])}, check=False)
+    latent, accuracy, spread = match(forward.latent[:, n - 1], y)
+    metrics["latent"] = accuracy
+    metrics["spread"] = spread
+    loss = loss + 0.3 * latent
+    goal = y
+    if visual in w.future:
+        img = model.target({visual: Signal.now(w.future[visual])}, check=False)
+        cost, score, _ = match(forward.latent[:, n * len(numeric)], img)
+        loss = loss + 0.3 * cost
+        metrics["visual"] = score
+        if secondary:
+            goal = img
+    if w.label is not None:
+        words = semantic(model, ds)
+        text, score, _ = match(forward.latent[:, -1], words, w.label)
+        loss = loss + text
+        metrics["text"] = score
+        goal = words.index_select(0, w.label)
+    if w.plan is not None:
+        # Inverse prediction from an explicit goal, with NO command plan.
+        cmd = [("action", h) for h in HORIZONS]
+        inverse = model.predict(scene, cmd, cue=goal.detach(), check=False)
+        u = torch.stack([w.plan[:, :h].mean(1) for h in HORIZONS], 1)
+        cost = F.smooth_l1_loss(inverse.values[:, :, : u.size(-1)], u, beta=0.15)
+        loss = loss + 0.5 * cost
+        metrics["inverse"] = cost
+    metrics["loss"] = loss
+    return loss, metrics
+
+
+def batch_loss(model, ds, batch, generator, *, secondary=False, aggregate_only=False):
+    ids = ds.random(batch, generator)
+    window = ds.window(ids)
+    random = torch.rand(batch, 5, generator=generator, device=ids.device)
+    if "audio" in window.history:
+        return speech(model, ds, window, random)
+    return physical(model, ds, window, random, secondary, aggregate_only)
