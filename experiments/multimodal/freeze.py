@@ -95,7 +95,37 @@ def temporal_identity(name):
     return run["checkpoint"]
 
 
+PATHS = ("path_s0", "path_s42", "path_s3072")
+PATHS_CODE = "bcc28f2c6aa1471b4841d395cf12f961fbbb0027b5ad5f1ea05ef16f7a4ac4cd"
+
+
+def paths_identity(name):
+    control = name == "path_end0"
+    matched = protocol.PRIMARY if control else name.replace("path_", "unified_")
+    protocol.check_fit(matched)
+    ref, run = (audit.record(audit.ROOT / "train" / (n + ".json")) for n in (matched, name))
+    expected = ref["training"].copy()
+    expected["config"] = dict(
+        expected["config"],
+        temporal=False,
+        coordinates="fiber",
+        refinement="none",
+        paths="endpoints" if control else "area",
+    )
+    expected["sources"] = run["training"]["sources"]
+    source = hashlib.sha256(json.dumps(expected["sources"], sort_keys=True).encode()).hexdigest()
+    ensure(source == PATHS_CODE and run["count"] == 4516164, "Unregistered path fit")
+    ensure(run["training"] == expected, "Changed observation path recipe")
+    for i, j in zip(run["trace"], ref["trace"], strict=True):
+        ensure(
+            all(i[k] == j[k] for k in ("step", "lr", "source", "secondary")),
+            "Changed data schedule",
+        )
+    return run["checkpoint"]
+
+
 GROUPS = {
+    "paths": (*PATHS, "path_end0"),
     "size": protocol.SCALING,
     "shared": (protocol.PRIMARY, *protocol.REPEATS, protocol.MEAN),
     "ordered": protocol.ORDERED,
@@ -109,6 +139,8 @@ ROOT = audit.PAPER / "frozen"
 def lock(name):
     if name in GROUPS["scale"]:
         sha = scale_identity(name)
+    elif name in GROUPS["paths"]:
+        sha = paths_identity(name)
     elif name in TEMPORAL:
         sha = temporal_identity(name)
     elif name in LIMITS:

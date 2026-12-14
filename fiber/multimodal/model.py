@@ -10,7 +10,7 @@ import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
 
-from . import refinement, response, temporal
+from . import paths, refinement, response, temporal
 from .actions import COORDINATES, ActionCondition
 from .layers import Block, Sensors, parameter
 from .signals import (
@@ -42,6 +42,7 @@ class Config:
     coordinates: str = "fiber"
     refinement: str = "none"
     temporal: bool = False
+    paths: str = "none"
 
     def __post_init__(self):
         if (
@@ -61,6 +62,7 @@ class Config:
             or type(self.stereo) is not bool
             or type(self.motion) is not bool
             or type(self.temporal) is not bool
+            or self.paths not in paths.MODES
             or type(self.response) is not bool
             or type(self.aggregate) is not bool
             or self.refinement not in refinement.MODES
@@ -109,6 +111,22 @@ class Encoder(nn.Module):
             with torch.random.fork_rng(devices=[]):
                 torch.random.default_generator.manual_seed(torch.initial_seed() ^ 0x8475ACCB)
                 self.temporal = temporal.Temporal(d, config.slots)
+        self.paths = None
+        if config.paths != "none":
+            with torch.random.fork_rng(devices=[]):
+                torch.random.default_generator.manual_seed(torch.initial_seed() ^ 0x170911A3)
+                self.paths = paths.ObservationPaths(d, config.slots, config.paths)
+
+    def _tokens(self, name, media, history):
+        if self.paths is not None and history is not None:
+            self.paths.append(history, name, *media)
+        return self.sensors.stamp(name, *media)
+
+    def _inputs(self, name, data, history, previous=None):
+        if self.paths is None:
+            return self.sensors(name, data, previous)
+        media = (*self.sensors.content(name, data, previous), data.times)
+        return self._tokens(name, media, history)
 
     def forward(self, inputs: Context, *, check: bool = True) -> Memory:
         if not inputs or set(inputs) - set(STREAMS):
@@ -125,19 +143,24 @@ class Encoder(nn.Module):
         hidden = torch.zeros_like(zero, dtype=torch.bool)
         history = {} if self.keep_history else None
         history64 = {} if self.temporal is not None else None
+        measured = {} if self.paths is not None else None
         anchors = []
         visible = []
         for name in STREAMS:
             anchor, seen = zero, hidden
             if name in media:
-                source, mask = self.sensors.stamp(name, *media[name])
+                source, mask = self._tokens(
+                    name, media[name], measured if media[name][0].shape[1] > 1 else None
+                )
                 tokens.append(source)
                 masks.append(mask)
             elif name in inputs:
                 data = parse(name, inputs[name], check=check)
                 if len(data.values) != b or data.values.device != device:
                     raise ValueError("Every observation must share the batch size and device")
-                source, mask = self.sensors(name, data)
+                source, mask = self._inputs(
+                    name, data, measured if data.values.shape[1] > 1 else None
+                )
                 response.append(history, name, data)
                 temporal.append(history64, name, data)
                 tokens.append(source)
@@ -151,6 +174,8 @@ class Encoder(nn.Module):
         slots = self.read(self.slots.expand(b, -1, -1), torch.cat(tokens, 1), torch.cat(masks, 1))
         if self.temporal is not None:
             slots = self.temporal(slots, history64)
+        if self.paths is not None:
+            slots = self.paths(slots, measured)
         for layer in self.trunk:
             slots = layer(slots)
         return Memory(

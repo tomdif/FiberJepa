@@ -60,6 +60,7 @@ def read_chunks(encoder, chunks):
     previous = {}
     history = {} if encoder.keep_history else None
     history64 = {} if encoder.temporal is not None else None
+    measured = {} if encoder.paths is not None else None
     device = encoder.prior.device
     block = encoder.read
     for inputs in chunks:
@@ -82,7 +83,7 @@ def read_chunks(encoder, chunks):
             data = parse(name, signal)
             response.append(history, name, data)
             temporal.append(history64, name, data)
-            stream.add(*encoder.sensors(name, data, previous.get(name)))
+            stream.add(*encoder._inputs(name, data, measured, previous.get(name)))
             if name in ("state", "touch"):
                 if encoder.sensors.rates is not None:
                     previous[name] = tuple(
@@ -98,6 +99,8 @@ def read_chunks(encoder, chunks):
     slots = slots + block.scale * block.ff(slots)
     if encoder.temporal is not None:
         slots = encoder.temporal(slots, history64)
+    if encoder.paths is not None:
+        slots = encoder.paths(slots, measured)
     for layer in encoder.trunk:
         slots = layer(slots)
     return Memory(encoder.finish(slots), anchors, visible, response.taps(history, anchors))

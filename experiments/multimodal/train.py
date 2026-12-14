@@ -20,6 +20,7 @@ import torch
 
 from fiber.multimodal import SIZES, FiberJEPA
 from fiber.multimodal.actions import COORDINATES
+from fiber.multimodal.paths import MODES as PATH_MODES
 
 from . import objective, streams
 from .download import digest
@@ -141,6 +142,7 @@ def fit(a, *, replicas=None):
         stereo="soundact" in a.domains,
         response=a.response,
         temporal=a.temporal,
+        paths=a.paths,
         aggregate=a.aggregate_only,
         coordinates=a.coordinates,
     )
@@ -341,6 +343,12 @@ def parser():
         choices=COORDINATES,
         default="fiber",
         help="Ordered command comparison. The three alternatives require --motion.",
+    )
+    p.add_argument(
+        "--paths",
+        choices=PATH_MODES,
+        default="none",
+        help="Use endpoint differences or add oriented areas in observation space.",
     )
     p.add_argument(
         "--motion",

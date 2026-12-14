@@ -119,7 +119,7 @@ def study(which, index):
             )
             intervals(pair)
     tables.setfile(tables.FOLDER / (which + ".csv"), tables.csv_text(rows), False)
-    if which in ("shared", "continual", "temporal"):
+    if which in ("shared", "continual", "temporal", "paths"):
         names = fits[:3]
         values = tables.variation([tables.read(k)["brief"] for k in names])
         tables.setfile(
