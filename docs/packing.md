@@ -196,6 +196,8 @@ python tools/artifacts.py fetch packing-cameras-8
 python -m experiments.packing.visual_report 8
 ```
 
+For [sixteen cubes](../benchmarks/packing/cameras.md#sixteen-cubes), use `packing-cameras-16` and replace `8` by `16` in the report and the `--sizes` argument below. For the two-camera timeout diagnostic first verify the upstream environment and renderer, then fetch `packing-cameras-16` and `multimodal-motor`. Run `python -m experiments.packing.seam_transfer`. It checks the exact start, goal, action digest and replay. The extra run uses a filter chosen on eight-cube development data after observing the original results. It leaves the first score unchanged.
+
 The report matches the initial state, settled goal and camera views across conditions. It also checks physical scoring sites and sample image estimates. The [calibration script](../experiments/packing/camera_calibration.py) uses only the development stream. To regenerate the original frames from the stored actions, use the pinned upstream environments, NVIDIA EGL and the documented renderer versions. Exact pixel hashes can vary across graphics implementations. `visual_study replay` renders and checks each frame. Use the Python example below to save the frames as separate RGB strips for any recorded trial.
 
 ```bash

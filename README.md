@@ -18,6 +18,8 @@ fiber-jepa predict examples/forecast.json --compact
 
 **[From one cube to sixteen](benchmarks/packing/kinetic.md#sixteen-cubes)** · Using a single motor checkpoint and a hand-written pick-and-place planner, Fiber reached every target on 2,000/2,000 simulated starts. It received object positions and goals, with eight actions per observation. The numeric control tied on success and saved 11.77 commands per full sixteen-cube rearrangement. [Move a placed cube mid-task](benchmarks/packing/recovery.md#results) · [Watch a related planner in action](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-cubes.html) · [What matches W0](benchmarks/packing/kinetic.md#five-sizes-together)
 
+**[Sixteen cubes from pictures](benchmarks/packing/cameras.md#sixteen-cubes)** · With RGB images of the scene and goal, calibrated cameras, a geometric detector and arm sensors, the same motor system solved 400/400 starts with four views and 399/400 with two. Only 120 of the 320 full scrambles finished inside half the 3,000-command allowance with four views. [How this compares to W0](benchmarks/packing/cameras.md#sixteen-cubes)
+
 [Reach image goals with two cameras](benchmarks/packing/seams.md#fresh-results) · [Keep all 32 placements within a centimetre](benchmarks/packing/parking.md#results) · [Time an eight-action plan](benchmarks/packing/kinetic.md#eight-action-planner-latency) · [Solve every Lights Out board difference](benchmarks/packing/distance.md#results)
 
 ## How the visual controller plans
@@ -238,7 +240,7 @@ In [two PAARBench maze experiments](benchmarks/paarbench/maze/README.md), changi
 
 With [eight commands per observation](benchmarks/packing/chunks.md#sixteen-cubes), GripJEPA and its direct state-prediction control each reached 2,000 of 2,000 first placements across five cube counts. The controller uses simulator state, explicit XYZ goals and a programmed rearrangement rule. A learned wrist forecast saved 581 commands per full sixteen-cube scramble. The [effect of the embedding objective](benchmarks/packing/forecast.md#results) depended on which controller supplied the actions.
 
-The [benchmark index](benchmarks/README.md) also covers the four H-JEPA environments, [two through sixteen cubes with state inputs](benchmarks/packing/README.md#all-five-sizes), visual control of up to eight cubes, a simulated precision test and batch-one latency. On the matched eight-cube experiment, all four controllers solved every task. A fitted affine response used slightly fewer commands than the neural controller.
+The [benchmark index](benchmarks/README.md) also covers the four H-JEPA environments, [two through sixteen cubes with state inputs](benchmarks/packing/README.md#all-five-sizes), [visual control of up to sixteen cubes](benchmarks/packing/cameras.md#sixteen-cubes), a simulated precision test and batch-one latency. On the matched eight-cube experiment, all four controllers solved every task. A fitted affine response used slightly fewer commands than the neural controller.
 
 ## A mobile robot in a simulated home
 

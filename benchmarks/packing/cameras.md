@@ -57,3 +57,24 @@ All 656,303 executed commands in the three new conditions were independently rep
 The goal image and numerical goal come from a short settled simulation. The official hit test uses fixed scoring sites. A fresh extraction of the physical sites at all 1,200 resets found a maximum difference of 0.0961 mm. This small difference matters when a cube is just at the boundary. We keep the simulator's first-hit labels. The report independently recomputes terminal success using the scoring sites, never passing them to the planner. Position error for the goal estimator is measured against the settled goal.
 
 [Calibration](calibration.json) · [Scoring sites for eight](targets8.json) · [Twelve](targets12.json) · [Sixteen](targets16.json) · [Code and weights lock](cameras.json)
+
+## Sixteen cubes
+
+**Pictures solved 320/320 full scrambles**, the registered primary outcome (95% Wilson interval 98.81% to 100%). Its paired success change against direct state was zero on every start. Resampling those outcomes gives [0, 0] percentage points. That cannot exclude a real difference on other starts. Pictures saved 1.41 commands per full scramble [−2.01, 4.87] relative to State.
+
+| Input | All 400 | Full 320 | Full by 1,500 | Commands, all | Grasp misses | Arm observations |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pictures | 400 | 320 | 120 | 567,055 | 7 | 71,060 |
+| Coordinates | 400 | 320 | 118 | 566,989 | 8 | 71,051 |
+| Two views | 399 | 319 | 115 | 571,283 | 71 | 71,580 |
+| State | 400 | 320 | 120 | 567,510 | 7 | 71,117 |
+
+The largest position error for any selected cube in all 7,245 four-view Pictures scans was under 0.547 mm. All 5,120 goal estimates on the 320 full scrambles were within 0.31 mm of the settled target. **Two large goal errors were hidden by a success score** on the easier first task. Those cubes already occupied their targets and the controller never selected them. The largest discrepancy was 105 mm. This explains why first-hit success alone cannot certify that a controller understood the whole picture.
+
+The two-view miss was task 2, group 42, index 4. Its worst goal error was under 0.392 mm. One live cube estimate was off by 138.24 mm. The policy chose the same cube 40 times. In a [diagnostic rerun](../../experiments/packing/seam_transfer.py) the eight-cube filter solved this case in 1,378 commands with no detected grasp misses. The score remains 399/400. Pictures saved 13.24 commands [4.17, 26.21] on average versus Two views on full scrambles.
+
+[W0's technical note](https://w0-world-model.pages.dev/technical-note.html) reports 35/320 full scrambles for its frozen eight-cube model using state. The [environment files](https://github.com/Skalvv12/w0/tree/bc42ea1298456a30eeb7e9664aea786e4ac87869/envs), command cap and first-hit test are common. W0's internal controller and reset stream were unavailable. We used several cameras, labeled development colors, a geometric detector and an explicit grasp routine. The learned module handles short-range motion. The results compare whole systems under different assumptions.
+
+We replayed 1,705,327 commands and checked the RGB hashes. The group-42 proposals also matched on 150 trials. The downloadable archive includes 94 sample RGB strips. With the packing dependencies run `python tools/artifacts.py fetch packing-cameras-16` and `python -m experiments.packing.visual_report 16`.
+
+[All trials](cameras16.csv) · [Paired comparisons](cameras16.json) · [Traces and pictures](../artifacts/packing-cameras-16.json) · [Reproduction](../../docs/packing.md#camera-inputs)

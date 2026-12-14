@@ -6,6 +6,8 @@
 
 **[Eight commands between observations](chunks.md#sixteen-cubes)** · On a separate reset stream the specialist and its direct state control each reached 2,000 of 2,000 goals. Forecasting motion between measurements saved 581 commands per full sixteen-cube rearrangement. The [embedding loss had mixed effects](forecast.md#results). The [shared multimodal model](kinetic.md) uses the same planner with a different learned response.
 
+**[Sixteen cubes from four cameras](cameras.md#sixteen-cubes)** · With arm measurements and RGB goals the shared motor model, detector and planner solved all 320 full scrambles. Using only two cameras missed one. [An optical repair on eight cubes](seams.md#fresh-results) also helped on that start when tried after scoring.
+
 ## All five sizes
 
 The cells count successes in **400 starts per column and controller**. Each row uses one motion model at every size. The test stops on the first simultaneous placement, which can precede release. The four new-planner controllers used the same decision logic.
