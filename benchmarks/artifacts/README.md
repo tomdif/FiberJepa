@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-200 ZIP archives contain **104,848 files** including **404 PyTorch checkpoints**. Downloading all of them takes 12,408.9 MB. The installed files occupy 18.24 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+202 ZIP archives contain **105,350 files** including **408 PyTorch checkpoints**. Downloading all of them takes 12,524.1 MB. The installed files occupy 18.39 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -87,6 +87,8 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [multimodal-scale](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-scale.zip) | 310.8 | 372 | Full-mixture size study. Micro, Base and Large checkpoints, training traces and ledgers on all partitions, matched to Small seed 42 | [SHA-256](multimodal-scale.json) |
 | [multimodal-shared](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-shared.zip) | 94.9 | 495 | Eleven-source comparisons. The primary training trace, three additional checkpoints, all predictions, modality controls, training seeds and matched mean-only fit | [SHA-256](multimodal-shared.json) |
 | [multimodal-size](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-size.zip) | 144.4 | 448 | Ten-source comparisons. Four checkpoints, training, development and held-out forecasts, including the effect of withholding command order | [SHA-256](multimodal-size.json) |
+| [multimodal-sphere-external](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-sphere-external.zip) | 0.4 | 6 | MotionSense transfer of the sphere study under the original fixed protocol. Numeric predictions for all three seeds, including the sensor sign control | [SHA-256](multimodal-sphere-external.json) |
+| [multimodal-sphere](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-sphere.zip) | 114.7 | 496 | Alternative embedding loss on eleven sources. Three fits without contrastive negatives and one blended fit, weights, learning curves and evaluation ledgers | [SHA-256](multimodal-sphere.json) |
 | [multimodal-temporal-external](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-temporal-external.zip) | 0.4 | 6 | MotionSense transfer of the temporal study under the original fixed protocol. Numeric predictions for all three seeds, including the sensor sign control | [SHA-256](multimodal-temporal-external.json) |
 | [multimodal-temporal](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-temporal.zip) | 86.7 | 372 | Three fits with a shared temporal residual on numeric sensors. Final parameters, training logs and ledgers across every partition | [SHA-256](multimodal-temporal.json) |
 | [multimodal-twelve](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-twelve.zip) | 20.4 | 2 | Shared twelve-source model with natural speech, captions, images, motion and action. Primary last-update weights and complete training trace. Add multimodal for the eleven-source parent | [SHA-256](multimodal-twelve.json) |

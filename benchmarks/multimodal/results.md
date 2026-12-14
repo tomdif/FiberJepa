@@ -160,6 +160,10 @@ In a [development study on a thirteenth source](bridge.md), the first joint fit 
 
 On [unseen sensors](outside.md), the original model was poor. The revised model beat repeating the current measurement on all three collections at eight steps. Regression trained on the early history still performed better. Adding the new predictions to that regression yielded a small further gain.
 
+## What happens without contrastive negatives?
+
+The [sphere experiment](sphere.md#results) replaced paired contrast with a distributional penalty. All runs finished. Word recognition fell by roughly 20 percentage points and effective rank also fell. A [separate memory test](gallery-memory.md) kept every paired comparison while reducing activation storage.
+
 ## Will a larger model help?
 
 The [four-size study](scale.md#results) held the training examples and seed fixed. Increasing the network from 4.44M to 56.33M parameters improved isolated word recognition by 1.08 points and reduced SoundAct arm error by 2.19 mm. Accuracy fell by 20.81 points when selecting among eight new LIBERO descriptions. All four runs finished. [Peak training allocation, parameter changes and inference time](scale.md#stability-and-cost) are reported together.

@@ -29,3 +29,41 @@ The blend averages the entire original and replacement alignment losses equally.
 The primary comparison is 35-way word retrieval from spoken clips, top one on the original test split for seed 0 against its reference. Repeat at the two other seeds, and compare against the blend at seed 0. Include phone and watch activity prediction, spoken decisions, intervention order, physical errors and all other original measures. Check the effective rank of the centered speech-to-word predictions and of the predicted and target state codes in CRIA. For each matrix use the exponential entropy of the normalized squared singular values. A high rank alone does not imply useful prediction. Check for non-finite updates, changes in gradient norm, memory and throughput. Concurrent jobs can affect training speed.
 
 [Training identity checks](../../experiments/multimodal/freeze.py) · [Tests](../../tests/test_multimodal_spherical.py)
+
+## Results
+
+**Keep the original loss for the shared predictor.** Removing all contrastive negatives reduced 35-way word recognition from 10,294 to 8,004 correct out of 11,005 clips. The primary difference was −20.81 percentage points [−21.89, −19.73]. The two additional seeds lost 21.09 and 18.44 points. The blend recovered most of the difference but had no clear advantage over the original on this question, at −0.45 points [−0.95, +0.05].
+
+[Plan and weights](frozen/sphere.json) · [Results](scores/sphere.csv) · [Repeat variation](scores/sphere_seeds.json) · [Primary comparison](scores/paired/sphere_s0_vs_unified_s0.json) · [Blend vs original](scores/paired/sphere_mix0_vs_unified_s0.json) · [Sphere vs blend](scores/paired/sphere_s0_vs_sphere_mix0.json) · [External motion](scores/external_sphere.json)
+
+| Test | Original, seed 0 | Sphere, seed 0 | Blend, seed 0 | Original, three-seed mean | Sphere, three-seed mean |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Isolated word | 93.54% | 72.73% | 93.09% | 93.35% | 73.24% |
+| Spoken path choices | 98.24% | 87.30% | 99.02% | 98.34% | 92.97% |
+| Familiar LIBERO descriptions | 95.47% | 77.19% | 95.16% | 95.89% | 80.63% |
+| Phone activity | 17.25% | 19.72% | 17.05% | 17.44% | 19.95% |
+| Watch activity | 16.42% | 17.44% | 16.79% | 16.62% | 17.90% |
+| SoundAct, mm per recording ↓ | 35.83 | 39.77 | 36.17 | 35.56 | 40.29 |
+
+Phone accuracy increased for each seed. The seed-zero change was +2.47 points [−1.24, 6.02]. On the separate MotionSense collection, mean accuracy fell from 81.68% to 78.02% with five choices and from 55.73% to 52.57% with all 18. The spoken room test gave the blend 1,014 correct decisions out of 1,024 compared with 1,006 for the original. That is a secondary comparison on familiar interventions using one seed.
+
+### Numerical stability and useful information
+
+| Seed 0 | Effective rank of word predictions | CRIA predicted rank | CRIA target rank | 99th percentile gradient norm | Largest sampled relative change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 14.34 | 15.59 | 16.70 | 15.39 | 0.107% |
+| Sphere | 5.97 | 5.94 | 5.95 | 23.35 | 0.116% |
+| Blend | 9.51 | 10.16 | 10.13 | 18.79 | 0.100% |
+
+All four additional fits ran through update 26,624. Every step used gradient clipping. A finite optimization trace did not prevent the held-out representation from concentrating in fewer directions. This result concerns our formulation on a unit sphere, the specified weights and this mixture of objectives. No published LeJEPA checkpoint was evaluated here. [Gradient and memory measurements](training/sphere.csv) include concurrent wall times. [The large-gallery implementation](gallery-memory.md) offers a separate way to reduce memory while retaining negatives.
+
+[Download weights and predictions](../artifacts/multimodal-sphere.json) · [External predictions](../artifacts/multimodal-sphere-external.json)
+
+```bash
+python tools/artifacts.py fetch multimodal multimodal-development multimodal-interventions
+python tools/artifacts.py fetch multimodal-controls multimodal-size multimodal-shared multimodal-external
+python tools/artifacts.py fetch multimodal-sphere multimodal-sphere-external
+python -m experiments.multimodal.tables sphere
+python -m experiments.multimodal.stability sphere --verify-traces
+python -m experiments.multimodal.external_more sphere
+```
