@@ -19,6 +19,7 @@ import numpy as np
 import torch
 
 from fiber.multimodal import SIZES, FiberJEPA
+from fiber.multimodal.actions import COORDINATES
 
 from . import objective, streams
 from .download import digest
@@ -80,7 +81,7 @@ def metadata(a, ds, config, device):
         bs=a.batch,
         lr=a.lr,
         seed=a.seed,
-        variant="aggregate" if a.aggregate_only else "fiber",
+        variant="aggregate" if a.aggregate_only else config.coordinates,
         reciprocal=a.reciprocal,
         clip=a.clip,
         probe=a.probe,
@@ -136,6 +137,7 @@ def fit(a):
         stereo="soundact" in a.domains,
         response=a.response,
         aggregate=a.aggregate_only,
+        coordinates=a.coordinates,
     )
     spec = metadata(a, sets, config, device)
     model = FiberJEPA(config).train().to(device)
@@ -314,6 +316,12 @@ def parser():
     p.add_argument("--save", type=int, default=1024)
     p.add_argument("--stop", type=int)
     p.add_argument("--aggregate-only", action="store_true")
+    p.add_argument(
+        "--coordinates",
+        choices=COORDINATES,
+        default="fiber",
+        help="Ordered command comparison. The three alternatives require --motion.",
+    )
     p.add_argument(
         "--motion",
         action="store_true",

@@ -11,6 +11,20 @@ from torch.nn import functional as F
 
 from .signals import CHANNELS
 
+COORDINATES = ("fiber", "cosine", "raw", "raw_area")
+
+
+def chronology(length: int, order: int, *, aggregate: bool = False) -> Tensor:
+    """Chronological controls with the same L2 energy as the complete cosine transform.
+
+    The inference ablation replaces every command by the prefix mean. It
+    therefore stays in the coordinate system used to train this control.
+    """
+    if not 1 <= length <= order + 1:
+        raise ValueError("Chronological basis must retain every issued command")
+    matrix = torch.full((length, length), 1.0 / length) if aggregate else torch.eye(length)
+    return F.pad(matrix / math.sqrt(length), (0, 0, 0, order + 1 - length))
+
 
 def basis(length: int, order: int, *, device=None) -> Tensor:
     """Average and zero-sum DCT modes, scaled to mean-square units.
@@ -66,8 +80,19 @@ def signed_area(plan: Tensor) -> Tensor:
 class ActionCondition(nn.Module):
     """One representation for every actuator schema. Only the requested prefix is visible."""
 
-    def __init__(self, width: int, order: int, max_steps: int, motion: bool = False):
+    def __init__(
+        self,
+        width: int,
+        order: int,
+        max_steps: int,
+        motion: bool = False,
+        coordinates: str = "fiber",
+    ):
         super().__init__()
+        if coordinates not in COORDINATES:
+            raise ValueError("Unknown action representation")
+        self.raw = coordinates in ("raw", "raw_area")
+        self.with_area = coordinates in ("fiber", "raw_area")
         self.order = order
         self.motion = motion
         if motion:
@@ -76,8 +101,15 @@ class ActionCondition(nn.Module):
             )
         self.max_steps = max_steps
         table = torch.zeros(max_steps + 1, order + 1, max_steps)
-        for h in range(1, max_steps + 1):
-            table[h, :, :h] = basis(h, order)
+        if self.raw:
+            collapsed = torch.zeros_like(table)
+            for h in range(1, order + 2):
+                table[h, :, :h] = chronology(h, order)
+                collapsed[h, :, :h] = chronology(h, order, aggregate=True)
+            self.register_buffer("collapsed", collapsed, persistent=False)
+        else:
+            for h in range(1, max_steps + 1):
+                table[h, :, :h] = basis(h, order)
         self.register_buffer("table", table, persistent=False)
         self.encode = nn.Sequential(
             nn.Linear((order + 2) * CHANNELS + (self.pairs.size(1) if motion else 0), width * 2),
@@ -108,14 +140,17 @@ class ActionCondition(nn.Module):
         # Keep the zeroth moment in FP32. Computing the decomposition in
         # reduced precision can make a matched pair differ in its mean.
         with torch.autocast(device_type=u.device.type, enabled=False):
-            tab = self.table.index_select(0, indices)[:, :, :t].float()
+            if self.raw and check and (indices > self.order + 1).any():
+                raise ValueError("Insufficient chronological slots")
+            table = self.collapsed if self.raw and aggregate_only else self.table
+            tab = table.index_select(0, indices)[:, :, :t].float()
             coeff = (tab.flatten(0, 1) @ u).reshape(b, len(indices), self.order + 1, c)
-            if aggregate_only:
+            if aggregate_only and not self.raw:
                 coeff = F.pad(coeff[:, :, :1], (0, 0, 0, self.order))
             width = channels[:, None, None].expand(-1, len(indices), 1, -1)
             summary = F.pad(torch.cat((coeff, width.float()), 2), (0, CHANNELS - c)).flatten(2)
             if self.motion:
-                if aggregate_only:
+                if aggregate_only or not self.with_area:
                     area = summary.new_zeros((b, len(indices), self.pairs.size(1)))
                 else:
                     raw = signed_area(u).index_select(1, indices)

@@ -11,7 +11,7 @@ from torch import Tensor, nn
 from torch.nn import functional as F
 
 from . import response
-from .actions import ActionCondition
+from .actions import COORDINATES, ActionCondition
 from .layers import Block, Sensors, parameter
 from .signals import (
     CHANNELS,
@@ -39,6 +39,7 @@ class Config:
     stereo: bool = False
     response: bool = False
     aggregate: bool = False
+    coordinates: str = "fiber"
 
     def __post_init__(self):
         if (
@@ -59,6 +60,8 @@ class Config:
             or type(self.motion) is not bool
             or type(self.response) is not bool
             or type(self.aggregate) is not bool
+            or self.coordinates not in COORDINATES
+            or (self.coordinates != "fiber" and (self.aggregate or not self.motion))
             or type(self.order) is not int
             or self.order < 0
             or self.max_steps > 1024
@@ -150,7 +153,9 @@ class FiberJEPA(nn.Module):
         self.config = config
         d = config.width
         self.encoder = Encoder(config)
-        self.action = ActionCondition(d, config.order, config.max_steps, motion=config.motion)
+        self.action = ActionCondition(
+            d, config.order, config.max_steps, motion=config.motion, coordinates=config.coordinates
+        )
         self.cue = nn.Linear(config.latent, d, bias=False)
         self.query = nn.Embedding(len(STREAMS), d)
         self.availability = nn.Linear(CHANNELS, d, bias=False)
@@ -219,6 +224,8 @@ class FiberJEPA(nn.Module):
         q = q[None] + self.availability(visible.float())
         coeff = None
         if plan is not None:
+            if self.action.raw and max(h for _, h in requests) > self.config.order + 1:
+                raise ValueError("The chronological baseline requires a slot per command")
             if (
                 plan.ndim != 3
                 or len(plan) != b
