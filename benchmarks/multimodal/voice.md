@@ -4,6 +4,24 @@ This is a constructed transfer experiment. It pairs real, held-out speech with a
 
 [Room and candidate generator](../../experiments/multimodal/speech_world.py) · [Program selection](../../experiments/multimodal/speech_control.py) · [Training cues](../../experiments/multimodal/intent.py)
 
+## Replay every decision
+
+[Download **Two doors, one voice**](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-listen.html) and open it in a browser. The file works offline. It includes the camera frames, every scored motor program and the resulting simulator positions. It excludes the original audio. The requested word identifies each held-out clip. The ring is an overlay for evaluation. The goal was invisible to the model.
+
+On the first pair, leave the word set to *left*. Plan 3 and plan 6 have the same total command. One bends upward, the other downward. Each solves one of the two crossings. Select **Hide command order** to see both plans get the same score. Then select **Voice misses** to inspect the ten word and room pairs containing all 18 errors by the full listener. The totals always describe the entire test under the chosen input condition.
+
+The file contains 2,346,415 bytes. SHA-256 is `4a201ee99cb25cd1cf08792f9611a1dfc56facd44404010aed3f6e7946a8fe53`. [Export code](../../experiments/multimodal/voice_export.py) · [Browser test](../../viewer/listen/check.cjs) · [Viewer](../../viewer/listen/listen.js)
+
+```bash
+python tools/artifacts.py fetch multimodal-controls multimodal-shared
+python -m experiments.multimodal.voice_export
+# Optional with Chrome, Node and playwright-core
+node viewer/listen/check.cjs
+python -m experiments.multimodal.voice_export --verify artifacts/browser/audio-replay.json
+```
+
+The browser check decodes all 512 RGB views and rebuilds each of the eight conditions. The offline verifier compares the resulting 28 digests against the original arrays, including all 65,536 scores. A byte-for-byte rebuild of the HTML itself can depend on the PNG compression library.
+
 ## What is held apart
 
 During fitting, an utterance can be matched to its text transcript. In a separate robot batch, we give a written description of the dominant direction of the measured movement in the image plane. These weak labels come from PushT and TwoRoom. They are used only to specify the goal of a separate inverse problem. The same model must estimate a state and mean action given the written description. No microphone recording from Speech Commands and robot example share a training query.

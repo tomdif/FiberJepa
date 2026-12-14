@@ -1,0 +1,138 @@
+*{box-sizing:border-box}
+:root{--ink:#132c31;--quiet:#506569;--edge:#cfdbd8;--accent:#026855;--track:#047d69;--alt:#955522;--pale:#e1f1eb}
+body{background:#f5f7f6;margin:0;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:0 32px}
+header,.brand,.intro,.totals,.panels,.pager,#toggle,.controller,.key,.explain,footer,.label,.meta,.fields{display:flex;align-items:center}
+header,.intro,.label,.meta,.explain,footer{justify-content:space-between}
+header{height:66px;border-bottom:1px solid var(--edge);gap:12px}
+.brand{font-weight:680;gap:10px;letter-spacing:-.25px;font-size:17px}
+.brand svg{color:var(--accent)}
+.brand span{font-weight:470;color:var(--quiet);padding-left:6px}
+.caps{font-size:11px;letter-spacing:.09em;font-weight:640;text-transform:uppercase;color:var(--quiet)}
+.intro{gap:28px;margin:26px 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,4.1vw,52px);font-weight:610;letter-spacing:-.054em;line-height:1.13;margin:0 0 8px}
+.intro p{max-width:535px;font-size:16px;color:var(--quiet)}
+.totals{gap:28px;flex-shrink:0}
+.totals div{padding-left:20px;border-left:1px solid var(--edge)}
+.totals strong{font-size:33px;font-weight:610;letter-spacing:-.04em}
+.totals span,small{color:var(--quiet);font-size:13px}
+small{display:block}
+.fields{gap:14px;align-items:flex-end;flex-wrap:wrap}
+label,.field{font-size:13px;font-weight:560;display:block;flex:1;min-width:0}
+label{flex:1.5}
+select,.pager,#toggle{display:flex;background:white;border:1px solid #bbc9c7;margin-top:5px;border-radius:8px;height:42px;width:100%;align-items:center}
+select,button{font:inherit;cursor:pointer;color:var(--ink);font-size:14px}
+select{padding:0 10px}
+button{font-weight:550;border:1px solid transparent;border-radius:6px;background:none;min-height:34px;touch-action:manipulation}
+button:hover{background:#ecf3f1}
+select:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #368dc1;outline-offset:2px}
+#toggle,.pager{padding:3px}
+#toggle button{flex:1}
+#toggle [aria-pressed=true],#play{background:var(--ink);color:white}
+#play:hover,#toggle [aria-pressed=true]:hover{background:#25525b}
+.pager{justify-content:space-between}
+.pager button{font-size:20px;width:36px}
+.pager output{font-size:13px}
+.context{font-size:14px;color:var(--quiet);margin:17px 0 12px;min-height:20px}
+.panels{gap:18px;align-items:stretch}
+article{border:1px solid var(--edge);border-radius:13px;background:white;overflow:hidden;flex:1;min-width:0}
+.label,.meta{gap:6px;padding:13px 18px}
+.label h2{font-size:16px;font-weight:600}
+.label span{color:var(--quiet);font-size:13px}
+.meta{font-size:13px;color:var(--quiet);border-top:1px solid #ebefee}
+.label b{font-weight:640;font-size:13px;display:inline-block;padding:4px 9px;border-radius:7px}
+.ok{color:#005847;background:var(--pale)}
+.fail{color:#99361a;background:#ffece1}
+.meta strong{font-weight:600;color:var(--ink)}
+.plot{width:100%;height:clamp(214px,24vw,305px);display:block}
+.controller{gap:18px;margin:16px 0 24px}
+#play{width:92px;height:39px}
+input[type=range]{min-width:70px;flex:1;margin:0;accent-color:var(--accent);cursor:pointer}
+#when{font-size:14px;min-width:36px}
+.key{gap:17px;font-size:13px;color:var(--quiet)}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i{display:inline-block;width:19px}
+.chosen{border-bottom:3px solid var(--track)}
+.twin{border-bottom:2px dashed var(--alt)}
+.key .goal{border:1.5px dashed var(--ink);border-radius:50%;width:13px;height:13px}
+.explain{align-items:flex-start;gap:38px;border-top:1px solid var(--edge);padding:21px 0 25px}
+.explain>div{flex:1}
+.explain h2{font-weight:610;font-size:22px;line-height:1.27;letter-spacing:-.02em;margin:0 0 7px}
+.explain p,details p,footer,.note{color:var(--quiet);font-size:14px;line-height:1.54}
+.explain .note{flex:.8}
+.note strong{color:var(--ink);font-size:15px;display:block;margin:0 0 6px}
+details{border-block:1px solid var(--edge);padding:14px 0}
+details summary{font-weight:570;cursor:pointer}
+details p{max-width:850px;margin:12px 0}
+.table{overflow:auto}
+table{font-size:14px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;border-bottom:1px solid var(--edge);text-align:right}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{color:var(--quiet);font-size:13px}
+td:nth-child(2){letter-spacing:.28em;white-space:nowrap;font-size:18px}
+td.selected{background:var(--pale);font-weight:620;color:var(--accent)}
+td.selected:before{content:"✓ ";font-size:13px}
+footer{font-size:12.5px;gap:24px;margin:17px 0 26px}
+footer p:first-child{max-width:605px}
+a{color:var(--accent);text-underline-offset:3px}
+@media(max-width:945px){
+ .intro{gap:18px}
+ .totals{gap:16px}
+ .totals div{padding-left:15px}
+ .totals strong{font-size:29px}
+ .fields>*{flex-basis:calc(50% - 12px)}
+ .fields{gap:12px}
+ .meta,.label{padding:10px 14px}
+ .label span{display:none}
+ .key{gap:10px}
+}
+@media(max-width:760px){
+ main{padding:0 18px}
+ header{height:55px}
+ .brand span{display:none}
+ .totals div{padding:0;border:0;flex:1}
+ .intro,.explain,footer{display:block}
+ .intro{margin:18px 0}
+ .totals{margin-top:10px}
+ .intro p{font-size:15px}
+ .controller{gap:12px;flex-wrap:wrap}
+ .key{flex-basis:100%;justify-content:center;gap:22px}
+ .panels{gap:10px}
+ .meta{display:block;line-height:1.7;font-size:12px}
+ .meta strong{display:block}
+ .label,.meta{padding:10px}
+ .label h2{font-size:14px}
+ .label b{font-size:12px;padding:3px 6px}
+ .plot{height:clamp(145px,34vw,230px)}
+ .explain .note{margin-top:14px}
+ footer p+p{margin-top:12px}
+ td,th{padding:8px 6px}
+ td:nth-child(2){font-size:15px;letter-spacing:.11em}
+ select{font-size:13px;padding:0 5px}
+ .pager button{width:28px;padding:0}
+}
+@media(max-width:520px){
+ .caps{font-size:10px}
+ .brand{font-size:15px;gap:7px}
+ .fields label{flex-basis:100%}
+ select{font-size:14px}
+ .meta strong{font-size:12px}
+ .key{font-size:12px;gap:14px}
+ .totals small{font-size:12px}
+ .plot{height:clamp(135px,39vw,194px)}
+ .context{font-size:13px}
+ .pager output{font-size:12px}
+}
+@media(max-width:365px){
+ main{padding:0 12px}
+ .brand svg{width:25px}
+ .label{display:block}
+ .label b{margin-top:4px}
+ .key{gap:10px}
+ .pager button{width:24px}
+ #toggle button{padding:0 3px}
+ .totals strong{font-size:25px}
+ .totals span{font-size:11px}
+ small{line-height:1.33}
+}

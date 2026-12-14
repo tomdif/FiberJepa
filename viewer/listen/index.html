@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;base-uri 'none';form-action 'none'">
+<title>Two doors, one voice · Fiber-JEPA</title>
+<style>__CSS__</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+       <path d="M2 20C15 20 12 4 24 4H34M2 15C15 15 12 9 24 9H34M2 10C15 10 12 14 24 14H34"/>
+      </svg>
+      Fiber-JEPA <span>Multimodal Small</span>
+    </div>
+    <span class="caps">TwoRoom &nbsp; / &nbsp; Test replay</span>
+  </header>
+  <section class="intro">
+    <div><h1>Two doors, one voice</h1>
+      <p>Keep the spoken word, starting point and eight motor plans fixed. Move the doorway. Can the same model choose a different path?</p>
+    </div>
+    <div class="totals" aria-live="polite">
+      <div><strong id="total">1,006</strong> <span>/ 1,024</span><small>Decisions solved</small></div>
+      <div><strong id="both">253</strong> <span>/ 256</span><small>Pairs with both crossings</small></div>
+    </div>
+  </section>
+  <div class="fields">
+    <label>Model input<select id="method">
+      <option value="voice">Voice + camera + full plans</option>
+      <option value="mean_only">Hide command order</option>
+      <option value="without_camera">Hide the camera</option>
+      <option value="other_camera">Swap the cameras</option>
+      <option value="without_voice">Mute the voice</option>
+      <option value="opposite_voice">Play the opposite word</option>
+      <option value="typed">Supply the correct text</option>
+      <option value="decoded">Identify the word first</option>
+    </select></label>
+    <label>Show examples<select id="filter">
+      <option value="all">All 256 room pairs</option>
+      <option value="miss">Voice misses</option>
+      <option value="order">Order changes the result</option>
+      <option value="vision">Vision changes the result</option>
+      <option value="confused">Word recognition errors</option>
+    </select></label>
+    <div class="field"><span>Example</span><div class="pager">
+      <button id="previous" aria-label="Previous example">←</button><output id="index"></output>
+      <button id="next" aria-label="Next example">→</button>
+    </div></div>
+    <div class="field"><span>Requested word</span><div id="toggle" role="group" aria-label="Requested word">
+      <button id="first"></button><button id="second"></button>
+    </div></div>
+  </div>
+  <p class="context" id="context"></p>
+  <div class="panels"><article id="left"></article><article id="right"></article></div>
+  <div class="controller">
+    <button id="play">Replay</button>
+    <input type="range" min="0" max="8" step="1" value="8" aria-label="Command number" id="time">
+    <output id="when" for="time">8 / 8</output>
+    <div class="key"><span><i class="chosen"></i>Chosen</span><span><i class="twin"></i>Same total</span><span><i class="goal"></i>Goal</span></div>
+  </div>
+  <section class="explain">
+    <div><h2 id="why"></h2><p id="reason"></p></div>
+    <div class="note"><strong>How to read the replay</strong><p>The line joins eight measured positions. The dashed path uses the same command sum with a different bend. The ring marks the goal added for scoring. Success requires a final distance under 8 pixels.</p></div>
+  </section>
+  <details>
+    <summary>Inspect all eight motor plans and model scores</summary>
+    <p>The model chose the highest score in each column. A score measures predicted progress in the requested direction, in normalized units. At an exact tie, the first plan wins. Arrows show commands before collisions.</p>
+    <div class="table"><table>
+      <thead><tr><th>Plan</th><th>Commands 1–8</th><th>Door A</th><th>Door B</th></tr></thead>
+      <tbody id="plans"></tbody>
+    </table></div>
+    <p id="diagnostic"></p>
+  </details>
+  <footer>
+    <p>One 4,436,016-parameter model. Held-out recordings of four words paired with a simulated room. All 512 clips appear at both doors. Raw audio is excluded. This page replays recorded decisions offline.</p>
+    <p><a href="https://github.com/tomdif/FiberJepa/blob/main/benchmarks/multimodal/voice.md">Study design</a> · <a href="https://github.com/tomdif/FiberJepa/blob/main/benchmarks/multimodal/results.md">All results</a> · <a href="https://github.com/tomdif/FiberJepa/blob/main/benchmarks/multimodal/model-card.md">Model card</a></p>
+  </footer>
+</main>
+<script id="experiment" type="application/json">__DATA__</script>
+<script>__JS__</script>
+</body>
+</html>

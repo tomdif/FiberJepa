@@ -8,6 +8,8 @@ Every primary number on this page uses the final `unified_s0`. Comparison rows i
 
 ## Does the choice actually depend on all three inputs?
 
+[Download the interactive replay](https://github.com/tomdif/FiberJepa/releases/download/research-v1/Fiber-JEPA-listen.html) · [How to inspect a decision and verify the file](voice.md#replay-every-decision)
+
 Each group pairs two real recordings of opposite directions with two versions of a simulated room. The door moves. The eight available motor programs stay fixed. For a successful crossing the chosen curve must change with the camera image, even though both curves have the same command total. We score the simulated final position. The four direction words also occur in training. The [design](voice.md) describes the additional simulation practice and the construction of the language cues.
 
 | Input or model | All decisions / 1,024 | Crossings / 512 | Both crossings / 256 | All four decisions / 256 |
