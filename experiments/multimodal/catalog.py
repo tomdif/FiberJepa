@@ -85,7 +85,7 @@ def intervals(x):
 def study(which, index):
     fits = tables.NAMES[which]
     frozen = audit.record(freeze.ROOT / (which + ".json"))
-    order = which if which in ("refinement", "continual", "practice") else "train"
+    order = which if which in ("refinement", "continual", "practice", "adaptive") else "train"
     records = frozen.get("models", frozen)
     ensure(tuple(records) == fits, "Missing or reordered models")
     rows = []
@@ -124,6 +124,13 @@ def study(which, index):
         values = tables.variation([tables.read(k)["brief"] for k in names])
         tables.setfile(
             tables.FOLDER / (which + "_seeds.json"), dict(names=names, metrics=values), False
+        )
+    if which == "adaptive":
+        receipt = records[fits[0]]["prior"]
+        ensure(
+            receipt["model"] == index["models/multimodal/scalar_dynamics.pt"]
+            and receipt["log"] == index["results/multimodal/prior/scalar_dynamics.json"],
+            "Changed scalar prior",
         )
     if which in stability.GROUPS:
         stability.check(which)

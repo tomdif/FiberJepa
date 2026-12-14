@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 
 from . import (
+    adaptive_lock,
     audit,
     consolidation_lock,
     continual_lock,
@@ -33,6 +34,7 @@ FOLDER = audit.PAPER / "scores"
 BASE = protocol.PRIMARY
 NAMES = {
     **freeze.GROUPS,
+    "adaptive": (adaptive_lock.PRIMARY,),
     "continual": tuple(continual_lock.RUNS),
     "practice": tuple(practice_lock.RUNS),
     "refinement": tuple(f"precision{i}_{m}" for i in (10, 11) for m in ("local", "latent")),
@@ -41,6 +43,8 @@ REPEATS = (BASE, *protocol.REPEATS)
 
 
 def identity(name):
+    if name == adaptive_lock.PRIMARY:
+        return audit.record(adaptive_lock.LOCK)[name]["model"]
     if name == consolidation_lock.ORIGIN:
         return consolidation_lock.PARTIAL
     if name in integration_lock.PILOTS:
@@ -223,6 +227,8 @@ def fit(name, write=False):
 
 
 def partners(name):
+    if name == adaptive_lock.PRIMARY:
+        return [BASE, adaptive_lock.PARENT]
     if name in practice_lock.RUNS:
         return [BASE] + ([] if name == practice_lock.PRIMARY else [practice_lock.PRIMARY])
     if name.startswith("joint_"):
@@ -292,6 +298,8 @@ def group(which, names, write=False):
     protocol.check()
     if which in freeze.GROUPS:
         freeze.run(which)
+    elif which == "adaptive":
+        adaptive_lock.run()
     elif which == "refinement":
         refinement_lock.run()
     elif which == "continual":
