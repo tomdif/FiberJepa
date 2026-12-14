@@ -44,3 +44,26 @@ done
 ```
 
 `cue_report --freeze` checks the committed weights. To register an independent rerun, use a fresh working copy without the existing `benchmarks/multimodal/frozen/cue_probe.json` and run `python -m experiments.multimodal.cue_report --freeze --write`. Then repeat extraction and scoring for `test`. The scoring program checks a frozen registry for both the backbone experiment and this readout. The analysis verifies the episode fingerprint, session membership, scores and model hashes, and checks that interpolation produces convex absolute errors.
+
+## Development results
+
+**The useful extra input was the forecast.** We replayed the development experiment with the public code using the fixed `ground_spoken_future` parent. In all three fits, a supervised model of recent positions alone did worse than the original forecast on new sentences. Giving that readout the forecast and teaching it the residual improved error. Exposing additional internal features did not clearly improve on this simpler combination.
+
+These are 711 demonstrations in 41 sessions whose instructions were absent from training. Each row has its own 302,343-parameter readout. Smaller values indicate less absolute error in training standard deviations. Speech conditions use the 0.25 correction.
+
+| Seed | History only | History + forecast | Full, no speech | Full, correct speech | Full, wrong speech |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 817 | 0.340791 | 0.295314 | 0.295879 | 0.295278 | 0.296087 |
+| 341 | 0.339531 | 0.295583 | 0.293287 | 0.292689 | 0.293809 |
+| 1709 | 0.339801 | 0.295506 | 0.291171 | 0.290604 | 0.291354 |
+
+The original forecast alone scored **0.330402**. At seed 817, the full passive readout changed that by −0.03452 [−0.04539, −0.02355]. Compared with using history and forecast, its change was +0.00056 [−0.00660, +0.00830]. The interval also included zero for both repeat seeds.
+
+The incremental change from hearing the correct speech was **−0.000601** [−0.001041, −0.000186] against silence and −0.000809 [−0.001534, −0.000146] against a swapped command. The estimated relative improvement over silence was 0.2%. The full-strength correction scored 0.296608 and made the point estimate worse than silence in all three runs. This was a development search. The intervals do not account for choosing the architecture or strength. The simpler forecast readout with speech scored 0.293776 in the first run. The separate test of the full readout remains as specified.
+
+[Every development result](scores/cue_probe/ground_spoken_future_dev.csv) · [Paired intervals](scores/cue_probe/ground_spoken_future_dev.json) · [Weights and numeric errors](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-cue-preview.zip) · [Hashes](../artifacts/multimodal-cue-preview.json)
+
+```bash
+python tools/artifacts.py fetch multimodal-cue-preview
+python -m experiments.multimodal.cue_report --preview
+```

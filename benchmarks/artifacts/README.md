@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-204 ZIP archives contain **105,358 files** including **408 PyTorch checkpoints**. Downloading all of them takes 12,525.3 MB. The installed files occupy 18.39 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+205 ZIP archives contain **105,386 files** including **417 PyTorch checkpoints**. Downloading all of them takes 12,536.9 MB. The installed files occupy 18.40 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -65,6 +65,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [multimodal-association-preview](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-association-preview.zip) | 0.8 | 4 | Crossed photo pairs and voice or text candidates on SpokenCOCO development. Numeric ranks and anonymous association scores from the eleven- and twelve-source primary models | [SHA-256](multimodal-association-preview.json) |
 | [multimodal-concepts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-concepts.zip) | 68.3 | 16 | Caption supervision development study. Four checkpoints including the intermediate parent, all training traces and full ranking ledgers on 1,024 development photographs | [SHA-256](multimodal-concepts.json) |
 | [multimodal-controls](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-controls.zip) | 2.6 | 32 | Test geometry, program trajectories and targets. Separate regressions, controller setpoints and passive controls on held-out robot tasks | [SHA-256](multimodal-controls.json) |
+| [multimodal-cue-preview](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-cue-preview.zip) | 11.6 | 28 | Nine supervised motion readouts from the synthetic speech development study. Matched arm history, passive prediction and latent controls. Weights, training logs and per-demonstration errors | [SHA-256](multimodal-cue-preview.json) |
 | [multimodal-development](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-development.zip) | 86.1 | 158 | Multimodal development. Six checkpoints including the two pilot fits, complete training curves, corrected development evaluations, nine separate linear controls and stereo interventions | [SHA-256](multimodal-development.json) |
 | [multimodal-duplex](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-duplex.zip) | 30.4 | 28 | Synchronized heterogeneous GPU training. Seven short eleven-source fits with batch, gradient, recovery and independent weight comparisons for both workers in every paired update | [SHA-256](multimodal-duplex.json) |
 | [multimodal-external](https://github.com/tomdif/FiberJepa/releases/download/research-v1/multimodal-external.zip) | 0.4 | 6 | Phone transfer on 360 previously unseen MotionSense trials with three trained models and independent linear controls. Participant, activity, sample index, choices and errors | [SHA-256](multimodal-external.json) |
