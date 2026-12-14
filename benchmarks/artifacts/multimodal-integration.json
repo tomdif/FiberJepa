@@ -1,0 +1,469 @@
+{
+  "title": "Twenty-seven intermediate, repeat and control checkpoints with their optimizer traces. Add multimodal-thirteen for the primary checkpoint and multimodal-adaptive for the shared scalar dynamics prior",
+  "tag": "research-v1",
+  "asset": "multimodal-integration.zip",
+  "sha256": "b1b9fd0c3e2b145e5253cf3b163365ead29253fd15039379fb7c9898dac18b1b",
+  "bytes": 516469541,
+  "expanded_bytes": 654589553,
+  "files": {
+    "models/multimodal/correction13_base_latent.pt": {
+      "sha256": "1f6254a40cd51f810f512fa1ad1f2d7d800d9d7ede06f59a256a49728c3d4ffd",
+      "bytes": 18253150,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4541568,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/correction13_base_local.pt": {
+      "sha256": "3da034fd896b96faf43ec3e3c713b47addf86d95a848ccf9960666ee9663eede",
+      "bytes": 18252961,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4541568,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/correction13_nogoal_latent.pt": {
+      "sha256": "14452f44423092d4c030f8cb9b1f68fb93cc877c0a7ab9a21ed858e9281190c4",
+      "bytes": 19605109,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4878456,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/correction13_nogoal_local.pt": {
+      "sha256": "0b13b7c0ece50155d4e9414cb868c824133df87f9b4cc62f19626c756f0ac519",
+      "bytes": 19604907,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4878456,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/correction13_replay_latent.pt": {
+      "sha256": "f887c90b14f1bc87597b5a03fe285df0b5bf862b85b24be1b137e20c3876c415",
+      "bytes": 19605173,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4878456,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/correction13_replay_local.pt": {
+      "sha256": "5436311f351ffbc8f9caf397b99c046d07f853bb5deeb3cb7e15c3efca1e9088",
+      "bytes": 19604971,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4878456,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/correction13_s0_latent.pt": {
+      "sha256": "cadaa4c57d0165e770da30460645b90e1f40e1a0531e1a164ec4d7ff7b024d0b",
+      "bytes": 19604429,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4878456,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/correction13_s0_local.pt": {
+      "sha256": "dfea431ce51becefe50b2e0d1566917e084f744e3d231cdb3aaafe97655555f7",
+      "bytes": 19604163,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4878456,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/correction13_s3072_latent.pt": {
+      "sha256": "60a27daebb1257649391b5e38544b0f1c69c3d01090d7725ffcb677431467022",
+      "bytes": 19604971,
+      "fit": {
+        "seed": 3072,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4878456,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/correction13_s3072_local.pt": {
+      "sha256": "c8790f190e04cea7c3afa30e6bc98e176b14e42b1c80d3569b6553e42c4ba0c5",
+      "bytes": 19604769,
+      "fit": {
+        "seed": 3072,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4878456,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/correction13_s42_latent.pt": {
+      "sha256": "0c5d252d318731c96c2a64775b224b549afc5118c9a150b4aed4a75c012a5cd7",
+      "bytes": 19604567,
+      "fit": {
+        "seed": 42,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4878456,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/correction13_s42_local.pt": {
+      "sha256": "af4a1691a8c259c2f4d3610a2161144993a74096c7bf344e8505a4bddc0e1cf4",
+      "bytes": 19604365,
+      "fit": {
+        "seed": 42,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4878456,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/correction13_written_latent.pt": {
+      "sha256": "ba06f15057404412b975866d4c2989f7d8ff448ad5b736bb01e0cf4054e1ab89",
+      "bytes": 19605375,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4878456,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/correction13_written_local.pt": {
+      "sha256": "4e5b14747bf4f7928162d802a79737113dad7331ce831d4ca75de60338028ce5",
+      "bytes": 19605173,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4878456,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/fiber13_base.pt": {
+      "sha256": "4145d019d1f41eacbf9789406160489e4edf80dd38e6be1f730c707aeb7e2232",
+      "bytes": 18754110,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4661826,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/fiber13_nogoal.pt": {
+      "sha256": "8cd29d7f8c3a6b3bc7f42c44795996133dc1409cbed05472df726a00aba915cf",
+      "bytes": 20105953,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4998714,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/fiber13_replay.pt": {
+      "sha256": "54b2c613f442c9550870ef601bedc553b0c8247326ebd7ce3aa91fa88e42f2f3",
+      "bytes": 20105249,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4998714,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/fiber13_s3072.pt": {
+      "sha256": "502f3268b47838560a2450ad769efee6a0c43f4264c86dbd3840d28c16c74ece",
+      "bytes": 20105731,
+      "fit": {
+        "seed": 3072,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4998714,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/fiber13_s42.pt": {
+      "sha256": "2dbe383d5535e840f0adf0f739c5b41d88f9d874f80f119019c267b19e9f5032",
+      "bytes": 20105287,
+      "fit": {
+        "seed": 42,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4998714,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/fiber13_written.pt": {
+      "sha256": "ba0cf0ec42a6acf93dab1151d735389bf86ecebc21532581b86d8e285f3a10f3",
+      "bytes": 20106175,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4998714,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/integrated_base.pt": {
+      "sha256": "77b48bb10b96a6c2f80db3f01baf51838dbbcdd761bdb28f79efb0259c6998d2",
+      "bytes": 17814805,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4436016,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/integrated_nogoal.pt": {
+      "sha256": "d9937d39b4686821e155baf3b006df219f670dad419d88161b7cff0378bb89ad",
+      "bytes": 19166699,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4772904,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/integrated_replay.pt": {
+      "sha256": "cdd69e05599091cc1b5bff6f2b35a70673eccf7a2c5b97bcdad78e30bfc023e4",
+      "bytes": 19166699,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4772904,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/integrated_s0.pt": {
+      "sha256": "06a15eef687d4bbd940c5f293696d0bf1838b4afa2cc9b83bb78688198ac66aa",
+      "bytes": 19166043,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4772904,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/integrated_s3072.pt": {
+      "sha256": "1aa828af5091de186741776c0239a6d600d0a108abdd7f745a10db3a17a26646",
+      "bytes": 19166567,
+      "fit": {
+        "seed": 3072,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4772904,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/integrated_s42.pt": {
+      "sha256": "0fa91f446f86d113380ea90a8eed45908dc4631518c476bb6f0db341b9e4f487",
+      "bytes": 19166111,
+      "fit": {
+        "seed": 42,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4772904,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "models/multimodal/integrated_written.pt": {
+      "sha256": "408273c6ed2711555d16bd4459a6df9577658dbbc6cfbadbffefa1ef87ac121e",
+      "bytes": 19166895,
+      "fit": {
+        "seed": 0,
+        "step": 26623,
+        "steps": 26624,
+        "variant": "fiber",
+        "count": 4772904,
+        "bs": 128,
+        "lr": 0.0004
+      }
+    },
+    "results/multimodal/adaptive/fiber13_base.json": {
+      "sha256": "1428d5bf854f8bb42583e8d72ab23731a8dba2a3061bbe284012b2df426556af",
+      "bytes": 1251366
+    },
+    "results/multimodal/adaptive/fiber13_nogoal.json": {
+      "sha256": "a476b57b384866b77ce79389ed2a55decddab742249ed2f0ffc5f915cdbc1704",
+      "bytes": 1251340
+    },
+    "results/multimodal/adaptive/fiber13_replay.json": {
+      "sha256": "b375aca6819102e338acd08f19a5dc23024fae7a964d4729d3362dfa1e6747ec",
+      "bytes": 1251046
+    },
+    "results/multimodal/adaptive/fiber13_s3072.json": {
+      "sha256": "99c038fb99f37c06af8f655526b30c491f5dee108431a4f1fe2cebeb5694d225",
+      "bytes": 1250952
+    },
+    "results/multimodal/adaptive/fiber13_s42.json": {
+      "sha256": "c7f61fc610b7da2107eb275cba91db8d8c8f66bdd10ece8c112c730d14d01a22",
+      "bytes": 1250771
+    },
+    "results/multimodal/adaptive/fiber13_written.json": {
+      "sha256": "aba9d16c6cfca62078a12d2f33e1f2801ab6fd08978993a4ae7e1d09b78f274d",
+      "bytes": 1251421
+    },
+    "results/multimodal/integration/integrated_base.json": {
+      "sha256": "20df5deb10f58bf8a1c1340b8d631439d20817583bbde0e0e1b2f16834842bf5",
+      "bytes": 16620985
+    },
+    "results/multimodal/integration/integrated_nogoal.json": {
+      "sha256": "9ca23d2af13d301a3bc59484d1b6036792459eac9344cb98e590d5e6e372b163",
+      "bytes": 14180708
+    },
+    "results/multimodal/integration/integrated_replay.json": {
+      "sha256": "aec09b7daff17a46a63e6a08e68cf9439561a1d7151e8ce8fa27abea5c287db9",
+      "bytes": 7719273
+    },
+    "results/multimodal/integration/integrated_s0.json": {
+      "sha256": "eb3d7ef0eeb792ab53a9c2feaceca8d95d44cce07c0ce24bbcc8b080fc536cb6",
+      "bytes": 16622563
+    },
+    "results/multimodal/integration/integrated_s3072.json": {
+      "sha256": "740e593f9db50238ba895220ca782cd5090e0d2d210c58999424ea236d5a5743",
+      "bytes": 16614857
+    },
+    "results/multimodal/integration/integrated_s42.json": {
+      "sha256": "1ad21da11d3ee175ead7507f535d024f04ae12f289ef823d9f7ffee2793791d5",
+      "bytes": 16620431
+    },
+    "results/multimodal/integration/integrated_written.json": {
+      "sha256": "0f215617c11de394cca1d454a1374483c5c877096f17eda579f39ba07f8f5b54",
+      "bytes": 14677891
+    },
+    "results/multimodal/refinement/correction13_base_latent.json": {
+      "sha256": "550e8dc5e2547d202acf608a667ee1ea05f9fc1143ef7dabaef9184f38bec959",
+      "bytes": 1440040
+    },
+    "results/multimodal/refinement/correction13_base_local.json": {
+      "sha256": "30fb33ddfd74152458aff160b9a24555c539037b3d2f539c913d25a095ca312a",
+      "bytes": 1440927
+    },
+    "results/multimodal/refinement/correction13_nogoal_latent.json": {
+      "sha256": "6cde7377211ae857fd0a7be6e14f0c3401358c7d46483c5f54b361885e91e854",
+      "bytes": 1439974
+    },
+    "results/multimodal/refinement/correction13_nogoal_local.json": {
+      "sha256": "55991fb7e1332eaa1d38e2d37a10056931d10eee083d5d9141cc9bd5230d1e67",
+      "bytes": 1441048
+    },
+    "results/multimodal/refinement/correction13_replay_latent.json": {
+      "sha256": "e6b3cb89bb9b57a4ad30c5bc80a44452d6605819fba42bf3ef7d96da8a7d6683",
+      "bytes": 1439839
+    },
+    "results/multimodal/refinement/correction13_replay_local.json": {
+      "sha256": "df1c391d72f12143847bdde8c5536a0b8ccb1912641da96812a2a6af0fde5b5b",
+      "bytes": 1441149
+    },
+    "results/multimodal/refinement/correction13_s0_latent.json": {
+      "sha256": "e88ba7ba80f870a731a24a43202286a71c4e9ff8311f55182bb32bcf0e4a27af",
+      "bytes": 1439781
+    },
+    "results/multimodal/refinement/correction13_s0_local.json": {
+      "sha256": "afdf36229a8f00ba3472a3240da2ddab5ee1137efb73cc144e44d91791f8e8b2",
+      "bytes": 1440852
+    },
+    "results/multimodal/refinement/correction13_s3072_latent.json": {
+      "sha256": "871fd6075a7fa1c4a092580d13746253319c4c293614a5841d3ae03cecb05192",
+      "bytes": 1439673
+    },
+    "results/multimodal/refinement/correction13_s3072_local.json": {
+      "sha256": "fb27c7fa792a98186f93746180e280d0b3cc930be5766dfe004c6dcf972ae63b",
+      "bytes": 1440920
+    },
+    "results/multimodal/refinement/correction13_s42_latent.json": {
+      "sha256": "7776e4bae16245cdbf0bbd56e552eeeb2c2bc5bf36ad0cc098d018fa4c59e1b7",
+      "bytes": 1439695
+    },
+    "results/multimodal/refinement/correction13_s42_local.json": {
+      "sha256": "7d2c008704d30e748e37eec6e614a39140a0e5cf2bca5177c529c0c59c71cbd7",
+      "bytes": 1440849
+    },
+    "results/multimodal/refinement/correction13_written_latent.json": {
+      "sha256": "5b242176a4023cfd18c476bd30a628ed02c56c38ba38a55468ecc1838deebf4b",
+      "bytes": 1439828
+    },
+    "results/multimodal/refinement/correction13_written_local.json": {
+      "sha256": "0dc6f834fbb123b2ce03672115b19fea454acd26687d8fb2fcbfd19870836d8d",
+      "bytes": 1440967
+    }
+  }
+}

@@ -32,3 +32,20 @@ On indices 10–19 per family of the development stream, the higher withdrawal a
 On the same 40 development assignments the support graph with column reconstruction and extra picks passed 40/40, with and without offset tracking. We chose the simpler variant with fewer commands. On the two code checks the Raised arm exactly reproduced the earlier implementation's actions and outcomes. These results guided the design and carry no independent test weight.
 
 [Registration](precision.json) · [Runner](../../experiments/packing/precision.py) · [Correction rules](../../experiments/packing/finish.py) · [Score check](../../experiments/packing/precision_report.py)
+
+## Results
+
+**398 out of 400** new scenes passed the one-centimetre test with Graph, up from **272** with Raised. Graph solved 126 additional starts and lost none against Raised. The gain was **31.50 percentage points** [27.50, 35.50]. This cost 81.18 more commands per start on average. Every action stream was replayed. The criterion covers all 32 centers and the released gripper for ten consecutive readings.
+
+| Method | Permutation | Scatter | Pairs | Towers | Within 10 mm | Within 40 mm | Actions | Detected misses |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Raised | 30 | 78 | 76 | 88 | 272 | 396 | 1,338,599 | 622 |
+| Inspect | 99 | 100 | 87 | 96 | 382 | 399 | 1,383,953 | 631 |
+| Graph | 98 | 100 | 100 | 100 | 398 | 398 | 1,371,072 | 806 |
+| Affine | 97 | 100 | 100 | 100 | 397 | 397 | 1,355,748 | 462 |
+
+Family counts use 100 starts each at 10 mm. The 40 mm numbers count settled placements. They happened to equal first-hit counts for every policy. Failures are charged 6,000 commands.
+
+**Where the improvement came from.** Inspect gained 27.50 points [23.50, 31.50] over Raised. Keeping that goal reconstruction and correction rule, Graph gained another 4.00 points [2.00, 6.25] over Inspect. Seventeen of the eighteen gains were on stacks. With the same graph, the neural controller's 0.25-point lead over the affine controller [−0.75, 1.25] is inconclusive. The affine controller used fewer actions and detected fewer missed grasps.
+
+**Both failures were dense permutations.** On starts 35 and 68 the hand triggered 42 and 36 miss recoveries, respectively. Neither run reached the original 40 mm target even momentarily. All 398 runs reaching a quiet window passed the strict position check. [Episode data](precision.csv) · [All contrasts](precision_results.json) · [Complete actions and replay receipts](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-precision.zip) · [Reproduce](../../docs/packing.md#one-centimetre-placement)

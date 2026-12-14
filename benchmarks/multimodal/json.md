@@ -6,13 +6,15 @@
 
 ## Run the example
 
-From the repository root, install the package and fetch the [twelve-source model](continuation.md). The example needs only PyTorch, NumPy and the checkpoint. The `unified` extra includes the image reader.
+From the repository root, install the package and fetch the [thirteen-source model](integration.md). The example needs only PyTorch, NumPy and the checkpoint. The `unified` extra includes the image reader.
 
 ```bash
 python -m pip install -e '.[unified]'
-python tools/artifacts.py fetch multimodal-twelve
+python tools/artifacts.py fetch multimodal-thirteen
 fiber-jepa predict examples/forecast.json --compact
 ```
+
+The default for `predict` is `fiber13_s0` with 4,998,714 parameters. It checks the [published digest](../artifacts/multimodal-thirteen.json) before loading. The [caption comparison](predictor.md#rank-your-own-descriptions) retains its original twelve-source default. To reproduce a previous JSON query, pass the corresponding `--checkpoint` and `--sha256` from its [manifest](../artifacts/multimodal-twelve.json).
 
 Two independent experiments share the batch.
 

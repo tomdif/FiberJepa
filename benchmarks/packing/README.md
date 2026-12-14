@@ -2,7 +2,7 @@
 
 **The full system solved 1,999 of 2,000 simulator starts.** The same learned motion model with the earlier basic planner solved 1,850. A fitted affine model and a static gain each tied 1,999 with the new planner. These results support changes to planning and execution. They do not establish that a JEPA is necessary for success.
 
-[Sixteen cubes](#sixteen-cube-results) · [Twelve cubes](#twelve-cube-results) · [The timeout](supports.md) · [Eight actions per observation](chunks.md) · [Independent replay](../../docs/packing.md) · [Beyond first placement](dense.md) · [Lights Out](lights.md#results)
+[Sixteen cubes](#sixteen-cube-results) · [Twelve cubes](#twelve-cube-results) · [The timeout](supports.md) · [Eight actions per observation](chunks.md) · [Independent replay](../../docs/packing.md) · [Beyond first placement](dense.md) · [One-centimetre placement](precision.md#results) · [Lights Out](lights.md#results)
 
 ## All five sizes
 

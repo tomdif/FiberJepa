@@ -17,8 +17,8 @@ from . import describe
 from .predictive import Predictor
 from .search import nearest
 
-DEFAULT = describe.DEFAULT
-SHA256 = describe.SHA256
+DEFAULT = Path("models/multimodal/fiber13_s0.pt")
+SHA256 = "75ad8ba11c7f68990e75f2a7db3aced71c9e47cb0161af004c2ec2320c45949b"
 
 
 def arguments(p):

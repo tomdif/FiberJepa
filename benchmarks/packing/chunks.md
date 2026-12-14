@@ -83,3 +83,21 @@ The second size uses 400 new starts per control at a limit of 1,000 actions. All
 Fiber used 86.83% fewer observations than Single with 11.48 extra actions per start [10.97, 12.02]. It saved 94.30 commands [88.65, 100.03] against Inverse and 27.33 [25.92, 28.78] against Forward. State saved 0.92 commands [0.47, 1.45] compared with Fiber. Both learned responses obtained perfect first-hit scores here. The [common-action forecast check](forecast.md) examines the losses on identical trajectories.
 
 [2,800 episodes](chunks4.csv) · [Estimates](chunks4.json) · [Download data](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-chunks-4.zip) · [Audit instructions](../../docs/packing.md#eight-action-bursts)
+
+## Eight cubes
+
+Fiber solved all 400 starts, including 396 by half the official budget. W0 [reports 348 of 400](https://github.com/Skalvv12/w0/tree/bc42ea1298456a30eeb7e9664aea786e4ac87869/results) on this size. Both commit to eight actions at a time. The comparison still includes different reset streams, planning, training and prior knowledge of the task. All seven of our controllers share the same 400 starts. All 1,755,419 actions were replayed.
+
+| Method | Solved / 400 | By step 750 | Actions | Observations | Detected misses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fiber | 400 | 396 | 214,504 | 26,979 | 34 |
+| State | 400 | 398 | 214,683 | 27,009 | 36 |
+| Forward | 400 | 396 | 228,371 | 28,714 | 35 |
+| Inverse | 398 | 185 | 297,443 | 37,334 | 1,426 |
+| Gain | 386 | 205 | 308,985 | 38,794 | 1,937 |
+| FIR | 398 | 235 | 286,532 | 35,987 | 1,556 |
+| Single | 400 | 398 | 204,901 | 204,901 | 31 |
+
+The clearest difference appears **early**. Holding inverse correction fixed, the learned forecast helped 211 more starts reach the goal by step 750. Across the full budget it saved 207.35 commands per start [196.64, 218.52]. Holding the forecast fixed and adding neural inverse correction saved 34.67 [32.82, 36.49]. Against FIR the saving was 180.07 [167.13, 193.21]. The 0.45 saved against State [−1.26, 2.15] is inconclusive. Relative to Single, Fiber traded 24.01 additional commands [22.20, 25.79] for 86.83% fewer observations.
+
+[2,800 episodes](chunks8.csv) · [Estimates](chunks8.json) · [Download data](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-chunks-8.zip) · [Audit instructions](../../docs/packing.md#eight-action-bursts)

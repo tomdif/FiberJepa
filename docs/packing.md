@@ -144,3 +144,14 @@ python -m experiments.packing.support_report
 python -m experiments.packing.support_report --columns
 python -m experiments.packing.dense_report 32 --withdraw
 ```
+
+## One-centimetre placement
+
+The [precision test](../benchmarks/packing/precision.md#results) uses 400 new 32-object scenes with four controllers. Rebuild the report from all 1,600 records with
+
+```bash
+python tools/artifacts.py fetch packing-precision
+python -m experiments.packing.precision_report
+```
+
+In a fresh simulation checkout with `multi-models`, run `python -m experiments.packing.precision run --workers 4` and then `python -m experiments.packing.precision replay --workers 4` before the report. To replay existing trajectories anew in a separate checkout, omit the `.replay` receipts from that copy of the downloaded data. Do not overwrite the model or the protocol hashes.
