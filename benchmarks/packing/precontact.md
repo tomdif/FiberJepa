@@ -24,3 +24,23 @@ Before a press, Scan uses the reset frame and up to three additional frames even
 **Primary** is Scan minus Carry in exact minimum press sets. Also report Add and Initial against Carry, and Scan against Add. The fresh sample has 256 independent pairs of games for resampling. Even a perfect score would be conditional on known event boundaries, shared wrist geometry, commuting binary switches and the simulator's camera distribution.
 
 [Source](../../experiments/packing/precontact.py) · [Protocol hashes](precontact.json) · [Previous errors](precontact_original.csv) · [Earlier paired results](precontact_original.json)
+## Results on 512 more games
+
+**7,344 of 7,347 exact plans** with four early frames and contact observations. Scan improved on Carry by 0.53 points [0.37, 0.70] after averaging within pairs of games. It improved 37 pairs and hurt none. Scan gave a correct first action on all 7,347 comparisons. The proposed set differed by 12 presses in each of the three exceptions. These figures describe an offline inference task.
+
+| Evidence | Entire plan | Mean across pairs | Pairs without error, of 256 |
+| --- | ---: | ---: | ---: |
+| Scan | 7,344 | 99.96% | 253 |
+| Add | 7,335 | 99.84% | 246 |
+| Carry | 7,305 | 99.43% | 217 |
+| Initial | 6,943 | 94.49% | 235 |
+| First | 6,316 | 85.96% | 197 |
+| Single | 4,512 | 61.41% | 0 |
+
+**The perfect one-picture score did not repeat.** With Initial, an error could persist for the whole game. Its 235 perfect pairs conceal 404 failures. It trailed Carry by 4.94 points [2.62, 7.57]. One extra reset observation added 0.41 points [0.27, 0.56] to Carry. Four early observations improved another 0.12 [0.04, 0.22] over one. All 14,865 contacts were classified correctly. Four endpoint observations on A and five on B repeated training or development configurations. We retained all nine.
+
+## Replication
+
+Fetch `packing-sensors`, `packing-lights` and [`packing-precontact`](../artifacts/packing-precontact.json). Run `python -m experiments.packing.precontact report`. For regeneration, first follow the [pixel instructions](../../docs/packing.md#cross-camera-switches), then run `python -m experiments.packing.precontact render` before the report. Omitted frames are excluded by row index. The comparison includes the exact chronological index of every error.
+
+[All measurements](precontact_fresh.json) · [All errors](precontact_fresh.csv) · [The three missed plans and an uncertainty test](ambiguity.md)

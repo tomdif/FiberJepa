@@ -78,3 +78,17 @@ The two-view miss was task 2, group 42, index 4. Its worst goal error was under 
 We replayed 1,705,327 commands and checked the RGB hashes. The group-42 proposals also matched on 150 trials. The downloadable archive includes 94 sample RGB strips. With the packing dependencies run `python tools/artifacts.py fetch packing-cameras-16` and `python -m experiments.packing.visual_report 16`.
 
 [All trials](cameras16.csv) · [Paired comparisons](cameras16.json) · [Traces and pictures](../artifacts/packing-cameras-16.json) · [Reproduction](../../docs/packing.md#camera-inputs)
+## Twelve cubes
+
+All methods used the same 400 starts as the [motor study](kinetic.md). We replayed 1,110,210 camera-controlled commands, verified the goal and input image hashes and reproduced the first group's 150 sets of proposed actions.
+
+| Input | Solved | Solved by 1,250 | Commands | Grasp misses | Arm observations |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pictures | 397 | 394 | 366,646 | 44 | 46,049 |
+| Coordinates | 397 | 393 | 367,024 | 86 | 46,097 |
+| Two views | 393 | 385 | 376,540 | 318 | 47,287 |
+| State | 400 | 397 | 363,263 | 8 | 45,623 |
+
+The Pictures score changed by −0.75 percentage points [−1.75, 0.00] versus State and by +1.00 [−0.25, 2.50] versus Two views. Pictures saved 24.74 [4.31, 46.80] commands on average against Two views. All three Pictures failures were on task 4. In two trials the controller selected a cube more than 220 mm from its true location. In the other the goal estimate for one cube was off by 80 mm. The median selected-position error across 4,697 scans was only 0.073 mm. A few extreme mistakes dominated the timeouts.
+
+[All trials](cameras12.csv) · [Paired comparisons](cameras12.json) · [Action logs and 63 sample camera strips](../artifacts/packing-cameras-12.json) · [The next test](seam_counts.md)
