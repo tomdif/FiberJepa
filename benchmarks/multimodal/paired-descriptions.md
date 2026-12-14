@@ -69,7 +69,7 @@ Each column uses the same recordings. Photo retrieval ranks all 1,024 images. Se
 - For photo retrieval, the change from single to center and deviation was −0.176 percentage points [−0.566, +0.215]. Versus the weighted recipe it was −0.195 [−0.449, +0.078]. The change from individual to centered embeddings for the additional visual term was small. Center minus weighted was −0.020 [−0.254, +0.215].
 - Sentence retrieval rose 1.191 points [+0.625, +1.757] over single. With the center retained, adding the deviation raised sentence retrieval by 1.542 points [+1.054, +2.030], while photo retrieval changed by −0.176 [−0.390, +0.020]. A description’s distinguishing words can help identify the utterance even when matching it to a scene remains difficult.
 
-The paired training batches present fewer distinct photographs. Their in-batch accuracy is unsuitable for comparing the five fits. These results use a common development gallery. One seed and a reused development partition make the secondary gain exploratory. Nothing here measures alignment between independently trained encoders.
+The paired training batches present fewer distinct photographs. Their in-batch accuracy is unsuitable for comparing the five fits. These results use a common development gallery. One seed and a reused development partition make the secondary gain exploratory. For a direct test of alignment between independently trained encoders, see [the separate-encoder study](independent.md#results).
 
 ```bash
 python tools/artifacts.py fetch multimodal-twelve multimodal-paired-descriptions

@@ -34,7 +34,7 @@ A [follow-up](harmonics.md#results) calibrated one linear map on written command
 
 The three runs use the same trials, with a separate 4,436,016-parameter [twelve-source model](continuation.md) per seed. These are averages of per-run outcomes, never a vote among networks. Every fit uses the same observation encoder and predictor for all modalities. There are sensor-specific input layers. [Weak language supervision](../../experiments/multimodal/intent.py) labeled the dominant direction of displacement during training and the speech task paired real words with their spellings. Predicted unit embeddings have 128 coordinates. The steering operation is **earlier**, at the output of the 192-dimensional decoder before its heads.
 
-The [previous checkpoint](results.md) is included throughout. The [independent-encoder experiment](independent.md) asks a different question about the effect of shared scenes with no joint neural training. This project does not claim that every modality, instruction or dimension is interchangeable or interpretable. These are custom tests and simulated movements, without a physical robot trial.
+The [previous checkpoint](results.md) is included throughout. The [independent-encoder experiment](independent.md#results) asks a different question about the effect of shared scenes with no joint neural training. This project does not claim that every modality, instruction or dimension is interchangeable or interpretable. These are custom tests and simulated movements, without a physical robot trial.
 
 ## Reproduction
 
