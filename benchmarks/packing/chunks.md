@@ -101,3 +101,21 @@ Fiber solved all 400 starts, including 396 by half the official budget. W0 [repo
 The clearest difference appears **early**. Holding inverse correction fixed, the learned forecast helped 211 more starts reach the goal by step 750. Across the full budget it saved 207.35 commands per start [196.64, 218.52]. Holding the forecast fixed and adding neural inverse correction saved 34.67 [32.82, 36.49]. Against FIR the saving was 180.07 [167.13, 193.21]. The 0.45 saved against State [−1.26, 2.15] is inconclusive. Relative to Single, Fiber traded 24.01 additional commands [22.20, 25.79] for 86.83% fewer observations.
 
 [2,800 episodes](chunks8.csv) · [Estimates](chunks8.json) · [Download data](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-chunks-8.zip) · [Audit instructions](../../docs/packing.md#eight-action-bursts)
+
+## Twelve cubes
+
+Fiber reached every goal in the [twelve-cube extension](README.md#twelve-cube-results). W0 reports 248/400 with its eight-cube checkpoint on this size. The planning methods and starts differ. We replayed 3,016,936 commands across our seven methods.
+
+| Method | Solved / 400 | By step 1,250 | Actions | Observations | Detected misses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fiber | 400 | 398 | 369,622 | 46,421 | 1 |
+| State | 400 | 397 | 369,553 | 46,419 | 1 |
+| Forward | 400 | 339 | 398,461 | 49,942 | 1 |
+| Inverse | 399 | 132 | 492,086 | 61,651 | 1,813 |
+| Gain | 386 | 122 | 542,387 | 67,970 | 3,361 |
+| FIR | 400 | 149 | 491,821 | 61,659 | 2,401 |
+| Single | 400 | 400 | 353,006 | 353,006 | 0 |
+
+**All twelve objects had to move on 320 starts.** Of these, Fiber finished 318 by halfway, Inverse 52 and FIR 69. Replacing the static forecast with a learned one while keeping the neural inverse saved **374.39 commands per start** [354.74, 394.82]. Against FIR the saving was 365.36 [345.20, 385.42]. State used 0.21 fewer commands on average than Fiber, with an interval spanning a tie. Observing every step instead of every eight saved 48.24 commands [45.92, 50.49].
+
+[2,800 episodes](chunks12.csv) · [Estimates](chunks12.json) · [Download data](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-chunks-12.zip) · [Audit instructions](../../docs/packing.md#eight-action-bursts)

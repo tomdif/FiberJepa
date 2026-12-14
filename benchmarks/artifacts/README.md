@@ -27,7 +27,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 ## Research release contents
 
 <!-- inventory -->
-261 ZIP archives contain **118,845 files** including **589 PyTorch checkpoints**. Downloading all of them takes 15,485.5 MB. The installed files occupy 21.79 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
+262 ZIP archives contain **119,715 files** including **589 PyTorch checkpoints**. Downloading all of them takes 15,782.2 MB. The installed files occupy 22.09 GB. Counts include controls and exploratory models. The three primary Pro checkpoints are separate.
 
 | Download | MB | Files | Contents | Digests |
 | --- | ---: | ---: | --- | --- |
@@ -156,6 +156,7 @@ To keep your own experimental outputs separate, use `python tools/artifacts.py f
 | [packing-2](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-2.zip) | 6.4 | 600 | Five controllers on 400 common 2-cube starts, all 2,000 action tapes, selections, proposed moves, terminal observations and replay digests. Add multi-models to run policies | [SHA-256](packing-2.json) |
 | [packing-4](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-4.zip) | 12.5 | 600 | Five controllers on 400 common 4-cube starts, all 2,000 action tapes, selections, proposed moves, terminal observations and replay digests. Add multi-models to run policies | [SHA-256](packing-4.json) |
 | [packing-8](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-8.zip) | 22.8 | 600 | Five controllers on 400 common 8-cube starts, all 2,000 action tapes, selections, proposed moves, terminal observations and replay digests. Add multi-models to run policies | [SHA-256](packing-8.json) |
+| [packing-chunks-12](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-chunks-12.zip) | 296.7 | 870 | Eight-command bursts and a stepwise control on 12 cubes. All 2,800 trajectories, sparse observations, unexecuted suffixes, physical replay and first-group policy reconstruction | [SHA-256](packing-chunks-12.json) |
 | [packing-chunks-2](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-chunks-2.zip) | 34.3 | 870 | Eight-command bursts and a stepwise control on 2 cubes. All 2,800 trajectories, sparse observations, unexecuted suffixes, physical replay and first-group policy reconstruction | [SHA-256](packing-chunks-2.json) |
 | [packing-chunks-4](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-chunks-4.zip) | 74.5 | 870 | Eight-command bursts and a stepwise control on 4 cubes. All 2,800 trajectories, sparse observations, unexecuted suffixes, physical replay and first-group policy reconstruction | [SHA-256](packing-chunks-4.json) |
 | [packing-chunks-8](https://github.com/tomdif/FiberJepa/releases/download/research-v1/packing-chunks-8.zip) | 164.1 | 870 | Eight-command bursts and a stepwise control on 8 cubes. All 2,800 trajectories, sparse observations, unexecuted suffixes, physical replay and first-group policy reconstruction | [SHA-256](packing-chunks-8.json) |
