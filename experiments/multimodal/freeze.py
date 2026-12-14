@@ -48,17 +48,45 @@ def scale_identity(name):
     return other["checkpoint"]
 
 
+LIMITS = {"limit8_s0": 8.0, "limitfree_s0": 1e30}
+
+
+def limit_identity(name):
+    """Hold source, data, initial seed, hardware and schedule fixed for the clipping study."""
+    protocol.check_fit(protocol.PRIMARY)
+    ref, run = (
+        audit.record(audit.ROOT / "train" / (n + ".json")) for n in (protocol.PRIMARY, name)
+    )
+    ensure(run["count"] == ref["count"], "Changed size")
+    ensure(
+        run["training"] == {**ref["training"], "clip": LIMITS[name]},
+        "Only the norm limit may change",
+    )
+    for i, j in zip(ref["trace"], run["trace"], strict=True):
+        ensure(
+            all(i[k] == j[k] for k in ("step", "source", "secondary", "lr")),
+            "Clipping study changed order",
+        )
+    return run["checkpoint"]
+
+
 GROUPS = {
     "size": protocol.SCALING,
     "shared": (protocol.PRIMARY, *protocol.REPEATS, protocol.MEAN),
     "ordered": protocol.ORDERED,
+    "limits": tuple(LIMITS),
     "scale": tuple(k for k in SCALE if k != "unified_s42"),
 }
 ROOT = audit.PAPER / "frozen"
 
 
 def lock(name):
-    sha = scale_identity(name) if name in GROUPS["scale"] else protocol.check_fit(name)
+    if name in GROUPS["scale"]:
+        sha = scale_identity(name)
+    elif name in LIMITS:
+        sha = limit_identity(name)
+    else:
+        sha = protocol.check_fit(name)
     report = audit.trace(name)
     ensure(sha == report["sha256"], "Different checkpoint")
     log = audit.ROOT / "train" / (name + ".json")

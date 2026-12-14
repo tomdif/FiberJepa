@@ -8,7 +8,15 @@ import pytest
 import torch
 
 from experiments.multimodal import continual as c
-from experiments.multimodal import shear, spoken, spoken_data, spoken_objective, streams, train
+from experiments.multimodal import (
+    continual_lock,
+    shear,
+    spoken,
+    spoken_data,
+    spoken_objective,
+    streams,
+    train,
+)
 from experiments.multimodal.download import digest
 from experiments.multimodal.robot_data import store
 from fiber.multimodal import Config, FiberJEPA, load_checkpoint
@@ -200,6 +208,15 @@ def test_joint_recovery_exact(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="Different"):
         c.run(c.parser().parse_args(options + ["--name", "part", "--resume", "--seed", "42"]))
     c.run(c.parser().parse_args(options + ["--name", "part", "--resume"]))
+    data = json.loads((tmp_path / "reports" / "part.json").read_text())
+    spec, trace = data["continuation"], data["trace"]
+    stats = continual_lock.schedule(spec, trace, ["shear"])
+    assert 0 <= stats["conflicts"] <= spec["steps"] == stats["steps"]
+    with pytest.raises(ValueError, match="order"):
+        continual_lock.schedule(spec, trace[::-1], ["shear"])
+    trace[1]["loss"] = float("nan")
+    with pytest.raises(ValueError, match="Nonfinite"):
+        continual_lock.schedule(spec, trace, ["shear"])
     a, b = [load_checkpoint(tmp_path / (k + ".pt")) for k in ("whole", "part")]
     assert a.calibration == b.calibration and a.info["continuation"] == b.info["continuation"]
     assert all(torch.equal(t, b.model.state_dict()[k]) for k, t in a.model.state_dict().items())

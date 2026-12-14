@@ -10,7 +10,18 @@ from pathlib import Path
 
 import numpy as np
 
-from . import audit, contrasts, cria, evidence, freeze, protocol, refinement_lock, scores, streams
+from . import (
+    audit,
+    continual_lock,
+    contrasts,
+    cria,
+    evidence,
+    freeze,
+    protocol,
+    refinement_lock,
+    scores,
+    streams,
+)
 from .download import digest
 from .robot_data import ensure
 
@@ -19,6 +30,7 @@ FOLDER = audit.PAPER / "scores"
 BASE = protocol.PRIMARY
 NAMES = {
     **freeze.GROUPS,
+    "continual": tuple(continual_lock.RUNS),
     "refinement": tuple(f"precision{i}_{m}" for i in (10, 11) for m in ("local", "latent")),
 }
 REPEATS = (BASE, *protocol.REPEATS)
@@ -258,6 +270,8 @@ def group(which, names, write=False):
         freeze.run(which)
     elif which == "refinement":
         refinement_lock.run()
+    elif which == "continual":
+        continual_lock.run()
     brief = {}
     for k in names:
         print("Recomputing", k, flush=True)
