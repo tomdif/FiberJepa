@@ -10,7 +10,7 @@ import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
 
-from . import response
+from . import refinement, response
 from .actions import COORDINATES, ActionCondition
 from .layers import Block, Sensors, parameter
 from .signals import (
@@ -40,6 +40,7 @@ class Config:
     response: bool = False
     aggregate: bool = False
     coordinates: str = "fiber"
+    refinement: str = "none"
 
     def __post_init__(self):
         if (
@@ -60,6 +61,8 @@ class Config:
             or type(self.motion) is not bool
             or type(self.response) is not bool
             or type(self.aggregate) is not bool
+            or self.refinement not in refinement.MODES
+            or (self.refinement != "none" and not self.response)
             or self.coordinates not in COORDINATES
             or (self.coordinates != "fiber" and (self.aggregate or not self.motion))
             or type(self.order) is not int
@@ -172,6 +175,11 @@ class FiberJEPA(nn.Module):
         nn.init.normal_(self.numeric[-1].weight, std=0.002)
         nn.init.zeros_(self.numeric[-1].bias)
         self.response = response.Response(d, config.order) if config.response else None
+        self.refiner = (
+            refinement.Refiner(config.latent, config.order, config.refinement)
+            if config.refinement != "none"
+            else None
+        )
 
     def observe(self, inputs: Context, *, check: bool = True) -> Memory:
         return self.encoder(inputs, check=check)
@@ -256,7 +264,24 @@ class FiberJEPA(nn.Module):
         change = self.numeric(q).float()
         if self.response is not None:
             change = change + self.response(q, memory.trace, coeff)
-        return Forecast(unit(self.project(q)), anchor + change)
+        latent = unit(self.project(q))
+        if self.refiner is not None:
+            features = refinement.read(
+                memory.trace,
+                kinds,
+                steps,
+                visible,
+                coeff,
+                latent,
+                change,
+                (self.config.order + 1) * CHANNELS,
+                plan,
+                present,
+                channels,
+                cue,
+            )
+            change = self.refiner(features)
+        return Forecast(latent, anchor + change)
 
     def forward(
         self, inputs: Context, requests: Sequence[Request], plan: Tensor | None = None, **kwargs
