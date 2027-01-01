@@ -1,0 +1,205 @@
+{
+  "model": "fiber_v6_tactile",
+  "sha256": "c4fbae65b2cc29de6d3b72ddd42a33a25a41ae5196397ad386b0b1bd08490ced",
+  "cria_test_6axis_force_pressure": {
+    "n_windows": 4096,
+    "epistemic_u_mean": 0.00013,
+    "z_phys_energy": 1.1025,
+    "state": {
+      "h1": {
+        "rmse": 0.0436,
+        "zero_rmse": 0.044,
+        "skill_pct": 0.95,
+        "shuf_act_ratio": 1.012,
+        "rev_order_ratio": 1.002
+      },
+      "h4": {
+        "rmse": 0.0664,
+        "zero_rmse": 0.076,
+        "skill_pct": 12.58,
+        "shuf_act_ratio": 1.078,
+        "rev_order_ratio": 1.008
+      },
+      "h8": {
+        "rmse": 0.0952,
+        "zero_rmse": 0.1202,
+        "skill_pct": 20.84,
+        "shuf_act_ratio": 1.144,
+        "rev_order_ratio": 1.016
+      }
+    },
+    "touch_force_pressure": {
+      "h1": {
+        "rmse": 0.1148,
+        "zero_rmse": 0.1294,
+        "skill_pct": 11.33,
+        "shuf_act_ratio": 1.005,
+        "rev_order_ratio": 1.006
+      },
+      "h4": {
+        "rmse": 0.2419,
+        "zero_rmse": 0.3026,
+        "skill_pct": 20.06,
+        "shuf_act_ratio": 1.07,
+        "rev_order_ratio": 1.051
+      },
+      "h8": {
+        "rmse": 0.3437,
+        "zero_rmse": 0.4193,
+        "skill_pct": 18.04,
+        "shuf_act_ratio": 1.101,
+        "rev_order_ratio": 1.023
+      }
+    },
+    "contact_spike_auroc": {
+      "h1": 0.9112,
+      "h4": 0.8993,
+      "h8": 0.9022
+    }
+  },
+  "cria_novel_contact_zeroshot": {
+    "n_windows": 4096,
+    "epistemic_u_mean": 0.00013,
+    "z_phys_energy": 1.0661,
+    "state": {
+      "h1": {
+        "rmse": 0.0275,
+        "zero_rmse": 0.0283,
+        "skill_pct": 2.59,
+        "shuf_act_ratio": 1.099,
+        "rev_order_ratio": 1.003
+      },
+      "h4": {
+        "rmse": 0.0657,
+        "zero_rmse": 0.0767,
+        "skill_pct": 14.36,
+        "shuf_act_ratio": 1.178,
+        "rev_order_ratio": 1.009
+      },
+      "h8": {
+        "rmse": 0.1027,
+        "zero_rmse": 0.1302,
+        "skill_pct": 21.09,
+        "shuf_act_ratio": 1.254,
+        "rev_order_ratio": 1.018
+      }
+    },
+    "touch_force_pressure": {
+      "h1": {
+        "rmse": 0.2054,
+        "zero_rmse": 0.2114,
+        "skill_pct": 2.84,
+        "shuf_act_ratio": 1.032,
+        "rev_order_ratio": 0.998
+      },
+      "h4": {
+        "rmse": 0.3355,
+        "zero_rmse": 0.3555,
+        "skill_pct": 5.61,
+        "shuf_act_ratio": 1.181,
+        "rev_order_ratio": 1.015
+      },
+      "h8": {
+        "rmse": 0.4284,
+        "zero_rmse": 0.4788,
+        "skill_pct": 10.51,
+        "shuf_act_ratio": 1.179,
+        "rev_order_ratio": 1.008
+      }
+    },
+    "contact_spike_auroc": {
+      "h1": 0.9215,
+      "h4": 0.8947,
+      "h8": 0.8651
+    }
+  },
+  "cria_novel_contact_ood_detection": {
+    "epistemic_u_auroc": 0.5209,
+    "z_phys_energy_auroc": 0.4779
+  },
+  "shear_test_sliding_friction": {
+    "n_windows": 4096,
+    "epistemic_u_mean": 0.01848,
+    "z_phys_energy": 0.8093,
+    "state": {
+      "h1": {
+        "rmse": 0.032,
+        "zero_rmse": 0.3843,
+        "skill_pct": 91.67,
+        "shuf_act_ratio": 6.655,
+        "rev_order_ratio": 6.828
+      },
+      "h4": {
+        "rmse": 0.0932,
+        "zero_rmse": 0.8617,
+        "skill_pct": 89.19,
+        "shuf_act_ratio": 10.404,
+        "rev_order_ratio": 11.244
+      },
+      "h8": {
+        "rmse": 0.238,
+        "zero_rmse": 1.3374,
+        "skill_pct": 82.21,
+        "shuf_act_ratio": 6.302,
+        "rev_order_ratio": 2.711
+      }
+    },
+    "touch_force_pressure": {
+      "h1": {
+        "rmse": 0.0731,
+        "zero_rmse": 1.0513,
+        "skill_pct": 93.05,
+        "shuf_act_ratio": 3.678,
+        "rev_order_ratio": 3.765
+      },
+      "h4": {
+        "rmse": 0.2539,
+        "zero_rmse": 1.2011,
+        "skill_pct": 78.87,
+        "shuf_act_ratio": 5.313,
+        "rev_order_ratio": 5.429
+      },
+      "h8": {
+        "rmse": 0.3037,
+        "zero_rmse": 1.3728,
+        "skill_pct": 77.87,
+        "shuf_act_ratio": 4.855,
+        "rev_order_ratio": 3.675
+      }
+    },
+    "contact_spike_auroc": {
+      "h1": 0.9983,
+      "h4": 0.9956,
+      "h8": 0.996
+    }
+  },
+  "soundact_test_contact_acoustics": {
+    "n_windows": 3150,
+    "epistemic_u_mean": 0.00417,
+    "z_phys_energy": 1.1053,
+    "state": {
+      "h1": {
+        "rmse": 0.1335,
+        "zero_rmse": 0.1792,
+        "skill_pct": 25.52,
+        "shuf_act_ratio": 1.0,
+        "rev_order_ratio": 1.0
+      },
+      "h4": {
+        "rmse": 0.265,
+        "zero_rmse": 0.4977,
+        "skill_pct": 46.76,
+        "shuf_act_ratio": 1.0,
+        "rev_order_ratio": 1.0
+      },
+      "h8": {
+        "rmse": 0.3627,
+        "zero_rmse": 0.7659,
+        "skill_pct": 52.64,
+        "shuf_act_ratio": 1.0,
+        "rev_order_ratio": 1.0
+      }
+    },
+    "audio_motion_synchrony_auroc": 0.556
+  }
+}

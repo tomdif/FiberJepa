@@ -1,0 +1,198 @@
+{
+  "model": "fiber_v5_omni",
+  "sha256": "5da9438335c3d31518bc696b1b8150cc271161b002416af885827b1bc2663e95",
+  "domains": {
+    "pusht": {
+      "n": 32,
+      "mse6_true": 0.0352,
+      "mse6_shuf": 0.1513,
+      "mse6_zero": 0.1418,
+      "mse_ratio_vs_shuf_6": 4.29,
+      "mse8_true": 0.0405,
+      "mse8_shuf": 0.1778,
+      "mse_ratio_vs_shuf_8": 4.39,
+      "cos6_true": 0.9824,
+      "cos8_true": 0.9797,
+      "cos6_shuf": 0.9244,
+      "time_shift_gap_vs_t0": 0.05,
+      "u_true": 0.00429,
+      "u_shuf": 0.00872,
+      "canary_pass": true,
+      "critic": {
+        "d0": {
+          "dist": 0.0013,
+          "reach": 0.0145
+        },
+        "d4": {
+          "dist": 0.4943,
+          "reach": 0.8447
+        },
+        "d8": {
+          "dist": 0.5145,
+          "reach": 0.9033
+        },
+        "d16": {
+          "dist": 0.6613,
+          "reach": 0.9205
+        },
+        "d24": {
+          "dist": 0.7789,
+          "reach": 0.9105
+        },
+        "d32": {
+          "dist": 1.0054,
+          "reach": 0.774
+        },
+        "neg": {
+          "dist": 1.2983,
+          "reach": 0.1493
+        }
+      },
+      "critic_monotone": true
+    },
+    "tworoom": {
+      "n": 32,
+      "mse6_true": 0.0259,
+      "mse6_shuf": 0.181,
+      "mse6_zero": 0.2566,
+      "mse_ratio_vs_shuf_6": 6.98,
+      "mse8_true": 0.0292,
+      "mse8_shuf": 0.2121,
+      "mse_ratio_vs_shuf_8": 7.27,
+      "cos6_true": 0.987,
+      "cos8_true": 0.9854,
+      "cos6_shuf": 0.9095,
+      "time_shift_gap_vs_t0": 0.0587,
+      "u_true": 0.00536,
+      "u_shuf": 0.00669,
+      "canary_pass": true,
+      "critic": {
+        "d0": {
+          "dist": 0.0016,
+          "reach": 0.0578
+        },
+        "d4": {
+          "dist": 0.7475,
+          "reach": 0.7705
+        },
+        "d8": {
+          "dist": 0.7908,
+          "reach": 0.7798
+        },
+        "d16": {
+          "dist": 0.9443,
+          "reach": 0.7482
+        },
+        "d24": {
+          "dist": 1.0207,
+          "reach": 0.6994
+        },
+        "d32": {
+          "dist": 1.1028,
+          "reach": 0.6525
+        },
+        "neg": {
+          "dist": 1.193,
+          "reach": 0.4434
+        }
+      },
+      "critic_monotone": true
+    },
+    "reacher": {
+      "n": 32,
+      "mse6_true": 0.0357,
+      "mse6_shuf": 0.1457,
+      "mse6_zero": 0.1375,
+      "mse_ratio_vs_shuf_6": 4.08,
+      "mse8_true": 0.0356,
+      "mse8_shuf": 0.1738,
+      "mse_ratio_vs_shuf_8": 4.88,
+      "cos6_true": 0.9822,
+      "cos8_true": 0.9822,
+      "cos6_shuf": 0.9272,
+      "time_shift_gap_vs_t0": 0.0317,
+      "u_true": 0.0031,
+      "u_shuf": 0.00309,
+      "canary_pass": true,
+      "critic": {
+        "d0": {
+          "dist": 0.0007,
+          "reach": 0.0521
+        },
+        "d4": {
+          "dist": 0.6532,
+          "reach": 0.883
+        },
+        "d8": {
+          "dist": 0.7284,
+          "reach": 0.8716
+        },
+        "d16": {
+          "dist": 0.875,
+          "reach": 0.7954
+        },
+        "d24": {
+          "dist": 1.0025,
+          "reach": 0.6951
+        },
+        "d32": {
+          "dist": 1.0623,
+          "reach": 0.6429
+        },
+        "neg": {
+          "dist": 1.2096,
+          "reach": 0.2422
+        }
+      },
+      "critic_monotone": true
+    },
+    "cube": {
+      "n": 32,
+      "mse6_true": 0.0468,
+      "mse6_shuf": 0.4621,
+      "mse6_zero": 0.6898,
+      "mse_ratio_vs_shuf_6": 9.87,
+      "mse8_true": 0.0447,
+      "mse8_shuf": 0.4457,
+      "mse_ratio_vs_shuf_8": 9.98,
+      "cos6_true": 0.9766,
+      "cos8_true": 0.9777,
+      "cos6_shuf": 0.7689,
+      "time_shift_gap_vs_t0": 0.1137,
+      "u_true": 0.00572,
+      "u_shuf": 0.03001,
+      "canary_pass": true,
+      "critic": {
+        "d0": {
+          "dist": 0.0002,
+          "reach": 0.0072
+        },
+        "d4": {
+          "dist": 0.6926,
+          "reach": 0.7871
+        },
+        "d8": {
+          "dist": 0.7371,
+          "reach": 0.8249
+        },
+        "d16": {
+          "dist": 0.8284,
+          "reach": 0.8322
+        },
+        "d24": {
+          "dist": 0.9293,
+          "reach": 0.7675
+        },
+        "d32": {
+          "dist": 0.9781,
+          "reach": 0.6613
+        },
+        "neg": {
+          "dist": 1.2758,
+          "reach": 0.1114
+        }
+      },
+      "critic_monotone": true
+    }
+  }
+}

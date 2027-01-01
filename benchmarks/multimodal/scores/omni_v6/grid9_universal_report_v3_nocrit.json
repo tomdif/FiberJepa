@@ -1,0 +1,186 @@
+{
+  "model": "fiber_v6_grid9_universal_v3",
+  "sha256": "425fc6a9dba701545840ff8287c659fccd166f3ec11fc27d32730ed8484371ea",
+  "universal_single_checkpoint_across_all_6_levels": true,
+  "zero_level_ids": true,
+  "protocol": {
+    "num_tasks": 50,
+    "seed": 0,
+    "walk": 12,
+    "budget": 25,
+    "horizon": 8,
+    "receding_horizon": 1,
+    "num_samples": 200,
+    "n_steps": 5
+  },
+  "fiber_v6_direct": {
+    "method": "direct",
+    "levels": {
+      "l0": {
+        "success_rate": 16.0,
+        "random_verified": 20.0,
+        "final_l1": 3.02,
+        "plan_ms": 63.69,
+        "elapsed_sec": 5.2
+      },
+      "l1": {
+        "success_rate": 14.0,
+        "random_verified": 16.0,
+        "final_l1": 2.82,
+        "plan_ms": 17.62,
+        "elapsed_sec": 3.0
+      },
+      "l2": {
+        "success_rate": 60.0,
+        "random_verified": 16.0,
+        "final_l1": 1.18,
+        "plan_ms": 185.54,
+        "elapsed_sec": 10.7
+      },
+      "l3": {
+        "success_rate": 8.0,
+        "random_verified": 8.0,
+        "final_l1": 1.98,
+        "plan_ms": 28.78,
+        "elapsed_sec": 3.8
+      },
+      "l4": {
+        "success_rate": 14.0,
+        "random_verified": 6.0,
+        "final_l1": 3.4,
+        "plan_ms": 29.24,
+        "elapsed_sec": 3.7
+      },
+      "l5": {
+        "success_rate": 88.0,
+        "random_verified": 34.0,
+        "final_l1": 0.3,
+        "plan_ms": 135.16,
+        "elapsed_sec": 7.0
+      }
+    },
+    "mean_success_rate": 33.33
+  },
+  "fiber_v6_cem": {
+    "method": "cem",
+    "levels": {
+      "l0": {
+        "success_rate": 100.0,
+        "random_verified": 20.0,
+        "final_l1": 0.0,
+        "plan_ms": 7500.47,
+        "elapsed_sec": 132.9
+      },
+      "l1": {
+        "success_rate": 100.0,
+        "random_verified": 16.0,
+        "final_l1": 0.0,
+        "plan_ms": 7426.52,
+        "elapsed_sec": 195.2
+      },
+      "l2": {
+        "success_rate": 98.0,
+        "random_verified": 16.0,
+        "final_l1": 0.16,
+        "plan_ms": 7343.22,
+        "elapsed_sec": 192.0
+      },
+      "l3": {
+        "success_rate": 76.0,
+        "random_verified": 8.0,
+        "final_l1": 0.72,
+        "plan_ms": 9293.46,
+        "elapsed_sec": 241.4
+      },
+      "l4": {
+        "success_rate": 92.0,
+        "random_verified": 6.0,
+        "final_l1": 0.2,
+        "plan_ms": 11059.88,
+        "elapsed_sec": 283.4
+      },
+      "l5": {
+        "success_rate": 100.0,
+        "random_verified": 34.0,
+        "final_l1": 0.0,
+        "plan_ms": 10875.86,
+        "elapsed_sec": 123.1
+      }
+    },
+    "mean_success_rate": 94.33
+  },
+  "published_cleanjepa_baselines": {
+    "LeWM": {
+      "l0": 32,
+      "l1": 64,
+      "l2": 34,
+      "l3": 24,
+      "l4": 76,
+      "l5": 66
+    },
+    "LpWM": {
+      "l0": 22,
+      "l1": 50,
+      "l2": 26,
+      "l3": 26,
+      "l4": 86,
+      "l5": 68
+    },
+    "DINO-WM": {
+      "l0": 88,
+      "l1": 70,
+      "l2": 62,
+      "l3": 20,
+      "l4": 76,
+      "l5": 80
+    },
+    "VICReg WM": {
+      "l0": 42,
+      "l1": 50,
+      "l2": 24,
+      "l3": 20,
+      "l4": 64,
+      "l5": 60
+    },
+    "Token WM": {
+      "l0": 84,
+      "l1": 52,
+      "l2": 16,
+      "l3": 6,
+      "l4": 78,
+      "l5": 50
+    },
+    "SADL": {
+      "l0": 38,
+      "l1": 48,
+      "l2": 24,
+      "l3": 18,
+      "l4": 52,
+      "l5": 62
+    },
+    "INTACT (CEM)": {
+      "l0": 34,
+      "l1": 72,
+      "l2": 24,
+      "l3": 56,
+      "l4": 78,
+      "l5": 60
+    },
+    "INTACT (direct)": {
+      "l0": 30,
+      "l1": 36,
+      "l2": 2,
+      "l3": 8,
+      "l4": 86,
+      "l5": 100
+    },
+    "Random": {
+      "l0": 20,
+      "l1": 16,
+      "l2": 16,
+      "l3": 8,
+      "l4": 6,
+      "l5": 34
+    }
+  }
+}

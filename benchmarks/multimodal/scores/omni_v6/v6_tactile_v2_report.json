@@ -1,0 +1,418 @@
+{
+  "model": "fiber_v6_tactile_v2",
+  "sha256": "c248f121387990f54d470039f28fdc625fb7e99c28c9a3f79e9f33b829fcc91f",
+  "cria_test_6axis_force_pressure": {
+    "n_windows": 4096,
+    "drop_touch": false,
+    "drop_audio": false,
+    "epistemic_u_mean": 0.00016,
+    "z_phys_energy": 1.0906,
+    "state": {
+      "h1": {
+        "rmse": 0.0438,
+        "zero_rmse": 0.044,
+        "skill_pct": 0.55,
+        "shuf_act_ratio": 1.016,
+        "rev_order_ratio": 1.001
+      },
+      "h4": {
+        "rmse": 0.0669,
+        "zero_rmse": 0.076,
+        "skill_pct": 11.87,
+        "shuf_act_ratio": 1.099,
+        "rev_order_ratio": 1.013
+      },
+      "h8": {
+        "rmse": 0.0959,
+        "zero_rmse": 0.1202,
+        "skill_pct": 20.22,
+        "shuf_act_ratio": 1.182,
+        "rev_order_ratio": 1.022
+      }
+    },
+    "touch_force_pressure": {
+      "h1": {
+        "rmse": 0.1146,
+        "zero_rmse": 0.1294,
+        "skill_pct": 11.44,
+        "shuf_act_ratio": 1.007,
+        "rev_order_ratio": 1.011
+      },
+      "h4": {
+        "rmse": 0.246,
+        "zero_rmse": 0.3026,
+        "skill_pct": 18.7,
+        "shuf_act_ratio": 1.072,
+        "rev_order_ratio": 1.063
+      },
+      "h8": {
+        "rmse": 0.345,
+        "zero_rmse": 0.4193,
+        "skill_pct": 17.72,
+        "shuf_act_ratio": 1.103,
+        "rev_order_ratio": 1.023
+      }
+    },
+    "contact_spike_auroc": {
+      "h1": 0.8964,
+      "h4": 0.8941,
+      "h8": 0.8996
+    }
+  },
+  "cria_test_vision_kinematics_only_notouch": {
+    "n_windows": 4096,
+    "drop_touch": true,
+    "drop_audio": false,
+    "epistemic_u_mean": 8e-05,
+    "z_phys_energy": 1.0122,
+    "state": {
+      "h1": {
+        "rmse": 0.0433,
+        "zero_rmse": 0.044,
+        "skill_pct": 1.65,
+        "shuf_act_ratio": 1.014,
+        "rev_order_ratio": 1.001
+      },
+      "h4": {
+        "rmse": 0.0663,
+        "zero_rmse": 0.076,
+        "skill_pct": 12.71,
+        "shuf_act_ratio": 1.094,
+        "rev_order_ratio": 1.012
+      },
+      "h8": {
+        "rmse": 0.0958,
+        "zero_rmse": 0.1202,
+        "skill_pct": 20.34,
+        "shuf_act_ratio": 1.171,
+        "rev_order_ratio": 1.022
+      }
+    },
+    "touch_force_pressure": {
+      "h1": {
+        "rmse": 0.1281,
+        "zero_rmse": 0.1294,
+        "skill_pct": 1.03,
+        "shuf_act_ratio": 1.009,
+        "rev_order_ratio": 1.01
+      },
+      "h4": {
+        "rmse": 0.2907,
+        "zero_rmse": 0.3026,
+        "skill_pct": 3.93,
+        "shuf_act_ratio": 1.034,
+        "rev_order_ratio": 1.024
+      },
+      "h8": {
+        "rmse": 0.3922,
+        "zero_rmse": 0.4193,
+        "skill_pct": 6.46,
+        "shuf_act_ratio": 1.064,
+        "rev_order_ratio": 1.024
+      }
+    },
+    "contact_spike_auroc": {
+      "h1": 0.7989,
+      "h4": 0.846,
+      "h8": 0.865
+    }
+  },
+  "cria_novel_contact_zeroshot": {
+    "n_windows": 4096,
+    "drop_touch": false,
+    "drop_audio": false,
+    "epistemic_u_mean": 0.00016,
+    "z_phys_energy": 1.1399,
+    "state": {
+      "h1": {
+        "rmse": 0.028,
+        "zero_rmse": 0.0283,
+        "skill_pct": 0.99,
+        "shuf_act_ratio": 1.103,
+        "rev_order_ratio": 1.002
+      },
+      "h4": {
+        "rmse": 0.0665,
+        "zero_rmse": 0.0767,
+        "skill_pct": 13.32,
+        "shuf_act_ratio": 1.221,
+        "rev_order_ratio": 1.015
+      },
+      "h8": {
+        "rmse": 0.1041,
+        "zero_rmse": 0.1302,
+        "skill_pct": 20.05,
+        "shuf_act_ratio": 1.314,
+        "rev_order_ratio": 1.023
+      }
+    },
+    "touch_force_pressure": {
+      "h1": {
+        "rmse": 0.2051,
+        "zero_rmse": 0.2114,
+        "skill_pct": 2.97,
+        "shuf_act_ratio": 1.028,
+        "rev_order_ratio": 1.0
+      },
+      "h4": {
+        "rmse": 0.3377,
+        "zero_rmse": 0.3555,
+        "skill_pct": 5.01,
+        "shuf_act_ratio": 1.185,
+        "rev_order_ratio": 1.016
+      },
+      "h8": {
+        "rmse": 0.4337,
+        "zero_rmse": 0.4788,
+        "skill_pct": 9.41,
+        "shuf_act_ratio": 1.192,
+        "rev_order_ratio": 1.008
+      }
+    },
+    "contact_spike_auroc": {
+      "h1": 0.8891,
+      "h4": 0.8623,
+      "h8": 0.8426
+    }
+  },
+  "cria_novel_contact_vision_kinematics_only_notouch": {
+    "n_windows": 4096,
+    "drop_touch": true,
+    "drop_audio": false,
+    "epistemic_u_mean": 9e-05,
+    "z_phys_energy": 1.0434,
+    "state": {
+      "h1": {
+        "rmse": 0.027,
+        "zero_rmse": 0.0283,
+        "skill_pct": 4.45,
+        "shuf_act_ratio": 1.074,
+        "rev_order_ratio": 1.003
+      },
+      "h4": {
+        "rmse": 0.0648,
+        "zero_rmse": 0.0767,
+        "skill_pct": 15.49,
+        "shuf_act_ratio": 1.197,
+        "rev_order_ratio": 1.014
+      },
+      "h8": {
+        "rmse": 0.1032,
+        "zero_rmse": 0.1302,
+        "skill_pct": 20.71,
+        "shuf_act_ratio": 1.278,
+        "rev_order_ratio": 1.021
+      }
+    },
+    "touch_force_pressure": {
+      "h1": {
+        "rmse": 0.212,
+        "zero_rmse": 0.2114,
+        "skill_pct": -0.3,
+        "shuf_act_ratio": 1.005,
+        "rev_order_ratio": 1.0
+      },
+      "h4": {
+        "rmse": 0.3529,
+        "zero_rmse": 0.3555,
+        "skill_pct": 0.73,
+        "shuf_act_ratio": 1.039,
+        "rev_order_ratio": 1.004
+      },
+      "h8": {
+        "rmse": 0.4676,
+        "zero_rmse": 0.4788,
+        "skill_pct": 2.33,
+        "shuf_act_ratio": 1.061,
+        "rev_order_ratio": 1.003
+      }
+    },
+    "contact_spike_auroc": {
+      "h1": 0.7535,
+      "h4": 0.7854,
+      "h8": 0.784
+    }
+  },
+  "cria_novel_contact_ood_detection": {
+    "epistemic_u_auroc": 0.5536,
+    "z_phys_energy_auroc": 0.4985
+  },
+  "shear_test_sliding_friction": {
+    "n_windows": 4096,
+    "drop_touch": false,
+    "drop_audio": false,
+    "epistemic_u_mean": 0.02025,
+    "z_phys_energy": 1.0863,
+    "state": {
+      "h1": {
+        "rmse": 0.0362,
+        "zero_rmse": 0.3843,
+        "skill_pct": 90.57,
+        "shuf_act_ratio": 6.247,
+        "rev_order_ratio": 6.404
+      },
+      "h4": {
+        "rmse": 0.0954,
+        "zero_rmse": 0.8617,
+        "skill_pct": 88.93,
+        "shuf_act_ratio": 10.26,
+        "rev_order_ratio": 11.072
+      },
+      "h8": {
+        "rmse": 0.2395,
+        "zero_rmse": 1.3374,
+        "skill_pct": 82.09,
+        "shuf_act_ratio": 6.295,
+        "rev_order_ratio": 2.701
+      }
+    },
+    "touch_force_pressure": {
+      "h1": {
+        "rmse": 0.0796,
+        "zero_rmse": 1.0513,
+        "skill_pct": 92.43,
+        "shuf_act_ratio": 3.91,
+        "rev_order_ratio": 3.973
+      },
+      "h4": {
+        "rmse": 0.2514,
+        "zero_rmse": 1.2011,
+        "skill_pct": 79.07,
+        "shuf_act_ratio": 5.348,
+        "rev_order_ratio": 5.477
+      },
+      "h8": {
+        "rmse": 0.2978,
+        "zero_rmse": 1.3728,
+        "skill_pct": 78.3,
+        "shuf_act_ratio": 4.974,
+        "rev_order_ratio": 3.777
+      }
+    },
+    "contact_spike_auroc": {
+      "h1": 0.9978,
+      "h4": 0.9953,
+      "h8": 0.9962
+    }
+  },
+  "shear_test_kinematics_only_notouch": {
+    "n_windows": 4096,
+    "drop_touch": true,
+    "drop_audio": false,
+    "epistemic_u_mean": 0.01979,
+    "z_phys_energy": 1.0417,
+    "state": {
+      "h1": {
+        "rmse": 0.0331,
+        "zero_rmse": 0.3843,
+        "skill_pct": 91.4,
+        "shuf_act_ratio": 6.606,
+        "rev_order_ratio": 6.772
+      },
+      "h4": {
+        "rmse": 0.0966,
+        "zero_rmse": 0.8617,
+        "skill_pct": 88.79,
+        "shuf_act_ratio": 10.15,
+        "rev_order_ratio": 10.97
+      },
+      "h8": {
+        "rmse": 0.2416,
+        "zero_rmse": 1.3374,
+        "skill_pct": 81.94,
+        "shuf_act_ratio": 6.258,
+        "rev_order_ratio": 2.689
+      }
+    },
+    "touch_force_pressure": {
+      "h1": {
+        "rmse": 0.1658,
+        "zero_rmse": 1.0513,
+        "skill_pct": 84.23,
+        "shuf_act_ratio": 2.017,
+        "rev_order_ratio": 2.04
+      },
+      "h4": {
+        "rmse": 0.3165,
+        "zero_rmse": 1.2011,
+        "skill_pct": 73.65,
+        "shuf_act_ratio": 4.243,
+        "rev_order_ratio": 4.341
+      },
+      "h8": {
+        "rmse": 0.382,
+        "zero_rmse": 1.3728,
+        "skill_pct": 72.17,
+        "shuf_act_ratio": 3.869,
+        "rev_order_ratio": 3.02
+      }
+    },
+    "contact_spike_auroc": {
+      "h1": 0.9856,
+      "h4": 0.9849,
+      "h8": 0.9857
+    }
+  },
+  "soundact_test_contact_acoustics": {
+    "n_windows": 3150,
+    "drop_touch": false,
+    "drop_audio": false,
+    "epistemic_u_mean": 0.00521,
+    "z_phys_energy": 0.8517,
+    "state": {
+      "h1": {
+        "rmse": 0.1291,
+        "zero_rmse": 0.1792,
+        "skill_pct": 27.98,
+        "shuf_act_ratio": 1.0,
+        "rev_order_ratio": 1.0
+      },
+      "h4": {
+        "rmse": 0.2541,
+        "zero_rmse": 0.4977,
+        "skill_pct": 48.95,
+        "shuf_act_ratio": 1.0,
+        "rev_order_ratio": 1.0
+      },
+      "h8": {
+        "rmse": 0.3412,
+        "zero_rmse": 0.7659,
+        "skill_pct": 55.45,
+        "shuf_act_ratio": 1.0,
+        "rev_order_ratio": 1.0
+      }
+    },
+    "audio_motion_synchrony_cross_ep_auroc": 0.9974,
+    "audio_motion_synchrony_adj_frame_auroc": 0.5575
+  },
+  "soundact_test_no_audio_ablation": {
+    "n_windows": 3150,
+    "drop_touch": false,
+    "drop_audio": true,
+    "epistemic_u_mean": 0.00523,
+    "z_phys_energy": 0.8517,
+    "state": {
+      "h1": {
+        "rmse": 0.1294,
+        "zero_rmse": 0.1792,
+        "skill_pct": 27.77,
+        "shuf_act_ratio": 1.0,
+        "rev_order_ratio": 1.0
+      },
+      "h4": {
+        "rmse": 0.2581,
+        "zero_rmse": 0.4977,
+        "skill_pct": 48.14,
+        "shuf_act_ratio": 1.0,
+        "rev_order_ratio": 1.0
+      },
+      "h8": {
+        "rmse": 0.349,
+        "zero_rmse": 0.7659,
+        "skill_pct": 54.44,
+        "shuf_act_ratio": 1.0,
+        "rev_order_ratio": 1.0
+      }
+    }
+  }
+}

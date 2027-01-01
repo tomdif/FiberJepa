@@ -53,3 +53,29 @@ Use 128 previously unused eight-cube resets. Record each of six profiles on thre
 The registered primary is **Shared minus Absolute in correct percentage points on the 256 slow smooth and fast smooth videos under Both**. Absolute uses a timing map with the same dimensions and training examples on the sum of absolute RGB changes and Euclidean wrist changes. It has no learned image encoder or power law. Report a 95% percentile interval by resampling the 128 starts with both styles kept together, 20,000 replicates with seed 7459302. Also report all styles, duration accuracy, sensor ablations, actual motion and the previous temporal filter.
 
 The paired views do not count as additional physical reaches. Every run is retained. Replay the full image and sensor history from the recorded controls. Regenerate every command for one in eight starts.
+
+## Held-out results
+
+The 66-coefficient shared quantile clock on frozen local video embeddings jumped sharply over the earlier 5,121-parameter temporal filter on unseen speed/smoothness combinations, reaching **98.05% (251/256)** on **Both** versus 44.14%–51.17% across the three previous fits (**+46.88 to +53.91 points**), with a continuous duration MAE of **0.327 ticks**. However, on the registered primary comparison (**Shared minus Absolute** on the 256 withheld combinations under **Both**), the raw absolute pixel-change clock still led at **99.61% (255/256)**, giving a paired difference of **−1.56 percentage points** [−3.13, −0.39] (0 vs 4 paired wins; overall 751/768 vs 763/768, duration MAE 0.327 vs 0.243 ticks).
+
+| Input and map | Reference /768 | Angle /768 | Pace /768 | Both /768 (held /256) | Arc /768 (held /256) | Both duration MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shared on local video (`shared`) | 767 | 757 | 760 | 751 (251) | 727 (241) | 0.327 |
+| Shared on local video, no power law (`no_power`) | 754 | 754 | 751 | 738 (249) | 722 (237) | 0.382 |
+| Shared on local video, no duration scaling (`no_scale`) | 761 | 752 | 751 | 736 (240) | 707 (225) | 0.327 |
+| Video-only fit on local video (`camera`) | 767 | 756 | 762 | 748 (251) | 730 (242) | 0.315 |
+| Wrist-only fit applied to local video (`wrist_to_video`) | 751 | 731 | 737 | 723 (250) | 711 (246) | 0.443 |
+| Shared on wrist embeddings (`shared_wrist`) | 768 | 768 | 768 | 768 (256) | 761 (249) | 0.106 |
+| Video-only fit applied to wrist (`video_to_wrist`) | 768 | 768 | 768 | 768 (256) | 763 (251) | 0.138 |
+| Shared on raw pixels + wrist, powered (`raw`) | 749 | 760 | 747 | 753 (253) | 752 (251) | 0.289 |
+| Shared on raw pixels + wrist, unpowered (`raw_plain`) | 766 | 765 | 760 | 756 (252) | 743 (244) | 0.309 |
+| Shared on absolute RGB + wrist (`absolute`) | 767 | 766 | 765 | **763 (255)** | 749 (248) | **0.243** |
+| Coordinates only (`coordinates`) | 768 | 768 | 768 | 768 (256) | 768 (256) | 0.079 |
+| Previous temporal filter, seed 0 / 42 / 3072 | 629 / 618 / 633 | 639 / 623 / 641 | 630 / 628 / 640 | 626 / 615 / 629 (124 / 113 / 131) | 607 / 608 / 613 (114 / 110 / 123) | 0.385 / 0.348 / 0.366 |
+
+- **Ablations confirm both geometric corrections.** On **Both**, removing duration-relative smoothing (`no_scale`) lost **4.30 points** [1.95, 7.03] on withheld combinations (11 vs 0 paired wins) and **6.25 points** on **Arc**. Removing the chord power law (`no_power`) lost **1.69 points** [0.52, 2.86] overall on **Both** (+0.78 points [0.00, 1.95] on withheld) and increased duration MAE by 0.056 ticks.
+- **Cross-modal transfer works without modality labels.** A map fit only on video (`video_to_wrist`) scored **768/768 (100%)** on Reference, Angle, Pace and Both, and 763/768 on Arc. A map fit only on wrist (`wrist_to_video`) still reached 250/256 (97.66%) on withheld combinations under Both and 246/256 (96.09%) under Arc.
+- **Where errors remain.** Adding a sideways bend (**Arc** minus **Both**) dropped `shared` by **−3.12 points** [−5.47, −0.91] overall (−3.91 points [−7.03, −1.17] on withheld), with 32 of 41 Arc misses being style confusions. In clean static-background scenes, global `L2` changes over `4×4` stride-16 RGB patch tokens remain slightly noisier than raw pixel `L1` differences.
+- **Physical audit.** All 138,240 commands and 111,360 frames across 128 fresh starts passed replay verification (288 recomputed proposals). Every reach finished within 1.373 mm of its target, and smoothing reduced velocity RMS change while raising peak speed in 128/128 matched pairs across all speeds and routes.
+
+[Summary and intervals](scores/clock/summary.json) · [Totals](scores/clock/totals.csv) · [Per-trial choices](scores/clock/choices.csv) · [Coordinates](scores/clock/coordinates.csv) · [Physical records](scores/clock/records.csv) · [Report code](../../experiments/multimodal/clock_report.py) · [Tests](../../tests/test_command_clock.py)

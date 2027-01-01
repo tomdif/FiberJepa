@@ -52,3 +52,21 @@ In the unified environment, verify the pilot from the released training traces, 
 python tools/artifacts.py fetch multimodal multimodal-shared multimodal-resolution-screen
 python -m experiments.multimodal.resolution_report --pilot
 ```
+
+## Held-out results
+
+Averaged across seeds 0, 42 and 3072 on the 5,000 SpokenCOCO evaluation photographs and 25,035 spoken descriptions, learning the shared 64-axis coarse projection recovered **+13.63 percentage points** [13.27, 13.99] over Standard on **speech → text** (**84.72%** vs 71.09%) and **+12.24 points** [11.90, 12.58] on **text → speech** (**83.08%** vs 70.84%), while keeping **photo → text** at 1.32% (+0.01 [−0.24, 0.27], vs 0.71% for Directed). On the second primary comparison, **speech → photo** fell by **−0.18 percentage points** [−0.27, −0.08] (**0.70%** vs 0.88%), and **text → photo** fell by **−0.15 points** [−0.28, −0.01] (**1.35%** vs 1.50%).
+
+| Training and readout (3-seed val mean, %) | Speech → text | Text → speech | Speech → photo | Text → photo | Photo → text | Photo → speech |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Standard (`shared12`) | 71.09 | 70.84 | 0.88 | 1.50 | 1.31 | 0.95 |
+| Directed (`aspect_directed`) | 87.39 | 85.63 | 0.77 | 1.50 | 0.71 | 0.47 |
+| Reciprocal (`aspect_reciprocal`) | 80.58 | 79.04 | 0.91 | 1.57 | 1.57 | 0.92 |
+| **Projection, learned (`scene_projection`)** | **84.72** | **83.08** | **0.70** | **1.35** | **1.32** | **0.87** |
+| Projection, identity readout (same weights) | 84.72 | 83.08 | 0.46 | 0.71 | 0.47 | 0.37 |
+| No new photos (`omit_rgb`) | 92.36 | 91.32 | — | — | — | — |
+
+- **The learned subspace carries the visual alignment.** Scoring the exact same `scene_projection` weights with the unprojected 128-d identity readout cut text → photo from 1.35% to 0.71% (+0.64 [0.52, 0.77]) and photo → text from 1.32% to 0.47% (+0.85 [0.63, 1.07]).
+- **Interference remains partially unresolved.** Projection still trailed `omit_rgb` by −7.63 points [−7.93, −7.35] on speech → text and −8.24 [−8.54, −7.95] on text → speech, and trailed Standard on both forward photo directions. Inspecting `scene_projection_s0`'s `64×128` matrix `coarse.weight` shows pronounced spectral anisotropy (`s[0] = 1.843` vs `s[15] = 0.410`, effective rank 32.04/64).
+
+[Frozen registry](frozen/resolution.json) · [Development](scores/resolution/dev.csv) · [Evaluation](scores/resolution/val.csv) · [Paired intervals](scores/resolution/paired.json) · [Paired table](scores/resolution/paired.csv)

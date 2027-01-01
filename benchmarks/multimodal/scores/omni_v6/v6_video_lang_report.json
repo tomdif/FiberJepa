@@ -1,0 +1,154 @@
+{
+  "model": "fiber_v6_video_lang",
+  "sha256": "511f29616ad037d9c1c9a5e8ca2cd5625fdb7609e84ed8cc270456a4c4129c6a",
+  "video_vjepa2_robots": {
+    "libero_test": {
+      "n": 1024,
+      "cos_true": 0.9881,
+      "cos_shuf_fut": 0.9106,
+      "mse_true": 0.0238,
+      "mse_shuf_fut": 0.1787,
+      "action_canary_ratio": 1.043,
+      "surprise_auroc_temporal": 0.5714,
+      "epistemic_mean": 0.00011,
+      "state_delta_rmse": 0.1226,
+      "zero_delta_rmse": 0.3405,
+      "state_skill_pct": 63.98,
+      "sigreg_lat": 0.10065,
+      "video_to_text_40way": {
+        "r1": 96.88,
+        "r5": 99.32
+      },
+      "video_to_spoken_zeroshot_40way": {
+        "r1": 62.99,
+        "r5": 87.99
+      },
+      "n_unique_tasks": 32,
+      "video_to_text_split_tasks": {
+        "r1": 96.88,
+        "r5": 99.61
+      },
+      "video_to_spoken_zeroshot_split_tasks": {
+        "r1": 66.41,
+        "r5": 91.89
+      }
+    },
+    "libero_new_tasks_zeroshot": {
+      "n": 1024,
+      "cos_true": 0.9796,
+      "cos_shuf_fut": 0.8811,
+      "mse_true": 0.0407,
+      "mse_shuf_fut": 0.2377,
+      "action_canary_ratio": 1.036,
+      "surprise_auroc_temporal": 0.6679,
+      "epistemic_mean": 0.0001,
+      "state_delta_rmse": 0.1701,
+      "zero_delta_rmse": 0.3111,
+      "state_skill_pct": 45.32,
+      "sigreg_lat": 0.18768,
+      "video_to_text_40way": {
+        "r1": 0.0,
+        "r5": 61.43
+      },
+      "video_to_spoken_zeroshot_40way": {
+        "r1": 1.66,
+        "r5": 43.16
+      },
+      "n_unique_tasks": 8,
+      "video_to_text_split_tasks": {
+        "r1": 38.77,
+        "r5": 91.21
+      },
+      "video_to_spoken_zeroshot_split_tasks": {
+        "r1": 30.96,
+        "r5": 90.33
+      }
+    },
+    "droid_test_real_franka": {
+      "n": 1024,
+      "cos_true": 0.9753,
+      "cos_shuf_fut": 0.7071,
+      "mse_true": 0.0495,
+      "mse_shuf_fut": 0.5858,
+      "action_canary_ratio": 1.0,
+      "surprise_auroc_temporal": 0.6011,
+      "epistemic_mean": 0.00014,
+      "state_delta_rmse": 0.4141,
+      "zero_delta_rmse": 0.4199,
+      "state_skill_pct": 1.38,
+      "sigreg_lat": 0.14659
+    },
+    "cria_test_real_force": {
+      "n": 1024,
+      "cos_true": 0.9881,
+      "cos_shuf_fut": 0.9151,
+      "mse_true": 0.0238,
+      "mse_shuf_fut": 0.1698,
+      "action_canary_ratio": 1.005,
+      "surprise_auroc_temporal": 0.7152,
+      "epistemic_mean": 8e-05,
+      "state_delta_rmse": 0.2912,
+      "zero_delta_rmse": 0.2978,
+      "state_skill_pct": 2.23,
+      "sigreg_lat": 0.10667
+    },
+    "cria_novel_contact_zeroshot": {
+      "n": 1024,
+      "cos_true": 0.935,
+      "cos_shuf_fut": 0.6805,
+      "mse_true": 0.1299,
+      "mse_shuf_fut": 0.6389,
+      "action_canary_ratio": 1.0,
+      "surprise_auroc_temporal": 0.8111,
+      "epistemic_mean": 0.00012,
+      "state_delta_rmse": 0.3193,
+      "zero_delta_rmse": 0.2583,
+      "state_skill_pct": -23.64,
+      "sigreg_lat": 0.2189
+    }
+  },
+  "lang_goal_bridge": {
+    "libero_test": {
+      "n": 1024,
+      "goal_patch_cos_true": 0.9534,
+      "goal_patch_cos_wrong_lang": 0.9516,
+      "goal_patch_cos_identity": 0.918,
+      "goal_patch_gain_over_wrong_lang": 0.0018,
+      "trans_to_text": {
+        "r1": 98.24,
+        "r5": 99.8
+      },
+      "trans_to_spoken_zeroshot": {
+        "r1": 62.79,
+        "r5": 83.69
+      }
+    },
+    "libero_new_tasks_zeroshot": {
+      "n": 1024,
+      "goal_patch_cos_true": 0.9377,
+      "goal_patch_cos_wrong_lang": 0.9377,
+      "goal_patch_cos_identity": 0.9205,
+      "goal_patch_gain_over_wrong_lang": 0.0,
+      "trans_to_text": {
+        "r1": 0.0,
+        "r5": 66.31
+      },
+      "trans_to_spoken_zeroshot": {
+        "r1": 21.19,
+        "r5": 41.6
+      }
+    },
+    "tworoom_test_directional_and_zeroshot_speech": {
+      "n": 1024,
+      "goal_patch_cos_true": 0.9809,
+      "goal_patch_cos_wrong_lang": 0.9755,
+      "goal_patch_cos_identity": 0.9413,
+      "goal_patch_gain_over_wrong_lang": 0.0054,
+      "trans_to_text": {
+        "r1": 97.56,
+        "r5": 100.0
+      },
+      "trans_to_real_human_speech_zeroshot_acc": 72.36
+    }
+  }
+}

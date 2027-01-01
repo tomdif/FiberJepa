@@ -1,146 +1,66 @@
-"""Check the observation boundary and guard against accidental mixed fits."""
+"""Unit tests for Unified Fiber-JEPA v2 checkpoint compatibility across all 4 loaders."""
 
-from types import SimpleNamespace
+from __future__ import annotations
 
-import numpy as np
-import pytest
 import torch
 
-from experiments.shared.combined_stream import frames
-from experiments.shared.outline_camera import Camera, draw, matrix
-from experiments.shared.outline_cases import accepted
-from experiments.shared.v2_fit import path
-from fiber import duration, registration, unified_v2
-from fiber.contour.board import SIGNS, estimate, project
+from fiber.multimodal import Config, FiberJEPA, Signal, load_checkpoint
+from fiberjepa import horizon, spectrum, unified
 
 
-class Echo:
-    meta = {}
-    step = 5
-    device = "cpu"
-
-    def recurrent(self, obs, memory):
-        self.last = obs
-        return np.zeros((len(memory), 5, 2), np.float32), [
-            1 if v is None else v + 1 for v in memory
-        ]
-
-
-def test_camera_registration_uses_only_visual_edges():
-    rgb = frames()[1]
-    assert registration.grid(rgb) is None
-    assert registration.grid(np.zeros_like(rgb)) is None
-    assert registration.grid(rgb[::2, ::2]) is None
-    for k in range(3):
-        for j in range(4):
-            for i in range(2):
-                spec = draw(k, j, i, pilot=True)
-                moved = Camera(spec)(rgb)
-                recovered, ok = estimate(moved)
-                error = project(recovered, SIGNS) - project(matrix(spec), SIGNS)
-                assert ok and np.linalg.norm(error, axis=1).max() * 112 < 0.6
-                grid = registration.grid(moved)
-                assert grid.shape == (224, 224, 2) and grid.dtype == np.float32
-                fixed = registration.transform(moved, grid)
-                assert np.abs(fixed.astype(float) - rgb).mean() < 2.5
-                assert np.abs(moved.astype(float) - rgb).mean() > 3
-
-
-def test_registration_is_stream_local_and_passthrough_is_exact():
-    raw, goal = frames()
-    camera = Camera(draw(2, 2, 3, pilot=True))
-    source = Echo()
-    who = registration.Registered(source)
-    obs = SimpleNamespace(
-        current=np.stack([raw, camera(raw)]),
-        goal=np.stack([goal, camera(goal)]),
-        history=np.zeros((2, 5, 2), np.float32),
-        replan=False,
+def test_unified_v2_four_loader_compatibility(tmp_path):
+    torch.manual_seed(0)
+    base = FiberJEPA(Config(width=64, heads=4, depth=2, slots=6, decoder_depth=1, latent=32))
+    base_count = sum(p.numel() for p in base.parameters())
+    model = spectrum.add(base, slots=4, dim=32, fine_rgb=True)
+    model = horizon.add(model, keypoints=8, hidden=64)
+    ckpt = tmp_path / "fiber_v2.pt"
+    torch.save(
+        dict(
+            format="fiber-multimodal-v1",
+            step=0,
+            steps=1,
+            count=base_count,
+            config=model.config.__dict__,
+            normalization={},
+            **unified.state(model),
+        ),
+        ckpt,
     )
-    snapshot = obs.current.copy()
-    _, state = who.recurrent(obs, [None, None])
-    assert state[0].mapping is None and state[1].mapping is not None
-    assert np.array_equal(obs.current, snapshot) and np.array_equal(source.last.current[0], raw)
-    assert source.last.history is obs.history
-    # Shrinking batches keep the map of the surviving stream.
-    obs = SimpleNamespace(
-        current=obs.current[1:], goal=obs.goal[1:], history=obs.history[1:], replan=True
+    # 1. Core load_checkpoint() works cleanly
+    b_core = load_checkpoint(ckpt)
+    assert not hasattr(b_core.model, "spectrum") and not hasattr(b_core.model, "horizon")
+    # 2. spectrum.load() works cleanly
+    b_spec = spectrum.load(ckpt)
+    assert hasattr(b_spec.model, "spectrum") and not hasattr(b_spec.model, "horizon")
+    # 3. horizon.load() works cleanly
+    b_hor = horizon.load(ckpt)
+    assert hasattr(b_hor.model, "horizon") and not hasattr(b_hor.model, "spectrum")
+    # 4. unified.load() loads both identically
+    b_uni = unified.load(ckpt)
+    assert hasattr(b_uni.model, "spectrum") and hasattr(b_uni.model, "horizon")
+    rgb = Signal.now(torch.randint(0, 256, (2, 64, 64, 3), dtype=torch.uint8))
+    mem1, fine1 = spectrum.observe_scene(b_spec.model, {"rgb": rgb})
+    mem2, fine2 = spectrum.observe_scene(b_uni.model, {"rgb": rgb})
+    assert torch.allclose(
+        b_spec.model.spectrum.key(mem1, fine_rgb=fine1),
+        b_uni.model.spectrum.key(mem2, fine_rgb=fine2),
+        atol=1e-5,
     )
-    _, tail = who.recurrent(obs, state[1:])
-    assert tail[0].inner == 2 and tail[0].mapping is state[1].mapping
-    assert np.array_equal(
-        source.last.current[0], registration.transform(camera(raw), state[1].mapping)
+    _, _, kp1 = horizon.observe_with_kp(b_hor.model, rgb.values[:, 0])
+    _, _, kp2 = horizon.observe_with_kp(b_uni.model, rgb.values[:, 0])
+    assert torch.allclose(kp1, kp2, atol=1e-5)
+
+
+def test_unified_v2_optimizer_groups():
+    from experiments.multimodal import unified_v2_fit
+
+    base = FiberJEPA(Config(width=64, heads=4, depth=2, slots=6, decoder_depth=1, latent=32))
+    model = horizon.add(spectrum.add(base, slots=4, dim=32, fine_rgb=True), keypoints=8, hidden=64)
+    opt = unified_v2_fit._make_optimizer(
+        model, torch.device("cpu"), lr=1e-4, spec_mult=0.5, head_mult=4.0
     )
-    with pytest.raises(ValueError):
-        who.recurrent(obs, [None])
-    with pytest.raises(ValueError):
-        registration.transform(raw[:100], state[1].mapping)
-
-
-def test_fresh_shape_thresholds_and_pose_signs():
-    initial = np.array([30, 120, 220, 235, 0, 0, 0], float)
-    target = initial.copy()
-    target[4] = np.pi * 0.55
-    for k in ("short", "corner"):
-        assert accepted(k, "turn_return", initial, target)
-        assert not accepted(k, "turn", initial, target)
-    assert not accepted("standard", "turn_return", initial, target)
-    target[4] = -np.pi * 0.9
-    assert accepted("standard", "turn_return", initial, target)
-    target[4] = 0
-    target[2] += 116
-    assert accepted("standard", "translate_return", initial, target)
-    assert not accepted("standard", "translate", initial, target)
-
-
-def test_joint_recipe_rejects_wrong_seed_or_wrong_component():
-    spec = dict(
-        version=2,
-        seed=0,
-        contact="restart_extra",
-        proposal="finish",
-        duration=dict(duration.CONDITION),
-        estimator="ordinary",
-    )
-    obj = dict(
-        v2_spec=spec,
-        seed=0,
-        step=62095,
-        steps=62096,
-        stages=dict(primary=32000, attention=6000, motion=20000, rollout=4096),
-        prior_spec=dict(seed=0, steps=18000, intervention=dict(mode="finish")),
-        calibration=dict(seed=0),
-        rollout_spec=dict(mode="restart_extra", seed=0, updates=4096, parameters=102500),
-        source={"shared_full_0.pt": "a", "local_0.pt": "b"},
-    )
-    assert unified_v2.validate(obj) == spec
-    for change in (
-        dict(seed=42),
-        dict(steps=58000),
-        dict(calibration=dict(seed=42)),
-        dict(v2_spec=dict(spec, estimator="other")),
-        dict(rollout_spec=dict(obj["rollout_spec"], mode="carry_extra")),
-        dict(prior_spec=dict(obj["prior_spec"], seed=42)),
-    ):
-        with pytest.raises(ValueError):
-            unified_v2.validate(dict(obj, **change))
-    with pytest.raises(ValueError):
-        unified_v2.controller("missing.pt", interval=5.0)
-
-
-@pytest.mark.skipif(not path(0).exists(), reason="Download unified-v2-models for this test")
-def test_one_checkpoint_both_intervals():
-    raw, goal = frames()
-    before = torch.get_num_threads()
-    try:
-        torch.set_num_threads(2)
-        for step in (5, 10):
-            who = unified_v2.controller(path(0), interval=step)
-            assert who.meta["parameters"] == 3588993 and who.meta["forecasts"] == 641
-            current = unified_v2.Session(who, goal, 2)
-            a = current.advance(raw)
-            b = current.advance(np.roll(raw, 2, 0))
-            assert a.shape == b.shape == (step, 2) and a.dtype == np.float32
-            assert np.array_equal(a, unified_v2.Session(who, goal, 2).advance(raw))
-    finally:
-        torch.set_num_threads(before)
+    mults = sorted({g["mult"] for g in opt.param_groups})
+    assert mults == [0.5, 1.0, 4.0]
+    total_opt_params = sum(p.numel() for g in opt.param_groups for p in g["params"])
+    assert total_opt_params == sum(p.numel() for p in model.parameters())

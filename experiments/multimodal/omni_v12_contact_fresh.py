@@ -1,0 +1,105 @@
+"""Fresh, matched contact tasks. Fixed and geometry-adaptive impulsive controllers."""
+
+import time
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+from . import omni_v12_contact_core as pivot
+from . import omni_v12_contact_impulse as impulse
+from .omni_v12_cache import file_digest, save_json
+from .omni_v12_cycle import ROOT, read
+from .omni_v12_fixed_snapshot import hash_arrays
+
+BASE = ROOT / "contact"
+OUT = BASE / "pivot_hold"
+
+
+def run():
+    from . import omni_v10_pusht_screened_contact_test as screen
+
+    cv2.setNumThreads(1)
+    spec = dict(
+        n=50,
+        primary="two minus center on final three commands",
+        rules=["center", "mass", "two", "timed"],
+        budget=20,
+        source=file_digest(Path(__file__)),
+        pivot=file_digest(Path(pivot.__file__)),
+        original=file_digest(Path(impulse.__file__)),
+        screen=file_digest(Path(screen.__file__)),
+        seed=6400000,
+    )
+    OUT.mkdir(exist_ok=True, parents=True)
+    if (OUT / "plan.json").exists():
+        assert read(OUT / "plan.json") == spec
+    else:
+        save_json(OUT / "plan.json", spec)
+    for j, (name, factory) in enumerate(screen.make_five_contact_worlds()):
+        env = factory()
+        folder = OUT / name
+        folder.mkdir(exist_ok=True)
+        try:
+            probe = screen.collect_screened_seeds(env, seed_start=spec["seed"] + 2000 * j, n_keep=spec["n"])
+            assert set(probe["accepted_seeds"]).isdisjoint(
+                read(BASE / "directional_dev" / name / "starts.json")["accepted_seeds"]
+            )
+            save_json(folder / "starts.json", probe)
+            print(name, probe["considered"], probe["zero_action_wins"], probe["zero_action_drift_gt5"])
+            scores = []
+            for i, seed in enumerate(probe["accepted_seeds"]):
+                dest = folder / f"task_{i:03d}.json"
+                if dest.exists():
+                    row = read(dest)
+                    assert row["seed"] == seed and row["protocol"] == file_digest(OUT / "plan.json")
+                else:
+                    initial = None
+                    data = {}
+                    for rule in spec["rules"]:
+                        x, g, _ = env.reset_task(seed=seed)
+                        state = env.u._get_obs().copy()
+                        key = hash_arrays(x, g, state, env._goal_ref)
+                        if initial is None:
+                            initial = key
+                        assert key == initial
+                        actor = impulse.Impulse(rule) if rule == "center" else pivot.Pivot(rule)
+                        trace = []
+                        tic = time.perf_counter()
+                        actor.start(x, g)
+                        for t in range(spec["budget"]):
+                            if t:
+                                tic = time.perf_counter()
+                            u = actor.act(x)
+                            ms = (time.perf_counter() - tic) * 1e3
+                            assert np.isfinite(u).all() and np.max(abs(u)) <= 1.0
+                            x, _, _ = env.step_policy_action(u)
+                            d, w = screen.pusht_pose_err(env.u._get_obs(), env._goal_ref)
+                            trace.append(
+                                dict(
+                                    action=u.tolist(),
+                                    ms=ms,
+                                    distance=d,
+                                    angle=w,
+                                    success=bool(d < 28 and w < 0.45),
+                                )
+                            )
+                        data[rule] = dict(
+                            trace=trace,
+                            hold=all(e["success"] for e in trace[-3:]),
+                            ever=any(e["success"] for e in trace),
+                            calibration=actor.rot.tolist(),
+                        )
+                    row = dict(
+                        seed=seed, initial=initial, metrics=data, protocol=file_digest(OUT / "plan.json")
+                    )
+                    save_json(dest, row)
+                scores.append([int(row["metrics"][m]["hold"]) for m in spec["rules"]])
+                if (i + 1) % 10 == 0:
+                    print(name, i + 1, np.sum(scores, 0))
+        finally:
+            env.close()
+
+
+if __name__ == "__main__":
+    run()

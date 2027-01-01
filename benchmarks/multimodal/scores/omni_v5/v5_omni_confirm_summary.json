@@ -1,0 +1,74 @@
+{
+  "model": "fiber_v5_omni",
+  "sha256": "5da9438335c3d31518bc696b1b8150cc271161b002416af885827b1bc2663e95",
+  "cohort": "confirm",
+  "method": "omni_cem",
+  "k_samples": 384,
+  "cem_rounds": 3,
+  "base_horizon": 6,
+  "retry_horizon": 8,
+  "lam_u": 0.25,
+  "lam_dec": 0.0,
+  "lam_critic": 0.04,
+  "lam_geom": 0.0,
+  "tasks": {
+    "pusht": {
+      "n": 256,
+      "success": 246,
+      "rate": 96.09,
+      "hits": {
+        "8": 5,
+        "15": 27,
+        "25": 138,
+        "50": 246
+      },
+      "elapsed_sec": 2074.8,
+      "replay_verified": true
+    },
+    "tworoom": {
+      "n": 256,
+      "success": 256,
+      "rate": 100.0,
+      "hits": {
+        "8": 110,
+        "15": 221,
+        "25": 253,
+        "50": 256
+      },
+      "elapsed_sec": 764.0,
+      "replay_verified": true
+    },
+    "reacher": {
+      "n": 256,
+      "success": 256,
+      "rate": 100.0,
+      "hits": {
+        "8": 54,
+        "15": 140,
+        "25": 214,
+        "50": 256
+      },
+      "elapsed_sec": 1214.4,
+      "replay_verified": true
+    },
+    "cube": {
+      "n": 256,
+      "success": 241,
+      "rate": 94.14,
+      "hits": {
+        "8": 115,
+        "15": 141,
+        "25": 207,
+        "50": 241
+      },
+      "elapsed_sec": 1295.0,
+      "replay_verified": true
+    }
+  },
+  "overall": {
+    "success": 999,
+    "n": 1024,
+    "rate": 97.56,
+    "elapsed_sec": 5348.2
+  }
+}
